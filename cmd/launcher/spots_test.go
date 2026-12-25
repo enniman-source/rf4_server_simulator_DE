@@ -1,0 +1,203 @@
+package main
+
+import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"path/filepath"
+	"testing"
+	"time"
+)
+
+func testDBPath(t *testing.T) string {
+	t.Helper()
+	p := filepath.Join("..", "..", "data", "rf4server.db")
+	if !fileExists(p) {
+		t.Skip("data/rf4server.db not present in workspace")
+	}
+	return p
+}
+
+func TestFeaturedSpotsDiverseAndValid(t *testing.T) {
+	eng := NewSpotEngine(testDBPath(t))
+	now := time.Date(2026, 12, 25, 9, 0, 0, 0, time.UTC)
+
+	cards, err := eng.FeaturedSpots(0, now)
+	if err != nil {
+		t.Fatalf("FeaturedSpots failed: %v", err)
+	}
+	if len(cards) != 4 {
+		t.Fatalf("expected 4 featured spots, got %d", len(cards))
+	}
+	seenWaters := map[string]bool{}
+	for _, c := range cards {
+		if c.WaterDE == "" || c.FishDE == "" || c.StandHUD == "" || c.TargetHUD == "" || len(c.TopBaits) == 0 {
+			t.Errorf("incomplete featured card: %+v", c)
+		}
+		if seenWaters[c.Loc] {
+			t.Errorf("duplicate water in featured spots: %s", c.WaterDE)
+		}
+		seenWaters[c.Loc] = true
+		t.Logf("Featured: %s | %s (%s) | %s -> %s | %s | %s | %v | %s",
+			c.WaterDE, c.FishDE, c.Method, c.StandHUD, c.TargetHUD, c.ClipLabel, c.DepthLabel, c.TopBaits, c.RemainingTxt)
+	}
+
+	// Shuffle=1 should produce a different set than shuffle=0.
+	cards2, err := eng.FeaturedSpots(1, now)
+	if err != nil {
+		t.Fatalf("FeaturedSpots(1) failed: %v", err)
+	}
+	same := 0
+	for i := range cards {
+		if i < len(cards2) && cards[i].Loc == cards2[i].Loc && cards[i].FishKey == cards2[i].FishKey {
+			same++
+		}
+	}
+	if same == len(cards) {
+		t.Errorf("shuffle=1 returned identical spots to shuffle=0")
+	}
+}
+
+func TestAll18WatersHaveActiveSpots(t *testing.T) {
+	eng := NewSpotEngine(testDBPath(t))
+	now := time.Date(2026, 12, 25, 9, 0, 0, 0, time.UTC)
+
+	for _, w := range AllWaters {
+		res, err := eng.WaterSpots(w.Loc, now)
+		if err != nil {
+			t.Fatalf("WaterSpots(%s) failed: %v", w.NameDE, err)
+		}
+		if len(res.Spots) == 0 {
+			t.Errorf("water %s (%s) returned 0 active spots", w.NameDE, w.Loc)
+		}
+		t.Logf("%-22s (Lvl %2d): %2d aktive Spots (Top: %s @ %s -> %s, %s)",
+			w.NameDE, w.Level, len(res.Spots), res.Spots[0].FishDE, res.Spots[0].StandHUD, res.Spots[0].TargetHUD, res.Spots[0].ClipLabel)
+	}
+}
+
+func TestHTTPAPIHandlers(t *testing.T) {
+	dbPath := testDBPath(t)
+	root, _ := filepath.Abs(filepath.Join("..", ".."))
+	mgr := &Manager{
+		root:       root,
+		configPath: filepath.Join(root, "config.yaml"),
+		dbPath:     dbPath,
+		prefsPath:  filepath.Join(root, "data", "launcher_prefs.json"),
+		ports:      loadServerPorts(filepath.Join(root, "config.yaml")),
+		httpClient: &http.Client{Timeout: 300 * time.Millisecond},
+	}
+	eng := NewSpotEngine(dbPath)
+	mux := http.NewServeMux()
+	registerRoutes(mux, mgr, eng, func() {})
+
+	endpoints := []string{
+		"/",
+		"/api/ping",
+		"/api/status",
+		"/api/waters",
+		"/api/spots/featured",
+		"/api/spots/water?loc=%E7%99%BD%E6%B2%B3", // Belaja
+		"/api/catches?limit=5",
+		"/api/events",
+		"/api/tuning",
+		"/api/players",
+		"/api/items/search?q=premium",
+	}
+	for _, ep := range endpoints {
+		req := httptest.NewRequest(http.MethodGet, ep, nil)
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+		if rec.Code != http.StatusOK {
+			t.Errorf("GET %s returned %d: %s", ep, rec.Code, rec.Body.String())
+			continue
+		}
+		if ep != "/" {
+			var v any
+			if err := json.Unmarshal(rec.Body.Bytes(), &v); err != nil {
+				t.Errorf("GET %s invalid JSON: %v", ep, err)
+			}
+		}
+	}
+}
+
+func TestExclusiveEventToggleOnTempDB(t *testing.T) {
+	tmp := filepath.Join(t.TempDir(), "test.db")
+	db, err := openReadWriteDB(tmp)
+	if err != nil {
+		t.Fatalf("open tmp db: %v", err)
+	}
+	_, err = db.Exec(`
+		CREATE TABLE tunables(key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_by TEXT NOT NULL DEFAULT '', updated_ts REAL NOT NULL DEFAULT 0);
+		CREATE TABLE admin_queue(id INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL, created_ts REAL NOT NULL);
+	`)
+	if err != nil {
+		t.Fatalf("create tables: %v", err)
+	}
+	_ = db.Close()
+
+	root, _ := filepath.Abs(filepath.Join("..", ".."))
+	mgr := &Manager{root: root, dbPath: tmp}
+
+	// Default factory state before any rows exist: all 12 branches active.
+	st, err := mgr.GetEventsState()
+	if err != nil || !st.IsFactoryAll {
+		t.Fatalf("expected factory all state, got %+v err=%v", st, err)
+	}
+
+	// Verify all 6 active events have non-empty reward paths (including NY2024!).
+	for _, opt := range st.Options {
+		if opt.ID == "off" {
+			continue
+		}
+		if len(opt.RewardPaths) != 2 {
+			t.Errorf("event %s expected 2 reward branch paths, got %d", opt.ID, len(opt.RewardPaths))
+		}
+	}
+
+	// Enable ONLY Neujahr 2024 WITH rewards -> branches 9,10 and RewardsActive=true!
+	yes := true
+	st, err = mgr.SetExclusiveEvent(EventActivateRequest{EventID: "ny2024", IncludeRewards: &yes, BranchMode: "both", DurationDays: 180})
+	if err != nil {
+		t.Fatalf("SetExclusiveEvent(ny2024): %v", err)
+	}
+	if st.ActiveID != "ny2024" || !st.NewYearEnabled || st.AnnivEnabled || st.CurrentBranches != "9,10" || !st.RewardsActive {
+		t.Fatalf("unexpected state after ny2024: %+v", st)
+	}
+
+	// Enable ONLY 7-Jahre Jubiläum (2024) standard branch only -> branch 11, anniversary=1.
+	st, err = mgr.SetExclusiveEvent(EventActivateRequest{EventID: "anniv2024", IncludeRewards: &yes, BranchMode: "main", DurationDays: 90})
+	if err != nil {
+		t.Fatalf("SetExclusiveEvent(anniv2024): %v", err)
+	}
+	if st.ActiveID != "anniv2024" || !st.AnnivEnabled || st.NewYearEnabled || st.CurrentBranches != "11" || !st.RewardsActive {
+		t.Fatalf("unexpected state after anniv2024: %+v", st)
+	}
+
+	// Turn ALL events OFF -> both 0 and branches empty.
+	st, err = mgr.SetExclusiveEvent(EventActivateRequest{EventID: "off"})
+	if err != nil {
+		t.Fatalf("SetExclusiveEvent(off): %v", err)
+	}
+	if st.ActiveID != "off" || st.AnnivEnabled || st.NewYearEnabled || st.CurrentBranches != "" || st.RewardsActive {
+		t.Fatalf("unexpected state after off: %+v", st)
+	}
+
+	// Test Tuning save & read roundtrip on temp DB.
+	ts, err := mgr.SaveTuningState(TuningState{
+		WorkshopInstantRepair: true,
+		ConditionHealthOn:     false,
+		ConditionFishingPause: true,
+		HappyHourEnabled:      true,
+		HappyHourDailyMinutes: 180,
+		BiteOffEnabled:        false,
+		BiteDelayScale:        0.85,
+		SonarEcho:             true,
+		SkillGainMode:         "fixed100",
+	})
+	if err != nil {
+		t.Fatalf("SaveTuningState: %v", err)
+	}
+	if !ts.WorkshopInstantRepair || ts.ConditionHealthOn || !ts.ConditionFishingPause || ts.HappyHourDailyMinutes != 180 || ts.SkillGainMode != "fixed100" {
+		t.Fatalf("unexpected tuning state: %+v", ts)
+	}
+}
