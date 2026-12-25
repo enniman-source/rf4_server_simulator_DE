@@ -1055,8 +1055,10 @@ func (b ruleBait) legalAlternative(r fishBaitRule) bool {
 	}
 	var diet string
 	switch b.baitType {
-	case 2, 6, 7, 12:
+	case 2, 6, 12:
 		diet = "虫"
+	case 7:
+		diet = "昆虫"
 	case 8, 17:
 		diet = "煮饵"
 	case 9:
@@ -1077,6 +1079,12 @@ func (b ruleBait) legalAlternative(r fishBaitRule) bool {
 	switch diet {
 	case "虫":
 		for _, term := range []string{"蠕虫", "蚯蚓", "红虫", "苍蝇", "蛆虫", "毛翅", "树皮甲虫", "昆虫", "地龙", "土蚕", "水蛭", "蜉蝣", "襀翅", "牛虻", "草蜢", "蟋蟀", "蜣螂", "金龟", "龙虱", "蝼蛄"} {
+			if strings.Contains(terms, term) {
+				return true
+			}
+		}
+	case "昆虫":
+		for _, term := range []string{"苍蝇", "昆虫", "蜉蝣", "牛虻", "草蜢", "蟋蟀", "蜣螂", "金龟", "龙虱", "蝼蛄"} {
 			if strings.Contains(terms, term) {
 				return true
 			}

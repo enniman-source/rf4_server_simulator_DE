@@ -303,12 +303,118 @@ func isBiologicalEarthwormOrSmallMaggot(b ruleBait) bool {
 	return false
 }
 
+// largeTerrestrialInsectSpecies are the freshwater species that biologically feed on
+// large terrestrial/aquatic insects (cricket, grasshopper, maybug, dorbeetle, waterbug).
+// Excludes sleeper, roach, crucian, gibel, tench, bream, silver bream, ruffe, gudgeon,
+// eel, pike, zander, burbot, carp, crayfish, and mussels.
+var largeTerrestrialInsectSpecies = map[string]bool{
+	"e.chub": true, "s.orfe": true, "dace": true, "syb_elets": true,
+	"asp": true, "rudd": true, "sabrefish": true, "shemaya": true, "shemaya_cha": true,
+	"frog": true, "c_barbel": true, "short_barbel": true,
+	// Salmonids (trout, grayling, char, salmon, lenok, taimen, nelma)
+	"riv_brown_trout": true, "riv_rb_trout": true, "sevan_trout": true,
+	"a_grayling": true, "os_grayling": true, "zs_grayling": true,
+	"a_char": true, "salvel_l": true, "chartus_kuoriius": true, "dr_char": true,
+	"palia_kr": true, "palia_lud": true, "golets_lev": true, "malma": true,
+	"kunja": true, "mikija": true, "neiva": true, "taimen": true,
+	"lenok_o": true, "lenok_t": true, "nelma": true,
+	"a_salmon": true, "l_salmon": true, "k_salmon": true, "bs_salmon": true,
+	"chavycha": true, "keta": true, "nerka": true, "onkor_m": true,
+	"onkor_mg": true, "kijuch": true, "gorbusha": true,
+	// American bass / sunfish / crappie (Elk Lake)
+	"lm_b_bass": true, "sm_bass": true, "sp_bass": true, "wh_bass": true, "str_bass": true,
+	"b_gill": true, "p_sunfish": true, "warm": true, "black_crappie": true, "white_crappie": true,
+	"bp_bass": true, "hs_bass": true, "rock_bass": true, "g_sunfish": true, "r_sunfish": true,
+}
+
+// flyingSurfaceInsectSpecies are the freshwater species that feed on flying surface
+// insects (fly, mayfly, gadfly, gadfly_little).
+var flyingSurfaceInsectSpecies = map[string]bool{
+	"c_bleak": true, "frog": true, "rudd": true, "dace": true, "syb_elets": true,
+	"e.chub": true, "s.orfe": true, "asp": true, "sabrefish": true,
+	"shemaya": true, "shemaya_cha": true, "c_herring": true, "bs_herring": true,
+	"golyan": true, "l_minnow": true, "perch": true,
+	// Whitefish & coregonids
+	"sig_volkhov": true, "sig_ladoga": true, "sig_vuoksa": true, "sig_kuori": true,
+	"sig_p": true, "sig_valaam": true, "sig_ludoga": true, "sig_s": true,
+	"peled": true, "omul": true, "muksun": true, "chir": true, "valyok": true,
+	"vendace": true, "syb_vendace": true, "tugun": true,
+	// Salmonids
+	"riv_brown_trout": true, "riv_rb_trout": true, "sevan_trout": true,
+	"a_grayling": true, "os_grayling": true, "zs_grayling": true,
+	"a_char": true, "salvel_l": true, "chartus_kuoriius": true, "dr_char": true,
+	"palia_kr": true, "palia_lud": true, "golets_lev": true, "malma": true,
+	"kunja": true, "mikija": true, "neiva": true, "taimen": true,
+	"lenok_o": true, "lenok_t": true, "nelma": true,
+	"a_salmon": true, "l_salmon": true, "k_salmon": true, "bs_salmon": true,
+	"chavycha": true, "keta": true, "nerka": true, "onkor_m": true,
+	"onkor_mg": true, "kijuch": true, "gorbusha": true,
+	// American panfish / bass (Elk Lake)
+	"lm_b_bass": true, "sm_bass": true, "sp_bass": true, "wh_bass": true, "str_bass": true,
+	"b_gill": true, "p_sunfish": true, "warm": true, "black_crappie": true, "white_crappie": true,
+	"bp_bass": true, "hs_bass": true, "rock_bass": true, "g_sunfish": true, "r_sunfish": true,
+}
+
+// bigBottomInsectSpecies are the freshwater species that take heavy bottom-dwelling
+// large insect baits (mole cricket gryllotalpa, rhino beetle larva unibeetle_larva, maybug_larva).
+var bigBottomInsectSpecies = map[string]bool{
+	// Sturgeons & sterlets
+	"sterlet": true, "syb_sterlet": true, "r_sturgeon": true, "st_sturgeon": true,
+	"p_sturgeon": true, "osetr_ship": true, "zs_sturgeon": true, "osetr_balt": true,
+	"l_sturgeon": true, "beluga": true, "ch_beluga": true, "kaluga": true,
+	// Catfish & burbot & barbel
+	"w_catfish": true, "w_catfish_a": true, "a_catfish": true, "ch_catfish": true, "fhcatfish": true,
+	"burbot": true, "c_barbel": true, "short_barbel": true,
+	// Large cyprinids / carp / amur / buffalo / chub / orfe
+	"e.chub": true, "s.orfe": true, "buffalo_b": true, "buffalo_black": true,
+	"carp": true, "m_carp": true, "l_carp": true, "n_carp": true, "r_carp": true,
+	"common_carp": true, "g_carp": true, "g_carp_albino": true, "b_carp": true,
+	// Salmonids & Elk Lake bass/sunfish
+	"riv_brown_trout": true, "riv_rb_trout": true, "sevan_trout": true,
+	"a_grayling": true, "os_grayling": true, "zs_grayling": true, "taimen": true,
+	"lenok_o": true, "lenok_t": true, "a_salmon": true, "l_salmon": true,
+	"lm_b_bass": true, "sm_bass": true, "sp_bass": true, "b_gill": true, "p_sunfish": true,
+	"black_crappie": true, "white_crappie": true, "fwdrum": true,
+}
+
+func freshwaterInsectBaitAllowed(fishKey string, b ruleBait) bool {
+	switch b.id {
+	case "cricket", "grasshopper", "maybug", "dorbeetle", "waterbug":
+		if largeTerrestrialInsectSpecies[fishKey] {
+			return true
+		}
+		if b.id == "waterbug" && (fishKey == "perch" || fishKey == "w_catfish" || fishKey == "w_catfish_a") {
+			return true
+		}
+		if b.id == "maybug" && (fishKey == "w_catfish" || fishKey == "w_catfish_a") {
+			return true
+		}
+		return false
+	case "fly", "mayfly", "gadfly", "gadfly_little":
+		return flyingSurfaceInsectSpecies[fishKey]
+	case "gryllotalpa", "unibeetle_larva", "maybug_larva":
+		return bigBottomInsectSpecies[fishKey]
+	}
+	if b.baitType == 7 {
+		return largeTerrestrialInsectSpecies[fishKey] || flyingSurfaceInsectSpecies[fishKey]
+	}
+	return true
+}
+
 // freshwaterBiologicalNaturalBaitFactor enforces hard biological diet laws for natural baits
 // across all 17 freshwater waterbodies so broken text rules or tier-1 noise can never let
-// pike bite worms/dough, zander bite bread/pineapple, or trout/grayling bite carp boilies.
+// pike bite worms/dough, zander bite bread/pineapple, or sleeper/roach/tench/gibel bite insects.
 func freshwaterBiologicalNaturalBaitFactor(loc, fishKey string, b ruleBait) float64 {
 	if !freshwaterLakes17[loc] || b.category != catBait {
 		return 1.0
+	}
+	// Strict biological insect separation: crickets, grasshoppers, beetles, flies, gadflies,
+	// mole crickets, and large beetle larvae cannot be caught by sleeper, roach, crucian,
+	// gibel, tench, bream, ruffe, gudgeon, eel, pike, or zander.
+	if b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva" {
+		if !freshwaterInsectBaitAllowed(fishKey, b) {
+			return 0.0
+		}
 	}
 	// Filter-feeding bivalves (zebra mussel, river mussel) never take livebait, frogs,
 	// fish pieces, boilies/pop-ups, pellets, tigernuts, artificial corn, or garlic/sweet doughs.

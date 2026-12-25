@@ -282,6 +282,11 @@ func (s *Server) applyBiteGates(ctx context.Context, keys []string, wts []float6
 				if crawfishFloatInsect(key, c, b) || (dietReady && baitBlockedByRule(rule, c, b)) {
 					continue
 				}
+				if !(dietReady && rule.fromOverride) && s.tunableF("lure_realism_enabled", 1) != 0 &&
+					freshwaterLakes17[statLoc] && (b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva") &&
+					!freshwaterInsectBaitAllowed(key, b) {
+					continue
+				}
 				eligible = append(eligible, b.id)
 			}
 			if len(eligible) == 0 {
@@ -295,7 +300,7 @@ func (s *Server) applyBiteGates(ctx context.Context, keys []string, wts []float6
 			continue
 		}
 		if dietReady {
-			score := s.biteGateDietScore(key, diet, baits.natural, rule, companion, local, c, cfg)
+			score := s.biteGateDietScoreForLoc(statLoc, key, diet, baits.natural, rule, companion, local, c, cfg)
 			if score <= 0 {
 				continue
 			}
@@ -347,6 +352,11 @@ func (s *Server) applyForcedBaitEligibility(ctx context.Context, c fishRollConte
 		if crawfishFloatInsect(key, c, b) || (dietReady && baitBlockedByRule(rule, c, b)) {
 			continue
 		}
+		if !(dietReady && rule.fromOverride) && s.tunableF("lure_realism_enabled", 1) != 0 &&
+			freshwaterLakes17[statLoc] && (b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva") &&
+			!freshwaterInsectBaitAllowed(key, b) {
+			continue
+		}
 		eligible = append(eligible, b.id)
 	}
 	if len(eligible) == 0 {
@@ -361,12 +371,22 @@ func (s *Server) applyForcedBaitEligibility(ctx context.Context, c fishRollConte
 // 只跳过该饵，不连坐同杆其它合法饵。
 func (s *Server) biteGateDietScore(key string, diet map[string]float64,
 	baits []ruleBait, r fishBaitRule, companion []map[string]int64, local []map[string]bool, c fishRollContext, cfg biteGateConfig) float64 {
+	return s.biteGateDietScoreForLoc("", key, diet, baits, r, companion, local, c, cfg)
+}
+
+func (s *Server) biteGateDietScoreForLoc(statLoc, key string, diet map[string]float64,
+	baits []ruleBait, r fishBaitRule, companion []map[string]int64, local []map[string]bool, c fishRollContext, cfg biteGateConfig) float64 {
 	best := 0.0
 	for j, b := range baits {
 		if crawfishFloatInsect(key, c, b) {
 			continue
 		}
 		if freshwaterNonPlantSpecies[key] && isPlantBait(b) {
+			continue
+		}
+		if !r.fromOverride && s.tunableF("lure_realism_enabled", 1) != 0 &&
+			freshwaterLakes17[statLoc] && (b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva") &&
+			!freshwaterInsectBaitAllowed(key, b) {
 			continue
 		}
 		if baitDeniedByRule(r, b) {

@@ -205,3 +205,58 @@ func TestBoatTrollingSpotEnvelopeAndWildGrassBoilies(t *testing.T) {
 		t.Fatal("boils_mm_sh20 (春草) should be recognized as wild grass boilie")
 	}
 }
+
+func TestFreshwaterInsectBiologicalSelectivity(t *testing.T) {
+	loc := "克马羚诺也湖"
+	insects := []ruleBait{
+		{id: "cricket", category: catBait, baitType: 7},
+		{id: "grasshopper", category: catBait, baitType: 7},
+		{id: "maybug", category: catBait, baitType: 7},
+		{id: "dorbeetle", category: catBait, baitType: 7},
+		{id: "waterbug", category: catBait, baitType: 7},
+		{id: "fly", category: catBait, baitType: 7},
+		{id: "mayfly", category: catBait, baitType: 7},
+		{id: "gadfly", category: catBait, baitType: 7},
+		{id: "gadfly_little", category: catBait, baitType: 7},
+		{id: "gryllotalpa", category: catBait, baitType: 7},
+	}
+	blocked := []string{
+		"a.sleeper", "c.roach", "crucian", "c.carp", "tench", "g_tench",
+		"bream", "s.bream", "ruffe", "ruffe_n", "gudgeon", "eel", "n.pike", "e.pikeperch",
+	}
+	for _, fk := range blocked {
+		for _, b := range insects {
+			if got := freshwaterBiologicalNaturalBaitFactor(loc, fk, b); got != 0 {
+				t.Errorf("%s must NOT bite insect %s at Mosquito Lake, got factor=%v", fk, b.id, got)
+			}
+		}
+	}
+
+	// True insect eaters must remain allowed.
+	for _, tc := range []struct {
+		fish string
+		bait ruleBait
+	}{
+		{"e.chub", ruleBait{id: "cricket", category: catBait, baitType: 7}},
+		{"s.orfe", ruleBait{id: "grasshopper", category: catBait, baitType: 7}},
+		{"riv_brown_trout", ruleBait{id: "maybug", category: catBait, baitType: 7}},
+		{"a_grayling", ruleBait{id: "grasshopper", category: catBait, baitType: 7}},
+		{"c_bleak", ruleBait{id: "fly", category: catBait, baitType: 7}},
+		{"rudd", ruleBait{id: "mayfly", category: catBait, baitType: 7}},
+		{"sterlet", ruleBait{id: "gryllotalpa", category: catBait, baitType: 7}},
+		{"w_catfish", ruleBait{id: "gryllotalpa", category: catBait, baitType: 7}},
+	} {
+		if got := freshwaterBiologicalNaturalBaitFactor("白河", tc.fish, tc.bait); got <= 0 {
+			t.Errorf("%s should still accept %s, got factor=%v", tc.fish, tc.bait.id, got)
+		}
+	}
+
+	// Earthworm rule (蚯蚓) must NOT match insect baitType=7 in legalAlternative.
+	sleeperRule := fishBaitRule{allow: []string{"蚯蚓", "红蚯蚓", "毛翅目幼虫", "鱼肉"}}
+	if (ruleBait{id: "cricket", category: catBait, baitType: 7}).legalAlternative(sleeperRule) {
+		t.Fatal("earthworm-only rule must not match cricket (baitType=7)")
+	}
+	if !(ruleBait{id: "worm_01", category: catBait, baitType: 6}).legalAlternative(sleeperRule) {
+		t.Fatal("earthworm rule must still match worm_01 (baitType=6)")
+	}
+}
