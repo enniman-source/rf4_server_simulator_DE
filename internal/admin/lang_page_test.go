@@ -109,7 +109,7 @@ func TestRenderIndexGermanWithoutLanguageSwitcher(t *testing.T) {
 		`<title>RF4 Admin-Konsole</title>`,
 		`window.__LANG__="de";`,
 		`window.__ENTITY_NAMES__=`,
-		`"Barsch"`,
+		`"Flussbarsch"`,
 	} {
 		if !strings.Contains(de, want) {
 			t.Fatalf("de page shell missing %q", want)

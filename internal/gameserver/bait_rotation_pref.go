@@ -19,23 +19,23 @@ const (
 )
 
 var freshwaterLakes17 = map[string]bool{
-	"克马羚诺也湖": true, // Moskitosee
-	"惟有诺克河":  true, // Windenbach
+	"克马羚诺也湖":  true, // Moskitosee
+	"惟有诺克河":   true, // Windenbach
 	"旧奥斯特罗格湖": true, // Alte Festung
-	"白河":     true, // Belaja
-	"廓里湖":    true, // Kuori
-	"梅德韦杰湖":  true, // Bärensee
-	"沃尔霍夫河":  true, // Wolchow
-	"北顿涅茨河":  true, // Donez
-	"苏拉河":    true, // Sura
-	"拉多加湖":   true, // Ladoga
-	"拉多加湖群岛": true, // Ladoga-Archipel
-	"琥珀湖":    true, // Bernsteinsee
-	"铜湖":     true, // Kupfersee
-	"阿赫图巴河":  true, // Achtuba
-	"下通古斯卡河": true, // Untere Tunguska
-	"亚马河":    true, // Jama
-	"埃尔克湖":   true, // Elk Lake
+	"白河":      true, // Belaja
+	"廓里湖":     true, // Kuori
+	"梅德韦杰湖":   true, // Bärensee
+	"沃尔霍夫河":   true, // Wolchow
+	"北顿涅茨河":   true, // Donez
+	"苏拉河":     true, // Sura
+	"拉多加湖":    true, // Ladoga
+	"拉多加湖群岛":  true, // Ladoga-Archipel
+	"琥珀湖":     true, // Bernsteinsee
+	"铜湖":      true, // Kupfersee
+	"阿赫图巴河":   true, // Achtuba
+	"下通古斯卡河":  true, // Untere Tunguska
+	"亚马河":     true, // Jama
+	"埃尔克湖":    true, // Elk Lake
 }
 
 var grassBoilieTargetSpecies = map[string]bool{

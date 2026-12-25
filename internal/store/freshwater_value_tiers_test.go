@@ -36,7 +36,8 @@ func TestFreshwaterValueTiersMigration(t *testing.T) {
 		assertCount(t, db, "SELECT COUNT(*) FROM fish_paint WHERE loc='苏拉河' AND fish_key='asp' AND weight=12", 1)
 		assertCount(t, db, "SELECT COUNT(*) FROM fish_paint WHERE loc='阿赫图巴河' AND fish_key='asp' AND weight=13", 1)
 		assertCount(t, db, "SELECT COUNT(*) FROM fish_paint WHERE loc='阿赫图巴河' AND fish_key='bh_carp' AND weight=16", 1)
-		assertCount(t, db, "SELECT COUNT(*) FROM fish_paint WHERE loc='拉多加湖' AND fish_key='l_sturgeon' AND weight=6", 1)
+		// Migration 00152 zeros the non-roster orphan l_sturgeon at Ladoga Lake after 00147.
+		assertCount(t, db, "SELECT COUNT(*) FROM fish_paint WHERE loc='拉多加湖' AND fish_key='l_sturgeon' AND weight=0", 1)
 		assertCount(t, db, "SELECT COUNT(*) FROM fish_paint WHERE loc='惟有诺克河' AND fish_key='dace' AND weight=28", 1)
 		assertCount(t, db, "SELECT COUNT(*) FROM fish_paint WHERE loc='惟有诺克河' AND fish_key='crucian' AND weight=14", 1)
 		assertCount(t, db, "SELECT COUNT(*) FROM fish_paint WHERE loc='埃尔克湖' AND fish_key='b_gill' AND weight=24", 1)

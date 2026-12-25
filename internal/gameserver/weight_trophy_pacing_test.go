@@ -116,11 +116,11 @@ func TestWeightTrophyAndPacingAll18Waters(t *testing.T) {
 	}
 
 	type gradeStats struct {
-		n            int
-		g            [4]int
-		sumWeightG   int64
-		minWeightG   int64
-		maxWeightG   int64
+		n          int
+		g          [4]int
+		sumWeightG int64
+		minWeightG int64
+		maxWeightG int64
 	}
 	rollGrades := func(statLoc, fishKey string, stage int, zone spotZoneKind, baits []string, hookSize int64, hookLenMM float64, isMarine bool, n int) gradeStats {
 		st := gradeStats{minWeightG: math.MaxInt64}

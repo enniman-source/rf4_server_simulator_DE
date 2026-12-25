@@ -34,18 +34,18 @@ type RewardBranchView struct {
 }
 
 type EventOption struct {
-	ID            string             `json:"id"`
-	Title         string             `json:"title"`
-	Subtitle      string             `json:"subtitle"`
-	Category      string             `json:"category"` // off, newyear, anniversary
-	Icon          string             `json:"icon"`
-	MainBranch    int                `json:"main_branch"`
-	ExtraBranch   int                `json:"extra_branch"`
-	Branches      string             `json:"branches"`
-	TaskSummary   string             `json:"task_summary"`
-	PresetFile    string             `json:"-"`
-	HasRewards    bool               `json:"has_rewards"`
-	RewardPaths   []RewardBranchView `json:"reward_paths"`
+	ID          string             `json:"id"`
+	Title       string             `json:"title"`
+	Subtitle    string             `json:"subtitle"`
+	Category    string             `json:"category"` // off, newyear, anniversary
+	Icon        string             `json:"icon"`
+	MainBranch  int                `json:"main_branch"`
+	ExtraBranch int                `json:"extra_branch"`
+	Branches    string             `json:"branches"`
+	TaskSummary string             `json:"task_summary"`
+	PresetFile  string             `json:"-"`
+	HasRewards  bool               `json:"has_rewards"`
+	RewardPaths []RewardBranchView `json:"reward_paths"`
 }
 
 type EventsState struct {
@@ -85,39 +85,39 @@ var eventBranchMeta = map[int]branchMeta{
 }
 
 var eventItemNameOverridesDE = map[string]string{
-	"premium_3d":           "3 Tage Premium",
-	"premium_7d":           "7 Tage Premium",
-	"coupon_chuchelo":      "Gutschein für Präparat (Trophäe)",
-	"lim_ny_pack_6":        "Neujahrs-Limonade (6er-Pack)",
-	"lim_ny25_pack_6":      "Neujahrs-Limonade 2025 (6er-Pack)",
-	"sd_pack_20":           "Schokoladenriegel-Box (20 Stk.)",
-	"rot_porto_pack_6":     "Portwein-Box (6 Flaschen)",
-	"mono_15397":           "Neujahrs-Monofilschnur",
-	"spoon_lures_1725":     "Neujahrs-Blinker-Set",
-	"bh_rjs_pack_5":        "Jigkopf-Box (5er-Set)",
-	"zdn_bottle_cogn5":     "Cognac (5 Jahre)",
-	"gorilka":              "Gorilka",
-	"tele_10231_6":         "Limitierte Neujahrs-Stipprute (6 m)",
-	"var_hny_box":          "Festtags-Vareniki-Box",
-	"var_hny25_box":        "Festtags-Vareniki-Box 2025",
-	"var_hny26_box":        "Festtags-Vareniki-Box 2026",
-	"big_coffee_can":       "Große Kaffeedose (Neujahr)",
-	"big_coffee_can25":     "Große Kaffeedose 2025",
-	"big_coffee_can26":     "Große Kaffeedose 2026",
-	"fluoro_nys_pack":      "Fluorocarbon-Set (Neujahr)",
-	"fluoro_nys_pack25":    "Fluorocarbon-Set 2025",
-	"float_ny_1":           "Neujahrs-Pose",
-	"bcr_5996":             "Limitierte Neujahrs-Baitcastrolle",
-	"conv_5994":            "Limitierte Neujahrs-Multirolle",
-	"spin_5995":            "Limitierte Neujahrs-Stationärrolle",
-	"rd_ice_vine":          "Eiswein (Neujahr)",
-	"rd_ice_vine25":        "Eiswein 2025",
-	"rd_ice_vine26":        "Eiswein 2026",
-	"barrel_honey":         "Honigfass (50 Portionen)",
-	"fcb_coffee_can":       "Kaffeedose",
-	"ab_tea_can":           "Teedose",
-	"camp_lamp_03":         "Jubiläums-Laterne",
-	"tour_mednoe_120":      "Kupfersee-Reiseticket (5 Tage)",
+	"premium_3d":                "3 Tage Premium",
+	"premium_7d":                "7 Tage Premium",
+	"coupon_chuchelo":           "Gutschein für Präparat (Trophäe)",
+	"lim_ny_pack_6":             "Neujahrs-Limonade (6er-Pack)",
+	"lim_ny25_pack_6":           "Neujahrs-Limonade 2025 (6er-Pack)",
+	"sd_pack_20":                "Schokoladenriegel-Box (20 Stk.)",
+	"rot_porto_pack_6":          "Portwein-Box (6 Flaschen)",
+	"mono_15397":                "Neujahrs-Monofilschnur",
+	"spoon_lures_1725":          "Neujahrs-Blinker-Set",
+	"bh_rjs_pack_5":             "Jigkopf-Box (5er-Set)",
+	"zdn_bottle_cogn5":          "Cognac (5 Jahre)",
+	"gorilka":                   "Gorilka",
+	"tele_10231_6":              "Limitierte Neujahrs-Stipprute (6 m)",
+	"var_hny_box":               "Festtags-Vareniki-Box",
+	"var_hny25_box":             "Festtags-Vareniki-Box 2025",
+	"var_hny26_box":             "Festtags-Vareniki-Box 2026",
+	"big_coffee_can":            "Große Kaffeedose (Neujahr)",
+	"big_coffee_can25":          "Große Kaffeedose 2025",
+	"big_coffee_can26":          "Große Kaffeedose 2026",
+	"fluoro_nys_pack":           "Fluorocarbon-Set (Neujahr)",
+	"fluoro_nys_pack25":         "Fluorocarbon-Set 2025",
+	"float_ny_1":                "Neujahrs-Pose",
+	"bcr_5996":                  "Limitierte Neujahrs-Baitcastrolle",
+	"conv_5994":                 "Limitierte Neujahrs-Multirolle",
+	"spin_5995":                 "Limitierte Neujahrs-Stationärrolle",
+	"rd_ice_vine":               "Eiswein (Neujahr)",
+	"rd_ice_vine25":             "Eiswein 2025",
+	"rd_ice_vine26":             "Eiswein 2026",
+	"barrel_honey":              "Honigfass (50 Portionen)",
+	"fcb_coffee_can":            "Kaffeedose",
+	"ab_tea_can":                "Teedose",
+	"camp_lamp_03":              "Jubiläums-Laterne",
+	"tour_mednoe_120":           "Kupfersee-Reiseticket (5 Tage)",
 	"ticket_boat_norw_sea_a_24": "Nordmeer-Bootsticket (24h)",
 	"ticket_boat_norw_sea_a_72": "Nordmeer-Bootsticket (72h)",
 }

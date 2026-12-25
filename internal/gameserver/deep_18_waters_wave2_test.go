@@ -407,10 +407,10 @@ func TestDeepAll18WatersWave2AllRigs(t *testing.T) {
 			w.Num, w.NameDE, w.StatLoc, hotN, coldN, len(methods)))
 
 		type mAgg struct {
-			hotSum, coldSum         map[string]float64
-			hotN, hotZero           int
-			coldN, coldZero         int
-			issues                  []string
+			hotSum, coldSum map[string]float64
+			hotN, hotZero   int
+			coldN, coldZero int
+			issues          []string
 		}
 		aggs := make([]*mAgg, len(methods))
 		for i := range methods {

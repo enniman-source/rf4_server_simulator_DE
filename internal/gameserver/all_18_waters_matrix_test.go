@@ -66,14 +66,14 @@ func TestAll18WatersMultiSpotMultiMethodAudit(t *testing.T) {
 	ctx := context.Background()
 
 	for k, v := range map[string]string{
-		"fish_bait_rules_enabled":   "1",
-		"bite_gate_enabled":         "1",
-		"fish_ecology_enabled":      "1",
-		"fish_distribution_enabled": "1",
-		"fish_weather_enabled":      "1",
-		"lure_realism_enabled":      "1",
+		"fish_bait_rules_enabled":    "1",
+		"bite_gate_enabled":          "1",
+		"fish_ecology_enabled":       "1",
+		"fish_distribution_enabled":  "1",
+		"fish_weather_enabled":       "1",
+		"lure_realism_enabled":       "1",
 		"bait_pref_rotation_enabled": "1",
-		"spot_zone_engine_enabled":  "1",
+		"spot_zone_engine_enabled":   "1",
 	} {
 		setWeatherTestTunable(t, s, k, v)
 	}
@@ -98,7 +98,7 @@ func TestAll18WatersMultiSpotMultiMethodAudit(t *testing.T) {
 		"eel": "Aal", "fhcatfish": "Flachkopfwels", "freshwater_mussel": "Flussmuschel", "frog": "Grasfrosch",
 		"fwdrum": "Süßwassertrommler", "g_carp": "Weißer Amur", "g_carp_albino": "Albino-Graskarpfen",
 		"g_shad": "Amerik. Maifisch", "chukuchan": "Chukuchan", "din_n_carp": "Dinkelsb. Lederkarpfen",
-		"s_bass": "Streifenbarsch (S)",
+		"s_bass":  "Streifenbarsch (S)",
 		"g_tench": "Goldschleie", "gc_smelt": "Seeforelle", "golets_lev": "Chereshnev Saibling",
 		"golyan": "Sumpfelritze", "gorbusha": "Buckellachs", "gudgeon": "Gründling", "hi_utsri": "Hi Utsuri",
 		"hs_bass": "Streifenbarsch", "k_herring": "Kasp. Hering", "k_salmon": "Kasp. Forelle",

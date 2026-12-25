@@ -226,7 +226,7 @@ var carpRigTargetSpecies = map[string]bool{
 	"r_carp_albino": true, "r_carp_ghost": true,
 	"n_carp_albino": true, "n_carp_ghost": true,
 	"g_carp_albino": true,
-	"din_l_carp": true, "din_m_carp": true, "din_n_carp": true,
+	"din_l_carp":    true, "din_m_carp": true, "din_n_carp": true,
 	"hi_utsri": true, "kohaku": true, "m_goshiki": true, "midori_g": true,
 	"n_asagi": true, "o_ogon": true, "s_freaks": true, "yotsushiro": true,
 }

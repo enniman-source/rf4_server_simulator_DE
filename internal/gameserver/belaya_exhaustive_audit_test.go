@@ -101,7 +101,7 @@ func TestBelayaExhaustiveFullGridAudit(t *testing.T) {
 		for _, cell := range water {
 			wx, wz := float64(cell.GX)*8.0+4.0, float64(cell.GZ)*8.0+4.0
 			dist := math.Hypot(wx-px, wz-pz)
-			pen := math.Abs(dist-15.0)
+			pen := math.Abs(dist - 15.0)
 			if cell.Depth < 1.2 {
 				pen += 10.0
 			}

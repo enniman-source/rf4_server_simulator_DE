@@ -212,4 +212,3 @@ func TestAll18WaterbodiesRealisticSimulation(t *testing.T) {
 	t.Logf("Mosquito Lake bottom/night (200 rolls): %v", top(countsBottomNight))
 	t.Logf("Mosquito Lake midwater/day (200 rolls): %v", top(countsMidDay))
 }
-

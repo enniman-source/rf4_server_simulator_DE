@@ -6,12 +6,7 @@ name: Release
 #      网页创建 tag 不会发 push 事件，所以历史上只配 push 时，网页发布从未触发过构建。
 # 网页路径下 release 已存在，上传附件并合并下载指南，保留人工正文。
 on:
-  push:
-    tags: ['v*']
-  release:
-    # published：网页新建 release 并点发布（含草稿转为发布）
-    # released：把预发布改为正式发布
-    types: [published, released]
+  workflow_dispatch:
 
 permissions:
   contents: write

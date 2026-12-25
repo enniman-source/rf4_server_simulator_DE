@@ -84,38 +84,38 @@ type ActiveSpotCard struct {
 }
 
 type WaterSpotsResponse struct {
-	Water       WaterInfo        `json:"water"`
-	UpdatedAt   string           `json:"updated_at"`
-	SpotCount   int              `json:"spot_count"`
-	SpeciesCnt  int              `json:"species_count"`
-	Spots       []ActiveSpotCard `json:"spots"`
-	IsMarine    bool             `json:"is_marine"`
+	Water      WaterInfo        `json:"water"`
+	UpdatedAt  string           `json:"updated_at"`
+	SpotCount  int              `json:"spot_count"`
+	SpeciesCnt int              `json:"species_count"`
+	Spots      []ActiveSpotCard `json:"spots"`
+	IsMarine   bool             `json:"is_marine"`
 }
 
 type CatchRecord struct {
-	ID         int64   `json:"id"`
-	TimeStr    string  `json:"time_str"`
-	WaterDE    string  `json:"water_de"`
-	FishKey    string  `json:"fish_key"`
-	FishDE     string  `json:"fish_de"`
-	WeightG    int     `json:"weight_g"`
-	WeightTxt  string  `json:"weight_txt"`
-	BaitDE     string  `json:"bait_de"`
-	Grade      int     `json:"grade"`
-	GradeLabel string  `json:"grade_label"` // Untermäßig, Normal, Chat, Trophäe, Super-Trophäe
-	XP         int     `json:"xp"`
-	Silver     int     `json:"silver"`
+	ID         int64  `json:"id"`
+	TimeStr    string `json:"time_str"`
+	WaterDE    string `json:"water_de"`
+	FishKey    string `json:"fish_key"`
+	FishDE     string `json:"fish_de"`
+	WeightG    int    `json:"weight_g"`
+	WeightTxt  string `json:"weight_txt"`
+	BaitDE     string `json:"bait_de"`
+	Grade      int    `json:"grade"`
+	GradeLabel string `json:"grade_label"` // Untermäßig, Normal, Chat, Trophäe, Super-Trophäe
+	XP         int    `json:"xp"`
+	Silver     int    `json:"silver"`
 }
 
 type CatchSummary struct {
-	TotalCatches      int           `json:"total_catches"`
-	TodayCatches      int           `json:"today_catches"`
-	Trophies          int           `json:"trophies"`
-	SuperTrophies     int           `json:"super_trophies"`
-	BiggestFishDE     string        `json:"biggest_fish_de"`
-	BiggestWaterDE    string        `json:"biggest_water_de"`
-	BiggestWeightTxt  string        `json:"biggest_weight_txt"`
-	Recent            []CatchRecord `json:"recent"`
+	TotalCatches     int           `json:"total_catches"`
+	TodayCatches     int           `json:"today_catches"`
+	Trophies         int           `json:"trophies"`
+	SuperTrophies    int           `json:"super_trophies"`
+	BiggestFishDE    string        `json:"biggest_fish_de"`
+	BiggestWaterDE   string        `json:"biggest_water_de"`
+	BiggestWeightTxt string        `json:"biggest_weight_txt"`
+	Recent           []CatchRecord `json:"recent"`
 }
 
 // --- Exact parity with internal/gameserver/spot_zones.go ---
@@ -268,7 +268,7 @@ var carpSpeciesSet = map[string]bool{
 	"r_carp_albino": true, "r_carp_ghost": true,
 	"n_carp_albino": true, "n_carp_ghost": true,
 	"g_carp_albino": true,
-	"din_l_carp": true, "din_m_carp": true, "din_n_carp": true,
+	"din_l_carp":    true, "din_m_carp": true, "din_n_carp": true,
 	"hi_utsri": true, "kohaku": true, "m_goshiki": true, "midori_g": true,
 	"n_asagi": true, "o_ogon": true, "s_freaks": true, "yotsushiro": true,
 }
