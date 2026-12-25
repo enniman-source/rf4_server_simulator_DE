@@ -646,26 +646,29 @@
         </div>
       </section>
 
-      <!-- TAB 3: FANGBUCH (VISUELLES FANG- & SPOT-LEXIKON) -->
+      <!-- TAB 3: FANGBUCH (STATISTIKEN & FANGTABELLE) -->
       <section class="tab-panel" id="tab-catches">
         <div class="section-head">
           <div>
             <h3>🏆 Dein Fangbuch &amp; Persönliche Rekorde</h3>
-            <div class="section-sub">Alle Fänge als übersichtliche Karten inkl. Gewässer, Spot, Köder, Angelmethode und gesammelten Angelpunkten.</div>
+            <div class="section-sub">Deine wichtigsten Angel-Statistiken oben und die letzten 30 Fänge übersichtlich in einer Tabelle mit allen Infos.</div>
           </div>
           <div style="display:flex;gap:8px;">
-            <button class="water-chip active catch-view-btn" data-view="cards">🐟 Fangkarten</button>
+            <button class="water-chip active catch-view-btn" data-view="recent">🐟 Letzte 30 Fänge</button>
             <button class="water-chip catch-view-btn" data-view="records">🏅 Persönliche Rekorde</button>
             <button class="btn btn-soft" id="btnRefreshCatches">🔄 Aktualisieren</button>
           </div>
         </div>
 
-        <div class="kpi-grid-5">
+        <div class="kpi-grid">
           <div class="kpi"><label>Gesamtfänge</label><div class="val" id="kpiTotal">0</div><div class="sub" id="kpiToday">Heute: 0</div></div>
           <div class="kpi"><label>Fischarten</label><div class="val" id="kpiSpecies" style="color:var(--accent);">0</div><div class="sub">Verschiedene Arten</div></div>
           <div class="kpi"><label>Trophäen</label><div class="val" id="kpiTrophies" style="color:var(--gold);">0</div><div class="sub">Gold-Abzeichen (+10 Pkt.)</div></div>
           <div class="kpi"><label>Super-Trophäen</label><div class="val" id="kpiSuper" style="color:#60a5fa;">0</div><div class="sub">Blaues Abzeichen (+25 Pkt.)</div></div>
           <div class="kpi"><label>Größter Fang</label><div class="val" id="kpiBigWeight" style="font-size:19px;">—</div><div class="sub" id="kpiBigInfo">—</div></div>
+          <div class="kpi"><label>Meistes Silber</label><div class="val" id="kpiBestSilver" style="font-size:19px;color:var(--gold);">—</div><div class="sub" id="kpiBestSilverInfo">—</div></div>
+          <div class="kpi"><label>Kampfstärkster Fisch</label><div class="val" id="kpiStrongest" style="font-size:18px;color:#fb923c;">—</div><div class="sub" id="kpiStrongestInfo">—</div></div>
+          <div class="kpi"><label>Riskantester Fisch</label><div class="val" id="kpiRiskiest" style="font-size:18px;color:#f87171;">—</div><div class="sub" id="kpiRiskiestInfo">—</div></div>
         </div>
 
         <div class="filter-bar">
@@ -680,10 +683,44 @@
           </div>
         </div>
 
-        <div class="catch-grid" id="catchesCardGrid">
-          <div class="panel-card">Lade Fangbuch...</div>
+        <div class="panel-card" id="catchesTableCard" style="overflow-x:auto;padding:10px 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Zeit</th>
+                <th>Fischart</th>
+                <th>Gewicht / Länge</th>
+                <th>Gewässer &amp; Spot</th>
+                <th>Köder</th>
+                <th>Methode</th>
+                <th>Silber / EP</th>
+                <th>Punkte</th>
+              </tr>
+            </thead>
+            <tbody id="catchesTableBody">
+              <tr><td colspan="8" style="color:var(--muted);">Lade Fangbuch...</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="catch-grid" id="recordsCardGrid" style="display:none;"></div>
+
+        <div class="panel-card" id="recordsTableCard" style="display:none;overflow-x:auto;padding:10px 14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Fischart</th>
+                <th>Rekordgewicht / Länge</th>
+                <th>Gewässer &amp; Spot</th>
+                <th>Erfolgsköder</th>
+                <th>Methode</th>
+                <th>Fänge</th>
+                <th>Datum</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody">
+              <tr><td colspan="7" style="color:var(--muted);">Lade Rekorde...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- TAB 3b: ANGELPUNKTE & BELOHNUNGS-SHOP -->
@@ -1006,7 +1043,7 @@ const state = {
   points: null,
   adminAuth: { unlocked: false, configured: false, uses_build_hash: false },
   catchData: null,
-  catchView: 'cards',
+  catchView: 'recent',
   catchGradeMin: 'all'
 };
 
@@ -1591,7 +1628,7 @@ document.querySelectorAll('#methodFilters .water-chip').forEach(btn => {
 
 async function loadCatches() {
   try {
-    const data = await api('/api/catches?limit=80');
+    const data = await api('/api/catches?limit=30');
     state.catchData = data;
     document.getElementById('kpiTotal').textContent = data.total_catches ?? 0;
     document.getElementById('kpiToday').textContent = 'Heute: ' + (data.today_catches ?? 0);
@@ -1600,6 +1637,12 @@ async function loadCatches() {
     document.getElementById('kpiSuper').textContent = data.super_trophies ?? 0;
     document.getElementById('kpiBigWeight').textContent = data.biggest_weight_txt || '—';
     document.getElementById('kpiBigInfo').textContent = data.biggest_fish_de ? `${data.biggest_fish_de} (${data.biggest_water_de})` : 'Noch kein Fang';
+    document.getElementById('kpiBestSilver').textContent = data.best_silver_txt || '—';
+    document.getElementById('kpiBestSilverInfo').textContent = data.best_silver_info || 'Noch kein Silber-Fang';
+    document.getElementById('kpiStrongest').textContent = data.strongest_fish_de || '—';
+    document.getElementById('kpiStrongestInfo').textContent = data.strongest_info || 'Noch kein Fang';
+    document.getElementById('kpiRiskiest').textContent = data.riskiest_fish_de || '—';
+    document.getElementById('kpiRiskiestInfo').textContent = data.riskiest_info ? `${data.riskiest_badge_txt} · ${data.riskiest_info}` : 'Noch kein Fang mit Rutenklasse';
 
     // Populate water filter dropdown while keeping current choice.
     const sel = document.getElementById('catchWaterFilter');
@@ -1640,54 +1683,55 @@ function renderCatchBook() {
   const q = (document.getElementById('catchSearchInput').value || '').trim().toLowerCase();
   const minGrade = state.catchGradeMin === 'all' ? 0 : parseInt(state.catchGradeMin, 10);
 
-  const cardsGrid = document.getElementById('catchesCardGrid');
-  const recGrid = document.getElementById('recordsCardGrid');
-  cardsGrid.style.display = state.catchView === 'cards' ? 'grid' : 'none';
-  recGrid.style.display = state.catchView === 'records' ? 'grid' : 'none';
+  const recentCard = document.getElementById('catchesTableCard');
+  const recCard = document.getElementById('recordsTableCard');
+  recentCard.style.display = state.catchView === 'recent' ? 'block' : 'none';
+  recCard.style.display = state.catchView === 'records' ? 'block' : 'none';
 
-  if (state.catchView === 'cards') {
-    const list = (data.recent || []).filter(r => {
+  if (state.catchView === 'recent') {
+    const tbody = document.getElementById('catchesTableBody');
+    const list = (data.recent || []).slice(0, 30).filter(r => {
       if (waterF !== 'all' && r.water_de !== waterF) return false;
       if (r.grade < minGrade) return false;
       if (!q) return true;
-      return [r.fish_de, r.water_de, r.spot_hud, r.bait_de, r.method_de, r.grade_label].join(' ').toLowerCase().includes(q);
+      return [r.fish_de, r.water_de, r.spot_hud, r.bait_de, r.method_de, r.grade_label, r.rod_power_label].join(' ').toLowerCase().includes(q);
     });
     if (!list.length) {
-      cardsGrid.innerHTML = '<div class="panel-card" style="color:var(--muted);">Keine Fänge für diesen Filter gefunden.</div>';
+      tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);">Keine Fänge für diesen Filter gefunden.</td></tr>';
       return;
     }
-    cardsGrid.innerHTML = list.map(r => {
+    tbody.innerHTML = list.map(r => {
       const g = Math.min(4, Math.max(0, r.grade));
-      const copyTxt = `${r.fish_de} (${r.weight_txt}) | ${r.water_de} · Spot ${r.spot_hud} | Methode: ${r.method_de} | Köder: ${r.bait_de}`;
+      const silverTxt = r.silver > 0 ? `${r.silver} S` : '—';
+      const xpTxt = (r.xp || 0).toLocaleString('de-DE') + ' EP';
+      const methodFull = r.rod_power_label ? `${r.method_de} (${r.rod_power_label})` : r.method_de;
       return `
-        <article class="catch-card g${g}">
-          <div class="catch-head">
-            <div>
-              <div class="catch-title">${esc(r.fish_de)}</div>
-              <div style="margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                <span class="grade-badge g${g}">${esc(r.grade_label)}</span>
-                <span class="pts-pill">+${r.points_earned || 1} Pkt.</span>
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <div class="catch-weight">${esc(r.weight_txt)}</div>
-              ${r.length_txt ? `<div style="font-size:11.5px;color:var(--muted);">${esc(r.length_txt)}</div>` : ''}
-            </div>
-          </div>
-          <div class="catch-meta-grid">
-            <div class="catch-meta-item"><small>📍 Gewässer &amp; Spot</small><strong>${esc(r.water_de)} · ${esc(r.spot_hud)}</strong></div>
-            <div class="catch-meta-item"><small>🪝 Köder</small><strong>${esc(r.bait_de)}</strong></div>
-            <div class="catch-meta-item"><small>🎣 Methode</small><strong>${esc(r.method_de)}</strong></div>
-            <div class="catch-meta-item"><small>✨ Erfahrung</small><strong>${r.xp} EP</strong></div>
-          </div>
-          <div class="catch-foot">
-            <span>🕒 ${esc(r.time_str)}</span>
-            <button class="copy-btn" data-copy="${esc(copyTxt)}">📋 Spot merken</button>
-          </div>
-        </article>
+        <tr>
+          <td style="white-space:nowrap;color:var(--muted);font-size:12px;">${esc(r.time_str)}</td>
+          <td>
+            <strong style="color:#fff;">${esc(r.fish_de)}</strong>
+            <div style="margin-top:2px;"><span class="grade-badge g${g}">${esc(r.grade_label)}</span></div>
+          </td>
+          <td style="white-space:nowrap;">
+            <strong style="color:var(--gold);">${esc(r.weight_txt)}</strong>
+            ${r.length_txt ? `<div style="font-size:11.5px;color:var(--muted);">${esc(r.length_txt)}</div>` : ''}
+          </td>
+          <td>
+            <div>${esc(r.water_de)}</div>
+            <div style="font-size:11.5px;color:var(--muted);">${esc(r.spot_hud)}</div>
+          </td>
+          <td>${esc(r.bait_de)}</td>
+          <td style="font-size:12.5px;">${esc(methodFull)}</td>
+          <td style="white-space:nowrap;">
+            <div style="color:var(--gold);font-weight:700;">${esc(silverTxt)}</div>
+            <div style="font-size:11.5px;color:var(--muted);">${esc(xpTxt)}</div>
+          </td>
+          <td style="white-space:nowrap;"><span class="pts-pill">+${r.points_earned || 1} Pkt.</span></td>
+        </tr>
       `;
     }).join('');
   } else {
+    const tbody = document.getElementById('recordsTableBody');
     const list = (data.personal_bests || []).filter(r => {
       if (waterF !== 'all' && r.water_de !== waterF) return false;
       if (r.grade < minGrade) return false;
@@ -1695,38 +1739,30 @@ function renderCatchBook() {
       return [r.fish_de, r.water_de, r.spot_hud, r.bait_de, r.method_de].join(' ').toLowerCase().includes(q);
     });
     if (!list.length) {
-      recGrid.innerHTML = '<div class="panel-card" style="color:var(--muted);">Keine persönlichen Rekorde für diesen Filter gefunden.</div>';
+      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">Keine persönlichen Rekorde für diesen Filter gefunden.</td></tr>';
       return;
     }
-    recGrid.innerHTML = list.map(r => {
+    tbody.innerHTML = list.map(r => {
       const g = Math.min(4, Math.max(0, r.grade));
-      const copyTxt = `Rekord: ${r.fish_de} (${r.weight_txt}) | ${r.water_de} · Spot ${r.spot_hud} | Methode: ${r.method_de} | Köder: ${r.bait_de}`;
       return `
-        <article class="catch-card g${g}">
-          <div class="catch-head">
-            <div>
-              <div class="catch-title">🏅 ${esc(r.fish_de)}</div>
-              <div style="margin-top:4px;display:flex;gap:6px;align-items:center;">
-                <span class="grade-badge g${g}">${esc(r.grade_label)}</span>
-                <span style="font-size:11.5px;color:var(--muted);">${r.catch_count}× gefangen</span>
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <div class="catch-weight">${esc(r.weight_txt)}</div>
-              ${r.length_txt ? `<div style="font-size:11.5px;color:var(--muted);">${esc(r.length_txt)}</div>` : ''}
-            </div>
-          </div>
-          <div class="catch-meta-grid">
-            <div class="catch-meta-item"><small>📍 Rekord-Gewässer &amp; Spot</small><strong>${esc(r.water_de)} · ${esc(r.spot_hud)}</strong></div>
-            <div class="catch-meta-item"><small>🪝 Erfolgsköder</small><strong>${esc(r.bait_de)}</strong></div>
-            <div class="catch-meta-item"><small>🎣 Methode</small><strong>${esc(r.method_de)}</strong></div>
-            <div class="catch-meta-item"><small>🕒 Datum</small><strong>${esc(r.time_str)}</strong></div>
-          </div>
-          <div class="catch-foot">
-            <span>Persönliche Bestmarke</span>
-            <button class="copy-btn" data-copy="${esc(copyTxt)}">📋 Spot kopieren</button>
-          </div>
-        </article>
+        <tr>
+          <td>
+            <strong style="color:#fff;">🏅 ${esc(r.fish_de)}</strong>
+            <div style="margin-top:2px;"><span class="grade-badge g${g}">${esc(r.grade_label)}</span></div>
+          </td>
+          <td style="white-space:nowrap;">
+            <strong style="color:var(--gold);">${esc(r.weight_txt)}</strong>
+            ${r.length_txt ? `<div style="font-size:11.5px;color:var(--muted);">${esc(r.length_txt)}</div>` : ''}
+          </td>
+          <td>
+            <div>${esc(r.water_de)}</div>
+            <div style="font-size:11.5px;color:var(--muted);">${esc(r.spot_hud)}</div>
+          </td>
+          <td>${esc(r.bait_de)}</td>
+          <td style="font-size:12.5px;">${esc(r.method_de)}</td>
+          <td style="white-space:nowrap;color:var(--muted);">${r.catch_count}×</td>
+          <td style="white-space:nowrap;color:var(--muted);font-size:12px;">${esc(r.time_str)}</td>
+        </tr>
       `;
     }).join('');
   }

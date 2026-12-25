@@ -401,3 +401,31 @@ func TestEventMysteryBoxItemsExistInStaticDB(t *testing.T) {
 	}
 	t.Logf("Verified %d unique Event Mystery Box items exist in static.sqlite3", len(all))
 }
+
+func TestCatchBookHighlightsAndLimit30(t *testing.T) {
+	eng := NewSpotEngine(testDBPath(t))
+	sum, err := eng.RecentCatches(30)
+	if err != nil {
+		t.Fatalf("RecentCatches(30) failed: %v", err)
+	}
+	if len(sum.Recent) > 30 {
+		t.Fatalf("expected at most 30 recent catches, got %d", len(sum.Recent))
+	}
+	if sum.TotalCatches > 0 {
+		if sum.BestSilverVal <= 0 || sum.BestSilverInfo == "" {
+			t.Errorf("expected best silver highlight, got val=%d info=%q", sum.BestSilverVal, sum.BestSilverInfo)
+		}
+		if sum.StrongestFishDE == "" || sum.StrongestInfo == "" {
+			t.Errorf("expected strongest fish highlight, got %q / %q", sum.StrongestFishDE, sum.StrongestInfo)
+		}
+		if sum.RiskiestFishDE == "" || sum.RiskiestInfo == "" {
+			t.Errorf("expected riskiest fish highlight, got %q / %q", sum.RiskiestFishDE, sum.RiskiestInfo)
+		}
+		t.Logf("Fangbuch Highlights: Total=%d | Arten=%d | Größter=%s (%s) | Silber=%s (%s) | Kampfstärkster=%s (%s) | Riskantester=%s (%s · %s)",
+			sum.TotalCatches, sum.SpeciesCaught,
+			sum.BiggestFishDE, sum.BiggestWeightTxt,
+			sum.BestSilverTxt, sum.BestSilverInfo,
+			sum.StrongestFishDE, sum.StrongestInfo,
+			sum.RiskiestFishDE, sum.RiskiestBadgeTxt, sum.RiskiestInfo)
+	}
+}

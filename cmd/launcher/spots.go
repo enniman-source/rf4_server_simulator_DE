@@ -98,22 +98,23 @@ type WaterSpotsResponse struct {
 }
 
 type CatchRecord struct {
-	ID           int64  `json:"id"`
-	TimeStr      string `json:"time_str"`
-	WaterDE      string `json:"water_de"`
-	SpotHUD      string `json:"spot_hud"`
-	MethodDE     string `json:"method_de"`
-	FishKey      string `json:"fish_key"`
-	FishDE       string `json:"fish_de"`
-	WeightG      int    `json:"weight_g"`
-	WeightTxt    string `json:"weight_txt"`
-	LengthTxt    string `json:"length_txt"`
-	BaitDE       string `json:"bait_de"`
-	Grade        int    `json:"grade"`
-	GradeLabel   string `json:"grade_label"` // Untermäßig, Normal, Chat, Trophäe, Super-Trophäe
-	XP           int    `json:"xp"`
-	Silver       int    `json:"silver"`
-	PointsEarned int    `json:"points_earned"`
+	ID            int64  `json:"id"`
+	TimeStr       string `json:"time_str"`
+	WaterDE       string `json:"water_de"`
+	SpotHUD       string `json:"spot_hud"`
+	MethodDE      string `json:"method_de"`
+	RodPowerLabel string `json:"rod_power_label"`
+	FishKey       string `json:"fish_key"`
+	FishDE        string `json:"fish_de"`
+	WeightG       int    `json:"weight_g"`
+	WeightTxt     string `json:"weight_txt"`
+	LengthTxt     string `json:"length_txt"`
+	BaitDE        string `json:"bait_de"`
+	Grade         int    `json:"grade"`
+	GradeLabel    string `json:"grade_label"` // Untermäßig, Normal, Chat, Trophäe, Super-Trophäe
+	XP            int    `json:"xp"`
+	Silver        int    `json:"silver"`
+	PointsEarned  int    `json:"points_earned"`
 }
 
 type FishRecordCard struct {
@@ -133,17 +134,26 @@ type FishRecordCard struct {
 }
 
 type CatchSummary struct {
-	TotalCatches     int              `json:"total_catches"`
-	TodayCatches     int              `json:"today_catches"`
-	Trophies         int              `json:"trophies"`
-	SuperTrophies    int              `json:"super_trophies"`
-	SpeciesCaught    int              `json:"species_caught"`
-	BiggestFishDE    string           `json:"biggest_fish_de"`
-	BiggestWaterDE   string           `json:"biggest_water_de"`
-	BiggestWeightTxt string           `json:"biggest_weight_txt"`
-	WatersCaught     []string         `json:"waters_caught"`
-	PersonalBests    []FishRecordCard `json:"personal_bests"`
-	Recent           []CatchRecord    `json:"recent"`
+	TotalCatches       int              `json:"total_catches"`
+	TodayCatches       int              `json:"today_catches"`
+	Trophies           int              `json:"trophies"`
+	SuperTrophies      int              `json:"super_trophies"`
+	SpeciesCaught      int              `json:"species_caught"`
+	BiggestFishDE      string           `json:"biggest_fish_de"`
+	BiggestWaterDE     string           `json:"biggest_water_de"`
+	BiggestWeightTxt   string           `json:"biggest_weight_txt"`
+	BestSilverVal      int              `json:"best_silver_val"`
+	BestSilverTxt      string           `json:"best_silver_txt"`
+	BestSilverInfo     string           `json:"best_silver_info"`
+	StrongestFishDE    string           `json:"strongest_fish_de"`
+	StrongestWeightTxt string           `json:"strongest_weight_txt"`
+	StrongestInfo      string           `json:"strongest_info"`
+	RiskiestFishDE     string           `json:"riskiest_fish_de"`
+	RiskiestBadgeTxt   string           `json:"riskiest_badge_txt"`
+	RiskiestInfo       string           `json:"riskiest_info"`
+	WatersCaught       []string         `json:"waters_caught"`
+	PersonalBests      []FishRecordCard `json:"personal_bests"`
+	Recent             []CatchRecord    `json:"recent"`
 }
 
 // --- Exact parity with internal/gameserver/spot_zones.go ---
@@ -976,7 +986,7 @@ func (e *SpotEngine) FeaturedSpots(shuffle int, now time.Time) ([]ActiveSpotCard
 // RecentCatches reads player catch statistics and latest catches from catch_log.
 func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 	if limit <= 0 || limit > 100 {
-		limit = 35
+		limit = 30
 	}
 	out := CatchSummary{Recent: []CatchRecord{}}
 	db, err := openReadOnlyDB(e.dbPath)
@@ -1038,7 +1048,7 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 		SELECT id, ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
 		       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
 		       COALESCE(xp,0), COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
-		       COALESCE(stand_x,0), COALESCE(stand_z,0)
+		       COALESCE(rod_power,0), COALESCE(stand_x,0), COALESCE(stand_z,0)
 		FROM catch_log
 		ORDER BY id DESC
 		LIMIT ?
@@ -1049,7 +1059,7 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 			SELECT id, ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
 			       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
 			       COALESCE(xp,0), COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
-			       0, 0
+			       COALESCE(rod_power,0), 0, 0
 			FROM catch_log
 			ORDER BY id DESC
 			LIMIT ?
@@ -1064,14 +1074,15 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 		var rec CatchRecord
 		var ts, lengthM, standX, standZ float64
 		var locLvl, loc, baitID string
-		var rigType, tackleCat int
-		if err := rows.Scan(&rec.ID, &ts, &locLvl, &loc, &rec.FishKey, &rec.WeightG, &lengthM, &baitID, &rec.Grade, &rec.XP, &rec.Silver, &rigType, &tackleCat, &standX, &standZ); err != nil {
+		var rigType, tackleCat, rodPower int
+		if err := rows.Scan(&rec.ID, &ts, &locLvl, &loc, &rec.FishKey, &rec.WeightG, &lengthM, &baitID, &rec.Grade, &rec.XP, &rec.Silver, &rigType, &tackleCat, &rodPower, &standX, &standZ); err != nil {
 			continue
 		}
 		rec.TimeStr = time.Unix(int64(ts), 0).Format("02.01. 15:04")
 		rec.WaterDE = resolveWater(locLvl, loc)
 		rec.SpotHUD = formatCatchSpotHUD(locLvl, loc, standX, standZ)
 		rec.MethodDE = rigMethodLabelDE(rigType, tackleCat)
+		rec.RodPowerLabel = rodClassLabelDE(rodPower)
 		rec.FishDE = fishNameDE(rec.FishKey)
 		rec.WeightTxt = formatWeight(rec.WeightG)
 		rec.LengthTxt = formatLengthCM(lengthM)
@@ -1081,14 +1092,16 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 		out.Recent = append(out.Recent, rec)
 	}
 
-	// Build personal bests per species & list of waters fished.
+	// Build personal bests per species, waters fished, and highlight KPIs
+	// (most silver, strongest fighter, riskiest catch).
 	out.PersonalBests = []FishRecordCard{}
 	out.WatersCaught = []string{}
 	waterSet := map[string]bool{}
 	allRows, err := db.Query(`
 		SELECT ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
 		       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
-		       COALESCE(rig_type,0), COALESCE(tackle_cat,0), COALESCE(stand_x,0), COALESCE(stand_z,0)
+		       COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
+		       COALESCE(rod_power,0), COALESCE(stand_x,0), COALESCE(stand_z,0)
 		FROM catch_log
 		WHERE fish_key <> '' AND weight_g > 0
 		ORDER BY weight_g DESC, id DESC
@@ -1097,7 +1110,8 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 		allRows, err = db.Query(`
 			SELECT ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
 			       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
-			       COALESCE(rig_type,0), COALESCE(tackle_cat,0), 0, 0
+			       COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
+			       COALESCE(rod_power,0), 0, 0
 			FROM catch_log
 			WHERE fish_key <> '' AND weight_g > 0
 			ORDER BY weight_g DESC, id DESC
@@ -1106,30 +1120,70 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 	if err == nil {
 		defer allRows.Close()
 		bestByFish := map[string]*FishRecordCard{}
+		var bestSilver, bestSilverWeight int
+		var bestStrongScore float64
+		var bestRiskRatio float64
 		for allRows.Next() {
 			var ts, lengthM, standX, standZ float64
 			var locLvl, loc, fk, baitID string
-			var weightG, grade, rigType, tackleCat int
-			if err := allRows.Scan(&ts, &locLvl, &loc, &fk, &weightG, &lengthM, &baitID, &grade, &rigType, &tackleCat, &standX, &standZ); err != nil {
+			var weightG, grade, silver, rigType, tackleCat, rodPower int
+			if err := allRows.Scan(&ts, &locLvl, &loc, &fk, &weightG, &lengthM, &baitID, &grade, &silver, &rigType, &tackleCat, &rodPower, &standX, &standZ); err != nil {
 				continue
 			}
 			wName := resolveWater(locLvl, loc)
+			fName := fishNameDE(fk)
+			wTxt := formatWeight(weightG)
 			if wName != "" {
 				waterSet[wName] = true
 			}
+
+			// Most silver highlight.
+			if silver > bestSilver || (silver > 0 && silver == bestSilver && weightG > bestSilverWeight) {
+				bestSilver = silver
+				bestSilverWeight = weightG
+				out.BestSilverVal = silver
+				out.BestSilverTxt = fmt.Sprintf("%d Silber", silver)
+				out.BestSilverInfo = fmt.Sprintf("%s (%s · %s)", fName, wTxt, wName)
+			}
+
+			// Strongest fighter highlight (weight * biological species fight factor).
+			fightMult := fishFightMultiplier(fk)
+			fightScore := (float64(weightG) / 1000.0) * fightMult
+			if fightScore > bestStrongScore {
+				bestStrongScore = fightScore
+				out.StrongestFishDE = fName
+				out.StrongestWeightTxt = wTxt
+				out.StrongestInfo = fmt.Sprintf("%s · %s (Kraft %.1f)", wTxt, wName, fightScore)
+			}
+
+			// Riskiest catch highlight (fight load relative to rod power class).
+			if nomKg := rodClassNominalKg(rodPower); nomKg > 0 {
+				riskRatio := fightScore / nomKg
+				if riskRatio > bestRiskRatio {
+					bestRiskRatio = riskRatio
+					riskPct := int(math.Round(riskRatio * 100))
+					if riskPct < 1 {
+						riskPct = 1
+					}
+					out.RiskiestFishDE = fName
+					out.RiskiestBadgeTxt = fmt.Sprintf("%s (%s)", wTxt, rodClassLabelDE(rodPower))
+					out.RiskiestInfo = fmt.Sprintf("%s · Risiko %d %%", wName, riskPct)
+				}
+			}
+
 			if existing, ok := bestByFish[fk]; ok {
 				existing.CatchCount++
 				continue
 			}
 			bestByFish[fk] = &FishRecordCard{
 				FishKey:    fk,
-				FishDE:     fishNameDE(fk),
+				FishDE:     fName,
 				WaterDE:    wName,
 				SpotHUD:    formatCatchSpotHUD(locLvl, loc, standX, standZ),
 				MethodDE:   rigMethodLabelDE(rigType, tackleCat),
 				BaitDE:     baitNameDE(baitID),
 				WeightG:    weightG,
-				WeightTxt:  formatWeight(weightG),
+				WeightTxt:  wTxt,
 				LengthTxt:  formatLengthCM(lengthM),
 				Grade:      grade,
 				GradeLabel: gradeLabelDE(grade),
@@ -1153,6 +1207,79 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 		sort.Strings(out.WatersCaught)
 	}
 	return out, nil
+}
+
+func rodClassLabelDE(rodPower int) string {
+	switch rodPower {
+	case 1:
+		return "UL-Rute"
+	case 2:
+		return "L-Rute"
+	case 3:
+		return "ML-Rute"
+	case 4:
+		return "M-Rute"
+	case 5:
+		return "MH-Rute"
+	case 6:
+		return "H-Rute"
+	case 7:
+		return "XH-Rute"
+	default:
+		return ""
+	}
+}
+
+func rodClassNominalKg(rodPower int) float64 {
+	switch rodPower {
+	case 1:
+		return 4.5
+	case 2:
+		return 8.5
+	case 3:
+		return 13.0
+	case 4:
+		return 19.0
+	case 5:
+		return 28.0
+	case 6:
+		return 42.0
+	case 7:
+		return 60.0
+	default:
+		return 0
+	}
+}
+
+func fishFightMultiplier(fishKey string) float64 {
+	switch fishKey {
+	case "taimen", "chavycha", "atl_salmon", "casp_trout",
+		"beluga", "ch_beluga", "kaluga", "osetr_balt", "osetr_ship",
+		"l_sturgeon", "p_sturgeon", "r_sturgeon", "st_sturgeon", "zs_sturgeon", "sterlet",
+		"hippoglos_p", "halibut", "swordfish", "tuna", "bluefin_tuna",
+		"shark", "porbeagle", "g_shark", "spiny_dogfish":
+		return 1.70
+	case "asp", "keta", "gorbusha", "nerka", "coho_salmon", "masu_salmon", "lad_salmon",
+		"chartus_kuoriius", "a_char", "palia_kr", "neiva",
+		"lake_trout", "riv_brown_trout", "rainbow_trout", "sevan_trout", "brook_trout",
+		"dolly_varden", "lenok", "grayling", "a_grayling", "es_grayling",
+		"saithe", "pollack", "cod":
+		return 1.45
+	case "sazan", "w_amur", "b_amur", "carp", "m_carp", "l_carp", "r_carp", "n_carp", "f_carp", "g_carp", "b_carp",
+		"carp_albino", "carp_ghost", "carp_red", "m_carp_albino", "m_carp_ghost", "m_carp_red",
+		"l_carp_albino", "l_carp_ghost", "r_carp_albino", "r_carp_ghost", "n_carp_albino", "n_carp_ghost", "g_carp_albino",
+		"barbel", "alb_barbel", "short_barbel", "w_catfish", "w_catfish_a", "a_catfish",
+		"n.pike", "muskie", "largemouth_bass", "smallmouth_bass":
+		return 1.30
+	case "e.pikeperch", "eel", "burbot", "tench", "g_tench", "kw_tench", "perch", "e.chub", "s.orfe", "ide",
+		"karasekarp", "hi_utsri", "kohaku", "m_goshiki", "midori_g", "n_asagi", "o_ogon", "s_freaks", "yotsushiro":
+		return 1.05
+	case "bream", "s.bream", "b_bream", "c.roach", "syb_roach", "crucian", "c.carp", "rudd",
+		"ruffe", "ruffe_n", "a.sleeper", "gudgeon", "c_bleak", "frog":
+		return 0.80
+	default:
+		return 0.90
+	}
 }
 
 func formatLengthCM(lengthM float64) string {
