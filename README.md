@@ -1,4 +1,4 @@
-# 🎣 RF4 Server Simulator — Deutsche Community Edition
+# 🎣 RF4 Server Simulator (Deutsche Community Edition)
 
 [![CI](https://github.com/enniman-source/rf4_server_simulator_DE/actions/workflows/ci.yml/badge.svg)](https://github.com/enniman-source/rf4_server_simulator_DE/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/enniman-source/rf4_server_simulator_DE?label=Release&color=d9b980)](https://github.com/enniman-source/rf4_server_simulator_DE/releases/latest)
@@ -9,61 +9,53 @@
 
 **Deutsch** · [English](README.en.md) · [💬 Discord-Community](https://discord.gg/a8HkUHWxYp) · [Original-Projekt (OpenFisherCommunity)](https://github.com/OpenFisherCommunity/rf4_server_simulator)
 
-Eine komplett auf **Deutsch lokalisierte**, biologisch überarbeitete und mit eigenem **Desktop-Launcher** ausgestattete Community-Edition des lokalen Server-Simulators für **Russian Fishing 4 (RF4)** — basierend auf dem Open-Source-Projekt [OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator) (MIT-Lizenz).
+Eine auf **Deutsch lokalisierte**, überarbeitete und mit eigenem **Desktop-Launcher** ausgestattete Community-Edition des lokalen Server-Simulators für **Russian Fishing 4 (RF4)** auf Basis von [OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator) (MIT-Lizenz).
 
-Spiele Russian Fishing 4 komplett **offline / lokal auf deinem eigenen PC** (oder im privaten LAN mit Freunden) — so nah am echten Spielgefühl wie möglich, inklusive aller 18 Gewässer, realistischer 5-Stunden-Spot-Rotation, eigener Event-Steuerung und komfortabler Desktop-Zentrale ohne Browser-Weboberfläche.
+Damit kannst du Russian Fishing 4 komplett **offline und lokal auf deinem eigenen PC** (oder im privaten LAN mit Freunden) spielen. Enthalten sind alle 18 Gewässer, eine dynamische Spot-Rotation, eine eigene Event-Steuerung und ein kompakter Desktop-Launcher ohne Browser-Weboberfläche.
 
-![RF4 Lokal Launcher — Startseite mit Live Top-Spots](docs/screenshots/01-startseite-top-spots.jpg)
+![RF4 Lokal Launcher: Startseite mit Live Top-Spots](docs/screenshots/01-startseite-top-spots.jpg)
 
 > [!IMPORTANT]
 > **Wichtige Hinweise zu Version, Rechtlichem & Support:**
-> - **Benötigter Spielclient:** Du benötigst deinen eigenen **RF4 Client Version `4.0.25034`** (Anleitung zum Herunterladen der genauen Version über Steam findest du weiter unten!). Dieses Repository enthält **keine** Spieldateien, keine Client-Binaries und keine urheberrechtlich geschützten Karten-Assets.
-> - **Kein offizieller Support:** Dies ist ein kostenloses, privates Community-Projekt ohne offiziellen Support oder Garantie. Bei Fragen zur Einrichtung, Ideen oder Fehlermeldungen kannst du aber jederzeit gerne ein **GitHub Issue** oder eine **Discussion** eröffnen — wir helfen gerne, soweit es geht!
-> - **Nur Lokal / privates LAN:** Nicht für öffentliche oder kommerzielle Privatserver gedacht. Klicke im Launcher vor dem normalen Online-Spielen einfach auf **„🌐 Offiziell Online wiederherstellen“**, dann sind deine Windows-`hosts` wieder 100 % sauber.
+> - **Benötigter Spielclient:** Du brauchst deinen eigenen **RF4 Client in Version `4.0.25034`** (eine Anleitung zum Herunterladen über Steam findest du weiter unten). Dieses Repository enthält **keine** Spieldateien, keine Client-Binaries und keine urheberrechtlich geschützten Karten-Assets.
+> - **Kein offizieller Support:** Dies ist ein kostenloses, privates Community-Projekt ohne Garantie oder offiziellen Support. Bei Fragen zur Einrichtung, Ideen oder Fehlermeldungen kannst du jederzeit gerne ein **GitHub Issue**, eine **Discussion** oder unseren [Discord-Server](https://discord.gg/a8HkUHWxYp) nutzen.
+> - **Nur lokal / privates LAN:** Nicht für öffentliche oder kommerzielle Privatserver gedacht. Klicke im Launcher vor dem normalen Online-Spielen einfach auf **„🌐 Offiziell Online wiederherstellen“**, dann ist deine Windows-`hosts` wieder im Originalzustand.
 
 ---
 
-## ✨ Was ist hier anders & besser als in der Standard-Version?
+## ✨ Was ist hier anders als in der Standard-Version?
 
-Die originale Open-Source-Basis leistet technisch Großartiges, war aber im Auslieferungszustand stark auf die chinesische Community zugeschnitten und enthielt beim Angeln noch deutliche Realismus-Lücken (z. B. Hechte auf Teig, Haseln auf Blinker, unrealistisch häufige Trophäen, fehlende Rig-Mechaniken oder maschinell falsch übersetzte deutsche Fischnamen).
+Die originale Open-Source-Basis ist technisch sehr stark, war aber im Auslieferungszustand vor allem auf die chinesische Community ausgerichtet. Beim Angeln selbst gab es noch deutliche Lücken bei Fischverteilung, Köderlogik, Montagen und deutschen Übersetzungen.
 
-In dieser **Deutschen Community Edition** wurden **alle 18 Gewässer, alle 252 Fischarten und alle 62 Angelmethoden** systematisch neu aufgebaut und intensiv getestet:
+In dieser **Deutschen Community Edition** wurden alle 18 Gewässer, alle Fischarten und alle Angelmethoden systematisch neu aufgebaut und intensiv getestet:
 
-### 1. Echte RF4-Datenbasis (30/60 Tage) aus zwei Community-Quellen
-- Die kompletten **Spot-Koordinaten, Untergründe, Fischverteilungen und Ködervorlieben** wurden nicht erfunden, sondern systematisch aus realen Fangdaten der letzten **30 bis 60 Tage** zweier großer RF4-Datenbanken abgeglichen:
-  - **[de.rf4-stat.com](https://de.rf4-stat.com/)** — echte Fang-Heatmaps, Köder-Rankings, 10 Echolot-Bänke im Europäischen Nordmeer (`34 m` bis `215 m`) sowie **alle 252 offiziellen deutschen RF4-In-Game-Fischnamen**.
-  - **[rf4-spots.de](https://www.rf4-spots.de/)** — über **500 bekannte Community-Spots** inklusive Uferpositionen, Wurfweiten, Tiefen und Bodenarten (Sand, Kies, Schlamm, Kraut, Muschelbank).
+### 1. Echte RF4-Datenbasis aus Community-Quellen
+Die Spot-Koordinaten, Untergründe, Fischverteilungen und Ködervorlieben wurden nicht frei erfunden, sondern anhand realer Fangdaten und offizieller Community-Daten komplett abgeglichen:
+- **[de.rf4-stat.com](https://de.rf4-stat.com/):** Komplette Auswertung der Fangdaten, Heatmaps, Köder-Rankings, Echolot-Bänke im Europäischen Nordmeer sowie aller offiziellen deutschen RF4-Fischnamen.
+- **[rf4-spots.de](https://www.rf4-spots.de/):** Übernahme von über 500 bekannten Community-Spots inklusive Uferpositionen, Wurfweiten, Tiefen und Bodenarten.
 
-### 2. Realistische 3-Zonen-Fisch- & 5-Stunden-Spot-Rotation
-Du fängst nicht mehr an jeder Ecke denselben Fisch — die Fische wandern zeitversetzt im **5-Stunden-Zyklus** zwischen ihren echten Spots:
-- **🔥 Kern-Hotspot (`0–12 m`):** Volle Aktivität (~60–65 % Zielfische + lebendiger Beifang) und **volle Trophäen- & Super-Trophäen-Chance**.
-- **🌤️ Rand- / Mischzone (`12–25 m`):** Gemischter Bestand, Chat-Größen fangbar, stark reduzierte Rest-Trophäenchance.
-- **❄️ Kaltzone (`> 25 m` off-spot):** Realistisches gewässerspezifisches Grundrauschen (Allerweltsfische in Chat-Größe für Café-Aufträge & Silber, aber **0 % Trophäen/Super-Trophäen** off-spot — damit sich aktives Spotsuchen lohnt!).
-- **Keine Lust zum langen Suchen?** Der eingebaute **Live Spot-Finder** im Launcher zeigt dir auf Wunsch für alle 18 Gewässer die aktuell heißen Spots inkl. Stand-Koordinaten, Ziel, Clip in Metern, Tiefe, Top-Ködern und Restlaufzeit an!
+Jedes einzelne Gewässer wurde dabei genau geprüft, damit die Fische dort stehen, wo sie auch wirklich hingehören: passend zu Tiefe und Untergrund wie Sand, Kies, Schlamm, Kraut oder Muschelbänken.
+
+### 2. Aktive Spots, schwächere Zonen und Spot-Rotation
+Nicht an jeder Stelle eines Gewässers beißt jeder Fisch gleich gut. In jedem Gewässer gibt es aktive Top-Spots, schwächere Randbereiche und ruhigere Zonen abseits der Hotspots. Die aktiven Spots wechseln regelmäßig durch, sodass es sich lohnt, die Gewässer zu erkunden und verschiedene Stellen zu probieren.
+
+Wer nicht lange suchen möchte, kann im eingebauten **Live Spot-Finder** im Launcher nachsehen, welche Spots auf allen 18 Gewässern aktuell laufen, inklusive Position, Ziel, Clip, Tiefe und passenden Ködern.
 
 ![Live Spot-Finder für alle 18 Gewässer](docs/screenshots/02-spot-finder-belaja.jpg)
 
-### 3. Realistische Trophäen, Köder- & Rig-Mechaniken (kein „alle 10 Sekunden eine Trophy“!)
-- **Realistische Trophäen-Quoten:** Ungelockt ca. `0,8–1,2 %` Trophäe / `0,2 %` Super-Trophäe; aktiv angefüttert am heißen Spot ca. `2,5–3,8 %` Trophäe / `0,5–0,7 %` Super-Trophäe.
-- **Strikte biologische Köder-Gesetze:** Kein Hecht auf Teig oder Regenwurm, keine Hasel auf Metallblinker, kein Schuppenkarpfen auf Kohlblatt (nur Weißer & Schwarzer Amur), realistische Boilie-/Pop-Up-/Pellet-Größen und Geschmacksrichtungen, echte Nachtaktivität (Aal, Don-Kaulbarsch, Flusskrebs) und sauberes Grundruten-Beißverhalten (33 % Köderverlust bei Fehlbiss statt 100 %).
-- **Dezenter Posen-/Match-Sandwich-Bonus:** 2 verschiedene Köder auf einer Posen-/Matchrute geben einen feinen Bonus (+8–12 %), wenn der Fisch beide Köder mag.
-- **Echte Spezial-Montagen (inkl. Zig-Rig & Maggot-Rig):**
-  - **Fixed Zig-Rig:** Schwebt realistisch im **Mittelwasser / oberflächennah** für Karpfen, Weißen/Schwarzen Amur, Silber- & Marmorkarpfen (ohne Bodenkleber wie Kaulbarsch oder Muscheln einzusammeln).
-  - **Maggot-Rig:** Höhere Bissfrequenz (+14 %) und starke Präsentation für Schleie, Brachse, Barbe, Karpfen, Karausche & Giebel.
-  - **Chod-Rig & Hinged Stiff:** Boden-Vorteil auf **Schlamm & Kraut** + Großkarpfen-Tendenz.
-  - **Pop-Up, Snowman, Hair, Method, Loop, Inline & Paternoster:** Alle fein differenziert nach Strömung, Bissfrequenz und Durchschnittsgröße.
-- **Montage-Skillpunkte & Rutenboni werden echt ausgewertet:**
-  - **Eigene investierte Skillpunkte (`0–3`) in genau der gefischten Montage:** **+0,5 % Trophäen-Chance** & **+0,1 % Super-Trophäen-Chance pro Punkt** (bei 3/3 Punkten: `+1,5 %` Trophy / `+0,3 %` Super-Trophy am Hotspot) plus leichter Größen-Shift Richtung Chat-Größe.
-  - **Ruten-/Rollenboni** (z. B. `+1/+2` auf Montage oder `+7 %` auf Posen-/Grundfischen): geben **+0,01 % Trophäen-Chance pro Bonuspunkt/%**, aber **niemals Super-Trophäen** (die bleiben exklusiv für echte Skillpunkte!).
+### 3. Realistische Köder, Rigs und Trophäen
+- **Abgestimmte Ködervorlieben:** Die Fische nehmen die zu ihnen passenden Köder und beißen nicht mehr einfach auf unpassende Fehlköder. Auch Tages- und Nachtaktivität sowie das Beißverhalten bei Grund-, Posen- und Spinnmethoden wurden sauber angepasst.
+- **Realistische Trophäenmechanik:** Trophäen und Super-Trophäen sind ausgewogen in die Spielmechanik eingebaut, sodass sie wieder etwas Besonderes bleiben.
+- **Montagen, Rigs und Skillpunkte:** Die verschiedenen Montagen und Rigs (darunter auch Zig-Rig, Maggot-Rig, Chod-Rig, Hinged Stiff, Pop-Up, Snowman, Method sowie klassische Grund- und Posenmontagen) sind direkt in der Spielmechanik umgesetzt und berücksichtigen Tiefe, Untergrund und Zielfisch. Auch investierte Skillpunkte in die aktive Montage sowie Ruten- und Rollenboni fließen sauber in die Berechnung ein.
 
-### 4. All-in-One Windows Desktop-Launcher (`RF4_Launcher.exe`)
-Kein Hantieren mit schwarzen Konsolenfenstern oder Browser-Weboberflächen (`127.0.0.1:8080`) mehr nötig:
-- **1-Klick Server Start / Stop** + **RF4 starten** (automatisch mit `-region DE`)
-- **4 Live Top-Spots auf der Startseite** + **Spot-Finder für alle 18 Gewässer** (inkl. Nordmeer-Bänke)
-- **Fangbuch** mit Gesamtfängen, Trophäen, Super-Trophäen & größtem Fang
-- **🎄 Events & Preise:** Alle 6 RF4-Events (**Weihnachten/Neujahr 2024, 2025, 2026** sowie **7-, 8- & 9-Jahre-Jubiläum**) einzeln exklusiv ein-/ausschaltbar — inklusive **kompletten Belohnungspfaden & Pokalen** direkt im Launcher einsehbar und anhakbar!
-- **🎛️ Spiel-Steuerung:** Werkstatt Sofort-Reparatur, Gesundheit/Energie-Verlust, Zustand-Pause, Happy Hour, Köderabriss-Schutz, Echolot, Beiß-Tempo, Skill-Fortschritt, Spieler-Profil (Level/Silber/Gold/Premium) & Item-Versand direkt im Launcher — während die kalibrierten Fischbestände geschützt bleiben!
-- **🛡️ System, Backups & Sicherheit:** 1-Klick Datenbank-Backups (`data/backups/`), Live-Server-Logs und 1-Klick Wechsel zwischen **Lokal-Modus** und **Offiziell Online**.
+### 4. Windows Desktop-Launcher (`RF4_Launcher.exe`)
+Alles läuft bequem über eine Oberfläche, ohne schwarze Konsolenfenster oder separate Browser-Weboberfläche:
+- **Server & Spiel:** Server mit einem Klick starten oder stoppen und RF4 direkt auf Deutsch (`-region DE`) starten.
+- **Startseite & Spot-Finder:** Aktuelle Top-Spots auf der Startseite sowie der komplette Spot-Finder für alle 18 Gewässer inklusive Nordmeer.
+- **Fangbuch:** Übersicht über deine Fänge, Trophäen, Super-Trophäen und Rekorde.
+- **Events & Preise:** Alle 6 RF4-Events (Weihnachten/Neujahr 2024, 2025, 2026 sowie 7-, 8- und 9-Jahre-Jubiläum) lassen sich einzeln ein- oder ausschalten, inklusive der zugehörigen Belohnungspfade und Pokale.
+- **Spiel-Steuerung:** Komfort-Einstellungen wie Sofort-Reparatur, Zustand-Pause, Happy Hour, Beiß-Tempo, Echolot, Spieler-Profil und Item-Versand direkt im Launcher, während die kalibrierten Fischbestände geschützt bleiben.
+- **System, Backups & Sicherheit:** Datenbank-Backups per Klick (`data/backups/`), Live-Logs und schneller Wechsel zwischen **Lokal-Modus** und **Offiziell Online**.
 
 | Fangbuch & Rekorde | Alle 6 Events inkl. Belohnungspfaden & Pokalen |
 | --- | --- |
@@ -81,7 +73,7 @@ Kein Hantieren mit schwarzen Konsolenfenstern oder Browser-Weboberflächen (`127
 
 > [!WARNING]
 > **Ganz wichtig:** Der Server funktioniert **nur mit RF4 Client-Version `4.0.25034`**!
-> Wenn dein Steam-Spiel bereits auf eine neuere Version geupdatet wurde, kannst du dir die Version `4.0.25034` ganz einfach und legal über die **Steam-Konsole** als separate Kopie herunterladen — dein normales Online-RF4 bleibt dabei komplett unberührt!
+> Wenn dein Steam-Spiel bereits auf eine neuere Version geupdatet wurde, kannst du dir Version `4.0.25034` legal über die **Steam-Konsole** als separate Kopie herunterladen. Dein normales Online-RF4 bleibt dabei komplett unberührt.
 
 **So lädst du Version `4.0.25034` über Steam herunter:**
 1. Öffne **Steam** und melde dich normal an.
@@ -90,30 +82,30 @@ Kein Hantieren mit schwarzen Konsolenfenstern oder Browser-Weboberflächen (`127
    steam://open/console
    ```
    *(In Steam erscheint jetzt oben ein neuer Reiter namens **„KONSOLE“**.)*
-3. Suche dir auf **[SteamDB — Russian Fishing 4 Depot 766571](https://steamdb.info/app/766570/depot/766571/)** (im Reiter *Manifests*, nach Login mit deinem Steam-Account) die **Manifest-ID** für die Version **`4.0.25034`** heraus.
+3. Suche dir auf **[SteamDB: Russian Fishing 4 Depot 766571](https://steamdb.info/app/766570/depot/766571/)** (im Reiter *Manifests*, nach Login mit deinem Steam-Account) die **Manifest-ID** für die Version **`4.0.25034`** heraus.
    - **App-ID:** `766570`
    - **Depot-ID (Windows 64-Bit):** `766571`
 4. Gib in der Steam-Konsole folgenden Befehl ein (ersetze `<MANIFEST_ID>` durch die Nummer von SteamDB):
    ```text
    download_depot 766570 766571 <MANIFEST_ID>
    ```
-5. Warte, bis Steam in der Konsole `Depot download complete` meldet (das Spiel ist ca. 30–40 GB groß, es gibt keinen Fortschrittsbalken — einfach abwarten!).
-6. Öffne den angezeigten Download-Ordner (standardmäßig `C:\Program Files (x86)\Steam\steamapps\content\app_766570\depot_766571\`) und **kopiere den kompletten Inhalt in einen eigenen Ordner**, z. B.:
+5. Warte, bis Steam in der Konsole `Depot download complete` meldet. Das Spiel ist rund 30 bis 40 GB groß und zeigt keinen Fortschrittsbalken, daher einfach kurz abwarten.
+6. Öffne den angezeigten Download-Ordner (standardmäßig `C:\Program Files (x86)\Steam\steamapps\content\app_766570\depot_766571\`) und **kopiere den kompletten Inhalt in einen eigenen Ordner**, zum Beispiel:
    ```text
    C:\Games\RF4_Lokal\
    ```
-   *(Dadurch überschreibt Steam deine `4.0.25034`-Version niemals durch automatische Updates!)*
+   *(So überschreibt Steam deine `4.0.25034`-Version niemals durch automatische Updates.)*
 
 ---
 
 ### Schritt 2: Server & Launcher herunterladen
 
-#### Option A — Am einfachsten (Fertiges Release-ZIP, kein Go nötig!)
+#### Option A: Am einfachsten (Fertiges Release-ZIP, kein Go nötig)
 1. Lade dir rechts unter **Releases** das aktuelle **`RF4_Lokal_DE_v1.0.zip`** herunter.
-2. Entpacke das ZIP in einen beliebigen Ordner ohne Sonderzeichen, z. B. `C:\RF4_Lokal_Server\`.
+2. Entpacke das ZIP in einen beliebigen Ordner ohne Sonderzeichen, zum Beispiel `C:\RF4_Lokal_Server\`.
 3. Starte per Doppelklick **`RF4_Launcher.exe`**.
 
-#### Option B — Aus dem Quellcode selbst bauen (für Entwickler)
+#### Option B: Aus dem Quellcode selbst bauen (für Entwickler)
 Voraussetzung: **Go 1.27+** ([go.dev/dl](https://go.dev/dl/))
 ```powershell
 git clone https://github.com/enniman-source/rf4_server_simulator_DE.git
@@ -129,22 +121,22 @@ go build -ldflags "-H=windowsgui" -o RF4_Launcher.exe .\cmd\launcher
 1. **RF4-Pfad eintragen:**
    - Öffne im Launcher links den Tab **„⚙️ System & Logs“**.
    - Trage oben unter **„RF4 Client-Pfad (`rf4_x64.exe`)“** den Pfad zu deiner `4.0.25034`-Installation ein (z. B. `C:\Games\RF4_Lokal\Game\rf4_x64.exe`) und klicke auf **„Speichern“**.
-   - Sobald darunter ein grünes **`✔ Gefunden`** erscheint, passt alles! *(Der Launcher startet das Spiel automatisch auf Deutsch mit `-region DE`.)*
+   - Sobald darunter ein grünes **`✔ Gefunden`** erscheint, passt alles. *(Der Launcher startet das Spiel automatisch auf Deutsch mit `-region DE`.)*
 2. **Lokal-Modus aktivieren:**
-   - Klicke rechts daneben auf **„🏠 Auf Lokal-Modus schalten“** (einmalig die Windows-Administratorabfrage bestätigen).
-   - Dadurch wird `api.rf4game.ru` lokal auf `127.0.0.1` umgeleitet und das lokale Server-Zertifikat installiert.
+   - Klicke rechts daneben auf **„🏠 Auf Lokal-Modus schalten“** und bestätige einmalig die Windows-Administratorabfrage.
+   - Dadurch wird `api.rf4game.ru` lokal auf `127.0.0.1` umgeleitet und das lokale Server-Zertifikat eingerichtet.
 3. **Server & Spiel starten:**
-   - Klicke oben rechts auf **„▶ Server starten“** — warte kurz (beim allerersten Start ca. 5–10 Sekunden, bis die Datenbank automatisch angelegt ist), bis oben **„🟢 Alle Dienste Online“** steht.
-   - Klicke auf **„🎣 RF4 starten“** — fertig!
-   - Beim ersten Login im Spiel kannst du dir einfach einen beliebigen Benutzernamen & ein Passwort ausdenken (wird lokal gespeichert).
+   - Klicke oben rechts auf **„▶ Server starten“**. Beim allerersten Start dauert es etwa 5 bis 10 Sekunden, bis die Datenbank angelegt ist und oben **„🟢 Alle Dienste Online“** steht.
+   - Klicke auf **„🎣 RF4 starten“**.
+   - Beim ersten Login im Spiel kannst du dir einfach einen beliebigen Benutzernamen und ein Passwort ausdenken (wird lokal gespeichert).
 
 ---
 
 ### Schritt 4: Sicher wieder offiziell Online spielen
-Wenn du irgendwann wieder auf den **offiziellen RF4-Servern** spielen möchtest:
+Wenn du wieder auf den **offiziellen RF4-Servern** spielen möchtest:
 1. Schließe das lokale RF4-Spiel.
-2. Klicke im Launcher auf **„🌐 Offiziell Online wiederherstellen“** (einmalig Adminrechte bestätigen).
-3. Der Launcher stoppt alle lokalen Serverprozesse, bereinigt deine Windows-`hosts`-Datei und leert den DNS-Cache. Danach kannst du den offiziellen RF4-Launcher wieder völlig risikofrei starten!
+2. Klicke im Launcher auf **„🌐 Offiziell Online wiederherstellen“** und bestätige die Adminabfrage.
+3. Der Launcher stoppt alle lokalen Serverprozesse, bereinigt deine Windows-`hosts`-Datei und leert den DNS-Cache. Danach kannst du den offiziellen RF4-Launcher wieder ganz normal starten.
 
 ---
 
@@ -154,7 +146,7 @@ Wenn du irgendwann wieder auf den **offiziellen RF4-Servern** spielen möchtest:
 # Standard-Testsuite inkl. Launcher, i18n, Spot-Zonen, Rig-Skillpunkte & Ökologie
 go test ./cmd/launcher/... ./internal/i18n/... ./internal/ecology/... ./internal/store/... ./internal/gameserver/...
 
-# Tiefen-Audit über alle 18 Gewässer × Hotspots & Kaltzonen × 62 Angelmethoden
+# Tiefen-Audit über alle 18 Gewässer, Hotspots, Kaltzonen und Angelmethoden
 $env:RF4_DEEP_AUDIT='1'
 go test -v -timeout 10m ./internal/gameserver -run 'TestDeepAll18WatersFullAudit|TestDeepAll18WatersWave2AllRigs'
 ```
@@ -164,5 +156,5 @@ go test -v -timeout 10m ./internal/gameserver -run 'TestDeepAll18WatersFullAudit
 ## 📜 Lizenz & Danksagung
 
 - **Lizenz:** [MIT License](LICENSE)
-- **Original-Projekt (Upstream):** Großer Dank an die Entwickler und Mitwirkenden von **[OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator)**!
-- **Community-Datenquellen (Inspiration & Verifikation):** [de.rf4-stat.com](https://de.rf4-stat.com/) & [rf4-spots.de](https://www.rf4-spots.de/).
+- **Original-Projekt (Upstream):** Großer Dank an die Entwickler und Mitwirkenden von **[OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator)**.
+- **Community-Datenquellen:** [de.rf4-stat.com](https://de.rf4-stat.com/) & [rf4-spots.de](https://www.rf4-spots.de/).

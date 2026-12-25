@@ -1,4 +1,4 @@
-# 🎣 RF4 Server Simulator — German Community Edition
+# 🎣 RF4 Server Simulator (German Community Edition)
 
 [![CI](https://github.com/enniman-source/rf4_server_simulator_DE/actions/workflows/ci.yml/badge.svg)](https://github.com/enniman-source/rf4_server_simulator_DE/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/enniman-source/rf4_server_simulator_DE?label=Release&color=d9b980)](https://github.com/enniman-source/rf4_server_simulator_DE/releases/latest)
@@ -9,40 +9,37 @@
 
 [Deutsch](README.md) · **English** · [💬 Discord Community](https://discord.gg/a8HkUHWxYp) · [Upstream Project (OpenFisherCommunity)](https://github.com/OpenFisherCommunity/rf4_server_simulator)
 
-A **German-localized**, biologically rebalanced community edition of the local server simulator for **Russian Fishing 4 (RF4)** — complete with a native **All-in-One Windows Desktop Launcher (`RF4_Launcher.exe`)**, based on [OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator) (MIT License).
+A **German-localized**, rebalanced community edition of the local server simulator for **Russian Fishing 4 (RF4)** with a native **Windows Desktop Launcher (`RF4_Launcher.exe`)**, based on [OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator) (MIT License).
 
-Play solo on your own PC or host a private LAN session with friends — all progress stays locally in your own SQLite database.
+Play solo on your own PC or host a private LAN session with friends. All progress is stored locally in your own SQLite database.
 
-![RF4 Lokal Launcher — Home & Live Top Spots](docs/screenshots/01-startseite-top-spots.jpg)
+![RF4 Lokal Launcher: Home & Live Top Spots](docs/screenshots/01-startseite-top-spots.jpg)
 
 > [!IMPORTANT]
 > **Version, Legal & Support Notice:**
 > - **Required client:** Bring your own **RF4 Client `4.0.25034`**. This repository does **not** include game binaries, client paper maps, or copyrighted game assets.
-> - **No official support:** Free community edition provided as-is. Feel free to open a **GitHub Issue or Discussion** for setup help or bug reports.
+> - **No official support:** Free community edition provided as-is. Feel free to use **GitHub Issues**, **Discussions**, or our [Discord server](https://discord.gg/a8HkUHWxYp).
 > - **Local / trusted LAN only:** Always click **„Offiziell Online wiederherstellen“** in the launcher before launching the official online RF4 client.
 
 ---
 
 ## ✨ Key Improvements Over Stock Upstream
 
-1. **Real 30/60-Day RF4 Data Across All 18 Waterbodies**
-   - Built from real community catch heatmaps & bait rankings ([de.rf4-stat.com](https://de.rf4-stat.com/)) and **500+ mapped spots** with substrates & depths ([rf4-spots.de](https://www.rf4-spots.de/)) across all 17 freshwater lakes + 10 European North Sea sonar banks (`34–215 m`).
-   - All **252 German RF4 in-game fish names** verified 1:1 against official RF4 German localization.
-2. **Staggered 5-Hour 3-Zone Spot Rotation**
-   - **Core Hotspot (`0–12 m`)**: Full activity + full Trophy / Super-Trophy odds.
-   - **Edge / Mixed Zone (`12–25 m`)**: Mixed catch profile with small residual Trophy odds.
-   - **Cold Zone (`> 25 m`)**: Realistic lake-specific background fish (chat-size for café orders & silver, `0%` Trophy leak off-spot).
-   - Includes a live **18-Water Spot-Finder** inside the launcher for players who want instant active coordinates, clips, depths & top baits.
-3. **Realistic Trophies, Biologically Strict Baits & Specialized Rigs**
-   - Realistic Trophy pacing (~0.8–1.2% unbaited, ~2.5–3.8% baited at active spots), 33% spit bait-loss on bottom rigs, subtle 2-bait float/match sandwich bonus, strict diet & boilie-size laws (e.g. cabbage selectively targets Grass/Black Carp, no pike on dough, no dace on spoons).
-   - **Real Rig Mechanics:** **Fixed Zig-Rig** (true suspended mid-water presentation for carp & amur, rejecting bottom-huggers), **Maggot-Rig** (+14% bite pace & coarse/carp boost), **Chod & Hinged Stiff** (mud/weed substrate advantage), **Pop-Up / Snowman / Hair / Method / Loop / Inline / Paternoster**.
-   - **Active-Rig Skill Point & Rod Bonuses:** Player's own invested skill points (`0–3`) in the active rig grant **+0.5% Trophy** & **+0.1% Super-Trophy** per point (at hotspots), while rod/reel bonuses (`+1/+2` rig or `+7%` category) add **+0.01% Trophy** per unit and **never** Super-Trophy.
-4. **Native All-in-One Desktop Launcher (`RF4_Launcher.exe`)**
-   - 1-Click Server Start/Stop, RF4 launch (`-region DE`), Live Top-Spots, 18-Water Spot-Finder, Catch Log, **Exclusive Event Switcher** (all 6 New Year & Anniversary events including **MMXXIV 2024** with full visible reward paths & trophies), built-in **Game & Player Control Center** (no browser admin panel needed), hot DB backups, live logs, and 1-click Local ↔ Official Online switch.
+1. **Community-Verified Data Across All 18 Waterbodies**
+   - Built by matching full catch data, heatmaps, bait rankings, North Sea banks, and all official German RF4 fish names from [de.rf4-stat.com](https://de.rf4-stat.com/) with over 500 known spots and bottom substrates (sand, gravel, mud, weed, mussel beds) from [rf4-spots.de](https://www.rf4-spots.de/).
+   - Every waterbody was reviewed individually so each species appears in its natural habitat, depth, and bottom type.
+2. **Active Hotspots, Quieter Zones, and Spot Rotation**
+   - Each waterbody features active top spots, transitional zones, and quieter off-spot areas, with active spots rotating regularly.
+   - Includes a live **18-Water Spot-Finder** inside the launcher for players who want quick coordinates, clips, depths, and matching baits.
+3. **Realistic Baits, Rigs, and Trophy Mechanics**
+   - Bait preferences were thoroughly reworked so fish respond to their proper baits and ignore unsuitable ones, including natural day/night behavior.
+   - Realistic trophy odds, specialized rigs (including Zig-Rig, Maggot-Rig, Chod-Rig, Hinged Stiff, Pop-Up, Snowman, Method, and classic float/bottom rigs), as well as active-rig skill points and rod/reel bonuses are built directly into the fishing mechanics.
+4. **Native Windows Desktop Launcher (`RF4_Launcher.exe`)**
+   - One-click Server Start/Stop, RF4 launch (`-region DE`), Live Top-Spots, 18-Water Spot-Finder, Catch Log, exclusive switcher for all 6 New Year & Anniversary events with visible reward paths and trophies, built-in Game & Player Control Center, database backups, live logs, and one-click Local / Official Online switching.
 
 ![Live Spot-Finder](docs/screenshots/02-spot-finder-belaja.jpg)
 
-| Catch Log & Trophies | Exclusive Event Switcher & Reward Paths |
+| Catch Log & Trophies | Event Switcher & Reward Paths |
 | --- | --- |
 | ![Catch Log](docs/screenshots/03-fangbuch.jpg) | ![Events & Rewards](docs/screenshots/04-events-und-preise.jpg) |
 
@@ -58,7 +55,7 @@ If Steam has already updated RF4, download `4.0.25034` into a separate folder:
 4. Copy the downloaded folder from `steamapps\content\app_766570\depot_766571\` to e.g. `C:\Games\RF4_Lokal\`.
 
 ### 2. Run via Release ZIP or Build from Source
-- **Release ZIP:** Download `RF4_Lokal_DE_v1.0.zip` from **Releases**, extract, and double-click **`RF4_Launcher.exe`**.
+- **Release ZIP:** Download `RF4_Lokal_DE_v1.0.zip` from **Releases**, extract it, and double-click **`RF4_Launcher.exe`**.
 - **From Source (Go 1.27+):**
   ```powershell
   .\build.ps1
@@ -72,3 +69,4 @@ If Steam has already updated RF4, download `4.0.25034` into a separate folder:
 ## 📜 License & Attribution
 - **License:** [MIT License](LICENSE)
 - **Upstream:** [OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator)
+- **Community Data Sources:** [de.rf4-stat.com](https://de.rf4-stat.com/) & [rf4-spots.de](https://www.rf4-spots.de/).
