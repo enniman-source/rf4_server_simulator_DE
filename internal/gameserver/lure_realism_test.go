@@ -1,0 +1,207 @@
+package gameserver
+
+import (
+	"math"
+	"testing"
+	"time"
+
+	"rf4server/internal/ecology/paint"
+)
+
+func TestLureSpeciesCompatibilityNoBlanketBans(t *testing.T) {
+	kuori := "廓里湖"
+
+	// 1. Ruffe: blocked on metal spoons/spinners/cranks/jerks, allowed on micro soft wacky/jig.
+	metalSpoon := ruleBait{id: "spoon_veikko_001", name: "Veikko 25g", category: catLure, lureType: 2, sizeClass: 2}
+	if f := lureSpeciesCompatibilityFactor(kuori, "ruffe", metalSpoon); f != 0 {
+		t.Fatalf("ruffe on metal spoon = %v, want 0", f)
+	}
+	microWacky := ruleBait{id: "wacky_001", name: "Nasty Worm 2.5", category: catLure, lureType: 9, sizeClass: 1}
+	if f := lureSpeciesCompatibilityFactor(kuori, "ruffe", microWacky); f != 1.0 {
+		t.Fatalf("ruffe on micro wacky = %v, want 1.0", f)
+	}
+
+	// 2. Pure coarse fish (dace/Hasel, roach, bleak, bream, carp) are STRICTLY 0% on spinners/spoons/lures!
+	ulSpinner := ruleBait{id: "spiker2_018", name: "Spiker #2 018", category: catLure, lureType: 1, sizeClass: 1}
+	for _, coarse := range []string{"dace", "c.roach", "c_bleak", "bream", "crucian", "carp", "tench"} {
+		if f := lureSpeciesCompatibilityFactor("白河", coarse, ulSpinner); f != 0 {
+			t.Fatalf("%s on UL spinner = %v, want 0", coarse, f)
+		}
+	}
+
+	// 3. Vendace (Zwergmaräne): allowed (damped 0.45x) on UL mini-spinner/mini-spoon (sizeClass 1),
+	// strongly damped on medium spoon (sizeClass 2), blocked on large/jerkbait.
+	if f := lureSpeciesCompatibilityFactor(kuori, "vendace", ulSpinner); f <= 0 || f > 0.55 {
+		t.Fatalf("vendace on UL spinner = %v, want damped in (0, 0.55]", f)
+	}
+	midSpoon := ruleBait{id: "soturi_22g_004", name: "Soturi 22g", category: catLure, lureType: 2, sizeClass: 2}
+	if f := lureSpeciesCompatibilityFactor(kuori, "vendace", midSpoon); f <= 0 || f > 0.1 {
+		t.Fatalf("vendace on medium spoon = %v, want small residual in (0, 0.1]", f)
+	}
+	jerkbait := ruleBait{id: "jerk_140f_001", name: "Fatso 140F", category: catLure, lureType: 7, sizeClass: 3}
+	if f := lureSpeciesCompatibilityFactor(kuori, "vendace", jerkbait); f != 0 {
+		t.Fatalf("vendace on jerkbait = %v, want 0", f)
+	}
+	if f := lureSpeciesCompatibilityFactor(kuori, "sig_kuor", jerkbait); f != 0 {
+		t.Fatalf("sig_kuor on jerkbait = %v, want 0", f)
+	}
+	if f := lureSpeciesCompatibilityFactor(kuori, "n.pike", jerkbait); f != 1.0 {
+		t.Fatalf("n.pike on jerkbait = %v, want 1.0", f)
+	}
+
+	// 4. Hard biological natural-bait laws: pike/zander/taimen NEVER eat worms or dough!
+	worm := ruleBait{id: "worm_01", name: "蚯蚓", category: catBait, baitType: 6}
+	dough := ruleBait{id: "dough_garlic", name: "大蒜面团", category: catBait, baitType: 13}
+	livebait := ruleBait{id: "c_roach_lf", name: "拟鲤", category: catBait, baitType: 4}
+	for _, pred := range []string{"n.pike", "e.pikeperch", "taimen", "a_salmon"} {
+		if f := freshwaterBiologicalNaturalBaitFactor("白河", pred, worm); f != 0 {
+			t.Fatalf("%s on worm = %v, want 0", pred, f)
+		}
+		if f := freshwaterBiologicalNaturalBaitFactor("白河", pred, dough); f != 0 {
+			t.Fatalf("%s on dough = %v, want 0", pred, f)
+		}
+		if f := freshwaterBiologicalNaturalBaitFactor("白河", pred, livebait); f != 1.0 {
+			t.Fatalf("%s on livebait = %v, want 1.0", pred, f)
+		}
+	}
+
+	// 5. Realistic lure depth curve: grayling strikes shallow spinner in 1.9m river; zander stays bottom-bound.
+	if f := freshwaterLureLayerFactor("白河", "a_grayling", 0.014, 0.22, 0.62, 1.94, 0.01); f < 0.75 {
+		t.Fatalf("a_grayling shallow river spinner layer factor = %v, want >= 0.75", f)
+	}
+	if f := freshwaterLureLayerFactor("白河", "e.pikeperch", 0.014, 0.50, 1.00, 1.94, 0.01); f > 0.10 {
+		t.Fatalf("e.pikeperch surface spinner layer factor = %v, want <= 0.10", f)
+	}
+}
+
+func TestLureColorAndRetrieveWeatherDependency(t *testing.T) {
+	kuori := "廓里湖"
+	silverSpoon := ruleBait{id: "spoon_silver_01", name: "Silver Spoon", category: catLure, lureType: 2, sizeClass: 2}
+	firetigerSpoon := ruleBait{id: "spoon_firetiger_01", name: "Firetiger Gold", category: catLure, lureType: 2, sizeClass: 2}
+
+	// Sunny game midday (13:00 in-game): natural/silver beats firetiger/bright.
+	sunnyNoon := fishRollContext{
+		now: time.Unix(worldDayEpochUnix+13*realSecPerGameHour, 0),
+		weather: fishingWeather{
+			known:   true,
+			kind:    fishingWeatherClear,
+			airTemp: 22.0,
+		},
+		lureSpeed: 24,
+	}
+	silSun := lureColorAndRetrieveFactor(kuori, "riv_brown_trout", silverSpoon, sunnyNoon)
+	ftSun := lureColorAndRetrieveFactor(kuori, "riv_brown_trout", firetigerSpoon, sunnyNoon)
+	if silSun <= ftSun {
+		t.Fatalf("sunny midday: silver (%v) should outperform firetiger (%v)", silSun, ftSun)
+	}
+
+	// Rainy cold game evening (20:00 in-game): bright/firetiger beats silver, and slow retrieve beats burning fast.
+	rainyDuskSlow := fishRollContext{
+		now: time.Unix(worldDayEpochUnix+20*realSecPerGameHour, 0),
+		weather: fishingWeather{
+			known:   true,
+			kind:    fishingWeatherRain,
+			airTemp: 7.0,
+		},
+		lureSpeed: 16,
+	}
+	rainyDuskFast := rainyDuskSlow
+	rainyDuskFast.lureSpeed = 45
+
+	silRain := lureColorAndRetrieveFactor(kuori, "chartus_kuoriius", silverSpoon, rainyDuskSlow)
+	ftRainSlow := lureColorAndRetrieveFactor(kuori, "chartus_kuoriius", firetigerSpoon, rainyDuskSlow)
+	ftRainFast := lureColorAndRetrieveFactor(kuori, "chartus_kuoriius", firetigerSpoon, rainyDuskFast)
+	if ftRainSlow <= silRain {
+		t.Fatalf("rainy dusk: firetiger (%v) should outperform silver (%v)", ftRainSlow, silRain)
+	}
+	if ftRainSlow <= ftRainFast {
+		t.Fatalf("cold dusk: slow retrieve (%v) should outperform fast retrieve (%v)", ftRainSlow, ftRainFast)
+	}
+}
+
+func TestLureTypeHuntSelectivityHierarchy(t *testing.T) {
+	evalTrophy := func(b ruleBait) float64 {
+		w1, w2, w3, w4 := 10.0, 50.0, 3.0, 0.3
+		applyLureTypeHuntSelectivity("n.pike", b, &w1, &w2, &w3, &w4)
+		return w3 / (w1 + w2 + w3 + w4)
+	}
+	jerk := ruleBait{id: "j1", category: catLure, lureType: 7, sizeClass: 3}
+	topwater := ruleBait{id: "p1", category: catLure, lureType: 5, sizeClass: 2}
+	spoon := ruleBait{id: "s1", category: catLure, lureType: 2, sizeClass: 2}
+	ulSpin := ruleBait{id: "u1", category: catLure, lureType: 1, sizeClass: 1}
+
+	rJerk := evalTrophy(jerk)
+	rTop := evalTrophy(topwater)
+	rSpoon := evalTrophy(spoon)
+	rUL := evalTrophy(ulSpin)
+	if !(rJerk > rTop && rTop > rSpoon && rSpoon > rUL) {
+		t.Fatalf("expected Trophy share Jerk(%v) > Topwater(%v) > Spoon(%v) > UL(%v)", rJerk, rTop, rSpoon, rUL)
+	}
+}
+
+func TestFreshwaterShallowDepthGuardAndPikeSpots(t *testing.T) {
+	kuori := "廓里湖"
+	// Shallow 1.4m reed bay blocks vendace/char/whitefish and boosts reed pike.
+	if f := freshwaterShallowDepthFactor(kuori, "vendace", 1.4); f > 0.05 {
+		t.Fatalf("vendace at 1.4m water = %v, want <= 0.05", f)
+	}
+	if f := freshwaterShallowDepthFactor(kuori, "sig_kuor", 1.4); f > 0.05 {
+		t.Fatalf("sig_kuor at 1.4m water = %v, want <= 0.05", f)
+	}
+	if f := freshwaterShallowDepthFactor(kuori, "n.pike", 1.8); f <= 1.0 {
+		t.Fatalf("n.pike at 1.8m reeds = %v, want > 1.0", f)
+	}
+	if f := freshwaterShallowDepthFactor(kuori, "vendace", 6.5); f != 1.0 {
+		t.Fatalf("vendace at 6.5m open basin = %v, want 1.0", f)
+	}
+
+	// Pike should have 4-5 active spots rather than being capped at 2-3.
+	pool := make([]paint.FixedPoint, 8)
+	for i := range pool {
+		pool[i] = paint.FixedPoint{X: float64(i * 40), Z: float64(i * 30), Radius: 12}
+	}
+	active, _ := partitionActiveSpots(kuori, "n.pike", pool, time.Unix(1700000000, 0))
+	if len(active) < 4 || len(active) > 5 {
+		t.Fatalf("n.pike active spots = %d, want 4..5", len(active))
+	}
+}
+
+func TestBoatTrollingSpotEnvelopeAndWildGrassBoilies(t *testing.T) {
+	now := time.Unix(1700000000, 0)
+	fp := paint.FishPaint{
+		ZoneEnabled: true,
+		FixedPoints: []paint.FixedPoint{
+			{X: 100, Z: 100, Radius: 12},
+		},
+	}
+	// At 16m from spot: shore cast is Edge, boat trolling is still Core (12m + 6m = 18m).
+	shoreEval := evaluateSpotZoneForCast("廓里湖", "chartus_kuoriius", fp, 116, 100, now, nil, false)
+	trollEval := evaluateSpotZoneForCast("廓里湖", "chartus_kuoriius", fp, 116, 100, now, nil, true)
+	if shoreEval.zone != spotZoneEdge {
+		t.Fatalf("shore 16m zone = %v, want edge", shoreEval.zone)
+	}
+	if trollEval.zone != spotZoneCore {
+		t.Fatalf("boat trolling 16m zone = %v, want core", trollEval.zone)
+	}
+
+	// Far open water (100m): boat trolling keeps small cruising Trophy chance (25%) vs shore (0%).
+	farShore := evaluateSpotZoneForCast("廓里湖", "chartus_kuoriius", fp, 200, 100, now, nil, false)
+	farTroll := evaluateSpotZoneForCast("廓里湖", "chartus_kuoriius", fp, 200, 100, now, nil, true)
+	w1s, w2s, w3s, w4s := 10.0, 50.0, 4.0, 0.4
+	forceS := false
+	applySpotZoneToHuntWeights(farShore, &w1s, &w2s, &w3s, &w4s, &forceS)
+	if w3s != 0 || w4s != 0 {
+		t.Fatalf("far shore cold trophy/super = (%v, %v), want (0, 0)", w3s, w4s)
+	}
+	w1t, w2t, w3t, w4t := 10.0, 50.0, 4.0, 0.4
+	forceT := false
+	applySpotZoneToHuntWeights(farTroll, &w1t, &w2t, &w3t, &w4t, &forceT)
+	if math.Abs(w3t-1.0) > 1e-6 || w4t != 0 {
+		t.Fatalf("far boat trolling cold trophy/super = (%v, %v), want (1.0, 0)", w3t, w4t)
+	}
+
+	// Wild grass / Frühlingskräuter (春草) boilies recognized cleanly.
+	if !isWildGrassBoilie(ruleBait{id: "boils_mm_sh20", name: "春草 20", category: 27, baitType: 8, sizeMM: 20}) {
+		t.Fatal("boils_mm_sh20 (春草) should be recognized as wild grass boilie")
+	}
+}

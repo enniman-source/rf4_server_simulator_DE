@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RF4 Lokal — Angel-Launcher &amp; Zentrale</title>
+<style>
+  :root {
+    --bg: #1c2224;
+    --sidebar: #202c31;
+    --panel: #25363d;
+    --panel-2: #2b424b;
+    --panel-grad: linear-gradient(145deg, #2d464f 0%, #3d626b 100%);
+    --gold-grad: linear-gradient(145deg, #c7a46b 0%, #e5c994 100%);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.17);
+    --text: #eef3f4;
+    --muted: #a6bbc2;
+    --dim: #7f98a1;
+    --gold: #d9b980;
+    --gold-dark: #2f2617;
+    --teal: #7db9c2;
+    --ok-bg: rgba(34, 197, 94, 0.18);
+    --ok-text: #86efac;
+    --warn-bg: rgba(245, 158, 11, 0.18);
+    --warn-text: #fcd34d;
+    --no-bg: rgba(239, 68, 68, 0.18);
+    --no-text: #fca5a5;
+    --sky: #7dd3fc;
+    --violet: #d8b4fe;
+    --coral: #fda4af;
+    --radius: 16px;
+    --radius-sm: 12px;
+    --shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: linear-gradient(180deg, #223036 0%, #1b2529 100%);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 18px 14px;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--panel-grad);
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+  }
+  .brand-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--gold-grad);
+    color: var(--gold-dark);
+    display: grid; place-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 800; color: #fff; }
+  .brand small { display: block; color: var(--gold); font-size: 11px; font-weight: 700; }
+
+  .nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .nav-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13.5px; font-weight: 600;
+    cursor: pointer; text-align: left;
+    transition: all 0.15s ease;
+  }
+  .nav-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+  .nav-btn.active {
+    background: var(--panel-2);
+    border-color: rgba(217, 185, 128, 0.45);
+    color: #fff;
+    box-shadow: inset 3px 0 0 var(--gold);
+  }
+  .nav-pill {
+    margin-left: auto;
+    font-size: 10.5px; font-weight: 700;
+    padding: 2px 7px; border-radius: 999px;
+    background: var(--gold-grad); color: var(--gold-dark);
+  }
+  .nav-pill.soft { background: rgba(125, 185, 194, 0.2); color: var(--teal); }
+
+  .sidebar-status {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 13px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .svc-row { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #617882; margin-right: 7px; }
+  .dot.on { background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.7); }
+  .dot.warn { background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.7); }
+  .dot.off { background: #f87171; opacity: 0.8; }
+
+  .sidebar-footer { font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
+
+  .main { display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Top Action Bar */
+  .topbar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 22px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .status-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.16);
+  }
+  .status-chip.online { background: var(--ok-bg); border-color: rgba(134, 239, 172, 0.35); color: var(--ok-text); }
+  .status-chip.offline { background: var(--no-bg); border-color: rgba(252, 165, 165, 0.35); color: var(--no-text); }
+  .status-chip.busy, .status-chip.partial { background: var(--warn-bg); border-color: rgba(252, 211, 77, 0.35); color: var(--warn-text); }
+
+  .hosts-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .hosts-chip.local { background: rgba(125, 185, 194, 0.18); color: #b7e2e8; border: 1px solid rgba(125, 185, 194, 0.38); }
+  .hosts-chip.official { background: var(--ok-bg); color: var(--ok-text); border: 1px solid rgba(134, 239, 172, 0.32); }
+
+  .event-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(217, 185, 128, 0.16); color: var(--gold);
+    border: 1px solid rgba(217, 185, 128, 0.35);
+    cursor: pointer;
+  }
+  .event-chip:hover { filter: brightness(1.1); }
+
+  .topbar-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn:active:not(:disabled) { transform: translateY(0); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-start { background: linear-gradient(145deg, #2b8a57 0%, #37a86b 100%); border-color: rgba(134, 239, 172, 0.4); color: #fff; }
+  .btn-stop { background: linear-gradient(145deg, #b83248 0%, #d4445c 100%); border-color: rgba(252, 165, 165, 0.35); color: #fff; }
+  .btn-play { background: var(--gold-grad); border-color: rgba(229, 201, 148, 0.65); color: var(--gold-dark); box-shadow: 0 4px 14px rgba(217, 185, 128, 0.25); }
+  .btn-admin { background: linear-gradient(145deg, #336d7d 0%, #44899b 100%); border-color: rgba(125, 185, 194, 0.45); color: #fff; }
+  .btn-soft { background: rgba(255,255,255,0.07); }
+
+  .content { flex: 1; overflow-y: auto; padding: 20px 24px 40px; }
+  .content::-webkit-scrollbar { width: 9px; }
+  .content::-webkit-scrollbar-thumb { background: rgba(217, 185, 128, 0.25); border-radius: 9px; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .banner {
+    display: none; padding: 11px 16px; border-radius: var(--radius-sm); margin-bottom: 16px;
+    font-weight: 600; font-size: 13px; align-items: center; gap: 10px;
+  }
+  .banner.show { display: flex; }
+  .banner.info { background: rgba(125, 185, 194, 0.18); border: 1px solid rgba(125, 185, 194, 0.42); color: #d5f0f4; }
+  .banner.error { background: var(--no-bg); border: 1px solid rgba(252, 165, 165, 0.4); color: var(--no-text); }
+
+  .hero {
+    background: var(--panel-grad);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .hero h2 { margin: 0 0 6px; font-size: 21px; color: #fff; }
+  .hero p { margin: 0; color: #d3e1e5; max-width: 740px; }
+  .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .mini-tag {
+    font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: rgba(0, 0, 0, 0.22); color: var(--gold); border: 1px solid rgba(217, 185, 128, 0.3);
+  }
+
+  .section-head { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 12px; gap: 12px; flex-wrap: wrap; }
+  .section-head h3 { margin: 0; font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: #fff; }
+  .section-sub { font-size: 12.5px; color: var(--muted); }
+
+  .spots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(315px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .spot-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 16px; display: flex; flex-direction: column; gap: 10px;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .spot-card:hover { transform: translateY(-2px); background: var(--panel-2); border-color: rgba(217, 185, 128, 0.5); }
+  .spot-card[data-method="spin"] { border-top: 3px solid var(--sky); }
+  .spot-card[data-method="carp"] { border-top: 3px solid var(--gold); }
+  .spot-card[data-method="predator"] { border-top: 3px solid var(--coral); }
+  .spot-card[data-method="float"] { border-top: 3px solid var(--ok-text); }
+  .spot-card[data-method="coarse"] { border-top: 3px solid var(--teal); }
+  .spot-card[data-method="marine"] { border-top: 3px solid var(--violet); }
+
+  .spot-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .spot-water { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); }
+  .spot-fish { font-size: 17px; font-weight: 800; color: #fff; margin-top: 2px; }
+  .method-badge { font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .m-spin { background: rgba(125, 211, 252, 0.16); color: #bae6fd; border: 1px solid rgba(125, 211, 252, 0.35); }
+  .m-carp { background: rgba(217, 185, 128, 0.18); color: #f3dfb8; border: 1px solid rgba(217, 185, 128, 0.42); }
+  .m-predator { background: rgba(253, 164, 175, 0.16); color: #fecdd3; border: 1px solid rgba(253, 164, 175, 0.38); }
+  .m-float { background: var(--ok-bg); color: var(--ok-text); border: 1px solid rgba(134, 239, 172, 0.35); }
+  .m-coarse { background: rgba(125, 185, 194, 0.18); color: #cdebed; border: 1px solid rgba(125, 185, 194, 0.38); }
+  .m-marine { background: rgba(216, 180, 254, 0.18); color: #ebd5ff; border: 1px solid rgba(216, 180, 254, 0.38); }
+
+  .spot-coords-box {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    background: rgba(0, 0, 0, 0.22); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px;
+  }
+  .coord-cell label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--dim); font-weight: 700; }
+  .coord-cell strong { display: block; font-size: 13.5px; color: #fff; margin-top: 2px; }
+
+  .bait-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .bait-chip { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 7px; background: rgba(125, 185, 194, 0.16); color: #d8f1f4; border: 1px solid rgba(125, 185, 194, 0.3); }
+  .co-fish { font-size: 11.5px; color: var(--muted); }
+  .spot-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
+  .countdown { color: var(--ok-text); font-weight: 700; }
+  .copy-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border-strong); color: var(--text); border-radius: 7px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+  .copy-btn:hover { background: rgba(217, 185, 128, 0.22); color: var(--gold); }
+
+  .two-col { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; }
+  @media (max-width: 1050px) { .two-col { grid-template-columns: 1fr; } }
+
+  .panel-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+  .panel-card h4 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 8px; color: #fff; }
+
+  .water-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .water-chip { background: var(--panel); border: 1px solid var(--border); color: var(--muted); padding: 7px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.14s ease; }
+  .water-chip:hover { color: #fff; background: var(--panel-2); border-color: rgba(217, 185, 128, 0.45); }
+  .water-chip.active { background: var(--gold-grad); border-color: rgba(229, 201, 148, 0.7); color: var(--gold-dark); }
+  .water-chip small { opacity: 0.75; font-weight: 700; margin-left: 4px; }
+
+  .filter-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .search-input, select.search-input {
+    background: rgba(0, 0, 0, 0.25); border: 1px solid var(--border-strong);
+    color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 13px; outline: none;
+  }
+  select.search-input option { background: #223036; color: #eef3f4; }
+  .search-input:focus { border-color: var(--gold); }
+
+  /* Catch KPI & Table */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi { background: var(--panel-grad); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 14px 16px; }
+  .kpi label { font-size: 11.5px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 24px; font-weight: 800; color: #fff; margin-top: 4px; }
+  .kpi .sub { font-size: 12px; color: #d1e0e4; margin-top: 2px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 9px 10px; font-size: 11.5px; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--border-strong); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: rgba(255,255,255,0.035); }
+  .grade-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+  .g4 { background: rgba(216,180,254,0.22); color: #f3e8ff; border: 1px solid rgba(216,180,254,0.5); }
+  .g3 { background: rgba(217,185,128,0.24); color: #fae7c2; border: 1px solid rgba(217,185,128,0.55); }
+  .g2 { background: var(--ok-bg); color: var(--ok-text); }
+  .g1 { background: rgba(255,255,255,0.08); color: var(--muted); }
+  .g0 { background: rgba(255,255,255,0.04); color: var(--dim); }
+
+  /* Events & Reward Paths */
+  .event-status-bar {
+    background: var(--panel-grad); border: 1px solid var(--border-strong); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .event-options-bar {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 13px 16px; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .check-label {
+    display: inline-flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; color: #fff;
+  }
+  .check-label input[type="checkbox"] {
+    width: 17px; height: 17px; accent-color: var(--gold); cursor: pointer;
+  }
+  .events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .event-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .event-card.active {
+    background: var(--panel-grad); border: 2px solid var(--gold);
+    box-shadow: 0 8px 24px rgba(217, 185, 128, 0.18);
+  }
+  .event-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .event-card h4 { margin: 0; font-size: 15.5px; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .event-card p { margin: 0; font-size: 12.8px; color: #cad8dc; }
+  .event-meta { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--teal); font-weight: 600; }
+  .active-pill { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--gold-grad); color: var(--gold-dark); }
+
+  details.reward-details {
+    background: rgba(0, 0, 0, 0.22); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px;
+  }
+  details.reward-details summary {
+    cursor: pointer; font-weight: 700; font-size: 12.5px; color: var(--gold); user-select: none;
+  }
+  .reward-branch {
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border);
+  }
+  .reward-branch-title {
+    font-weight: 800; font-size: 12.5px; color: #fff; margin-bottom: 4px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+  .cup-badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: rgba(217, 185, 128, 0.22); color: #f6e0b3; border: 1px solid rgba(217, 185, 128, 0.45);
+  }
+  .reward-stage-row {
+    display: flex; gap: 8px; font-size: 12px; padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,0.06);
+  }
+  .reward-stage-lbl { color: var(--teal); font-weight: 700; min-width: 78px; flex-shrink: 0; }
+  .reward-stage-items { color: #dce8ec; }
+
+  /* Admin Control Center */
+  .control-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-title { font-weight: 700; color: #fff; font-size: 13.5px; }
+  .toggle-desc { font-size: 12px; color: var(--muted); }
+  .switch {
+    position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: rgba(0,0,0,0.38); border: 1px solid var(--border-strong);
+    border-radius: 999px; transition: 0.2s;
+  }
+  .slider:before {
+    position: absolute; content: ""; height: 19px; width: 19px; left: 2px; bottom: 2px;
+    background: #cfdce0; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider { background: rgba(45, 168, 107, 0.75); border-color: rgba(134, 239, 172, 0.6); }
+  .switch input:checked + .slider:before { transform: translateX(21px); background: #fff; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+  .form-field label { display: block; font-size: 11.5px; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+  .form-field input, .form-field select { width: 100%; }
+
+  .cond-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 12px; }
+  .cond-box { background: rgba(0,0,0,0.22); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .cond-box small { display: block; color: var(--muted); font-size: 11px; }
+  .cond-box strong { font-size: 15px; color: #fff; }
+
+  .item-results {
+    max-height: 220px; overflow-y: auto; margin-top: 8px;
+    border: 1px solid var(--border); border-radius: 10px; background: rgba(0,0,0,0.2);
+  }
+  .item-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 7px 10px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12.5px;
+  }
+  .item-row:hover { background: rgba(255,255,255,0.05); }
+
+  /* Settings & Logs */
+  .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 1000px) { .settings-grid { grid-template-columns: 1fr; } }
+  .field-row { display: flex; gap: 8px; margin-top: 8px; }
+  .field-row input { flex: 1; }
+  pre.log-box {
+    background: #141a1c; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; margin: 10px 0 0; max-height: 320px; overflow: auto;
+    font-family: Consolas, "Cascadia Mono", monospace; font-size: 12px;
+    color: #c8dce2; white-space: pre-wrap; word-break: break-word;
+  }
+
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 99;
+    background: var(--panel-2); border: 1px solid var(--gold); color: #fff;
+    padding: 11px 16px; border-radius: 12px; font-weight: 700; font-size: 13px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.err { background: #4a1e26; border-color: var(--no-text); }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🎣</div>
+      <div>
+        <h1>RF4 Lokal</h1>
+        <small id="dbVersionBadge">Community Edition</small>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="home">🏠 Startseite</button>
+      <button class="nav-btn" data-tab="spots">🗺️ Spot-Finder <span class="nav-pill soft">18</span></button>
+      <button class="nav-btn" data-tab="catches">🏆 Fangbuch</button>
+      <button class="nav-btn" data-tab="events">🎄 Events &amp; Preise <span class="nav-pill" id="navEventBadge">Live</span></button>
+      <button class="nav-btn" data-tab="control">🎛️ Spiel-Steuerung</button>
+      <button class="nav-btn" data-tab="settings">⚙️ System &amp; Logs</button>
+    </nav>
+
+    <div class="sidebar-status">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--gold);text-transform:uppercase;">Dienste Live</div>
+      <div class="svc-row"><span><span class="dot" id="dot-gameserver"></span>Gameserver</span><span id="lbl-gameserver">—</span></div>
+      <div class="svc-row"><span><span class="dot" id="dot-gateway"></span>Gateway</span><span id="lbl-gateway">—</span></div>
+      <div class="svc-row"><span><span class="dot" id="dot-admin"></span>Hintergrund-API</span><span id="lbl-admin">—</span></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <span id="clockText">--:--:--</span>
+      <span>127.0.0.1</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div id="overallChip" class="status-chip offline">
+        <span class="dot off" id="overallDot"></span>
+        <span id="overallText">Server gestoppt</span>
+      </div>
+      <div id="hostsChip" class="hosts-chip official">🌐 Prüfe hosts...</div>
+      <div id="topEventChip" class="event-chip" onclick="switchTab('events')" title="Klicken, um Events & Belohnungen einzustellen">🎄 Event: ...</div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-start" id="btnStart">▶ Server starten</button>
+        <button class="btn btn-stop" id="btnStop">■ Stoppen</button>
+        <button class="btn btn-play" id="btnPlay">🎣 RF4 starten</button>
+        <button class="btn btn-soft" id="btnBackup" title="Sicheres Backup von data/rf4server.db erstellen">💾 Backup</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="statusBanner" class="banner info"></div>
+
+      <!-- TAB 1: STARTSEITE -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="hero">
+          <h2>Willkommen in deiner RF4 Lokal Angel-Zentrale</h2>
+          <p>Alles an einem Ort — ganz ohne Browser-Weboberfläche: Server starten, 4 aktuell heiße 5-Stunden-Spots abholen, Events samt Belohnungspfaden &amp; Pokalen schalten und Spiel-Einstellungen live anpassen.</p>
+          <div class="hero-badges">
+            <span class="mini-tag">🔥 Echte 5h-Spot-Rotation</span>
+            <span class="mini-tag">🗺️ Alle 18 Gewässer + Nordmeer-Bänke</span>
+            <span class="mini-tag">🎁 Alle 6 Events inkl. Belohnungen &amp; Pokalen</span>
+            <span class="mini-tag">🎛️ Integrierte Spiel- &amp; Spieler-Steuerung</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h3>🔥 Aktive Top-Spots jetzt <span class="section-sub" id="featuredTime"></span></h3>
+            <div class="section-sub">Live aus deiner <code>rf4server.db</code> berechnet — exakt die 4 Spots, die der Server gerade als HOT wertet.</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-soft" id="btnShuffle">🎲 Neu mischen</button>
+            <button class="btn btn-soft" onclick="switchTab('spots')">Alle 18 Gewässer →</button>
+          </div>
+        </div>
+
+        <div class="spots-grid" id="featuredGrid">
+          <div class="panel-card">Lade aktive Top-Spots...</div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h4 style="margin:0;">🎣 Letzte Fänge</h4>
+              <button class="copy-btn" onclick="switchTab('catches')">Komplettes Fangbuch →</button>
+            </div>
+            <div id="miniCatches">Lade Fänge...</div>
+          </div>
+
+          <div class="panel-card">
+            <h4>🛡️ Online-Sicherheit &amp; Schnellwechsel</h4>
+            <p style="color:var(--muted);font-size:13px;margin:0 0 12px;">
+              Bevor du wieder auf dem offiziellen RF4-Server spielst, reicht ein Klick auf <strong>Offiziell Online</strong>: alle lokalen Server werden gestoppt, die <code>hosts</code>-Datei bereinigt und der DNS-Cache geleert.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-soft" id="btnQuickLocal">🏠 Lokal-Modus aktivieren</button>
+              <button class="btn btn-soft" id="btnQuickOfficial">🌐 Offiziell Online wiederherstellen</button>
+            </div>
+            <div id="hostsDetailBox" style="margin-top:10px;font-size:12px;color:var(--dim);"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SPOT-FINDER -->
+      <section class="tab-panel" id="tab-spots">
+        <div class="section-head">
+          <div>
+            <h3>🗺️ Live Spot-Finder — Alle 18 Gewässer</h3>
+            <div class="section-sub" id="waterTagline">Wähle ein Gewässer, um alle aktuell aktiven Hotspots inkl. Stand-Koordinaten, Clip, Tiefe und Top-Köder zu sehen.</div>
+          </div>
+          <button class="btn btn-soft" id="btnRefreshWater">🔄 Spots aktualisieren</button>
+        </div>
+
+        <div class="water-chips" id="waterChips"></div>
+
+        <div class="filter-bar">
+          <input type="text" class="search-input" style="min-width:260px;" id="spotSearch" placeholder="🔍 Nach Fischart oder Köder filtern (z.B. Bachforelle, Steinschill, Amur)..." />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="methodFilters">
+            <button class="water-chip active" data-method="all">Alle Methoden</button>
+            <button class="water-chip" data-method="spin">Spinn / UL</button>
+            <button class="water-chip" data-method="carp">Karpfen / Boilie</button>
+            <button class="water-chip" data-method="predator">Grund / Raubfisch</button>
+            <button class="water-chip" data-method="float">Pose / Match</button>
+            <button class="water-chip" data-method="coarse">Grund / Pose</button>
+            <button class="water-chip" data-method="marine">Meeresangeln</button>
+          </div>
+        </div>
+
+        <div class="spots-grid" id="waterSpotsGrid">
+          <div class="panel-card">Lade Gewässer-Spots...</div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FANGBUCH -->
+      <section class="tab-panel" id="tab-catches">
+        <div class="section-head">
+          <div>
+            <h3>🏆 Dein Fangbuch &amp; Rekorde</h3>
+            <div class="section-sub">Live aus deiner lokalen Datenbank — inkl. Trophäen, Super-Trophäen und verwendetem Köder.</div>
+          </div>
+          <button class="btn btn-soft" id="btnRefreshCatches">🔄 Aktualisieren</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><label>Gesamtfänge</label><div class="val" id="kpiTotal">0</div><div class="sub" id="kpiToday">Heute: 0</div></div>
+          <div class="kpi"><label>Trophäen</label><div class="val" id="kpiTrophies" style="color:var(--gold);">0</div><div class="sub">Gold-Abzeichen</div></div>
+          <div class="kpi"><label>Super-Trophäen</label><div class="val" id="kpiSuper" style="color:var(--violet);">0</div><div class="sub">Blaues Abzeichen</div></div>
+          <div class="kpi"><label>Größter Fang</label><div class="val" id="kpiBigWeight" style="font-size:20px;">—</div><div class="sub" id="kpiBigInfo">—</div></div>
+        </div>
+
+        <div class="panel-card" style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Zeit</th>
+                <th>Gewässer</th>
+                <th>Fischart</th>
+                <th>Gewicht</th>
+                <th>Wertung</th>
+                <th>Köder</th>
+                <th>XP</th>
+              </tr>
+            </thead>
+            <tbody id="catchesTbody">
+              <tr><td colspan="7" style="color:var(--muted);">Lade Fangbuch...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: EVENTS & BELOHNUNGSPFADE -->
+      <section class="tab-panel" id="tab-events">
+        <div class="section-head">
+          <div>
+            <h3>🎄 Saison- &amp; Jubiläums-Events inkl. Belohnungspfaden</h3>
+            <div class="section-sub">Immer <strong>höchstens 1 Event aktiv</strong> (oder alle aus). <strong>Wichtig:</strong> Nach dem Aktivieren/Ändern von Belohnungen den RF4-Spielclient kurz neu starten, damit alle Geschenke-Symbole &amp; Pokale im Spiel angezeigt werden.</div>
+          </div>
+          <button class="btn btn-soft" id="btnRefreshEvents">🔄 Status prüfen</button>
+        </div>
+
+        <div class="event-status-bar">
+          <div>
+            <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);font-weight:700;">Aktuell im Spiel konfiguriert</div>
+            <div id="eventCurrentTitle" style="font-size:18px;font-weight:800;color:#fff;margin-top:2px;">Lade Event-Status...</div>
+            <div id="eventCurrentHint" style="font-size:12.5px;color:#cddce0;margin-top:3px;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-stop" id="btnDisableAllEvents">⏸ Alle Events ausschalten</button>
+          </div>
+        </div>
+
+        <div class="event-options-bar">
+          <label class="check-label">
+            <input type="checkbox" id="chkIncludeRewards" checked />
+            🎁 Inkl. Event-Belohnungen &amp; Geschenke (Ruten, Rollen, Boxen, Premium &amp; Pokale)
+          </label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Zweige:</span>
+            <select id="selBranchMode" class="search-input" style="padding:6px 10px;">
+              <option value="both">Standard + Extra (Beide)</option>
+              <option value="main">Nur Standard-Zweig</option>
+              <option value="extra">Nur Extra-/Spezial-Zweig</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Laufzeit:</span>
+            <select id="selDurationDays" class="search-input" style="padding:6px 10px;">
+              <option value="30">30 Tage</option>
+              <option value="90">90 Tage</option>
+              <option value="180" selected>180 Tage</option>
+              <option value="365">365 Tage</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
+          <div class="panel-card">Lade Events &amp; Belohnungspfade...</div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SPIEL-STEUERUNG (ADMIN-ZENTRALE IM LAUNCHER) -->
+      <section class="tab-panel" id="tab-control">
+        <div class="section-head">
+          <div>
+            <h3>🎛️ Spiel-Steuerung &amp; Spieler-Verwaltung</h3>
+            <div class="section-sub">Alle wichtigen Einstellungen direkt im Launcher — die Browser-Weboberfläche brauchst du dafür nicht mehr. Fischbestände, Hotspots &amp; Köder-Regeln bleiben hier bewusst geschützt.</div>
+          </div>
+          <button class="btn btn-soft" id="btnRefreshControl">🔄 Neu laden</button>
+        </div>
+
+        <div class="control-grid">
+          <!-- Komfort & Gameplay Tuning -->
+          <div class="panel-card">
+            <h4>⚙️ Spiel-Komfort &amp; Regeln</h4>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title">🔧 Werkstatt Sofort-Reparatur</div>
+                <div class="toggle-desc">Reparaturen sind sofort fertig (keine stundenlangen Wartezeiten).</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="tWorkshop" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title">❤️ Gesundheits- &amp; Energie-Verlust aktiv</div>
+                <div class="toggle-desc">Wenn AUS, verliert dein Charakter keine Gesundheit mehr.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="tHealth" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title">⏸️ Zustand-Pause beim Angeln</div>
+                <div class="toggle-desc">Friert Hunger/Energie während des aktiven Angelns ein.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="tPause" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title">⚡ Happy Hour (Doppelte XP &amp; Skill-Chance)</div>
+                <div class="toggle-desc">Täglicher Bonus aktivieren &amp; Dauer in Minuten festlegen.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="tHappyHour" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title">🦷 Köderabriss durch Raubfische (Bite-Off)</div>
+                <div class="toggle-desc">Wenn AUS, beißen Hecht &amp; Co. keine Schnüre/Köder mehr ab.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="tBiteOff" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title">📡 Echolot / Sonar-Fischecho</div>
+                <div class="toggle-desc">Zeigt Fisch-Echos auf dem Boots-Echolot an.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="tSonar" /><span class="slider"></span></label>
+            </div>
+
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="form-field">
+                <label>⚡ Happy-Hour Dauer (Minuten/Tag)</label>
+                <input type="number" class="search-input" id="tHappyMins" min="15" max="1440" step="15" />
+              </div>
+              <div class="form-field">
+                <label>📈 Skill-Fortschritt</label>
+                <select class="search-input" id="tSkillMode">
+                  <option value="native">Original RF4 (realistisch)</option>
+                  <option value="fixed100">100 % Skill-Sprung pro Fang</option>
+                </select>
+              </div>
+              <div class="form-field" style="grid-column:1 / -1;">
+                <label>⏱️ Beiß-Tempo (Verzögerungsfaktor: <span id="tBiteScaleLbl">0.90</span> — kleiner = schneller)</label>
+                <input type="range" id="tBiteScale" min="0.50" max="1.50" step="0.05" style="width:100%;accent-color:var(--gold);" />
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <button class="btn btn-play" id="btnSaveTuning">💾 Spiel-Einstellungen speichern &amp; live anwenden</button>
+            </div>
+          </div>
+
+          <!-- Spieler-Profil -->
+          <div class="panel-card">
+            <h4>👤 Spieler-Profil &amp; Charakter</h4>
+            <div class="form-field" style="margin-bottom:8px;">
+              <label>Spieler auswählen</label>
+              <select id="selPlayer" class="search-input"></select>
+            </div>
+            <div class="cond-bars">
+              <div class="cond-box"><small>Energie</small><strong id="pEnergy">—</strong></div>
+              <div class="cond-box"><small>Gesundheit</small><strong id="pHealth">—</strong></div>
+              <div class="cond-box"><small>Komfort</small><strong id="pComfort">—</strong></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field"><label>Name</label><input type="text" class="search-input" id="pName" /></div>
+              <div class="form-field"><label>Level (1–60)</label><input type="number" class="search-input" id="pLevel" min="1" max="60" /></div>
+              <div class="form-field"><label>Silber</label><input type="number" class="search-input" id="pSilver" min="0" step="0.01" /></div>
+              <div class="form-field"><label>Gold</label><input type="number" class="search-input" id="pGold" min="0" step="0.01" /></div>
+              <div class="form-field" style="grid-column:1 / -1;">
+                <label>Premium-Status</label>
+                <select class="search-input" id="pMembership">
+                  <option value="0">Kein Premium</option>
+                  <option value="1">30 Tage Premium setzen</option>
+                  <option value="2">Dauerhaft Premium</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+              <button class="btn btn-play" id="btnSavePlayer">💾 Profil speichern</button>
+              <button class="btn btn-start" id="btnRestoreCond">❤️ Zustand 100 %</button>
+              <button class="btn btn-soft" id="btnResetHH">⚡ Happy Hour zurücksetzen</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item / Geschenk senden -->
+        <div class="panel-card">
+          <h4>📦 Gegenstand / Geschenk direkt ins Spieler-Inventar senden</h4>
+          <div class="section-sub" style="margin-bottom:10px;">Suche nach beliebigen RF4-Items (z.B. <code>premium</code>, <code>coffee</code>, <code>coupon</code>, <code>spiker</code>, <code>boils</code> oder deutschem Namen) und schicke sie direkt an den ausgewählten Spieler.</div>
+          <div class="field-row">
+            <input type="text" class="search-input" id="itemSearchInput" placeholder="🔍 Item-Name oder Item-ID eingeben (mind. 2 Zeichen)..." />
+            <input type="number" class="search-input" id="itemGrantQty" value="1" min="1" max="999" style="width:95px;flex:0 0 auto;" title="Anzahl" />
+            <button class="btn btn-admin" id="btnSearchItems">Suchen</button>
+          </div>
+          <div class="item-results" id="itemResults" style="display:none;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: SYSTEM & LOGS -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="settings-grid">
+          <div class="panel-card">
+            <h4>🎮 RF4 Client-Pfad (<code>rf4_x64.exe</code>)</h4>
+            <p style="color:var(--muted);font-size:12.5px;margin:0;">Wird automatisch mit <code>-region DE</code> gestartet. Wenn dein Spiel woanders liegt, einfach hier eintragen:</p>
+            <div class="field-row">
+              <input type="text" class="search-input" id="rf4PathInput" placeholder="C:\Games\RF4_EN\Game\rf4_x64.exe" />
+              <button class="btn btn-play" id="btnSavePath">Speichern</button>
+            </div>
+            <div id="rf4PathStatus" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
+          </div>
+
+          <div class="panel-card">
+            <h4>🌐 Windows <code>hosts</code> &amp; Zertifikat</h4>
+            <p style="color:var(--muted);font-size:12.5px;margin:0 0 10px;">Schaltet sicher zwischen deinem lokalen Server und den offiziellen RF4-Servern um (fordert bei Bedarf einmalig Adminrechte per UAC an).</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-admin" id="btnSetLocal">🏠 Auf Lokal-Modus schalten</button>
+              <button class="btn btn-soft" id="btnSetOfficial">🌐 Offiziell Online wiederherstellen</button>
+            </div>
+            <div id="settingsHostsDetail" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <h4 style="margin:0;">💾 Datenbank-Backups (<code>data/backups/</code>)</h4>
+              <div class="section-sub" id="dbMetaInfo">Datenbankgröße: —</div>
+            </div>
+            <button class="btn btn-play" id="btnBackupSettings">💾 Jetzt Backup erstellen</button>
+          </div>
+          <div id="backupList" style="margin-top:10px;font-size:12.5px;color:var(--muted);">Noch keine Backups vorhanden.</div>
+        </div>
+
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h4 style="margin:0;">📜 Live-Server-Logs</h4>
+            <div style="display:flex;gap:6px;">
+              <button class="water-chip active log-tab" data-svc="gameserver">Gameserver</button>
+              <button class="water-chip log-tab" data-svc="gateway">Gateway</button>
+              <button class="water-chip log-tab" data-svc="admin">Hintergrund-API</button>
+              <button class="btn btn-soft" id="btnRefreshLogs" style="padding:5px 10px;">🔄 Neu laden</button>
+            </div>
+          </div>
+          <pre class="log-box" id="logBox">Lade Logs...</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const state = {
+  tab: 'home',
+  shuffle: 0,
+  waters: [],
+  selectedLoc: '白河',
+  waterData: null,
+  methodFilter: 'all',
+  logService: 'gameserver',
+  lastStatus: null,
+  eventsState: null,
+  players: []
+};
+
+function toast(msg, isErr = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (isErr ? ' err' : '');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 4200);
+}
+
+async function api(url, opts = {}) {
+  const res = await fetch(url, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+  return data;
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+  if (tab === 'spots' && !state.waterData) loadWaterSpots(state.selectedLoc);
+  if (tab === 'catches') loadCatches();
+  if (tab === 'events') loadEvents();
+  if (tab === 'control') { loadTuning(); loadPlayers(); }
+  if (tab === 'settings') loadLogs();
+}
+
+document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderSpotCard(s) {
+  const baits = (s.top_baits || []).map(b => `<span class="bait-chip">${esc(b)}</span>`).join('');
+  const co = (s.co_active_fish && s.co_active_fish.length)
+    ? `<div class="co-fish">Ebenfalls aktiv hier: <strong>${esc(s.co_active_fish.join(', '))}</strong></div>`
+    : '';
+  const copyText = `${s.water_de} | ${s.fish_de} | Stand ${s.stand_hud} -> Ziel ${s.target_hud} | ${s.clip_label} | ${s.depth_label} | Methode: ${s.method} | Köder: ${(s.top_baits||[]).join(', ')}`;
+  return `
+    <article class="spot-card" data-method="${esc(s.method_code)}">
+      <div class="spot-top">
+        <div>
+          <div class="spot-water">${esc(s.water_de)} · Lvl ${s.water_level} · ${esc(s.tier_label)}</div>
+          <div class="spot-fish">${esc(s.fish_de)}</div>
+        </div>
+        <span class="method-badge m-${esc(s.method_code)}">${esc(s.method)}</span>
+      </div>
+      <div class="spot-coords-box">
+        <div class="coord-cell"><label>Stand → Ziel</label><strong>${esc(s.stand_hud)} → ${esc(s.target_hud)}</strong></div>
+        <div class="coord-cell"><label>Clip / Weite</label><strong>${esc(s.clip_label)}</strong></div>
+        <div class="coord-cell"><label>Tiefe</label><strong>${esc(s.depth_label)}</strong></div>
+      </div>
+      <div class="bait-list">${baits}</div>
+      ${co}
+      <div class="spot-foot">
+        <span class="countdown">⏱ ${esc(s.remaining_txt)}</span>
+        <span style="opacity:.78;">${esc(s.active_pool)}</span>
+        <button class="copy-btn" data-copy="${esc(copyText)}">📋 Kopieren</button>
+      </div>
+    </article>
+  `;
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.copy-btn[data-copy]');
+  if (!btn) return;
+  navigator.clipboard.writeText(btn.dataset.copy).then(() => toast('Spot-Daten in die Zwischenablage kopiert!'));
+});
+
+async function refreshStatus() {
+  try {
+    const st = await api('/api/status');
+    state.lastStatus = st;
+    document.getElementById('clockText').textContent = st.server_time || '';
+    document.getElementById('dbVersionBadge').textContent = st.db_version ? `DB v${st.db_version} · Lokal` : 'Community Edition';
+
+    for (const svc of (st.services || [])) {
+      const dot = document.getElementById('dot-' + svc.name);
+      const lbl = document.getElementById('lbl-' + svc.name);
+      if (dot && lbl) {
+        dot.className = 'dot ' + (svc.ready ? 'on' : (svc.running ? 'warn' : 'off'));
+        lbl.textContent = svc.ready ? 'Bereit' : (svc.running ? 'Startet...' : 'Aus');
+      }
+    }
+
+    const chip = document.getElementById('overallChip');
+    const dot = document.getElementById('overallDot');
+    const txt = document.getElementById('overallText');
+    const map = {
+      online:   ['online', 'on', 'Alle Dienste Online'],
+      partial:  ['partial', 'warn', 'Teilweise aktiv'],
+      starting: ['busy', 'warn', 'Server startet...'],
+      stopping: ['busy', 'warn', 'Server stoppt...'],
+      offline:  ['offline', 'off', 'Server gestoppt']
+    };
+    const [cls, dcls, label] = map[st.overall] || map.offline;
+    chip.className = 'status-chip ' + cls;
+    dot.className = 'dot ' + dcls;
+    txt.textContent = label;
+
+    const hChip = document.getElementById('hostsChip');
+    if (st.hosts_mode === 'local') {
+      hChip.className = 'hosts-chip local';
+      hChip.textContent = '🏠 Lokal-Modus';
+    } else if (st.hosts_mode === 'official') {
+      hChip.className = 'hosts-chip official';
+      hChip.textContent = '🌐 Offiziell Online';
+    } else {
+      hChip.className = 'hosts-chip';
+      hChip.textContent = '⚠️ hosts unbekannt';
+    }
+    document.getElementById('hostsDetailBox').textContent = 'Aktueller Status: ' + (st.hosts_detail || '');
+    document.getElementById('settingsHostsDetail').textContent = st.hosts_detail || '';
+
+    document.getElementById('btnStart').disabled = st.busy || st.overall === 'online';
+    document.getElementById('btnStop').disabled = st.busy || st.overall === 'offline';
+
+    const banner = document.getElementById('statusBanner');
+    if (st.last_error) {
+      banner.className = 'banner error show';
+      banner.textContent = '⚠️ ' + st.last_error;
+    } else if (st.busy && st.action_message) {
+      banner.className = 'banner info show';
+      banner.textContent = '⏳ ' + st.action_message;
+    } else {
+      banner.className = 'banner';
+    }
+
+    const inp = document.getElementById('rf4PathInput');
+    if (document.activeElement !== inp && inp.value === '') {
+      inp.value = st.rf4_exe_path || '';
+    }
+    document.getElementById('rf4PathStatus').innerHTML = st.rf4_exe_exists
+      ? `<span style="color:var(--ok-text);">✔ Gefunden:</span> <code>${esc(st.rf4_exe_path)}</code>`
+      : `<span style="color:var(--no-text);">✖ Nicht gefunden:</span> <code>${esc(st.rf4_exe_path)}</code>`;
+
+    document.getElementById('dbMetaInfo').textContent = st.db_exists
+      ? `Aktuelle Datenbank: data/rf4server.db (${st.db_size_mb} MB · Schema v${st.db_version})`
+      : 'Datenbank noch nicht initialisiert';
+
+    const bList = document.getElementById('backupList');
+    if (st.backups && st.backups.length) {
+      bList.innerHTML = st.backups.map(b =>
+        `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+          <span><code>${esc(b.name)}</code></span>
+          <span>${b.size_mb} MB · ${esc(b.created_at)}</span>
+        </div>`
+      ).join('');
+    } else {
+      bList.textContent = 'Noch keine Backups in data/backups/ vorhanden.';
+    }
+  } catch (e) {}
+}
+
+// --- EVENTS & REWARD PATHS ---
+async function loadEvents() {
+  try {
+    const ev = await api('/api/events');
+    renderEvents(ev);
+  } catch (e) {
+    document.getElementById('eventsGrid').innerHTML = `<div class="panel-card">Fehler beim Laden: ${esc(e.message)}</div>`;
+  }
+}
+
+function renderRewardPathsHTML(paths) {
+  if (!paths || !paths.length) return '';
+  const body = paths.map(br => {
+    const stagesHTML = (br.stages || []).map(st => {
+      const itemsTxt = (st.items || []).map(it => it.qty > 1 ? `${esc(it.name_de)} ×${it.qty}` : esc(it.name_de)).join(' · ');
+      return `<div class="reward-stage-row"><span class="reward-stage-lbl">${esc(st.label)}</span><span class="reward-stage-items">${itemsTxt}</span></div>`;
+    }).join('');
+    return `
+      <div class="reward-branch">
+        <div class="reward-branch-title">
+          <span>${esc(br.title)}</span>
+          ${br.cup_de ? `<span class="cup-badge">🏆 ${esc(br.cup_de)}</span>` : ''}
+        </div>
+        ${stagesHTML}
+      </div>
+    `;
+  }).join('');
+  return `
+    <details class="reward-details">
+      <summary>🎁 Belohnungspfad &amp; Pokale ansehen (${paths.length} Zweige)</summary>
+      ${body}
+    </details>
+  `;
+}
+
+function renderEvents(ev) {
+  state.eventsState = ev;
+  document.getElementById('eventCurrentTitle').textContent = ev.active_label || 'Alle Events aus';
+  const topChip = document.getElementById('topEventChip');
+  const navBadge = document.getElementById('navEventBadge');
+
+  if (ev.active_id === 'off') {
+    topChip.textContent = '⏸ Events: Aus';
+    navBadge.textContent = 'Aus';
+    navBadge.className = 'nav-pill soft';
+    document.getElementById('eventCurrentHint').textContent = 'Kein Saison- oder Jubiläums-Event aktiv. Wähle unten ein Event inkl. Belohnungen aus.';
+  } else if (ev.is_factory_all) {
+    topChip.textContent = '⚠️ Events: Werkszustand (Alle)';
+    navBadge.textContent = 'Alle';
+    navBadge.className = 'nav-pill';
+    document.getElementById('eventCurrentHint').textContent = 'Im Werkszustand sind alle 12 Event-Zweige gleichzeitig aktiv. Wähle unten 1 einzelnes Event oder schalte alle aus.';
+  } else {
+    const rewTxt = ev.rewards_active ? '🎁 Stufen-Belohnungen & Pokale AKTIV' : '⚠️ Stufen-Belohnungen noch NICHT aktiv — unten auf "Mit Belohnungen aktivieren" klicken!';
+    topChip.textContent = (ev.rewards_active ? '🎁 ' : '🎄 ') + ev.active_label;
+    navBadge.textContent = ev.rewards_active ? 'Aktiv' : 'Ohne Geschenke';
+    navBadge.className = 'nav-pill';
+    document.getElementById('eventCurrentHint').textContent =
+      `Zweige: ${ev.current_branches} · ${rewTxt}${ev.end_date_str ? ' · Läuft bis ' + ev.end_date_str : ''}`;
+  }
+
+  const grid = document.getElementById('eventsGrid');
+  grid.innerHTML = (ev.options || []).map(opt => {
+    const isActive = ev.active_id === opt.id;
+    let actionBtn = '';
+    if (opt.id === 'off') {
+      actionBtn = isActive
+        ? `<button class="btn btn-soft" disabled>✔ Alle Events sind aus</button>`
+        : `<button class="btn btn-stop" data-event-id="off">⏸ Alle Events ausschalten</button>`;
+    } else if (isActive) {
+      actionBtn = `<button class="btn btn-play" data-event-id="${esc(opt.id)}">🔄 Mit gewählten Optionen &amp; Belohnungen aktualisieren</button>`;
+    } else {
+      actionBtn = `<button class="btn btn-play" data-event-id="${esc(opt.id)}">✨ Dieses Event aktivieren</button>`;
+    }
+    return `
+      <article class="event-card ${isActive ? 'active' : ''}">
+        <div class="event-head">
+          <h4><span>${opt.icon}</span> ${esc(opt.title)}</h4>
+          ${isActive ? '<span class="active-pill">✔ AKTIV</span>' : ''}
+        </div>
+        <p>${esc(opt.subtitle)}</p>
+        <div class="event-meta">
+          <span>📋 ${esc(opt.task_summary)}</span>
+          ${opt.has_rewards ? '<span>🎁 Kompletter Belohnungspfad + Pokale</span>' : ''}
+        </div>
+        ${renderRewardPathsHTML(opt.reward_paths)}
+        <div style="margin-top:4px;">${actionBtn}</div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('button[data-event-id]').forEach(btn => {
+    btn.addEventListener('click', () => selectEvent(btn.dataset.eventId));
+  });
+}
+
+async function selectEvent(eventID) {
+  try {
+    const includeRewards = document.getElementById('chkIncludeRewards').checked;
+    const branchMode = document.getElementById('selBranchMode').value;
+    const durationDays = parseInt(document.getElementById('selDurationDays').value, 10) || 180;
+    const res = await api('/api/events', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        event_id: eventID,
+        include_rewards: includeRewards,
+        branch_mode: branchMode,
+        duration_days: durationDays
+      })
+    });
+    renderEvents(res.events);
+    if (eventID === 'off') {
+      toast('Alle Events wurden deaktiviert! RF4-Client kurz neu starten.');
+    } else {
+      const rewNote = includeRewards ? ' inkl. aller Stufen-Belohnungen & Pokale' : ' (ohne Stufen-Belohnungen)';
+      toast(`Aktiviert: ${res.events.active_label}${rewNote}! RF4-Client kurz neu starten.`);
+    }
+  } catch (e) {
+    toast(e.message, true);
+  }
+}
+document.getElementById('btnDisableAllEvents').addEventListener('click', () => selectEvent('off'));
+document.getElementById('btnRefreshEvents').addEventListener('click', loadEvents);
+
+// --- SPIEL-STEUERUNG (TUNING, PLAYERS, ITEMS) ---
+async function loadTuning() {
+  try {
+    const t = await api('/api/tuning');
+    document.getElementById('tWorkshop').checked = !!t.workshop_instant_repair;
+    document.getElementById('tHealth').checked = !!t.condition_health_enabled;
+    document.getElementById('tPause').checked = !!t.condition_fishing_pause_enabled;
+    document.getElementById('tHappyHour').checked = !!t.happy_hour_enabled;
+    document.getElementById('tBiteOff').checked = !!t.bite_off_enabled;
+    document.getElementById('tSonar').checked = !!t.sonar_echo;
+    document.getElementById('tHappyMins').value = t.happy_hour_daily_minutes || 60;
+    document.getElementById('tSkillMode').value = t.skill_gain_mode || 'native';
+    document.getElementById('tBiteScale').value = (t.bite_delay_scale || 0.90).toFixed(2);
+    document.getElementById('tBiteScaleLbl').textContent = (t.bite_delay_scale || 0.90).toFixed(2);
+  } catch (e) {
+    toast('Fehler beim Laden der Spiel-Einstellungen: ' + e.message, true);
+  }
+}
+
+document.getElementById('tBiteScale').addEventListener('input', e => {
+  document.getElementById('tBiteScaleLbl').textContent = parseFloat(e.target.value).toFixed(2);
+});
+
+document.getElementById('btnSaveTuning').addEventListener('click', async () => {
+  try {
+    const payload = {
+      workshop_instant_repair: document.getElementById('tWorkshop').checked,
+      condition_health_enabled: document.getElementById('tHealth').checked,
+      condition_fishing_pause_enabled: document.getElementById('tPause').checked,
+      happy_hour_enabled: document.getElementById('tHappyHour').checked,
+      happy_hour_daily_minutes: parseInt(document.getElementById('tHappyMins').value, 10) || 60,
+      bite_off_enabled: document.getElementById('tBiteOff').checked,
+      bite_delay_scale: parseFloat(document.getElementById('tBiteScale').value) || 0.90,
+      sonar_echo: document.getElementById('tSonar').checked,
+      skill_gain_mode: document.getElementById('tSkillMode').value
+    };
+    await api('/api/tuning', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    toast('Spiel-Einstellungen gespeichert & sofort an den Server übermittelt!');
+  } catch (e) { toast(e.message, true); }
+});
+
+async function loadPlayers() {
+  try {
+    const data = await api('/api/players');
+    state.players = data.players || [];
+    const sel = document.getElementById('selPlayer');
+    const prevUID = sel.value;
+    sel.innerHTML = state.players.map(p =>
+      `<option value="${p.uid}">${esc(p.name)} (UID ${p.uid} · Lvl ${p.level} · ${esc(p.last_water_de)})</option>`
+    ).join('');
+    if (prevUID && state.players.some(p => String(p.uid) === prevUID)) {
+      sel.value = prevUID;
+    }
+    fillSelectedPlayer();
+  } catch (e) {}
+}
+
+function getSelectedPlayer() {
+  const uid = parseInt(document.getElementById('selPlayer').value, 10);
+  return state.players.find(p => p.uid === uid) || state.players[0];
+}
+
+function fillSelectedPlayer() {
+  const p = getSelectedPlayer();
+  if (!p) return;
+  document.getElementById('pEnergy').textContent = p.energy_pct + ' %';
+  document.getElementById('pHealth').textContent = p.health_pct + ' %';
+  document.getElementById('pComfort').textContent = p.comfort_pct + ' %';
+  document.getElementById('pName').value = p.name;
+  document.getElementById('pLevel').value = p.level;
+  document.getElementById('pSilver').value = p.silver.toFixed(2);
+  document.getElementById('pGold').value = p.gold.toFixed(2);
+  document.getElementById('pMembership').value = String(p.membership);
+}
+document.getElementById('selPlayer').addEventListener('change', fillSelectedPlayer);
+
+document.getElementById('btnSavePlayer').addEventListener('click', async () => {
+  const p = getSelectedPlayer();
+  if (!p) return;
+  try {
+    const res = await api('/api/players/update', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        uid: p.uid,
+        name: document.getElementById('pName').value.trim(),
+        level: parseInt(document.getElementById('pLevel').value, 10),
+        silver: parseFloat(document.getElementById('pSilver').value),
+        gold: parseFloat(document.getElementById('pGold').value),
+        membership: parseInt(document.getElementById('pMembership').value, 10),
+        prem_days: 30
+      })
+    });
+    state.players = res.players || state.players;
+    fillSelectedPlayer();
+    toast('Spielerprofil gespeichert & live aktualisiert!');
+  } catch (e) { toast(e.message, true); }
+});
+
+document.getElementById('btnRestoreCond').addEventListener('click', async () => {
+  const p = getSelectedPlayer();
+  if (!p) return;
+  try {
+    const res = await api('/api/players/restore_condition', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ uid: p.uid })
+    });
+    state.players = res.players || state.players;
+    fillSelectedPlayer();
+    toast('Energie, Gesundheit & Komfort auf 100 % aufgefüllt!');
+  } catch (e) { toast(e.message, true); }
+});
+
+document.getElementById('btnResetHH').addEventListener('click', async () => {
+  const p = getSelectedPlayer();
+  if (!p) return;
+  try {
+    await api('/api/players/happy_hour_reset', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ uid: p.uid })
+    });
+    toast('Happy Hour für heute zurückgesetzt!');
+  } catch (e) { toast(e.message, true); }
+});
+
+async function searchItems() {
+  const q = document.getElementById('itemSearchInput').value.trim();
+  const box = document.getElementById('itemResults');
+  if (q.length < 2) {
+    box.style.display = 'none';
+    return;
+  }
+  try {
+    const data = await api('/api/items/search?q=' + encodeURIComponent(q));
+    const list = data.items || [];
+    box.style.display = 'block';
+    if (!list.length) {
+      box.innerHTML = '<div class="item-row" style="color:var(--muted);">Keine passenden Gegenstände gefunden.</div>';
+      return;
+    }
+    box.innerHTML = list.map(it => `
+      <div class="item-row">
+        <div><strong>${esc(it.name_de)}</strong> <span style="color:var(--dim);">(${esc(it.item_id)})</span></div>
+        <button class="btn btn-play" style="padding:4px 10px;font-size:12px;" data-grant-id="${esc(it.item_id)}" data-grant-name="${esc(it.name_de)}">📦 Senden</button>
+      </div>
+    `).join('');
+    box.querySelectorAll('button[data-grant-id]').forEach(btn => {
+      btn.addEventListener('click', () => grantItemToSelected(btn.dataset.grantId, btn.dataset.grantName));
+    });
+  } catch (e) { toast(e.message, true); }
+}
+
+async function grantItemToSelected(itemID, itemName) {
+  const p = getSelectedPlayer();
+  if (!p) { toast('Kein Spielerprofil gefunden.', true); return; }
+  const qty = parseInt(document.getElementById('itemGrantQty').value, 10) || 1;
+  try {
+    await api('/api/players/grant', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ uid: p.uid, item_id: itemID, qty })
+    });
+    toast(`Gesendet: ${itemName} ×${qty} an ${p.name}!`);
+  } catch (e) { toast(e.message, true); }
+}
+
+document.getElementById('btnSearchItems').addEventListener('click', searchItems);
+document.getElementById('itemSearchInput').addEventListener('keydown', e => { if (e.key === 'Enter') searchItems(); });
+document.getElementById('btnRefreshControl').addEventListener('click', () => { loadTuning(); loadPlayers(); });
+
+// --- SPOTS, CATCHES, LOGS ---
+async function loadFeatured() {
+  try {
+    const data = await api('/api/spots/featured?shuffle=' + state.shuffle);
+    document.getElementById('featuredTime').textContent = '· Stand ' + (data.updated_at || '');
+    const grid = document.getElementById('featuredGrid');
+    if (!data.spots || !data.spots.length) {
+      grid.innerHTML = '<div class="panel-card">Keine aktiven Spots in der Datenbank gefunden.</div>';
+      return;
+    }
+    grid.innerHTML = data.spots.map(renderSpotCard).join('');
+  } catch (e) {
+    document.getElementById('featuredGrid').innerHTML = `<div class="panel-card">Fehler beim Laden: ${esc(e.message)}</div>`;
+  }
+}
+
+async function loadWaters() {
+  const data = await api('/api/waters');
+  state.waters = data.waters || [];
+  const wrap = document.getElementById('waterChips');
+  wrap.innerHTML = state.waters.map(w =>
+    `<button class="water-chip ${w.loc === state.selectedLoc ? 'active' : ''}" data-loc="${esc(w.loc)}">${esc(w.name_de)}<small>Lvl ${w.level}</small></button>`
+  ).join('');
+  wrap.querySelectorAll('.water-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.selectedLoc = btn.dataset.loc;
+      wrap.querySelectorAll('.water-chip').forEach(b => b.classList.toggle('active', b.dataset.loc === state.selectedLoc));
+      loadWaterSpots(state.selectedLoc);
+    });
+  });
+}
+
+async function loadWaterSpots(loc) {
+  const grid = document.getElementById('waterSpotsGrid');
+  grid.innerHTML = '<div class="panel-card">Berechne aktive Spots...</div>';
+  try {
+    const data = await api('/api/spots/water?loc=' + encodeURIComponent(loc));
+    state.waterData = data;
+    document.getElementById('waterTagline').textContent =
+      `${data.water.name_de} (ab Level ${data.water.level}) — ${data.water.tagline} · ${data.spot_count} aktive Ziel-Spots`;
+    renderFilteredWaterSpots();
+  } catch (e) {
+    grid.innerHTML = `<div class="panel-card">Fehler: ${esc(e.message)}</div>`;
+  }
+}
+
+function renderFilteredWaterSpots() {
+  const grid = document.getElementById('waterSpotsGrid');
+  if (!state.waterData || !state.waterData.spots) return;
+  const q = document.getElementById('spotSearch').value.trim().toLowerCase();
+  const list = state.waterData.spots.filter(s => {
+    if (state.methodFilter !== 'all' && s.method_code !== state.methodFilter) return false;
+    if (!q) return true;
+    const hay = [s.fish_de, s.method, s.tier_label, ...(s.top_baits||[]), ...(s.co_active_fish||[])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+  if (!list.length) {
+    grid.innerHTML = '<div class="panel-card">Keine Spots für diesen Filter gefunden.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(renderSpotCard).join('');
+}
+
+document.getElementById('spotSearch').addEventListener('input', renderFilteredWaterSpots);
+document.querySelectorAll('#methodFilters .water-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.methodFilter = btn.dataset.method;
+    document.querySelectorAll('#methodFilters .water-chip').forEach(b => b.classList.toggle('active', b === btn));
+    renderFilteredWaterSpots();
+  });
+});
+
+async function loadCatches() {
+  try {
+    const data = await api('/api/catches?limit=40');
+    document.getElementById('kpiTotal').textContent = data.total_catches ?? 0;
+    document.getElementById('kpiToday').textContent = 'Heute: ' + (data.today_catches ?? 0);
+    document.getElementById('kpiTrophies').textContent = data.trophies ?? 0;
+    document.getElementById('kpiSuper').textContent = data.super_trophies ?? 0;
+    document.getElementById('kpiBigWeight').textContent = data.biggest_weight_txt || '—';
+    document.getElementById('kpiBigInfo').textContent = data.biggest_fish_de ? `${data.biggest_fish_de} (${data.biggest_water_de})` : 'Noch kein Fang';
+
+    const rows = data.recent || [];
+    const mini = document.getElementById('miniCatches');
+    if (!rows.length) {
+      mini.innerHTML = '<div style="color:var(--muted);">Noch keine Fänge in der Datenbank.</div>';
+    } else {
+      mini.innerHTML = rows.slice(0, 6).map(r => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);gap:8px;">
+          <div>
+            <strong>${esc(r.fish_de)}</strong>
+            <span style="color:var(--muted);font-size:12px;">· ${esc(r.water_de)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="grade-badge g${Math.min(4, Math.max(0, r.grade))}">${esc(r.weight_txt)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const tbody = document.getElementById('catchesTbody');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">Noch keine Fänge aufgezeichnet.</td></tr>';
+    } else {
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td style="color:var(--muted);">${esc(r.time_str)}</td>
+          <td>${esc(r.water_de)}</td>
+          <td><strong>${esc(r.fish_de)}</strong></td>
+          <td><strong>${esc(r.weight_txt)}</strong></td>
+          <td><span class="grade-badge g${Math.min(4, Math.max(0, r.grade))}">${esc(r.grade_label)}</span></td>
+          <td style="color:var(--muted);">${esc(r.bait_de)}</td>
+          <td style="color:var(--gold);">${r.xp}</td>
+        </tr>
+      `).join('');
+    }
+  } catch (e) {
+    document.getElementById('miniCatches').textContent = 'Fehler: ' + e.message;
+  }
+}
+
+async function loadLogs() {
+  try {
+    const data = await api('/api/logs?service=' + encodeURIComponent(state.logService) + '&lines=120');
+    const box = document.getElementById('logBox');
+    box.textContent = data.text || '(leer)';
+    box.scrollTop = box.scrollHeight;
+  } catch (e) {
+    document.getElementById('logBox').textContent = 'Fehler beim Laden der Logs: ' + e.message;
+  }
+}
+
+document.querySelectorAll('.log-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.logService = btn.dataset.svc;
+    document.querySelectorAll('.log-tab').forEach(b => b.classList.toggle('active', b === btn));
+    loadLogs();
+  });
+});
+
+// Topbar & Settings Actions
+document.getElementById('btnStart').addEventListener('click', async () => {
+  try {
+    await api('/api/server/start', { method: 'POST' });
+    toast('Starte lokalen RF4-Server...');
+    refreshStatus();
+  } catch (e) { toast(e.message, true); }
+});
+
+document.getElementById('btnStop').addEventListener('click', async () => {
+  try {
+    await api('/api/server/stop', { method: 'POST' });
+    toast('Stoppe lokale RF4-Serverprozesse...');
+    refreshStatus();
+  } catch (e) { toast(e.message, true); }
+});
+
+document.getElementById('btnPlay').addEventListener('click', async () => {
+  try {
+    if (state.lastStatus && state.lastStatus.overall !== 'online') {
+      toast('Hinweis: Der lokale Server läuft noch nicht — starte ihn am besten zuerst!', true);
+    }
+    const res = await api('/api/game/launch', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+    toast(res.message || 'RF4 gestartet!');
+  } catch (e) { toast(e.message, true); }
+});
+
+async function runBackup() {
+  try {
+    toast('Erstelle Datenbank-Backup...');
+    const res = await api('/api/backup', { method: 'POST' });
+    toast(`Backup gespeichert: ${res.backup.name} (${res.backup.size_mb} MB)`);
+    refreshStatus();
+  } catch (e) { toast(e.message, true); }
+}
+document.getElementById('btnBackup').addEventListener('click', runBackup);
+document.getElementById('btnBackupSettings').addEventListener('click', runBackup);
+
+async function switchHosts(mode, stopServer) {
+  try {
+    await api('/api/hosts', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ mode, stop_server: stopServer })
+    });
+    toast(mode === 'local' ? 'Schalte auf Lokal-Modus um (ggf. UAC bestätigen)...' : 'Stelle offiziellen Online-Modus wieder her...');
+    refreshStatus();
+  } catch (e) { toast(e.message, true); }
+}
+document.getElementById('btnQuickLocal').addEventListener('click', () => switchHosts('local', false));
+document.getElementById('btnSetLocal').addEventListener('click', () => switchHosts('local', false));
+document.getElementById('btnQuickOfficial').addEventListener('click', () => switchHosts('official', true));
+document.getElementById('btnSetOfficial').addEventListener('click', () => switchHosts('official', true));
+
+document.getElementById('btnSavePath').addEventListener('click', async () => {
+  try {
+    const p = document.getElementById('rf4PathInput').value.trim();
+    await api('/api/prefs', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ rf4_exe_path: p })
+    });
+    toast('RF4-Client-Pfad gespeichert!');
+    refreshStatus();
+  } catch (e) { toast(e.message, true); }
+});
+
+document.getElementById('btnShuffle').addEventListener('click', () => {
+  state.shuffle++;
+  loadFeatured();
+});
+document.getElementById('btnRefreshWater').addEventListener('click', () => loadWaterSpots(state.selectedLoc));
+document.getElementById('btnRefreshCatches').addEventListener('click', loadCatches);
+document.getElementById('btnRefreshLogs').addEventListener('click', loadLogs);
+
+// Initial load
+(async function init() {
+  await Promise.all([refreshStatus(), loadWaters(), loadFeatured(), loadCatches(), loadEvents()]);
+  setInterval(refreshStatus, 2500);
+})();
+</script>
+</body>
+</html>

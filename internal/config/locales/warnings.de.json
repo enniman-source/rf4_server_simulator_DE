@@ -1,0 +1,6 @@
+{
+  "admin.password_empty": "Das Admin-Passwort ist leer: Setze admin.password in config.yaml oder über RF4_ADMIN_PASSWORD",
+  "admin.credentials_fallback": "Der Admin-Benutzername %s stammt aus den Standardwerten mit dem Standardpasswort %s: Setze admin.username und admin.password in config.yaml, bevor du LAN-Zugriff erlaubst",
+  "admin.password_default": "Die Admin-Konsole nutzt noch das Standardpasswort %s: Ändere admin.password in config.yaml oder über RF4_ADMIN_PASSWORD, bevor du LAN-Zugriff erlaubst",
+  "admin.jwt_default": "Der JWT-Signaturschlüssel nutzt noch den Standardwert: Ändere admin.jwt_secret in config.yaml oder über RF4_ADMIN_JWT_SECRET; wer den Standard kennt, kann Admin-Tokens ausstellen"
+}

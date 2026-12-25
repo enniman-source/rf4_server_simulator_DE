@@ -1,0 +1,16 @@
+gateway:
+  pin_advertise_host: true
+  userid_map_file: "data/gateway_ip_uids.json"
+  login_addr: ":8443"
+  login_compat_addr: ":7515"
+  tunnel:
+    addr: "127.0.0.1:9401"
+
+game:
+  tunnel:
+    addr: ":9401"
+
+admin:
+  http_addr: ":8080"
+  username: "admin"
+  password: "admin123"

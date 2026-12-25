@@ -1,0 +1,83 @@
+# RF4 Server Simulator — Konfigurationsvorlage (Deutsche Community Edition)
+# Kopiere diese Datei als `config.yaml` und ersetze alle Platzhalter-Geheimnisse.
+# `config.yaml` wird automatisch durch `.gitignore` ausgeschlossen.
+
+env: dev             # Laufzeitumgebung: dev | prod
+log:
+  level: info        # Log-Level: debug | info | warn | error
+  format: text       # Log-Format: text | json
+
+launcher:
+  game_path: ""      # Optionaler absoluter Pfad zur rf4_x64.exe (alternativ in RF4_Lokal_Starten.bat).
+  game_region: "DE"  # Standard-Region beim Start des Clients (-region DE).
+  hosts_switch: false # true = Launcher passt Windows hosts automatisch an (erfordert Adminrechte).
+
+sqlite:
+  path: "data/rf4server.db"                  # Hauptdatenbank (Spielstand, Profile, Ökologie).
+  static_path: "server_data/static.sqlite3"  # Schreibgeschützter statischer Katalog.
+
+gateway:
+  login_addr: ":443"                  # HTTPS-Login-Port.
+  login_compat_addr: "127.0.0.1:7515" # Optionaler Legacy-HTTP-Kompatibilitätsport (leer = deaktiviert).
+  realtime_addr: ":9341"              # Realtime-Spielserver-Port.
+  cert_file: "certs/server.crt"       # HTTPS-Zertifikat (wird bei Bedarf automatisch erstellt).
+  key_file: "certs/server.key"        # HTTPS-Privatschlüssel (wird bei Bedarf automatisch erstellt).
+  advertise_host: "127.0.0.1"         # Hostname/IP für den Client; für LAN/Radmin/Tailscale z. B. "auto" oder LAN-IP.
+  pin_advertise_host: false           # true = advertise_host fest pinnen (z. B. für Docker-Port-Forwarding).
+  advertise_port: 9341                # Realtime-Port in der Login-Antwort.
+  region: "DE"                        # Client-Region (DE / EN / RU / CN).
+  language: "de"                      # Serversprache für Chat-/Systemmeldungen (de/en/zh/ru/pt).
+  server_name: "RF4_Lokal_DE"         # Anzeigename des Servers.
+  login_domain: "api.rf4game.ru"      # Login-Domain und Zertifikat-Subject.
+  max_conns: 512                      # Maximale gleichzeitige Verbindungen (1..100000).
+  ack_client_frames: true             # Protokoll-ACK vor Frame-Verarbeitung senden.
+  transport_keepalive_sec: 5.0        # Keepalive-Intervall (Sekunden).
+  obs_addr: ":9501"                   # Healthcheck-/Metrik-Port des Gateways.
+  tunnel:
+    addr: "127.0.0.1:9401"                          # Interner Tunnel zum Gameserver.
+    psk: "replace-with-shared-random-secret"        # Muss identisch mit game.tunnel.psk sein!
+
+  # Standard-Laufzeitwerte (Feintuning erfolgt über DB-Migrationen / Admin-Konsole).
+  token_ttl_days: 365                 # Gültigkeit des Login-Tokens (Tage).
+  userid_start: 1000001               # Erste vergebene Benutzer-ID.
+  userid_map_file: ""                 # Optionale IP->UID-Zuordnung im LAN.
+  bite_probability: 1.0               # Basis-Bisswahrscheinlichkeit je Auswurf.
+  bite_delay_scale: 0.90              # Skalierung der Biss-Wartezeit (0.90 = realistisch abgestimmt).
+  bite_delay_fixed: 0                 # Feste Bisszeit in Sekunden (0 = realistische Verteilung).
+
+  # ---- Spieler-Login ----
+  join_config_key_file: "certs/join-config.key" # Ed25519-Signaturschlüssel (wird automatisch erzeugt).
+  login_account: "player"                       # Standard-Einzelspieler-Login (vor LAN-Betrieb ändern!).
+  login_password: "player123"                   # Standard-Passwort (vor LAN-Betrieb ändern!).
+  portal_addr: ""                               # Optionaler eigener HTTP-Port für Spielerportal.
+  presence_upstream: ""                         # Optionaler Upstream für /presence.
+
+  # Selbstregistrierung: false = neue Accounts werden nur vom Admin in der Webkonsole angelegt.
+  player_register_enabled: false
+  keepalive_interval_sec: 5.0         # Weltuhr-Keepalive (Sekunden, < 10).
+
+game:
+  tunnel:
+    addr: "127.0.0.1:9401"                          # Interner Tunnel-Port.
+    psk: "replace-with-shared-random-secret"        # Muss identisch mit gateway.tunnel.psk sein!
+  obs_addr: ":9502"                   # Healthcheck-Port des Gameservers.
+  default_userid: 1000001             # Standard-Benutzer-ID beim initialen Seed.
+  keepalive_interval_sec: 5.0         # Weltuhr-Intervall (Sekunden).
+  weather:
+    randomize: true                   # true = dynamischer Wetterzyklus je Gewässer.
+    cycle_days: 64                    # Länge des Wetterzyklus (min. 8 Tage).
+
+admin:
+  http_addr: "127.0.0.1:8080"                 # Web-Admin-Konsole (nur lokal; für LAN ":8080").
+  jwt_secret: "replace-with-long-random-secret"  # Geheimer JWT-Schlüssel für Admin-Sitzungen.
+  obs_addr: ":9503"                           # Healthcheck-Port des Admin-Servers.
+  username: "admin"                           # Admin-Benutzername.
+  password: "replace-with-strong-password"    # Admin-Passwort (bitte vor erstem Start setzen!).
+
+# Unterstützte Umgebungsvariablen zum Überschreiben:
+# RF4_LOG_LEVEL, RF4_LOG_FORMAT, RF4_SQLITE_PATH, RF4_SQLITE_STATIC_PATH,
+# RF4_GATEWAY_LOGIN_ADDR, RF4_GATEWAY_LOGIN_COMPAT_ADDR, RF4_GATEWAY_REALTIME_ADDR,
+# RF4_GATEWAY_ADVERTISE_HOST, RF4_GATEWAY_CERT, RF4_GATEWAY_KEY, RF4_GATEWAY_REGION,
+# RF4_TUNNEL_ADDR, RF4_TUNNEL_PSK, RF4_GAME_TUNNEL_PSK, RF4_ADMIN_HTTP_ADDR,
+# RF4_ADMIN_JWT_SECRET, RF4_ADMIN_PASSWORD, RF4_GAME_CLIENT_PATH, RF4_GAME_CLIENT_REGION,
+# RF4_GATEWAY_KEEPALIVE_SEC, RF4_KEEPALIVE_INTERVAL_SEC, RF4_BITE_PROBABILITY, RF4_GATEWAY_MAX_CONNS.

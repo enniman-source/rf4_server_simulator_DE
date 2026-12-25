@@ -1,0 +1,470 @@
+package main
+
+import (
+	"context"
+	"embed"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io/fs"
+	"net"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"time"
+)
+
+//go:embed ui/index.html
+var uiFS embed.FS
+
+func main() {
+	addr := flag.String("addr", "127.0.0.1:8089", "HTTP listen address for launcher UI")
+	noBrowser := flag.Bool("no-browser", false, "Do not open desktop app window automatically")
+	flag.Parse()
+
+	mgr, err := NewManager()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Launcher init failed: %v\n", err)
+		os.Exit(1)
+	}
+	spots := NewSpotEngine(mgr.dbPath)
+
+	// If another launcher instance is already listening on the default address, just reopen its window.
+	if !*noBrowser && isLauncherAlreadyRunning(*addr) {
+		_ = OpenAppWindow("http://"+*addr+"/", filepath.Join(mgr.root, "data"))
+		return
+	}
+
+	ln, err := net.Listen("tcp", *addr)
+	if err != nil {
+		// Fallback to random localhost port if 8089 is taken by something else.
+		ln, err = net.Listen("tcp", "127.0.0.1:0")
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Failed to bind launcher port: %v\n", err)
+			os.Exit(1)
+		}
+	}
+	actualURL := "http://" + ln.Addr().String() + "/"
+
+	mux := http.NewServeMux()
+	registerRoutes(mux, mgr, spots, func() {})
+
+	srv := &http.Server{
+		Handler:           mux,
+		ReadHeaderTimeout: 5 * time.Second,
+	}
+
+	shutdownCh := make(chan struct{}, 1)
+	muxWithShutdown := http.NewServeMux()
+	registerRoutes(muxWithShutdown, mgr, spots, func() {
+		select {
+		case shutdownCh <- struct{}{}:
+		default:
+		}
+	})
+	srv.Handler = muxWithShutdown
+
+	go func() {
+		<-shutdownCh
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		_ = srv.Shutdown(ctx)
+	}()
+
+	if !*noBrowser {
+		go func() {
+			time.Sleep(150 * time.Millisecond)
+			_ = OpenAppWindow(actualURL, filepath.Join(mgr.root, "data"))
+		}()
+	}
+
+	if err := srv.Serve(ln); err != nil && err != http.ErrServerClosed {
+		fmt.Fprintf(os.Stderr, "Launcher server error: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+func isLauncherAlreadyRunning(addr string) bool {
+	client := &http.Client{Timeout: 350 * time.Millisecond}
+	resp, err := client.Get("http://" + addr + "/api/ping")
+	if err != nil {
+		return false
+	}
+	defer resp.Body.Close()
+	return resp.StatusCode == http.StatusOK && resp.Header.Get("X-RF4-Launcher") == "1"
+}
+
+func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, triggerShutdown func()) {
+	sub, err := fs.Sub(uiFS, "ui")
+	if err != nil {
+		panic(err)
+	}
+	fileServer := http.FileServer(http.FS(sub))
+
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" && r.URL.Path != "/index.html" {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Cache-Control", "no-store")
+		fileServer.ServeHTTP(w, r)
+	})
+
+	mux.HandleFunc("/api/ping", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-RF4-Launcher", "1")
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "app": "rf4-lokal-launcher"})
+	})
+
+	mux.HandleFunc("/api/status", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, http.StatusOK, mgr.Status())
+	})
+
+	mux.HandleFunc("/api/waters", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]any{"waters": AllWaters})
+	})
+
+	mux.HandleFunc("/api/spots/featured", func(w http.ResponseWriter, r *http.Request) {
+		shuffle, _ := strconv.Atoi(r.URL.Query().Get("shuffle"))
+		cards, err := spots.FeaturedSpots(shuffle, time.Now())
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{
+			"updated_at": time.Now().Format("15:04:05"),
+			"shuffle":    shuffle,
+			"spots":      cards,
+		})
+	})
+
+	mux.HandleFunc("/api/spots/water", func(w http.ResponseWriter, r *http.Request) {
+		loc := strings.TrimSpace(r.URL.Query().Get("loc"))
+		res, err := spots.WaterSpots(loc, time.Now())
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, res)
+	})
+
+	mux.HandleFunc("/api/catches", func(w http.ResponseWriter, r *http.Request) {
+		limit, _ := strconv.Atoi(r.URL.Query().Get("limit"))
+		if limit <= 0 {
+			limit = 35
+		}
+		sum, err := spots.RecentCatches(limit)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, sum)
+	})
+
+	mux.HandleFunc("/api/server/start", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		if err := mgr.StartServer(); err != nil {
+			writeJSON(w, http.StatusConflict, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusAccepted, map[string]any{"ok": true, "message": "Server-Start eingeleitet"})
+	})
+
+	mux.HandleFunc("/api/server/stop", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		if err := mgr.StopServer(); err != nil {
+			writeJSON(w, http.StatusConflict, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusAccepted, map[string]any{"ok": true, "message": "Server-Stopp eingeleitet"})
+	})
+
+	mux.HandleFunc("/api/hosts", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			Mode       string `json:"mode"`
+			StopServer bool   `json:"stop_server"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige Anfrage"})
+			return
+		}
+		if err := mgr.SwitchHosts(req.Mode, req.StopServer); err != nil {
+			writeJSON(w, http.StatusConflict, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusAccepted, map[string]any{"ok": true})
+	})
+
+	mux.HandleFunc("/api/game/launch", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			Path string `json:"path"`
+		}
+		_ = json.NewDecoder(r.Body).Decode(&req)
+		if err := mgr.LaunchGame(req.Path); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "message": "RF4 Client (-region DE) gestartet!"})
+	})
+
+	mux.HandleFunc("/api/admin/open", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		if err := OpenURL(mgr.ports.AdminURL); err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "url": mgr.ports.AdminURL})
+	})
+
+	mux.HandleFunc("/api/backup", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		entry, err := mgr.BackupDB()
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "backup": entry})
+	})
+
+	mux.HandleFunc("/api/logs", func(w http.ResponseWriter, r *http.Request) {
+		svc := strings.TrimSpace(r.URL.Query().Get("service"))
+		if svc == "" {
+			svc = "gameserver"
+		}
+		lines, _ := strconv.Atoi(r.URL.Query().Get("lines"))
+		text, err := mgr.TailLog(svc, lines)
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"service": svc, "text": text})
+	})
+
+	mux.HandleFunc("/api/prefs", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			writeJSON(w, http.StatusOK, mgr.LoadPrefs())
+		case http.MethodPost:
+			var prefs LauncherPrefs
+			if err := json.NewDecoder(r.Body).Decode(&prefs); err != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+				return
+			}
+			if err := mgr.SavePrefs(prefs); err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+				return
+			}
+			writeJSON(w, http.StatusOK, map[string]any{"ok": true, "prefs": mgr.LoadPrefs()})
+		default:
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "GET oder POST"})
+		}
+	})
+
+	mux.HandleFunc("/api/events", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			st, err := mgr.GetEventsState()
+			if err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+				return
+			}
+			writeJSON(w, http.StatusOK, st)
+		case http.MethodPost:
+			var req struct {
+				EventID        string `json:"event_id"`
+				IncludeRewards *bool  `json:"include_rewards"`
+				BranchMode     string `json:"branch_mode"`
+				DurationDays   int    `json:"duration_days"`
+				HappyHour      *bool  `json:"happy_hour"`
+			}
+			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+				return
+			}
+			var (
+				st  EventsState
+				err error
+			)
+			if req.HappyHour != nil {
+				st, err = mgr.SetHappyHour(*req.HappyHour)
+			} else {
+				st, err = mgr.SetExclusiveEvent(EventActivateRequest{
+					EventID:        req.EventID,
+					IncludeRewards: req.IncludeRewards,
+					BranchMode:     req.BranchMode,
+					DurationDays:   req.DurationDays,
+				})
+			}
+			if err != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+				return
+			}
+			writeJSON(w, http.StatusOK, map[string]any{"ok": true, "events": st})
+		default:
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "GET oder POST"})
+		}
+	})
+
+	mux.HandleFunc("/api/tuning", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodGet:
+			st, err := mgr.GetTuningState()
+			if err != nil {
+				writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+				return
+			}
+			writeJSON(w, http.StatusOK, st)
+		case http.MethodPost:
+			var req TuningState
+			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+				return
+			}
+			st, err := mgr.SaveTuningState(req)
+			if err != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+				return
+			}
+			writeJSON(w, http.StatusOK, map[string]any{"ok": true, "tuning": st})
+		default:
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "GET oder POST"})
+		}
+	})
+
+	mux.HandleFunc("/api/players", func(w http.ResponseWriter, r *http.Request) {
+		players, err := mgr.ListPlayers()
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"players": players})
+	})
+
+	mux.HandleFunc("/api/players/update", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req PlayerUpdateRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		if err := mgr.UpdatePlayer(req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			return
+		}
+		players, _ := mgr.ListPlayers()
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "players": players})
+	})
+
+	mux.HandleFunc("/api/players/restore_condition", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			UID int64 `json:"uid"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		if err := mgr.RestorePlayerCondition(req.UID); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			return
+		}
+		players, _ := mgr.ListPlayers()
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "players": players})
+	})
+
+	mux.HandleFunc("/api/players/happy_hour_reset", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			UID int64 `json:"uid"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		if err := mgr.ResetPlayerHappyHour(req.UID); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+	})
+
+	mux.HandleFunc("/api/items/search", func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query().Get("q")
+		items, err := mgr.SearchItems(q, 25)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"items": items})
+	})
+
+	mux.HandleFunc("/api/players/grant", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			UID    int64  `json:"uid"`
+			ItemID string `json:"item_id"`
+			Qty    int64  `json:"qty"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		if err := mgr.GrantItem(req.UID, req.ItemID, req.Qty); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+	})
+
+	mux.HandleFunc("/api/shutdown", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+		go func() {
+			time.Sleep(120 * time.Millisecond)
+			triggerShutdown()
+		}()
+	})
+}
+
+func writeJSON(w http.ResponseWriter, status int, payload any) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(payload)
+}
