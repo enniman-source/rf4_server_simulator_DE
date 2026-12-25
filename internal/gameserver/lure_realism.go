@@ -416,6 +416,12 @@ func freshwaterBiologicalNaturalBaitFactor(loc, fishKey string, b ruleBait) floa
 			return 0.0
 		}
 	}
+	// Northern Pike (n.pike) hunts livebait fish, frogs, and lures, never dead fish_pieces,
+	// fish fillet strips (baitType=14), or crab/crayfish meat chunks.
+	if fishKey == "n.pike" && (b.id == "fish_pieces" || b.id == "fish_flesh" || b.id == "meat_piece" ||
+		b.id == "crab_meat" || b.id == "crawfish_meat" || b.baitType == 14) {
+		return 0.0
+	}
 	// Filter-feeding bivalves (zebra mussel, river mussel) never take livebait, frogs,
 	// fish pieces, boilies/pop-ups, pellets, tigernuts, artificial corn, or garlic/sweet doughs.
 	if fishKey == "freshwater_mussel" || fishKey == "dreissena" {
@@ -525,6 +531,59 @@ func freshwaterFishPiecesPerchFactor(loc, fishKey string, b ruleBait, now time.T
 		}
 	}
 	return 0.10
+}
+
+// microMouthHookFilteredSpecies are tiny-mouth freshwater species (trophy <= ~450 g)
+// that cannot realistically swallow large #1/0-#4/0 single/carp hooks (size >= 20, >= 9 mm).
+var microMouthHookFilteredSpecies = map[string]bool{
+	"a.sleeper": true, "gudgeon": true, "syb_gudgeon": true, "c_bleak": true,
+	"ruffe": true, "ruffe_n": true, "frog": true, "vjun": true, "stone_loach": true,
+	"vendace": true, "syb_vendace": true, "tugun": true, "e_smelt": true, "a_smelt": true,
+	"golyan": true, "l_minnow": true, "stickleback": true, "stickleback_ss": true,
+	"u_lamprey": true, "freshwater_mussel": true, "dreissena": true, "crawfish": true,
+}
+
+// smallMouthHookFilteredSpecies are small-to-medium panfish/cyprinids filtered out by
+// giant #3/0-#5/0 trophy hooks (size >= 22, >= 12 mm).
+var smallMouthHookFilteredSpecies = map[string]bool{
+	"c.roach": true, "syb_roach": true, "taran": true, "vobla": true,
+	"crucian": true, "c.carp": true, "s.bream": true, "dace": true, "syb_elets": true,
+	"rudd": true, "c_nase": true, "sabrefish": true, "shemaya": true, "shemaya_cha": true,
+	"w_bream": true, "b_bream": true, "v_bream": true, "b_gill": true, "p_sunfish": true,
+	"perch": true,
+}
+
+// freshwaterHookSizeFactor enforces realistic hook-size selectivity on freshwater maps:
+// large single/carp hooks (#1/0 = size 20, #2/0 = size 21, #3/0+ = size 22+) filter out
+// tiny-mouth microfish (like 33g Amur Sleeper or 40g Gudgeon) while keeping full odds
+// for large target species (eel, burbot, catfish, carp, tench, bream, pike, zander, sturgeon).
+func freshwaterHookSizeFactor(loc, fishKey string, hook gearPhysicsSpec) float64 {
+	if !freshwaterLakes17[loc] || !hook.HookPresent || hook.HookSize < 18 {
+		return 1.0
+	}
+	if microMouthHookFilteredSpecies[fishKey] {
+		switch {
+		case hook.HookSize >= 21: // #2/0+ (>= 10 mm)
+			return 0.0
+		case hook.HookSize == 20: // #1/0 (9 mm)
+			return 0.04
+		case hook.HookSize == 19: // #1 (8.5 mm)
+			return 0.18
+		default: // size 18 (#2, 8 mm)
+			return 0.45
+		}
+	}
+	if smallMouthHookFilteredSpecies[fishKey] {
+		switch {
+		case hook.HookSize >= 24: // #5/0+ (>= 16 mm)
+			return 0.0
+		case hook.HookSize >= 22: // #3/0-#4/0 (12-14 mm)
+			return 0.12
+		case hook.HookSize == 21: // #2/0 (10 mm)
+			return 0.35
+		}
+	}
+	return 1.0
 }
 
 // lureSpeciesCompatibilityFactor applies unbreakable biological lure-size & lure-type laws

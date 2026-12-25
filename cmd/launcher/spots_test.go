@@ -201,3 +201,27 @@ func TestExclusiveEventToggleOnTempDB(t *testing.T) {
 		t.Fatalf("unexpected tuning state: %+v", ts)
 	}
 }
+
+func TestCompassDirectionAndActiveTime(t *testing.T) {
+	cases := []struct {
+		dx, dz float64
+		want   string
+	}{
+		{0, 15, "Norden (N)"},
+		{15, 15, "Nordosten (NO)"},
+		{15, 0, "Osten (O)"},
+		{15, -15, "Südosten (SO)"},
+		{0, -15, "Süden (S)"},
+		{-15, -15, "Südwesten (SW)"},
+		{-15, -5, "Westen (W)"},
+		{-15, 15, "Nordwesten (NW)"},
+	}
+	for _, tc := range cases {
+		if got := compassDirectionDE(tc.dx, tc.dz); got != tc.want {
+			t.Errorf("compassDirectionDE(%v,%v) = %q, want %q", tc.dx, tc.dz, got, tc.want)
+		}
+	}
+	if got := activeTimeLabelFor("eel"); got != "Nacht (19–09 Uhr)" {
+		t.Errorf("activeTimeLabelFor(eel) = %q, want Nacht (19–09 Uhr)", got)
+	}
+}

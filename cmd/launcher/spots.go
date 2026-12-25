@@ -69,6 +69,8 @@ type ActiveSpotCard struct {
 	MethodCode   string   `json:"method_code"`
 	StandHUD     string   `json:"stand_hud"`
 	TargetHUD    string   `json:"target_hud"`
+	Direction    string   `json:"direction,omitempty"`   // e.g. "Westen (W)", "Nordosten (NO)"
+	ActiveTime   string   `json:"active_time,omitempty"` // e.g. "Nacht (19–09 Uhr)" for eel
 	ClipLabel    string   `json:"clip_label"`
 	ClipM        int      `json:"clip_m"`
 	DepthLabel   string   `json:"depth_label"`
@@ -535,7 +537,42 @@ func sceneOriginFor(levelKey string) (ox, oz float64) {
 	return 0, 0
 }
 
-func formatSpotCoords(levelKey string, fp paint.FixedPoint, depthM float64, methodCode string) (standHUD, targetHUD, clipLabel string, clipM int, depthLabel string) {
+// compassDirectionDE computes the German 8-way compass direction from shore stand (px, pz)
+// to cast target (x, z) in RF4 world coordinates (+X = East, +Z = North).
+func compassDirectionDE(dx, dz float64) string {
+	if math.Hypot(dx, dz) < 1.5 {
+		return "Ufernah / Direkt"
+	}
+	deg := math.Atan2(dx, dz) * 180.0 / math.Pi
+	if deg < 0 {
+		deg += 360.0
+	}
+	dirs := []string{
+		"Norden (N)",
+		"Nordosten (NO)",
+		"Osten (O)",
+		"Südosten (SO)",
+		"Süden (S)",
+		"Südwesten (SW)",
+		"Westen (W)",
+		"Nordwesten (NW)",
+	}
+	idx := int(math.Floor((deg+22.5)/45.0)) % 8
+	return dirs[idx]
+}
+
+func activeTimeLabelFor(fishKey string) string {
+	switch fishKey {
+	case "eel":
+		return "Nacht (19–09 Uhr)"
+	case "burbot", "ruffe_n", "w_catfish", "w_catfish_a":
+		return "Nacht / Dämmerung"
+	default:
+		return ""
+	}
+}
+
+func formatSpotCoords(levelKey string, fp paint.FixedPoint, depthM float64, methodCode string) (standHUD, targetHUD, direction, clipLabel string, clipM int, depthLabel string) {
 	ox, oz := sceneOriginFor(levelKey)
 	tx := int(math.Round((fp.X - ox) / 5.0))
 	tz := int(math.Round((fp.Z - oz) / 5.0))
@@ -545,6 +582,7 @@ func formatSpotCoords(levelKey string, fp paint.FixedPoint, depthM float64, meth
 		px := int(math.Round((fp.PX - ox) / 5.0))
 		pz := int(math.Round((fp.PZ - oz) / 5.0))
 		standHUD = fmt.Sprintf("%d:%d", px, pz)
+		direction = compassDirectionDE(fp.X-fp.PX, fp.Z-fp.PZ)
 		dist := math.Hypot(fp.X-fp.PX, fp.Z-fp.PZ)
 		clipM = int(math.Round(dist))
 		if clipM >= 5 && clipM <= 120 {
@@ -557,6 +595,7 @@ func formatSpotCoords(levelKey string, fp paint.FixedPoint, depthM float64, meth
 		}
 	} else {
 		standHUD = targetHUD
+		direction = "Boot / Direkt"
 		clipLabel = "Boot / Direkt"
 	}
 
@@ -698,7 +737,7 @@ func (e *SpotEngine) WaterSpots(loc string, now time.Time) (WaterSpotsResponse, 
 		}
 
 		depthM := lookupDepth(depths, bestFP.X, bestFP.Z, sr.prefDepth)
-		standHUD, targetHUD, clipLabel, clipM, depthLabel := formatSpotCoords(w.LevelKey, bestFP, depthM, methodCode)
+		standHUD, targetHUD, direction, clipLabel, clipM, depthLabel := formatSpotCoords(w.LevelKey, bestFP, depthM, methodCode)
 
 		resp.Spots = append(resp.Spots, ActiveSpotCard{
 			Loc:          loc,
@@ -712,6 +751,8 @@ func (e *SpotEngine) WaterSpots(loc string, now time.Time) (WaterSpotsResponse, 
 			MethodCode:   methodCode,
 			StandHUD:     standHUD,
 			TargetHUD:    targetHUD,
+			Direction:    direction,
+			ActiveTime:   activeTimeLabelFor(sr.fishKey),
 			ClipLabel:    clipLabel,
 			ClipM:        clipM,
 			DepthLabel:   depthLabel,

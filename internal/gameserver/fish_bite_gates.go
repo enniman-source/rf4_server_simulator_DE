@@ -268,8 +268,15 @@ func (s *Server) applyBiteGates(ctx context.Context, keys []string, wts []float6
 		// Shallow-water habitat guard: keeps pelagic coldwater/deep species (vendace,
 		// whitefish, char, burbot) out of shallow 1.4m reed bays while boosting reed pike.
 		w := wts[i]
-		if waterM := c.floatWaterDepthM(); waterM > 0 && s.tunableF("lure_realism_enabled", 1) != 0 {
-			w *= freshwaterShallowDepthFactor(statLoc, key, waterM)
+		if s.tunableF("lure_realism_enabled", 1) != 0 {
+			if waterM := c.floatWaterDepthM(); waterM > 0 {
+				w *= freshwaterShallowDepthFactor(statLoc, key, waterM)
+			}
+			if hf := freshwaterHookSizeFactor(statLoc, key, c.hook); hf <= 0 {
+				continue
+			} else if hf < 1 {
+				w *= hf
+			}
 		}
 		var rule fishBaitRule
 		if dietReady {
@@ -282,10 +289,14 @@ func (s *Server) applyBiteGates(ctx context.Context, keys []string, wts []float6
 				if crawfishFloatInsect(key, c, b) || (dietReady && baitBlockedByRule(rule, c, b)) {
 					continue
 				}
-				if !(dietReady && rule.fromOverride) && s.tunableF("lure_realism_enabled", 1) != 0 &&
-					freshwaterLakes17[statLoc] && (b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva") &&
-					!freshwaterInsectBaitAllowed(key, b) {
-					continue
+				if !(dietReady && rule.fromOverride) && s.tunableF("lure_realism_enabled", 1) != 0 && freshwaterLakes17[statLoc] {
+					if (b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva") && !freshwaterInsectBaitAllowed(key, b) {
+						continue
+					}
+					if key == "n.pike" && (b.id == "fish_pieces" || b.id == "fish_flesh" || b.id == "meat_piece" ||
+						b.id == "crab_meat" || b.id == "crawfish_meat" || b.baitType == 14) {
+						continue
+					}
 				}
 				eligible = append(eligible, b.id)
 			}
@@ -352,10 +363,14 @@ func (s *Server) applyForcedBaitEligibility(ctx context.Context, c fishRollConte
 		if crawfishFloatInsect(key, c, b) || (dietReady && baitBlockedByRule(rule, c, b)) {
 			continue
 		}
-		if !(dietReady && rule.fromOverride) && s.tunableF("lure_realism_enabled", 1) != 0 &&
-			freshwaterLakes17[statLoc] && (b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva") &&
-			!freshwaterInsectBaitAllowed(key, b) {
-			continue
+		if !(dietReady && rule.fromOverride) && s.tunableF("lure_realism_enabled", 1) != 0 && freshwaterLakes17[statLoc] {
+			if (b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva") && !freshwaterInsectBaitAllowed(key, b) {
+				continue
+			}
+			if key == "n.pike" && (b.id == "fish_pieces" || b.id == "fish_flesh" || b.id == "meat_piece" ||
+				b.id == "crab_meat" || b.id == "crawfish_meat" || b.baitType == 14) {
+				continue
+			}
 		}
 		eligible = append(eligible, b.id)
 	}
@@ -384,10 +399,14 @@ func (s *Server) biteGateDietScoreForLoc(statLoc, key string, diet map[string]fl
 		if freshwaterNonPlantSpecies[key] && isPlantBait(b) {
 			continue
 		}
-		if !r.fromOverride && s.tunableF("lure_realism_enabled", 1) != 0 &&
-			freshwaterLakes17[statLoc] && (b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva") &&
-			!freshwaterInsectBaitAllowed(key, b) {
-			continue
+		if !r.fromOverride && s.tunableF("lure_realism_enabled", 1) != 0 && freshwaterLakes17[statLoc] {
+			if (b.baitType == 7 || b.id == "unibeetle_larva" || b.id == "maybug_larva") && !freshwaterInsectBaitAllowed(key, b) {
+				continue
+			}
+			if key == "n.pike" && (b.id == "fish_pieces" || b.id == "fish_flesh" || b.id == "meat_piece" ||
+				b.id == "crab_meat" || b.id == "crawfish_meat" || b.baitType == 14) {
+				continue
+			}
 		}
 		if baitDeniedByRule(r, b) {
 			return 0

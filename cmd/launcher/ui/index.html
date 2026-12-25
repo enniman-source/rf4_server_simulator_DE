@@ -878,7 +878,9 @@ function renderSpotCard(s) {
   const co = (s.co_active_fish && s.co_active_fish.length)
     ? `<div class="co-fish">Ebenfalls aktiv hier: <strong>${esc(s.co_active_fish.join(', '))}</strong></div>`
     : '';
-  const copyText = `${s.water_de} | ${s.fish_de} | Stand ${s.stand_hud} -> Ziel ${s.target_hud} | ${s.clip_label} | ${s.depth_label} | Methode: ${s.method} | Köder: ${(s.top_baits||[]).join(', ')}`;
+  const dirText = s.direction ? `🧭 ${s.direction}` : `Ziel ${s.target_hud}`;
+  const timeBadge = s.active_time ? `<span class="bait-chip" style="border-color:rgba(217,185,128,.45);color:#f3d79e;">🌙 ${esc(s.active_time)}</span>` : '';
+  const copyText = `${s.water_de} | ${s.fish_de} | Stand ${s.stand_hud} · Richtung ${s.direction || s.target_hud} | ${s.clip_label} | ${s.depth_label}${s.active_time ? ' | Zeit: ' + s.active_time : ''} | Methode: ${s.method} | Köder: ${(s.top_baits||[]).join(', ')}`;
   return `
     <article class="spot-card" data-method="${esc(s.method_code)}">
       <div class="spot-top">
@@ -889,11 +891,11 @@ function renderSpotCard(s) {
         <span class="method-badge m-${esc(s.method_code)}">${esc(s.method)}</span>
       </div>
       <div class="spot-coords-box">
-        <div class="coord-cell"><label>Stand → Ziel</label><strong>${esc(s.stand_hud)} → ${esc(s.target_hud)}</strong></div>
+        <div class="coord-cell"><label>Stand · Richtung</label><strong>${esc(s.stand_hud)}<br><span style="font-size:12px;color:#d9b980;">${esc(dirText)}</span></strong></div>
         <div class="coord-cell"><label>Clip / Weite</label><strong>${esc(s.clip_label)}</strong></div>
         <div class="coord-cell"><label>Tiefe</label><strong>${esc(s.depth_label)}</strong></div>
       </div>
-      <div class="bait-list">${baits}</div>
+      <div class="bait-list">${timeBadge}${baits}</div>
       ${co}
       <div class="spot-foot">
         <span class="countdown">⏱ ${esc(s.remaining_txt)}</span>

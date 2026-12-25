@@ -259,4 +259,32 @@ func TestFreshwaterInsectBiologicalSelectivity(t *testing.T) {
 	if !(ruleBait{id: "worm_01", category: catBait, baitType: 6}).legalAlternative(sleeperRule) {
 		t.Fatal("earthworm rule must still match worm_01 (baitType=6)")
 	}
+
+	// Northern Pike never bites dead fish_pieces / fish_flesh, but still takes livebait.
+	if got := freshwaterBiologicalNaturalBaitFactor("旧奥斯特罗格湖", "n.pike", ruleBait{id: "fish_pieces", category: catBait, baitType: 14}); got != 0 {
+		t.Fatalf("n.pike must NOT bite fish_pieces, got %v", got)
+	}
+	if got := freshwaterBiologicalNaturalBaitFactor("旧奥斯特罗格湖", "n.pike", ruleBait{id: "fish_flesh", category: catBait, baitType: 14}); got != 0 {
+		t.Fatalf("n.pike must NOT bite fish_flesh, got %v", got)
+	}
+	if got := freshwaterBiologicalNaturalBaitFactor("旧奥斯特罗格湖", "n.pike", ruleBait{id: "c_bleak_lf", category: catBait, baitType: 4}); got <= 0 {
+		t.Fatalf("n.pike must still accept livebait c_bleak_lf, got %v", got)
+	}
+
+	// Hook size selectivity: #2/0 (size=21) blocks 33g Amur Sleeper, #1/0 (size=20) strongly dampens,
+	// #8 (size=14) stays 1.0, and large targets (eel, burbot, carp) stay 1.0 on #2/0.
+	if got := freshwaterHookSizeFactor("旧奥斯特罗格湖", "a.sleeper", gearPhysicsSpec{HookPresent: true, HookSize: 21}); got != 0 {
+		t.Fatalf("a.sleeper on #2/0 hook (size=21) = %v, want 0", got)
+	}
+	if got := freshwaterHookSizeFactor("旧奥斯特罗格湖", "a.sleeper", gearPhysicsSpec{HookPresent: true, HookSize: 20}); got > 0.05 {
+		t.Fatalf("a.sleeper on #1/0 hook (size=20) = %v, want <= 0.05", got)
+	}
+	if got := freshwaterHookSizeFactor("旧奥斯特罗格湖", "a.sleeper", gearPhysicsSpec{HookPresent: true, HookSize: 14}); got != 1.0 {
+		t.Fatalf("a.sleeper on #8 hook (size=14) = %v, want 1.0", got)
+	}
+	for _, big := range []string{"eel", "burbot", "w_catfish", "carp", "n.pike"} {
+		if got := freshwaterHookSizeFactor("旧奥斯特罗格湖", big, gearPhysicsSpec{HookPresent: true, HookSize: 21}); got != 1.0 {
+			t.Fatalf("%s on #2/0 hook (size=21) = %v, want 1.0", big, got)
+		}
+	}
 }
