@@ -55,7 +55,6 @@ Alles läuft bequem über eine Oberfläche, ohne schwarze Konsolenfenster oder s
 - **Punkte-Shop:** Ersammelte Angelpunkte lassen sich gegen +1.000 Silber, +100 Gold, 1 Monat Premium, Event-Überraschungsgeschenke (Boxen, Sets, Zubehör, Ruten & Rollen aus allen Weihnachts- und Jubiläums-Events) oder Wunsch-Items eintauschen.
 - **Fangbuch & Persönliche Rekorde:** Statistik-Übersicht (Gesamtfänge, Fischarten, Trophäen, Super-Trophäen, Größter Fang, Meistes Silber, Kampfstärkster & Riskantester Fisch) sowie eine kompakte Tabelle der letzten 30 Fänge inkl. Gewässer, Spot, Köder, Methode, Silber, EP und Punkten.
 - **Events & Preise:** Alle 6 RF4-Events (Weihnachten/Neujahr 2024, 2025, 2026 sowie 7-, 8- und 9-Jahre-Jubiläum) lassen sich einzeln ein- oder ausschalten, inklusive der zugehörigen Belohnungspfade und Pokale.
-- **Versteckte Spiel-Steuerung (Admin-Login):** Komfort-Einstellungen, Spieler-Profil, Silber/Gold und direkter Item-Versand sind hinter einem lokalen Admin-Passwort geschützt, während die kalibrierten Fischbestände unangetastet bleiben.
 - **System, Backups & Sicherheit:** Datenbank-Backups per Klick (`data/backups/`), Live-Logs und schneller Wechsel zwischen **Lokal-Modus** und **Offiziell Online**.
 
 | Fangbuch & Rekorde | Alle 6 Events inkl. Belohnungspfaden & Pokalen |
@@ -159,3 +158,12 @@ go test -v -timeout 10m ./internal/gameserver -run 'TestDeepAll18WatersFullAudit
 - **Lizenz:** [MIT License](LICENSE)
 - **Original-Projekt (Upstream):** Großer Dank an die Entwickler und Mitwirkenden von **[OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator)**.
 - **Community-Datenquellen:** [de.rf4-stat.com](https://de.rf4-stat.com/) & [rf4-spots.de](https://www.rf4-spots.de/).
+
+<details>
+<summary>🔧 Hinweise für Tester & Sandbox-Modus (optional)</summary>
+
+Standardmäßig startet der Launcher im normalen Angelpunkte-Modus, damit der Spielfortschritt und das Spot-Entdecken langfristig spannend bleiben.
+
+Wer zum Testen, für lokale LAN-Runden oder im freien Sandbox-Modus Zugriff auf die erweiterte **Spiel-Steuerung** (Komfort-Regeln, Spieler-Profil, Silber/Gold, direkter Item-Versand und alle Spots ohne Punktekosten) benötigt, öffnet im Launcher den Tab **🎁 Punkte-Shop**, gibt im Suchfeld unter **„Wunsch-Item gegen Angelpunkte“** den Code **`rf4SuperAdmin`** ein und klickt auf **Suchen**. Der Tab **🎛️ Spiel-Steuerung** wird damit für die laufende Sitzung eingeblendet und lässt sich jederzeit wieder ausblenden.
+
+</details>

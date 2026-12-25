@@ -539,7 +539,7 @@
 
     <div class="sidebar-footer">
       <span id="clockText">--:--:--</span>
-      <button class="admin-foot-btn" id="btnAdminLock" title="Admin-Login für versteckte Spiel-Steuerung">🔒 Admin</button>
+      <span>RF4 Lokal DE</span>
     </div>
   </aside>
 
@@ -825,7 +825,7 @@
           </div>
           <div style="display:flex;gap:8px;">
             <button class="btn btn-soft" id="btnRefreshControl">🔄 Neu laden</button>
-            <button class="btn btn-stop" id="btnLockAdminTop">🔒 Admin sperren</button>
+            <button class="btn btn-stop" id="btnLockAdminTop">🔒 Admin-Modus ausblenden</button>
           </div>
         </div>
 
@@ -1014,18 +1014,6 @@
   </div>
 </div>
 
-<div class="modal-backdrop" id="adminModal">
-  <div class="modal-box">
-    <h3 id="adminModalTitle" style="margin:0 0 6px;">🔒 Admin-Login</h3>
-    <p id="adminModalSub" style="margin:0 0 14px;font-size:12.5px;color:var(--muted);">Gib dein lokales Admin-Passwort ein, um die Spiel-Steuerung und alle Spots freizuschalten.</p>
-    <input type="password" class="search-input" id="adminPassInput" placeholder="Admin-Passwort..." style="width:100%;margin-bottom:12px;" />
-    <div style="display:flex;justify-content:flex-end;gap:8px;">
-      <button class="btn btn-soft" id="btnAdminCancel">Abbrechen</button>
-      <button class="btn btn-play" id="btnAdminSubmit">Entsperren</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1041,7 +1029,7 @@ const state = {
   eventsState: null,
   players: [],
   points: null,
-  adminAuth: { unlocked: false, configured: false, uses_build_hash: false },
+  adminAuth: { unlocked: false },
   catchData: null,
   catchView: 'recent',
   catchGradeMin: 'all'
@@ -1860,7 +1848,8 @@ async function loadShop() {
 }
 
 async function searchShopItems() {
-  const q = document.getElementById('shopItemSearch').value.trim();
+  const input = document.getElementById('shopItemSearch');
+  const q = input.value.trim();
   const box = document.getElementById('shopItemResults');
   if (q.length < 2) {
     box.style.display = 'none';
@@ -1869,6 +1858,16 @@ async function searchShopItems() {
   }
   try {
     const data = await api('/api/shop/search?q=' + encodeURIComponent(q));
+    if (data.admin_unlocked) {
+      input.value = '';
+      box.style.display = 'none';
+      applyAdminUI(data.auth || { unlocked: true });
+      toast('🎛️ Admin- & Sandbox-Modus für diese Sitzung freigeschaltet!');
+      await loadFeatured();
+      if (state.waterData && state.selectedLoc) await loadWaterSpots(state.selectedLoc);
+      switchTab('control');
+      return;
+    }
     const list = data.items || [];
     box.style.display = 'block';
     if (!list.length) {
@@ -1906,15 +1905,10 @@ document.getElementById('btnShopSearch').addEventListener('click', searchShopIte
 document.getElementById('shopItemSearch').addEventListener('keydown', e => { if (e.key === 'Enter') searchShopItems(); });
 
 function applyAdminUI(auth) {
-  state.adminAuth = auth || { unlocked: false, configured: false, uses_build_hash: false };
+  state.adminAuth = auth || { unlocked: false };
   const unlocked = !!state.adminAuth.unlocked;
   const navBtn = document.getElementById('navControlBtn');
   if (navBtn) navBtn.style.display = unlocked ? 'flex' : 'none';
-  const lockBtn = document.getElementById('btnAdminLock');
-  if (lockBtn) {
-    lockBtn.textContent = unlocked ? '🔓 Admin' : '🔒 Admin';
-    lockBtn.classList.toggle('unlocked', unlocked);
-  }
   if (!unlocked && state.tab === 'control') {
     switchTab('home');
   }
@@ -1927,69 +1921,17 @@ async function loadAdminAuth() {
   } catch (_) {}
 }
 
-function openAdminModal() {
-  const modal = document.getElementById('adminModal');
-  const title = document.getElementById('adminModalTitle');
-  const sub = document.getElementById('adminModalSub');
-  const submit = document.getElementById('btnAdminSubmit');
-  const inp = document.getElementById('adminPassInput');
-  inp.value = '';
-  if (!state.adminAuth.configured && !state.adminAuth.uses_build_hash) {
-    title.textContent = '🔐 Admin-Passwort einmalig festlegen';
-    sub.textContent = 'Lege ein lokales Admin-Passwort (mind. 4 Zeichen) fest. Es wird als sicherer Hash lokal in deiner Datenbank gespeichert.';
-    submit.textContent = 'Passwort speichern & entsperren';
-  } else {
-    title.textContent = '🔒 Admin-Login';
-    sub.textContent = 'Gib dein Admin-Passwort ein, um die versteckte Spiel-Steuerung und alle Spots freizuschalten.';
-    submit.textContent = 'Entsperren';
-  }
-  modal.classList.add('open');
-  setTimeout(() => inp.focus(), 50);
-}
-
-function closeAdminModal() {
-  document.getElementById('adminModal').classList.remove('open');
-}
-
 async function logoutAdmin() {
   try {
     const res = await api('/api/admin/logout', { method: 'POST' });
     applyAdminUI(res.auth);
-    toast('Admin-Modus gesperrt. Spiel-Steuerung wieder ausgeblendet.');
+    toast('Admin-Modus ausgeblendet. Normaler Angelpunkte-Modus wieder aktiv.');
     await loadFeatured();
     if (state.waterData && state.selectedLoc) await loadWaterSpots(state.selectedLoc);
   } catch (e) { toast(e.message, true); }
 }
 
-document.getElementById('btnAdminLock').addEventListener('click', () => {
-  if (state.adminAuth.unlocked) {
-    logoutAdmin();
-  } else {
-    openAdminModal();
-  }
-});
 document.getElementById('btnLockAdminTop').addEventListener('click', logoutAdmin);
-document.getElementById('btnAdminCancel').addEventListener('click', closeAdminModal);
-
-async function submitAdminModal() {
-  const pass = document.getElementById('adminPassInput').value.trim();
-  const isSetup = !state.adminAuth.configured && !state.adminAuth.uses_build_hash;
-  try {
-    const res = await api(isSetup ? '/api/admin/setup' : '/api/admin/login', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ password: pass })
-    });
-    applyAdminUI(res.auth);
-    closeAdminModal();
-    toast(isSetup ? 'Admin-Passwort eingerichtet & Admin-Modus entsperrt!' : 'Admin-Modus entsperrt!');
-    await loadFeatured();
-    if (state.waterData && state.selectedLoc) await loadWaterSpots(state.selectedLoc);
-    switchTab('control');
-  } catch (e) { toast(e.message, true); }
-}
-document.getElementById('btnAdminSubmit').addEventListener('click', submitAdminModal);
-document.getElementById('adminPassInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitAdminModal(); });
 
 async function adminAddPoints(delta) {
   try {

@@ -2,11 +2,8 @@ package main
 
 import (
 	"crypto/rand"
-	"crypto/sha256"
-	"crypto/subtle"
 	"database/sql"
 	"encoding/binary"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -22,13 +19,8 @@ import (
 const (
 	spotUnlockCost       = 10
 	initialWelcomePoints = 20
-	adminHashTunableKey  = "launcher_admin_pass_hash"
+	sandboxUnlockCode    = "rf4SuperAdmin"
 )
-
-// buildAdminPassHash may optionally be injected at release build time via:
-// -ldflags "-X main.buildAdminPassHash=sha256:<hex>"
-// It is intentionally empty in public source code so no secret ever lives in Git.
-var buildAdminPassHash = ""
 
 type PointLedgerEntry struct {
 	ID      int64  `json:"id"`
@@ -49,9 +41,7 @@ type PointsState struct {
 }
 
 type AdminAuthStatus struct {
-	Unlocked      bool `json:"unlocked"`
-	Configured    bool `json:"configured"`
-	UsesBuildHash bool `json:"uses_build_hash"`
+	Unlocked bool `json:"unlocked"`
 }
 
 type ShopBundle struct {
@@ -255,122 +245,13 @@ func (m *Manager) setAdminUnlocked(v bool) {
 	m.mu.Unlock()
 }
 
-func hashAdminPass(saltHex, pass string) string {
-	sum := sha256.Sum256([]byte(saltHex + ":" + pass))
-	return saltHex + "$" + hex.EncodeToString(sum[:])
-}
-
-func verifyAdminPass(stored, pass string) bool {
-	stored = strings.TrimSpace(stored)
-	if stored == "" || pass == "" {
-		return false
-	}
-	if strings.HasPrefix(stored, "sha256:") {
-		want := strings.TrimPrefix(stored, "sha256:")
-		sum := sha256.Sum256([]byte(pass))
-		got := hex.EncodeToString(sum[:])
-		return subtle.ConstantTimeCompare([]byte(strings.ToLower(want)), []byte(got)) == 1
-	}
-	parts := strings.SplitN(stored, "$", 2)
-	if len(parts) != 2 {
-		return false
-	}
-	got := hashAdminPass(parts[0], pass)
-	return subtle.ConstantTimeCompare([]byte(stored), []byte(got)) == 1
-}
-
-func (m *Manager) loadStoredAdminHash() (string, error) {
-	if !fileExists(m.dbPath) {
-		return "", nil
-	}
-	db, err := openReadOnlyDB(m.dbPath)
-	if err != nil {
-		return "", err
-	}
-	defer db.Close()
-	var val string
-	err = db.QueryRow(`SELECT value FROM tunables WHERE key = ?`, adminHashTunableKey).Scan(&val)
-	if errors.Is(err, sql.ErrNoRows) {
-		return "", nil
-	}
-	return strings.TrimSpace(val), err
-}
-
 func (m *Manager) GetAdminAuthStatus() AdminAuthStatus {
-	st := AdminAuthStatus{
-		Unlocked:      m.IsAdminUnlocked(),
-		UsesBuildHash: strings.TrimSpace(buildAdminPassHash) != "",
-	}
-	if st.UsesBuildHash {
-		st.Configured = true
-		return st
-	}
-	if h, err := m.loadStoredAdminHash(); err == nil && h != "" {
-		st.Configured = true
-	}
-	return st
+	return AdminAuthStatus{Unlocked: m.IsAdminUnlocked()}
 }
 
-func (m *Manager) SetupAdminPassword(pass string) (AdminAuthStatus, error) {
-	pass = strings.TrimSpace(pass)
-	if len(pass) < 4 {
-		return m.GetAdminAuthStatus(), errors.New("Admin-Passwort muss mindestens 4 Zeichen lang sein")
-	}
-	if strings.TrimSpace(buildAdminPassHash) != "" {
-		return m.GetAdminAuthStatus(), errors.New("Dieses Release verwendet bereits ein festes Admin-Passwort")
-	}
-	existing, err := m.loadStoredAdminHash()
-	if err != nil {
-		return m.GetAdminAuthStatus(), err
-	}
-	if existing != "" {
-		return m.GetAdminAuthStatus(), errors.New("Admin-Passwort ist bereits eingerichtet (bitte einloggen)")
-	}
-	var salt [16]byte
-	if _, err := rand.Read(salt[:]); err != nil {
-		return m.GetAdminAuthStatus(), err
-	}
-	hashed := hashAdminPass(hex.EncodeToString(salt[:]), pass)
-
-	db, err := openReadWriteDB(m.dbPath)
-	if err != nil {
-		return m.GetAdminAuthStatus(), err
-	}
-	defer db.Close()
-	nowTs := float64(time.Now().Unix())
-	_, err = db.Exec(`
-		INSERT INTO tunables(key, value, updated_by, updated_ts)
-		VALUES (?, ?, 'launcher_admin', ?)
-		ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_ts = excluded.updated_ts
-	`, adminHashTunableKey, hashed, nowTs)
-	if err != nil {
-		return m.GetAdminAuthStatus(), err
-	}
-	m.setAdminUnlocked(true)
-	return m.GetAdminAuthStatus(), nil
-}
-
-func (m *Manager) LoginAdmin(pass string) (AdminAuthStatus, error) {
-	pass = strings.TrimSpace(pass)
-	if pass == "" {
-		return m.GetAdminAuthStatus(), errors.New("Bitte Admin-Passwort eingeben")
-	}
-	if bh := strings.TrimSpace(buildAdminPassHash); bh != "" {
-		if !verifyAdminPass(bh, pass) {
-			return m.GetAdminAuthStatus(), errors.New("Falsches Admin-Passwort")
-		}
-		m.setAdminUnlocked(true)
-		return m.GetAdminAuthStatus(), nil
-	}
-	stored, err := m.loadStoredAdminHash()
-	if err != nil {
-		return m.GetAdminAuthStatus(), err
-	}
-	if stored == "" {
-		return m.GetAdminAuthStatus(), errors.New("Noch kein Admin-Passwort eingerichtet")
-	}
-	if !verifyAdminPass(stored, pass) {
-		return m.GetAdminAuthStatus(), errors.New("Falsches Admin-Passwort")
+func (m *Manager) UnlockAdminByCode(code string) (AdminAuthStatus, error) {
+	if strings.TrimSpace(code) != sandboxUnlockCode {
+		return m.GetAdminAuthStatus(), errors.New("Ungültiger Code")
 	}
 	m.setAdminUnlocked(true)
 	return m.GetAdminAuthStatus(), nil

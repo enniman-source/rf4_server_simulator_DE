@@ -128,6 +128,19 @@ func TestHTTPAPIHandlers(t *testing.T) {
 	if rec.Code != http.StatusForbidden {
 		t.Errorf("GET /api/items/search when locked returned %d, want 403", rec.Code)
 	}
+	// Hidden shop search code rf4SuperAdmin unlocks admin session.
+	req = httptest.NewRequest(http.MethodGet, "/api/shop/search?q=rf4SuperAdmin", nil)
+	rec = httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || !mgr.IsAdminUnlocked() {
+		t.Errorf("GET /api/shop/search?q=rf4SuperAdmin failed to unlock: code=%d unlocked=%v body=%s", rec.Code, mgr.IsAdminUnlocked(), rec.Body.String())
+	}
+	req = httptest.NewRequest(http.MethodGet, "/api/items/search?q=premium", nil)
+	rec = httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Errorf("GET /api/items/search after unlock returned %d, want 200", rec.Code)
+	}
 }
 
 func TestExclusiveEventToggleOnTempDB(t *testing.T) {
@@ -317,24 +330,27 @@ func TestPointsSystemSpotUnlockShopAndAdminAuth(t *testing.T) {
 		t.Fatalf("locked card leaked spot data: %+v", masked[2])
 	}
 
-	// 4. Test silver_1000 (-100 pts), gold_100 (-5000 pts), event_mystery_box (-60 pts), and premium_30d (-2000 pts)
-	// after admin adds points, plus verify every single mystery box pool ID exists in static.sqlite3 if present.
+	// 4. Test hidden rf4SuperAdmin code unlock + silver_1000 (-100), gold_100 (-5000),
+	// event_mystery_box (-60), and premium_30d (-2000).
 	if _, err := mgr.AdminAdjustPoints(1001001, 100, "test"); err == nil {
 		t.Fatal("AdminAdjustPoints must fail when admin is locked")
 	}
-	auth, err := mgr.SetupAdminPassword("geheim123")
-	if err != nil || !auth.Unlocked || !auth.Configured {
-		t.Fatalf("SetupAdminPassword failed: %+v err=%v", auth, err)
+	if _, err := mgr.UnlockAdminByCode("falsch"); err == nil {
+		t.Fatal("wrong code must be rejected")
+	}
+	if _, err := mgr.UnlockAdminByCode("rf4superadmin"); err == nil {
+		t.Fatal("wrong case code must be rejected")
+	}
+	auth, err := mgr.UnlockAdminByCode("rf4SuperAdmin")
+	if err != nil || !auth.Unlocked {
+		t.Fatalf("valid code unlock failed: %+v err=%v", auth, err)
 	}
 	auth = mgr.LogoutAdmin()
 	if auth.Unlocked {
 		t.Fatal("expected locked after logout")
 	}
-	if _, err := mgr.LoginAdmin("falsch"); err == nil {
-		t.Fatal("wrong admin password must be rejected")
-	}
-	if auth, err := mgr.LoginAdmin("geheim123"); err != nil || !auth.Unlocked {
-		t.Fatalf("valid admin login failed: %+v err=%v", auth, err)
+	if auth, err := mgr.UnlockAdminByCode("rf4SuperAdmin"); err != nil || !auth.Unlocked {
+		t.Fatalf("re-unlock failed: %+v err=%v", auth, err)
 	}
 	st, err = mgr.AdminAdjustPoints(1001001, 7200, "Bonus")
 	if err != nil || st.Balance != 7248 {

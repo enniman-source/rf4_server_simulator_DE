@@ -221,7 +221,16 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 	})
 
 	mux.HandleFunc("/api/shop/search", func(w http.ResponseWriter, r *http.Request) {
-		q := r.URL.Query().Get("q")
+		q := strings.TrimSpace(r.URL.Query().Get("q"))
+		if q == sandboxUnlockCode {
+			st, _ := mgr.UnlockAdminByCode(q)
+			writeJSON(w, http.StatusOK, map[string]any{
+				"items":          []ShopItemOption{},
+				"admin_unlocked": true,
+				"auth":           st,
+			})
+			return
+		}
 		items, err := mgr.SearchPointShopItems(q, 20)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
@@ -275,39 +284,24 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 		writeJSON(w, http.StatusOK, mgr.GetAdminAuthStatus())
 	})
 
-	mux.HandleFunc("/api/admin/setup", func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
-			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
-			return
-		}
-		var req struct {
-			Password string `json:"password"`
-		}
-		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
-			return
-		}
-		st, err := mgr.SetupAdminPassword(req.Password)
-		if err != nil {
-			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error(), "auth": st})
-			return
-		}
-		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "auth": st})
-	})
-
 	mux.HandleFunc("/api/admin/login", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
 			return
 		}
 		var req struct {
+			Code     string `json:"code"`
 			Password string `json:"password"`
 		}
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
 			return
 		}
-		st, err := mgr.LoginAdmin(req.Password)
+		code := req.Code
+		if code == "" {
+			code = req.Password
+		}
+		st, err := mgr.UnlockAdminByCode(code)
 		if err != nil {
 			writeJSON(w, http.StatusUnauthorized, map[string]any{"error": err.Error(), "auth": st})
 			return
@@ -327,7 +321,7 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 	mux.HandleFunc("/api/catches", func(w http.ResponseWriter, r *http.Request) {
 		limit, _ := strconv.Atoi(r.URL.Query().Get("limit"))
 		if limit <= 0 {
-			limit = 35
+			limit = 30
 		}
 		sum, err := spots.RecentCatches(limit)
 		if err != nil {
