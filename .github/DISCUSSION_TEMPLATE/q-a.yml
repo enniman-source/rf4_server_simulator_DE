@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         ### 🆘 Hilfe bei Installation, Start oder Launcher
-        Bitte schaue vorab kurz in die [Installationsanleitung in der README](https://github.com/enniman-source/rf4_server_simulator_DE#readme) (insbesondere den Abschnitt zum **Steam-Client `4.0.25034`**).
+        Bitte schaue vorab kurz in die [Installationsanleitung in der README](https://github.com/enniman-source/rf4_server_simulator_DE#readme) (insbesondere den Abschnitt zum **Steam-Client `4.0.25034`**) oder schau direkt auf unserem [Deutschen Discord-Server](https://discord.gg/a8HkUHWxYp) vorbei!
         Je genauer deine Angaben sind, desto schneller können wir dir helfen!
 
   - type: dropdown

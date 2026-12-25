@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: 💬 Deutscher Discord-Server (RF4 Lokal GER)
+    url: https://discord.gg/a8HkUHWxYp
+    about: Schnelle Hilfe, Spot-Tipps, Fangberichte & direkter Austausch auf unserem deutschen Community-Discord!
   - name: 🆘 Installations- & Start-Hilfe (Discussions Q&A)
     url: https://github.com/enniman-source/rf4_server_simulator_DE/discussions/categories/q-a
     about: Fragen zur Installation, Steam-Client 4.0.25034, Launcher oder hosts-Umschaltung bitte in den Discussions stellen.
