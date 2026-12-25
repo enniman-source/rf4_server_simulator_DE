@@ -71,9 +71,9 @@ type ShopItemOption struct {
 
 func defaultShopBundles() []ShopBundle {
 	return []ShopBundle{
-		{ID: "silver_1000", Title: "+1.000 Silber", Description: "Direkt +1.000 Silber aufs Konto", Cost: 50, Icon: "🪙"},
-		{ID: "gold_100", Title: "+100 Gold", Description: "1 Punkt = 1 Gold, direkt +100 Gold aufs Konto", Cost: 100, Icon: "💰"},
-		{ID: "premium_30d", Title: "+1 Monat Premium (30 Tage)", Description: "30 Tage Premium-Bonus zum Zusammensparen", Cost: 1000, Icon: "👑"},
+		{ID: "silver_1000", Title: "+1.000 Silber", Description: "Direkt +1.000 Silber aufs Konto", Cost: 100, Icon: "🪙"},
+		{ID: "gold_100", Title: "+100 Gold", Description: "Direkt +100 Gold aufs Konto", Cost: 5000, Icon: "💰"},
+		{ID: "premium_30d", Title: "+1 Monat Premium (30 Tage)", Description: "30 Tage Premium-Bonus zum Zusammensparen", Cost: 2000, Icon: "👑"},
 		{ID: "event_mystery_box", Title: "Event-Überraschungsgeschenk", Description: "Zufälliger Preis aus allen Weihnachts- & Jubiläums-Events (Boxen, Sets, Köder, Zubehör, Ruten & Rollen)", Cost: 60, Icon: "🎁"},
 	}
 }

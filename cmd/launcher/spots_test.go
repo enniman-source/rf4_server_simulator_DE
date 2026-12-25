@@ -317,7 +317,7 @@ func TestPointsSystemSpotUnlockShopAndAdminAuth(t *testing.T) {
 		t.Fatalf("locked card leaked spot data: %+v", masked[2])
 	}
 
-	// 4. Test silver_1000 (-50 pts), gold_100 (-100 pts), event_mystery_box (-60 pts), and premium_30d (-1000 pts)
+	// 4. Test silver_1000 (-100 pts), gold_100 (-5000 pts), event_mystery_box (-60 pts), and premium_30d (-2000 pts)
 	// after admin adds points, plus verify every single mystery box pool ID exists in static.sqlite3 if present.
 	if _, err := mgr.AdminAdjustPoints(1001001, 100, "test"); err == nil {
 		t.Fatal("AdminAdjustPoints must fail when admin is locked")
@@ -336,25 +336,25 @@ func TestPointsSystemSpotUnlockShopAndAdminAuth(t *testing.T) {
 	if auth, err := mgr.LoginAdmin("geheim123"); err != nil || !auth.Unlocked {
 		t.Fatalf("valid admin login failed: %+v err=%v", auth, err)
 	}
-	st, err = mgr.AdminAdjustPoints(1001001, 1200, "Bonus")
-	if err != nil || st.Balance != 1248 {
-		t.Fatalf("expected balance=1248 after admin +1200, got %+v err=%v", st, err)
+	st, err = mgr.AdminAdjustPoints(1001001, 7200, "Bonus")
+	if err != nil || st.Balance != 7248 {
+		t.Fatalf("expected balance=7248 after admin +7200, got %+v err=%v", st, err)
 	}
 	st, _, err = mgr.RedeemShopBundle(1001001, "silver_1000")
-	if err != nil || st.Balance != 1198 {
-		t.Fatalf("expected balance=1198 after silver_1000 (-50), got %+v err=%v", st, err)
+	if err != nil || st.Balance != 7148 {
+		t.Fatalf("expected balance=7148 after silver_1000 (-100), got %+v err=%v", st, err)
 	}
 	st, _, err = mgr.RedeemShopBundle(1001001, "gold_100")
-	if err != nil || st.Balance != 1098 {
-		t.Fatalf("expected balance=1098 after gold_100 (-100), got %+v err=%v", st, err)
+	if err != nil || st.Balance != 2148 {
+		t.Fatalf("expected balance=2148 after gold_100 (-5000), got %+v err=%v", st, err)
 	}
 	st, msg, err := mgr.RedeemShopBundle(1001001, "event_mystery_box")
-	if err != nil || st.Balance != 1038 || msg == "" {
-		t.Fatalf("expected balance=1038 after event_mystery_box (-60), got %+v msg=%q err=%v", st, msg, err)
+	if err != nil || st.Balance != 2088 || msg == "" {
+		t.Fatalf("expected balance=2088 after event_mystery_box (-60), got %+v msg=%q err=%v", st, msg, err)
 	}
 	st, _, err = mgr.RedeemShopBundle(1001001, "premium_30d")
-	if err != nil || st.Balance != 38 {
-		t.Fatalf("expected balance=38 after premium_30d (-1000), got %+v err=%v", st, err)
+	if err != nil || st.Balance != 88 {
+		t.Fatalf("expected balance=88 after premium_30d (-2000), got %+v err=%v", st, err)
 	}
 
 	// Verify profile balances updated correctly: silver=5000+100000, gold=0+10000, membership=1.
