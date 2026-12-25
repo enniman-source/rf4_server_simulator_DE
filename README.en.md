@@ -35,7 +35,7 @@ Play solo on your own PC or host a private LAN session with friends. All progres
    - Bait preferences were thoroughly reworked so fish respond to their proper baits and ignore unsuitable ones, including natural day/night behavior.
    - Realistic trophy odds, specialized rigs (including Zig-Rig, Maggot-Rig, Chod-Rig, Hinged Stiff, Pop-Up, Snowman, Method, and classic float/bottom rigs), as well as active-rig skill points and rod/reel bonuses are built directly into the fishing mechanics.
 4. **Native Windows Desktop Launcher (`RF4_Launcher.exe`)**
-   - One-click Server Start/Stop, RF4 launch (`-region DE`), **Fishing Points & Spot Unlocks** (earn points per catch to reveal 5-hour hotspots with compass directions or redeem items in the Point Shop), **Visual Catch Book & Personal Bests** (cards with water, spot, bait, and method), exclusive switcher for all 6 New Year & Anniversary events with visible reward paths and trophies, password-protected **Admin Control Center**, database backups, live logs, and one-click Local / Official Online switching.
+   - One-click Server Start/Stop, RF4 launch (`-region DE`), **5-Spot Home Page** (2 free starter tips for Mosquito Lake, Winding Rivulet, or Elk Lake plus 3 higher-level waters), **Fishing Points & Spot Unlocks** (earn points per catch to unlock 5-hour hotspots with compass directions or redeem +1,000 Silver, +100 Gold, 1 Month Premium, Event Mystery Boxes, or wish items in the Point Shop), **Catch Book & Personal Bests** (8 highlight stats including Most Silver, Strongest Fighter, and Riskiest Catch plus a clean table of the last 30 catches), exclusive switcher for all 6 New Year & Anniversary events with visible reward paths and trophies, database backups, live logs, and one-click Local / Official Online switching.
 
 ![Live Spot-Finder](docs/screenshots/02-spot-finder-belaja.jpg)
 
@@ -55,7 +55,7 @@ If Steam has already updated RF4, download `4.0.25034` into a separate folder:
 4. Copy the downloaded folder from `steamapps\content\app_766570\depot_766571\` to e.g. `C:\Games\RF4_Lokal\`.
 
 ### 2. Run via Release ZIP or Build from Source
-- **Release ZIP:** Download `RF4_Lokal_DE_v1.0.zip` from **Releases**, extract it, and double-click **`RF4_Launcher.exe`**.
+- **Release ZIP:** Download `RF4_Lokal_DE_v1.1.zip` from **Releases**, extract it, and double-click **`RF4_Launcher.exe`**.
 - **From Source (Go 1.27+):**
   ```powershell
   .\build.ps1
@@ -70,3 +70,12 @@ If Steam has already updated RF4, download `4.0.25034` into a separate folder:
 - **License:** [MIT License](LICENSE)
 - **Upstream:** [OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator)
 - **Community Data Sources:** [de.rf4-stat.com](https://de.rf4-stat.com/) & [rf4-spots.de](https://www.rf4-spots.de/).
+
+<details>
+<summary>🔧 Notes for Testers & Sandbox Mode (optional)</summary>
+
+By default, the launcher runs in normal Fishing Points mode to keep progression and spot discovery rewarding.
+
+If you want access to the extended **Game Control** tab (comfort rules, player profile, Silver/Gold, direct item grants, and all spots unlocked without spending points) for testing or LAN play, open the **🎁 Punkte-Shop** tab, enter **`rf4SuperAdmin`** into the wish-item search box, and click **Suchen**. This unlocks the **🎛️ Spiel-Steuerung** tab for the current session and can be hidden again at any time.
+
+</details>

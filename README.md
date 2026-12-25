@@ -101,7 +101,7 @@ Alles läuft bequem über eine Oberfläche, ohne schwarze Konsolenfenster oder s
 ### Schritt 2: Server & Launcher herunterladen
 
 #### Option A: Am einfachsten (Fertiges Release-ZIP, kein Go nötig)
-1. Lade dir rechts unter **Releases** das aktuelle **`RF4_Lokal_DE_v1.0.zip`** herunter.
+1. Lade dir rechts unter **Releases** das aktuelle **`RF4_Lokal_DE_v1.1.zip`** herunter.
 2. Entpacke das ZIP in einen beliebigen Ordner ohne Sonderzeichen, zum Beispiel `C:\RF4_Lokal_Server\`.
 3. Starte per Doppelklick **`RF4_Launcher.exe`**.
 
