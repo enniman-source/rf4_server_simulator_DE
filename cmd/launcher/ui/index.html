@@ -2043,6 +2043,11 @@ document.getElementById('btnRefreshWater').addEventListener('click', () => loadW
 document.getElementById('btnRefreshCatches').addEventListener('click', loadCatches);
 document.getElementById('btnRefreshLogs').addEventListener('click', loadLogs);
 
+// Notify backend when the launcher window is closed so no ghost process remains.
+window.addEventListener('pagehide', () => {
+  try { navigator.sendBeacon('/api/window_closed', ''); } catch (_) {}
+});
+
 // Initial load
 (async function init() {
   await loadAdminAuth();

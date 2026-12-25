@@ -13,11 +13,23 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"time"
 )
 
 //go:embed ui/index.html
 var uiFS embed.FS
+
+func currentExeTag() string {
+	exe, err := os.Executable()
+	if err != nil {
+		return ""
+	}
+	if st, err := os.Stat(exe); err == nil {
+		return strconv.FormatInt(st.ModTime().UnixNano(), 10)
+	}
+	return ""
+}
 
 func main() {
 	addr := flag.String("addr", "127.0.0.1:8089", "HTTP listen address for launcher UI")
@@ -30,11 +42,25 @@ func main() {
 		os.Exit(1)
 	}
 	spots := NewSpotEngine(mgr.dbPath)
+	myTag := currentExeTag()
 
-	// If another launcher instance is already listening on the default address, just reopen its window.
-	if !*noBrowser && isLauncherAlreadyRunning(*addr) {
-		_ = OpenAppWindow("http://"+*addr+"/", filepath.Join(mgr.root, "data"))
-		return
+	// If another launcher instance is already listening on the default address:
+	// - same binary -> just reopen its window
+	// - older/stale binary -> ask it to shut down cleanly and take over
+	if !*noBrowser {
+		if running, remoteTag := checkRunningLauncher(*addr); running {
+			if myTag != "" && remoteTag == myTag {
+				_ = OpenAppWindow("http://"+*addr+"/", filepath.Join(mgr.root, "data"))
+				return
+			}
+			requestRemoteShutdown(*addr)
+			for i := 0; i < 15; i++ {
+				time.Sleep(100 * time.Millisecond)
+				if still, _ := checkRunningLauncher(*addr); !still {
+					break
+				}
+			}
+		}
 	}
 
 	ln, err := net.Listen("tcp", *addr)
@@ -48,23 +74,49 @@ func main() {
 	}
 	actualURL := "http://" + ln.Addr().String() + "/"
 
-	mux := http.NewServeMux()
-	registerRoutes(mux, mgr, spots, func() {})
-
-	srv := &http.Server{
-		Handler:           mux,
-		ReadHeaderTimeout: 5 * time.Second,
-	}
-
 	shutdownCh := make(chan struct{}, 1)
-	muxWithShutdown := http.NewServeMux()
-	registerRoutes(muxWithShutdown, mgr, spots, func() {
+	triggerShutdown := func() {
 		select {
 		case shutdownCh <- struct{}{}:
 		default:
 		}
+	}
+
+	var lastActivity atomic.Int64
+	lastActivity.Store(time.Now().UnixNano())
+
+	mux := http.NewServeMux()
+	registerRoutes(mux, mgr, spots, triggerShutdown)
+
+	// Auto-exit cleanly when the desktop window is closed (without triggering on F5 reload).
+	mux.HandleFunc("/api/window_closed", func(w http.ResponseWriter, r *http.Request) {
+		closedAt := time.Now().UnixNano()
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+		if *noBrowser {
+			return
+		}
+		go func() {
+			time.Sleep(1800 * time.Millisecond)
+			if lastActivity.Load() <= closedAt {
+				triggerShutdown()
+			}
+		}()
 	})
-	srv.Handler = muxWithShutdown
+
+	wrappedHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/api/window_closed" && r.URL.Path != "/api/shutdown" {
+			lastActivity.Store(time.Now().UnixNano())
+		}
+		if r.URL.Path == "/api/ping" && myTag != "" {
+			w.Header().Set("X-RF4-ExeMTime", myTag)
+		}
+		mux.ServeHTTP(w, r)
+	})
+
+	srv := &http.Server{
+		Handler:           wrappedHandler,
+		ReadHeaderTimeout: 5 * time.Second,
+	}
 
 	go func() {
 		<-shutdownCh
@@ -86,14 +138,25 @@ func main() {
 	}
 }
 
-func isLauncherAlreadyRunning(addr string) bool {
+func checkRunningLauncher(addr string) (bool, string) {
 	client := &http.Client{Timeout: 350 * time.Millisecond}
 	resp, err := client.Get("http://" + addr + "/api/ping")
 	if err != nil {
-		return false
+		return false, ""
 	}
 	defer resp.Body.Close()
-	return resp.StatusCode == http.StatusOK && resp.Header.Get("X-RF4-Launcher") == "1"
+	if resp.StatusCode == http.StatusOK && resp.Header.Get("X-RF4-Launcher") == "1" {
+		return true, resp.Header.Get("X-RF4-ExeMTime")
+	}
+	return false, ""
+}
+
+func requestRemoteShutdown(addr string) {
+	client := &http.Client{Timeout: 500 * time.Millisecond}
+	resp, err := client.Post("http://"+addr+"/api/shutdown", "application/json", nil)
+	if err == nil {
+		_ = resp.Body.Close()
+	}
 }
 
 func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, triggerShutdown func()) {
