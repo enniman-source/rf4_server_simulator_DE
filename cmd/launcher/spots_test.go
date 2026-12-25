@@ -317,13 +317,8 @@ func TestPointsSystemSpotUnlockShopAndAdminAuth(t *testing.T) {
 		t.Fatalf("locked card leaked spot data: %+v", masked[2])
 	}
 
-	// 4. Redeem silver_250 bundle (-25 pts => 23 pts).
-	st, _, err = mgr.RedeemShopBundle(1001001, "silver_250")
-	if err != nil || st.Balance != 23 {
-		t.Fatalf("expected balance=23 after silver_250 redeem, got %+v err=%v", st, err)
-	}
-
-	// 5. Admin password setup, wrong login rejected, right login unlocks, adjust points works.
+	// 4. Test silver_1000 (-50 pts), gold_100 (-100 pts), event_mystery_box (-60 pts), and premium_30d (-1000 pts)
+	// after admin adds points, plus verify every single mystery box pool ID exists in static.sqlite3 if present.
 	if _, err := mgr.AdminAdjustPoints(1001001, 100, "test"); err == nil {
 		t.Fatal("AdminAdjustPoints must fail when admin is locked")
 	}
@@ -341,8 +336,68 @@ func TestPointsSystemSpotUnlockShopAndAdminAuth(t *testing.T) {
 	if auth, err := mgr.LoginAdmin("geheim123"); err != nil || !auth.Unlocked {
 		t.Fatalf("valid admin login failed: %+v err=%v", auth, err)
 	}
-	st, err = mgr.AdminAdjustPoints(1001001, 100, "Bonus")
-	if err != nil || st.Balance != 123 {
-		t.Fatalf("expected balance=123 after admin +100, got %+v err=%v", st, err)
+	st, err = mgr.AdminAdjustPoints(1001001, 1200, "Bonus")
+	if err != nil || st.Balance != 1248 {
+		t.Fatalf("expected balance=1248 after admin +1200, got %+v err=%v", st, err)
 	}
+	st, _, err = mgr.RedeemShopBundle(1001001, "silver_1000")
+	if err != nil || st.Balance != 1198 {
+		t.Fatalf("expected balance=1198 after silver_1000 (-50), got %+v err=%v", st, err)
+	}
+	st, _, err = mgr.RedeemShopBundle(1001001, "gold_100")
+	if err != nil || st.Balance != 1098 {
+		t.Fatalf("expected balance=1098 after gold_100 (-100), got %+v err=%v", st, err)
+	}
+	st, msg, err := mgr.RedeemShopBundle(1001001, "event_mystery_box")
+	if err != nil || st.Balance != 1038 || msg == "" {
+		t.Fatalf("expected balance=1038 after event_mystery_box (-60), got %+v msg=%q err=%v", st, msg, err)
+	}
+	st, _, err = mgr.RedeemShopBundle(1001001, "premium_30d")
+	if err != nil || st.Balance != 38 {
+		t.Fatalf("expected balance=38 after premium_30d (-1000), got %+v err=%v", st, err)
+	}
+
+	// Verify profile balances updated correctly: silver=5000+100000, gold=0+10000, membership=1.
+	db, err = openReadOnlyDB(tmp)
+	if err != nil {
+		t.Fatalf("reopen tmp db: %v", err)
+	}
+	defer db.Close()
+	var silver, gold, mem int64
+	if err := db.QueryRow(`SELECT silver, gold, membership FROM profile WHERE uid=1001001`).Scan(&silver, &gold, &mem); err != nil {
+		t.Fatalf("scan profile: %v", err)
+	}
+	if silver != 105000 || gold != 10000 || mem != 1 {
+		t.Fatalf("unexpected profile after bundles: silver=%d gold=%d membership=%d", silver, gold, mem)
+	}
+}
+
+func TestEventMysteryBoxItemsExistInStaticDB(t *testing.T) {
+	staticPath := filepath.Join("..", "..", "server_data", "static.sqlite3")
+	if !fileExists(staticPath) {
+		t.Skip("server_data/static.sqlite3 not present")
+	}
+	db, err := openReadOnlyDB(staticPath)
+	if err != nil {
+		t.Fatalf("open static.sqlite3: %v", err)
+	}
+	defer db.Close()
+
+	all := make([]mysteryReward, 0, len(eventMysteryBoxesPool)+len(eventMysteryExtrasPool)+len(eventMysteryGrandPool))
+	all = append(all, eventMysteryBoxesPool...)
+	all = append(all, eventMysteryExtrasPool...)
+	all = append(all, eventMysteryGrandPool...)
+
+	seen := map[string]bool{}
+	for _, r := range all {
+		if seen[r.ItemID] {
+			t.Errorf("duplicate item_id in mystery pools: %s", r.ItemID)
+		}
+		seen[r.ItemID] = true
+		var found string
+		if err := db.QueryRow(`SELECT item_id FROM item_def WHERE item_id=?`, r.ItemID).Scan(&found); err != nil {
+			t.Errorf("mystery reward item_id %q (%s) missing from static.sqlite3 item_def: %v", r.ItemID, r.LabelDE, err)
+		}
+	}
+	t.Logf("Verified %d unique Event Mystery Box items exist in static.sqlite3", len(all))
 }

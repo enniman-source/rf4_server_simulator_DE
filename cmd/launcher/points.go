@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"crypto/subtle"
 	"database/sql"
+	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -70,11 +71,133 @@ type ShopItemOption struct {
 
 func defaultShopBundles() []ShopBundle {
 	return []ShopBundle{
-		{ID: "silver_250", Title: "+250 Silber", Description: "Kleiner Silber-Zuschuss direkt aufs Konto", Cost: 25, Icon: "🪙"},
-		{ID: "silver_1000", Title: "+1.000 Silber", Description: "Großer Silber-Bonus für neue Ausrüstung", Cost: 80, Icon: "💰"},
-		{ID: "premium_1d", Title: "+1 Tag Premium", Description: "Doppelte EP & Bonus-Skillchance für 24 Stunden", Cost: 45, Icon: "⭐"},
-		{ID: "premium_3d", Title: "+3 Tage Premium", Description: "Drei Tage Premium-Bonus am Stück", Cost: 110, Icon: "🌟"},
-		{ID: "gift_bag", Title: "Überraschungs-Geschenktasche", Description: "Eine klassische RF4-Geschenktasche direkt ins Inventar", Cost: 60, Icon: "🎁"},
+		{ID: "silver_1000", Title: "+1.000 Silber", Description: "Direkt +1.000 Silber aufs Konto", Cost: 50, Icon: "🪙"},
+		{ID: "gold_100", Title: "+100 Gold", Description: "1 Punkt = 1 Gold, direkt +100 Gold aufs Konto", Cost: 100, Icon: "💰"},
+		{ID: "premium_30d", Title: "+1 Monat Premium (30 Tage)", Description: "30 Tage Premium-Bonus zum Zusammensparen", Cost: 1000, Icon: "👑"},
+		{ID: "event_mystery_box", Title: "Event-Überraschungsgeschenk", Description: "Zufälliger Preis aus allen Weihnachts- & Jubiläums-Events (Boxen, Sets, Köder, Zubehör, Ruten & Rollen)", Cost: 60, Icon: "🎁"},
+	}
+}
+
+type mysteryReward struct {
+	ItemID  string
+	LabelDE string
+	IsGrand bool
+}
+
+var eventMysteryBoxesPool = []mysteryReward{
+	{ItemID: "spinner_box_ny25", LabelDE: "Belaja Spinner-Box (Neujahr 2025)"},
+	{ItemID: "spinner_box_ny26", LabelDE: "Elk Lake Kunstköder-Box (Neujahr 2026)"},
+	{ItemID: "lure_box_ny25", LabelDE: "Kunstköder-Box (Neujahr 2025)"},
+	{ItemID: "lure_box_ny26", LabelDE: "Kuori Kunstköder-Box (Neujahr 2026)"},
+	{ItemID: "jig_box_ny25", LabelDE: "Rage Jig-Set Box (Neujahr 2025)"},
+	{ItemID: "spl_box_ny25", LabelDE: "Gummifisch-Set Box (Neujahr 2025)"},
+	{ItemID: "hm_spoon_box", LabelDE: "Handgefertigte Blinker-Box (7 Jahre)"},
+	{ItemID: "hm_spoon_box_8", LabelDE: "Handgefertigte Blinker-Box (8 Jahre)"},
+	{ItemID: "hm_spoon_box_g", LabelDE: "Handgefertigte Blinker-Box (9 Jahre)"},
+	{ItemID: "hook_box_ny25", LabelDE: "Happy Hook CL-13 Haken-Box"},
+	{ItemID: "float_set_ny25", LabelDE: "Festive Lamp Posen-Set (Neujahr 2025)"},
+	{ItemID: "waggler_boxny5", LabelDE: "Waggler-Box (Neujahr 2025)"},
+	{ItemID: "hvz_waggler_box", LabelDE: "Waggler-Box (7 Jahre)"},
+	{ItemID: "waggler_box_8", LabelDE: "Waggler-Box (8 Jahre)"},
+	{ItemID: "waggler_box_g", LabelDE: "Waggler-Box (9 Jahre)"},
+	{ItemID: "hvz_feeder_bell_box", LabelDE: "Feeder-Glöckchen-Box (7 Jahre)"},
+	{ItemID: "hvz_feeder_bell_box_8", LabelDE: "Feeder-Glöckchen-Box (8 Jahre)"},
+	{ItemID: "hvz_feeder_bell_box_g", LabelDE: "Feeder-Glöckchen-Box (9 Jahre)"},
+	{ItemID: "pom_mono_box", LabelDE: "Pomor Angelschnur-Box (7 Jahre)"},
+	{ItemID: "pom_mono_box_8", LabelDE: "Pomor Klassik-Schnur-Box (8 Jahre)"},
+	{ItemID: "pom_mono_box_g", LabelDE: "Pomor Schnur-Set (9 Jahre)"},
+	{ItemID: "fluoro_nys_pack", LabelDE: "Fluorocarbon-Set (Neujahr)"},
+	{ItemID: "fluoro_nys_pack25", LabelDE: "Fluorocarbon-Set (Neujahr 2025)"},
+	{ItemID: "hotbev_set_ny25", LabelDE: "Thermoskannen-Set (Neujahr 2025)"},
+	{ItemID: "AV_shamp1_pack_6g", LabelDE: "Novopokrovskoe Champagner-Box (7 Jahre)"},
+	{ItemID: "AV_shamp1_pack_6_8", LabelDE: "Novopokrovskoe Champagner-Box (8 Jahre)"},
+	{ItemID: "pm_medovuha_pack_6g", LabelDE: "Honigwein-Box (7 Jahre)"},
+	{ItemID: "pm_medovuha_pack_6g_8", LabelDE: "Honigwein-Box (8 Jahre)"},
+	{ItemID: "pm_medovuha_alcfree_pack6g", LabelDE: "Honigwein-Box Alkoholfrei (9 Jahre)"},
+	{ItemID: "rd_red_vine_box", LabelDE: "Kuban Rotwein-Box (7 Jahre)"},
+	{ItemID: "rd_red_vine_box_8", LabelDE: "Kuban Rotwein-Box (8 Jahre)"},
+	{ItemID: "kvarta_pack6_g", LabelDE: "Kvarta Kwas-Box (9 Jahre)"},
+	{ItemID: "lr_dr_pack_6g", LabelDE: "Lesorub Kwas-Box (9 Jahre)"},
+	{ItemID: "lim_ny_pack_6", LabelDE: "Neujahrs-Limonade 6er-Box"},
+	{ItemID: "lim_ny25_pack_6", LabelDE: "Neujahrs-Limonade 6er-Box (2025)"},
+	{ItemID: "var_hny_box", LabelDE: "Kyozh Johannisbeer-Box (Neujahr)"},
+	{ItemID: "var_hny25_box", LabelDE: "Kyozh Johannisbeer-Box (2025)"},
+	{ItemID: "var_hny26_box", LabelDE: "Kyozh Johannisbeer-Box (2026)"},
+	{ItemID: "pb_m_choc_pack10g", LabelDE: "Metropolia Milchschokolade-Box (7 Jahre)"},
+	{ItemID: "pb_d_choc_pack10g", LabelDE: "Metropolia Zartbitter-Box (7 Jahre)"},
+	{ItemID: "pb_m_choc_pack1025", LabelDE: "Metropolia Milchschokolade-Box (2025)"},
+	{ItemID: "pb_d_choc_pack1025", LabelDE: "Metropolia Zartbitter-Box (2025)"},
+	{ItemID: "pb_m_choc_pack1026", LabelDE: "Metropolia Milchschokolade-Box (2026)"},
+	{ItemID: "pb_d_choc_pack1026", LabelDE: "Metropolia Zartbitter-Box (2026)"},
+	{ItemID: "rot_porto_pack_6", LabelDE: "Chepraga Portwein-Box"},
+	{ItemID: "goldimp_12pack_g", LabelDE: "Goldenes Imperium 12er-Box (9 Jahre)"},
+}
+
+var eventMysteryExtrasPool = []mysteryReward{
+	{ItemID: "camp_lamp_03g", LabelDE: "Jubiläums-Campinglaterne (7 Jahre)"},
+	{ItemID: "camp_lamp_03_8", LabelDE: "Jubiläums-Campinglaterne (8 Jahre)"},
+	{ItemID: "camp_lamp_ny25", LabelDE: "Neujahrs-Campinglaterne 2025"},
+	{ItemID: "camp_lamp_ny26", LabelDE: "Neujahrs-Laterne 2026"},
+	{ItemID: "f_chair_ny25", LabelDE: "Festlicher Angelstuhl (Neujahr 2025)"},
+	{ItemID: "shovel_ny25", LabelDE: "Neujahrs-Schaufel 2025"},
+	{ItemID: "sweater_ny_2026", LabelDE: "Neujahrs-Pullover 2026"},
+	{ItemID: "ny_mitts", LabelDE: "Winter-Fäustlinge"},
+	{ItemID: "ny_fboots", LabelDE: "Winter-Angelstiefel"},
+	{ItemID: "big_coffee_can25", LabelDE: "Große Kaffee-Dose (Neujahr 2025)"},
+	{ItemID: "big_coffee_can26", LabelDE: "Große Kaffee-Dose (Neujahr 2026)"},
+	{ItemID: "big_coffee_can_g", LabelDE: "Große Kaffee-Dose (9 Jahre)"},
+	{ItemID: "ab_tea_can_g", LabelDE: "Frühstückstee-Dose (9 Jahre)"},
+	{ItemID: "rd_ice_vine25", LabelDE: "Kuban Eiswein 2025"},
+	{ItemID: "rd_ice_vine26", LabelDE: "Kuban Eiswein 2026"},
+	{ItemID: "barrel_honey", LabelDE: "Fass gereifter Honig"},
+}
+
+var eventMysteryGrandPool = []mysteryReward{
+	{ItemID: "spinreel_pelengas_2017", LabelDE: "Vintage-Rolle Pelengas 2017", IsGrand: true},
+	{ItemID: "spinreel_pelengas_2025", LabelDE: "Vintage-Rolle Pelengas 2025", IsGrand: true},
+	{ItemID: "spinreel_pelengas_2026", LabelDE: "Vintage-Rolle Pelengas 2026", IsGrand: true},
+	{ItemID: "bcr_6049", LabelDE: "Event-Rolle Minister CS 60 NY26", IsGrand: true},
+	{ItemID: "bcr_5048_nye", LabelDE: "Event-Rolle Neujahr (bcr_5048_nye)", IsGrand: true},
+	{ItemID: "spin_6020", LabelDE: "Jubiläums-Stationärrolle (7 Jahre)", IsGrand: true},
+	{ItemID: "spin_5150_S8", LabelDE: "Jubiläums-Stationärrolle (8 Jahre)", IsGrand: true},
+	{ItemID: "spin_6115_g", LabelDE: "Jubiläums-Stationärrolle (9 Jahre)", IsGrand: true},
+	{ItemID: "spin_5995", LabelDE: "Event-Stationärrolle (spin_5995)", IsGrand: true},
+	{ItemID: "bcr_5996", LabelDE: "Event-Baitcastrolle (bcr_5996)", IsGrand: true},
+	{ItemID: "conv_5994", LabelDE: "Event-Multirolle (conv_5994)", IsGrand: true},
+	{ItemID: "spin_10121_SM70L_ny25", LabelDE: "Event-Spinnrute Winter Tale SM70L (2025)", IsGrand: true},
+	{ItemID: "spin_10121_SM70L_ny26", LabelDE: "Event-Spinnrute Winter Tale SM70L (2026)", IsGrand: true},
+	{ItemID: "cast_10148_CF77XH_NY26", LabelDE: "Event-Castingrute Versa NY26", IsGrand: true},
+	{ItemID: "cast_10159_F70HH_nye", LabelDE: "Event-Castingrute Neujahr", IsGrand: true},
+	{ItemID: "tele_10174_8g", LabelDE: "Jubiläums-Stipprute 8 m (7 Jahre)", IsGrand: true},
+	{ItemID: "tele_10175_5_8", LabelDE: "Jubiläums-Stipprute (8 Jahre)", IsGrand: true},
+	{ItemID: "tele_10175_5_9", LabelDE: "Jubiläums-Stipprute (9 Jahre)", IsGrand: true},
+	{ItemID: "spin_10252_SF70L", LabelDE: "Jubiläums-Spinnrute SF70L", IsGrand: true},
+	{ItemID: "spin_10252_M66UL", LabelDE: "Jubiläums-UL-Spinnrute M66UL", IsGrand: true},
+	{ItemID: "spin_10252_M70ML", LabelDE: "Jubiläums-Spinnrute M70ML", IsGrand: true},
+	{ItemID: "tele_10254_26", LabelDE: "Neujahrs-Stipprute 2026", IsGrand: true},
+}
+
+func cryptoRandIntn(n int) int {
+	if n <= 1 {
+		return 0
+	}
+	var b [8]byte
+	if _, err := rand.Read(b[:]); err != nil {
+		return int(time.Now().UnixNano() % int64(n))
+	}
+	return int(binary.LittleEndian.Uint64(b[:]) % uint64(n))
+}
+
+func rollEventMysteryReward() mysteryReward {
+	// 65% Event Boxes & Sets, 15% Event Gear/Drinks, 20% Grand Prize Event Rods & Reels.
+	roll := cryptoRandIntn(100)
+	switch {
+	case roll < 65:
+		return eventMysteryBoxesPool[cryptoRandIntn(len(eventMysteryBoxesPool))]
+	case roll < 80:
+		return eventMysteryExtrasPool[cryptoRandIntn(len(eventMysteryExtrasPool))]
+	default:
+		return eventMysteryGrandPool[cryptoRandIntn(len(eventMysteryGrandPool))]
 	}
 }
 
@@ -600,33 +723,33 @@ func computeItemPointCost(silverCents, goldCents float64) int {
 	g := goldCents / 100.0
 	if s > 0 {
 		switch {
-		case s < 30:
-			return 15
-		case s < 150:
-			return 25
-		case s < 600:
-			return 45
-		case s < 2500:
-			return 90
-		case s < 8000:
-			return 160
-		case s < 20000:
-			return 260
+		case s < 50:
+			return 10
+		case s < 200:
+			return 18
+		case s < 800:
+			return 35
+		case s < 3000:
+			return 70
+		case s < 10000:
+			return 120
+		case s < 25000:
+			return 200
 		default:
-			return 400
+			return 300
 		}
 	}
 	if g > 0 {
-		pts := int(math.Round(g * 12))
-		if pts < 25 {
-			pts = 25
+		pts := int(math.Round(g * 8))
+		if pts < 15 {
+			pts = 15
 		}
-		if pts > 500 {
-			pts = 500
+		if pts > 350 {
+			pts = 350
 		}
 		return pts
 	}
-	return 60
+	return 45
 }
 
 func (m *Manager) SearchPointShopItems(query string, limit int) ([]ShopItemOption, error) {
@@ -742,31 +865,30 @@ func (m *Manager) RedeemShopBundle(requestedUID int64, bundleID string) (PointsS
 		target.Cost, nowTs, st.UID); err != nil {
 		return st, "", err
 	}
-	if _, err := tx.Exec(`INSERT INTO launcher_point_ledger(uid, delta, reason, created_ts) VALUES (?, ?, ?, ?)`,
-		st.UID, -target.Cost, "Punkte-Shop: "+target.Title, nowTs); err != nil {
-		return st, "", err
-	}
 
 	msg := ""
+	ledgerReason := "Punkte-Shop: " + target.Title
 	switch target.ID {
-	case "silver_250", "silver_1000":
-		cents := int64(25000)
-		if target.ID == "silver_1000" {
-			cents = 100000
-		}
-		if _, err := tx.Exec(`UPDATE profile SET silver = silver + ?, updated_ts = ? WHERE uid = ?`, cents, nowTs, st.UID); err != nil {
+	case "silver_1000":
+		if _, err := tx.Exec(`UPDATE profile SET silver = silver + 100000, updated_ts = ? WHERE uid = ?`, nowTs, st.UID); err != nil {
 			return st, "", err
 		}
 		payload, _ := json.Marshal(map[string]any{"op": "refresh_player", "uid": st.UID})
 		if _, err := tx.Exec(`INSERT INTO admin_queue(payload, created_ts) VALUES (?, ?)`, string(payload), nowTs); err != nil {
 			return st, "", err
 		}
-		msg = target.Title + " gutgeschrieben!"
-	case "premium_1d", "premium_3d":
-		addSec := int64(86400)
-		if target.ID == "premium_3d" {
-			addSec = 3 * 86400
+		msg = "+1.000 Silber aufs Konto gutgeschrieben!"
+	case "gold_100":
+		if _, err := tx.Exec(`UPDATE profile SET gold = gold + 10000, updated_ts = ? WHERE uid = ?`, nowTs, st.UID); err != nil {
+			return st, "", err
 		}
+		payload, _ := json.Marshal(map[string]any{"op": "refresh_player", "uid": st.UID})
+		if _, err := tx.Exec(`INSERT INTO admin_queue(payload, created_ts) VALUES (?, ?)`, string(payload), nowTs); err != nil {
+			return st, "", err
+		}
+		msg = "+100 Gold aufs Konto gutgeschrieben!"
+	case "premium_30d":
+		addSec := int64(30 * 86400)
 		var curType, curExp int64
 		_ = tx.QueryRow(`SELECT COALESCE(membership,0), COALESCE(membership_exp,0) FROM profile WHERE uid = ?`, st.UID).Scan(&curType, &curExp)
 		if curType == 2 {
@@ -784,13 +906,24 @@ func (m *Manager) RedeemShopBundle(requestedUID int64, bundleID string) (PointsS
 		if _, err := tx.Exec(`INSERT INTO admin_queue(payload, created_ts) VALUES (?, ?)`, string(payload), nowTs); err != nil {
 			return st, "", err
 		}
-		msg = target.Title + " aktiviert!"
-	case "gift_bag":
-		payload, _ := json.Marshal(map[string]any{"op": "grant_item", "uid": st.UID, "item_id": "gift_bag_1", "qty": 1})
+		msg = "+1 Monat Premium (30 Tage) aktiviert!"
+	case "event_mystery_box":
+		won := rollEventMysteryReward()
+		payload, _ := json.Marshal(map[string]any{"op": "grant_item", "uid": st.UID, "item_id": won.ItemID, "qty": 1})
 		if _, err := tx.Exec(`INSERT INTO admin_queue(payload, created_ts) VALUES (?, ?)`, string(payload), nowTs); err != nil {
 			return st, "", err
 		}
-		msg = "Überraschungs-Geschenktasche ins Inventar gesendet!"
+		ledgerReason = fmt.Sprintf("Event-Überraschung: %s (%s)", won.LabelDE, won.ItemID)
+		if won.IsGrand {
+			msg = fmt.Sprintf("🎉 HAUPTGEWINN! %s direkt ins Inventar gesendet!", won.LabelDE)
+		} else {
+			msg = fmt.Sprintf("🎁 Überraschung gezogen: %s direkt ins Inventar gesendet!", won.LabelDE)
+		}
+	}
+
+	if _, err := tx.Exec(`INSERT INTO launcher_point_ledger(uid, delta, reason, created_ts) VALUES (?, ?, ?, ?)`,
+		st.UID, -target.Cost, ledgerReason, nowTs); err != nil {
+		return st, "", err
 	}
 
 	if err := tx.Commit(); err != nil {
