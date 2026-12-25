@@ -26,8 +26,16 @@ func TestFeaturedSpotsDiverseAndValid(t *testing.T) {
 	if err != nil {
 		t.Fatalf("FeaturedSpots failed: %v", err)
 	}
-	if len(cards) != 4 {
-		t.Fatalf("expected 4 featured spots, got %d", len(cards))
+	if len(cards) != 5 {
+		t.Fatalf("expected 5 featured spots, got %d", len(cards))
+	}
+	if !isStarterFreeWater(cards[0].Loc) || !isStarterFreeWater(cards[1].Loc) {
+		t.Errorf("first 2 featured spots must be from free starter waters, got %s and %s", cards[0].WaterDE, cards[1].WaterDE)
+	}
+	for i := 2; i < 5; i++ {
+		if isStarterFreeWater(cards[i].Loc) {
+			t.Errorf("featured spot %d should be a non-starter water, got %s", i, cards[i].WaterDE)
+		}
 	}
 	seenWaters := map[string]bool{}
 	for _, c := range cards {
@@ -312,22 +320,27 @@ func TestPointsSystemSpotUnlockShopAndAdminAuth(t *testing.T) {
 		t.Fatalf("expected repeat unlock free (48), got %+v err=%v", st, err)
 	}
 
-	// Verify spot locking masks unowned spots and reveals unlocked / free-tip spots.
+	// Verify spot locking: 2 free starter tips (Moskitosee & Windenbach), 1 unlocked Belaja, 1 locked Belaja, 1 locked Kuori.
 	unlockedMap := mgr.UnlockedSpotsMap(1001001, now)
 	cards := []ActiveSpotCard{
 		{Loc: "克马羚诺也湖", FishKey: "eel", StandHUD: "50:80", TopBaits: []string{"Fischfetzen"}},
+		{Loc: "惟有诺克河", FishKey: "burbot", StandHUD: "108:101", TopBaits: []string{"Köderfisch"}},
 		{Loc: "白河", FishKey: "riv_brown_trout", StandHUD: "72:39", TopBaits: []string{"Spiker #2"}},
 		{Loc: "白河", FishKey: "taimen", StandHUD: "71:70", TopBaits: []string{"Wobbler"}},
+		{Loc: "廓里湖", FishKey: "lake_trout", StandHUD: "120:105", TopBaits: []string{"Blinker"}},
 	}
-	masked := applySpotLocks(cards, unlockedMap, false, true)
-	if masked[0].Locked || !masked[0].IsFreeTip {
-		t.Fatalf("first card should be free tip, got %+v", masked[0])
+	masked := applySpotLocks(cards, unlockedMap, false, 2)
+	if masked[0].Locked || !masked[0].IsFreeTip || masked[1].Locked || !masked[1].IsFreeTip {
+		t.Fatalf("first 2 starter cards should be free tips, got %+v and %+v", masked[0], masked[1])
 	}
-	if masked[1].Locked || masked[1].StandHUD != "72:39" {
-		t.Fatalf("unlocked card should be visible, got %+v", masked[1])
+	if masked[2].Locked || masked[2].StandHUD != "72:39" {
+		t.Fatalf("unlocked card should be visible, got %+v", masked[2])
 	}
-	if !masked[2].Locked || len(masked[2].TopBaits) != 0 || masked[2].StandHUD == "71:70" {
-		t.Fatalf("locked card leaked spot data: %+v", masked[2])
+	if !masked[3].Locked || len(masked[3].TopBaits) != 0 || masked[3].StandHUD == "71:70" {
+		t.Fatalf("locked card leaked spot data: %+v", masked[3])
+	}
+	if !masked[4].Locked || masked[4].IsFreeTip {
+		t.Fatalf("non-starter card must stay locked: %+v", masked[4])
 	}
 
 	// 4. Test hidden rf4SuperAdmin code unlock + silver_1000 (-100), gold_100 (-5000),

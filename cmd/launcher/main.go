@@ -198,7 +198,7 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 		}
 		pts, _ := mgr.SyncAndGetPoints(0)
 		unlocked := mgr.UnlockedSpotsMap(pts.UID, now)
-		cards = applySpotLocks(cards, unlocked, mgr.IsAdminUnlocked(), true)
+		cards = applySpotLocks(cards, unlocked, mgr.IsAdminUnlocked(), 2)
 		writeJSON(w, http.StatusOK, map[string]any{
 			"updated_at":     now.Format("15:04:05"),
 			"shuffle":        shuffle,
@@ -218,7 +218,11 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 		}
 		pts, _ := mgr.SyncAndGetPoints(0)
 		unlocked := mgr.UnlockedSpotsMap(pts.UID, now)
-		res.Spots = applySpotLocks(res.Spots, unlocked, mgr.IsAdminUnlocked(), false)
+		freeLimit := 0
+		if isStarterFreeWater(res.Water.Loc) {
+			freeLimit = 1
+		}
+		res.Spots = applySpotLocks(res.Spots, unlocked, mgr.IsAdminUnlocked(), freeLimit)
 		writeJSON(w, http.StatusOK, res)
 	})
 

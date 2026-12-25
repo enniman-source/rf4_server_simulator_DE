@@ -221,6 +221,14 @@
   .section-sub { font-size: 12.5px; color: var(--muted); }
 
   .spots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(315px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  #featuredGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #featuredGrid > .spot-card:nth-child(1),
+  #featuredGrid > .spot-card:nth-child(2) { grid-column: span 3; }
+  #featuredGrid > .spot-card:nth-child(n+3) { grid-column: span 2; }
+  @media (max-width: 1050px) {
+    #featuredGrid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    #featuredGrid > .spot-card { grid-column: auto !important; }
+  }
   .spot-card {
     background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 15px 16px; display: flex; flex-direction: column; gap: 10px;
@@ -569,19 +577,19 @@
       <section class="tab-panel active" id="tab-home">
         <div class="hero">
           <h2>Willkommen in deiner RF4 Lokal Angel-Zentrale</h2>
-          <p>Alles an einem Ort — ganz ohne Browser-Weboberfläche: Server starten, 4 aktuell heiße 5-Stunden-Spots abholen, Events samt Belohnungspfaden &amp; Pokalen schalten und Spiel-Einstellungen live anpassen.</p>
+          <p>Alles an einem Ort, ganz ohne Browser-Weboberfläche: Server starten, 5 aktuelle 5-Stunden-Spots entdecken (2 Gratis-Starter-Spots + 3 weitere Top-Gewässer), Angelpunkte sammeln und Events samt Belohnungspfaden &amp; Pokalen steuern.</p>
           <div class="hero-badges">
             <span class="mini-tag">🔥 Echte 5h-Spot-Rotation</span>
             <span class="mini-tag">🗺️ Alle 18 Gewässer + Nordmeer-Bänke</span>
+            <span class="mini-tag">✨ 2 Gratis-Spots an Starter-Gewässern</span>
             <span class="mini-tag">🎁 Alle 6 Events inkl. Belohnungen &amp; Pokalen</span>
-            <span class="mini-tag">🎛️ Integrierte Spiel- &amp; Spieler-Steuerung</span>
           </div>
         </div>
 
         <div class="section-head">
           <div>
-            <h3>🔥 Aktive Top-Spots jetzt <span class="section-sub" id="featuredTime"></span></h3>
-            <div class="section-sub">Live aus deiner <code>rf4server.db</code> berechnet — exakt die 4 Spots, die der Server gerade als HOT wertet.</div>
+            <h3>🔥 5 Aktive Top-Spots jetzt <span class="section-sub" id="featuredTime"></span></h3>
+            <div class="section-sub">2 kostenlose Starter-Spots (Moskitosee, Windenbach oder Elk Lake) + 3 weitere Top-Gewässer zum Aufdecken mit Angelpunkten.</div>
           </div>
           <div style="display:flex;gap:8px;">
             <button class="btn btn-soft" id="btnShuffle">🎲 Neu mischen</button>
