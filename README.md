@@ -51,10 +51,11 @@ Wer nicht lange suchen möchte, kann im eingebauten **Live Spot-Finder** im Laun
 ### 4. Windows Desktop-Launcher (`RF4_Launcher.exe`)
 Alles läuft bequem über eine Oberfläche, ohne schwarze Konsolenfenster oder separate Browser-Weboberfläche:
 - **Server & Spiel:** Server mit einem Klick starten oder stoppen und RF4 direkt auf Deutsch (`-region DE`) starten.
-- **Startseite & Spot-Finder:** Aktuelle Top-Spots auf der Startseite sowie der komplette Spot-Finder für alle 18 Gewässer inklusive Nordmeer.
-- **Fangbuch:** Übersicht über deine Fänge, Trophäen, Super-Trophäen und Rekorde.
+- **Angelpunkte & Spot-Freischaltung:** Jeder gefangene Fisch bringt automatisch Angelpunkte (Normal +1, Chat +2, Trophäe +10, Super-Trophäe +25). Auf der Startseite gibt es einen kostenlosen Tages-Tipp; weitere gezielte 5-Stunden-Spots im Spot-Finder (inkl. Kompass-Wurfrichtung und Nacht-Hinweis) lassen sich für 10 Punkte aufdecken.
+- **Punkte-Shop:** Ersammelte Angelpunkte lassen sich gegen Silber, Premium-Tage, Geschenktaschen oder Wunsch-Items eintauschen.
+- **Visuelles Fangbuch & Persönliche Rekorde:** Fangkarten mit Gewässer, Spot, Köder, Angelmethode, Gewicht, Länge und Filtern sowie eine Übersicht deiner persönlichen Bestmarken pro Fischart.
 - **Events & Preise:** Alle 6 RF4-Events (Weihnachten/Neujahr 2024, 2025, 2026 sowie 7-, 8- und 9-Jahre-Jubiläum) lassen sich einzeln ein- oder ausschalten, inklusive der zugehörigen Belohnungspfade und Pokale.
-- **Spiel-Steuerung:** Komfort-Einstellungen wie Sofort-Reparatur, Zustand-Pause, Happy Hour, Beiß-Tempo, Echolot, Spieler-Profil und Item-Versand direkt im Launcher, während die kalibrierten Fischbestände geschützt bleiben.
+- **Versteckte Spiel-Steuerung (Admin-Login):** Komfort-Einstellungen, Spieler-Profil, Silber/Gold und direkter Item-Versand sind hinter einem lokalen Admin-Passwort geschützt, während die kalibrierten Fischbestände unangetastet bleiben.
 - **System, Backups & Sicherheit:** Datenbank-Backups per Klick (`data/backups/`), Live-Logs und schneller Wechsel zwischen **Lokal-Modus** und **Offiziell Online**.
 
 | Fangbuch & Rekorde | Alle 6 Events inkl. Belohnungspfaden & Pokalen |

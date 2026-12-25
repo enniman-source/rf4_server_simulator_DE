@@ -406,5 +406,6 @@ func (s *Server) insertCatchLogSettleTx(ctx context.Context, tx *sql.Tx, uid int
 		TS: ts, Loc: loc, Spot: spot, FishKey: f.Species, NameZh: f.Name,
 		WeightG: f.WeightG, LengthM: f.LengthM, Bait: bait, Grade: f.Grade,
 		XP: xp, Silver: silver, LocLevel: locLevel, GUID: f.FishGUID,
+		StandX: f.StandX, StandZ: f.StandZ,
 	}, tackleCatForRig(rigType), hookItem, rodType, rodPower, rigType)
 }

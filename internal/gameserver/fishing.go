@@ -437,7 +437,9 @@ type RolledFish struct {
 	OnBoat  bool
 	// Drift 记录咬钩瞬间钓组是否处于顺流移动（14/7 0x40），同样只供资格判定，
 	// 并随 pending_json 持久化。
-	Drift bool
+	Drift  bool
+	StandX float64 // Player shore X at bite time for Launcher Catch Log HUD coordinates
+	StandZ float64 // Player shore Z at bite time for Launcher Catch Log HUD coordinates
 	// QualBait 是咬钩瞬间的饵属性快照。天然饵会在 14/11 被 consumeHookedBait
 	// 删除，14/4 再按 BaitGUIDs 反查只会得到空值，因此必须在咬钩时快照。
 	QualBait       qualificationBait
@@ -4206,6 +4208,11 @@ func (s *Server) prepareArmedBiteLocked(uid int64, sess *Session, st *FishState,
 	f.OnBoat, _ = st.onBoatLocked(now.Unix())
 	f.Drift = st.LureMotionMask&lureMotionDriftBit != 0
 	f.CastM = st.CastM
+	if st.HasPos {
+		f.StandX, f.StandZ = st.PosX, st.PosZ
+	} else if st.HasCastPos {
+		f.StandX, f.StandZ = st.CastPosX, st.CastPosZ
+	}
 	f.IsNight = worldIsNight(now.Unix())
 	f.BiteUnix = now.Unix()
 	if !f.BaitsKnown {
@@ -4382,6 +4389,11 @@ func (s *Server) prepareBiteHitLocked(uid int64, sess *Session, st *FishState, f
 	f.OnBoat = boatOn
 	f.Drift = lureMask&lureMotionDriftBit != 0
 	f.CastM = st.CastM
+	if st.HasPos {
+		f.StandX, f.StandZ = st.PosX, st.PosZ
+	} else if st.HasCastPos {
+		f.StandX, f.StandZ = st.CastPosX, st.CastPosZ
+	}
 	f.IsNight = worldIsNight(now.Unix())
 	f.BiteUnix = now.Unix()
 	dbCtx, cancelDB := newDBContext()

@@ -127,26 +127,201 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 
 	mux.HandleFunc("/api/spots/featured", func(w http.ResponseWriter, r *http.Request) {
 		shuffle, _ := strconv.Atoi(r.URL.Query().Get("shuffle"))
-		cards, err := spots.FeaturedSpots(shuffle, time.Now())
+		now := time.Now()
+		cards, err := spots.FeaturedSpots(shuffle, now)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
 			return
 		}
+		pts, _ := mgr.SyncAndGetPoints(0)
+		unlocked := mgr.UnlockedSpotsMap(pts.UID, now)
+		cards = applySpotLocks(cards, unlocked, mgr.IsAdminUnlocked(), true)
 		writeJSON(w, http.StatusOK, map[string]any{
-			"updated_at": time.Now().Format("15:04:05"),
-			"shuffle":    shuffle,
-			"spots":      cards,
+			"updated_at":     now.Format("15:04:05"),
+			"shuffle":        shuffle,
+			"spots":          cards,
+			"points":         pts,
+			"admin_unlocked": mgr.IsAdminUnlocked(),
 		})
 	})
 
 	mux.HandleFunc("/api/spots/water", func(w http.ResponseWriter, r *http.Request) {
 		loc := strings.TrimSpace(r.URL.Query().Get("loc"))
-		res, err := spots.WaterSpots(loc, time.Now())
+		now := time.Now()
+		res, err := spots.WaterSpots(loc, now)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
 			return
 		}
+		pts, _ := mgr.SyncAndGetPoints(0)
+		unlocked := mgr.UnlockedSpotsMap(pts.UID, now)
+		res.Spots = applySpotLocks(res.Spots, unlocked, mgr.IsAdminUnlocked(), false)
 		writeJSON(w, http.StatusOK, res)
+	})
+
+	mux.HandleFunc("/api/spots/unlock", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			Loc     string `json:"loc"`
+			FishKey string `json:"fish_key"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		st, err := mgr.UnlockSpot(0, req.Loc, req.FishKey, time.Now())
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error(), "points": st})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "points": st})
+	})
+
+	mux.HandleFunc("/api/points", func(w http.ResponseWriter, r *http.Request) {
+		st, err := mgr.SyncAndGetPoints(0)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, st)
+	})
+
+	mux.HandleFunc("/api/points/admin_adjust", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		if !mgr.IsAdminUnlocked() {
+			writeJSON(w, http.StatusForbidden, map[string]any{"error": "Admin-Login erforderlich"})
+			return
+		}
+		var req struct {
+			UID    int64  `json:"uid"`
+			Delta  int    `json:"delta"`
+			Reason string `json:"reason"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		st, err := mgr.AdminAdjustPoints(req.UID, req.Delta, req.Reason)
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "points": st})
+	})
+
+	mux.HandleFunc("/api/shop/bundles", func(w http.ResponseWriter, r *http.Request) {
+		pts, _ := mgr.SyncAndGetPoints(0)
+		writeJSON(w, http.StatusOK, map[string]any{"bundles": defaultShopBundles(), "points": pts})
+	})
+
+	mux.HandleFunc("/api/shop/search", func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query().Get("q")
+		items, err := mgr.SearchPointShopItems(q, 20)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"items": items})
+	})
+
+	mux.HandleFunc("/api/shop/redeem_bundle", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			BundleID string `json:"bundle_id"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		pts, msg, err := mgr.RedeemShopBundle(0, req.BundleID)
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error(), "points": pts})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "message": msg, "points": pts})
+	})
+
+	mux.HandleFunc("/api/shop/redeem_item", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			ItemID string `json:"item_id"`
+			Qty    int64  `json:"qty"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		pts, msg, err := mgr.RedeemShopItem(0, req.ItemID, req.Qty)
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error(), "points": pts})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "message": msg, "points": pts})
+	})
+
+	mux.HandleFunc("/api/admin/auth", func(w http.ResponseWriter, r *http.Request) {
+		writeJSON(w, http.StatusOK, mgr.GetAdminAuthStatus())
+	})
+
+	mux.HandleFunc("/api/admin/setup", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			Password string `json:"password"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		st, err := mgr.SetupAdminPassword(req.Password)
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error(), "auth": st})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "auth": st})
+	})
+
+	mux.HandleFunc("/api/admin/login", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		var req struct {
+			Password string `json:"password"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
+			return
+		}
+		st, err := mgr.LoginAdmin(req.Password)
+		if err != nil {
+			writeJSON(w, http.StatusUnauthorized, map[string]any{"error": err.Error(), "auth": st})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "auth": st})
+	})
+
+	mux.HandleFunc("/api/admin/logout", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		st := mgr.LogoutAdmin()
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "auth": st})
 	})
 
 	mux.HandleFunc("/api/catches", func(w http.ResponseWriter, r *http.Request) {
@@ -336,6 +511,10 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 			}
 			writeJSON(w, http.StatusOK, st)
 		case http.MethodPost:
+			if !mgr.IsAdminUnlocked() {
+				writeJSON(w, http.StatusForbidden, map[string]any{"error": "Admin-Login erforderlich"})
+				return
+			}
 			var req TuningState
 			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 				writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
@@ -366,6 +545,10 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
 			return
 		}
+		if !mgr.IsAdminUnlocked() {
+			writeJSON(w, http.StatusForbidden, map[string]any{"error": "Admin-Login erforderlich"})
+			return
+		}
 		var req PlayerUpdateRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "Ungültige JSON-Daten"})
@@ -382,6 +565,10 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 	mux.HandleFunc("/api/players/restore_condition", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		if !mgr.IsAdminUnlocked() {
+			writeJSON(w, http.StatusForbidden, map[string]any{"error": "Admin-Login erforderlich"})
 			return
 		}
 		var req struct {
@@ -404,6 +591,10 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
 			return
 		}
+		if !mgr.IsAdminUnlocked() {
+			writeJSON(w, http.StatusForbidden, map[string]any{"error": "Admin-Login erforderlich"})
+			return
+		}
 		var req struct {
 			UID int64 `json:"uid"`
 		}
@@ -419,6 +610,10 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 	})
 
 	mux.HandleFunc("/api/items/search", func(w http.ResponseWriter, r *http.Request) {
+		if !mgr.IsAdminUnlocked() {
+			writeJSON(w, http.StatusForbidden, map[string]any{"error": "Admin-Login erforderlich"})
+			return
+		}
 		q := r.URL.Query().Get("q")
 		items, err := mgr.SearchItems(q, 25)
 		if err != nil {
@@ -431,6 +626,10 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 	mux.HandleFunc("/api/players/grant", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		if !mgr.IsAdminUnlocked() {
+			writeJSON(w, http.StatusForbidden, map[string]any{"error": "Admin-Login erforderlich"})
 			return
 		}
 		var req struct {

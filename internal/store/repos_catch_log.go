@@ -64,10 +64,10 @@ func insertKeptCatchLogTx(ctx context.Context, tx *sql.Tx, e *KeepnetEntry, xp, 
 
 // InsertSettledCatchLogTx 在结算事务中写入 source='catch'，重放时保留首条记录。
 func InsertSettledCatchLogTx(ctx context.Context, tx *sql.Tx, uid int64, r CatchRecord, tackleCat int64, hook string, rodType, rodPower, rigType int64) error {
-	args := append(catchLogFishArgs(uid, r, tackleCat), hook, rodType, rodPower, rigType)
+	args := append(catchLogFishArgs(uid, r, tackleCat), hook, rodType, rodPower, rigType, r.StandX, r.StandZ)
 	return execCatchLog(ctx, tx, `INSERT INTO catch_log(
-		ts,loc,spot,fish_key,name_zh,weight_g,length_m,source,bait,grade,xp,silver,loc_level,uid,catch_guid,tackle_cat,hook,rod_type,rod_power,rig_type)
-		VALUES(?,?,?,?,?,?,?,'catch',?,?,?,?,?,?,?,?,?,?,?,?)
+		ts,loc,spot,fish_key,name_zh,weight_g,length_m,source,bait,grade,xp,silver,loc_level,uid,catch_guid,tackle_cat,hook,rod_type,rod_power,rig_type,stand_x,stand_z)
+		VALUES(?,?,?,?,?,?,?,'catch',?,?,?,?,?,?,?,?,?,?,?,?,?,?)
 		ON CONFLICT(uid,source,catch_guid) WHERE catch_guid IS NOT NULL DO NOTHING`, args...)
 }
 

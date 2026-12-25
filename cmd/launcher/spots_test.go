@@ -101,7 +101,10 @@ func TestHTTPAPIHandlers(t *testing.T) {
 		"/api/events",
 		"/api/tuning",
 		"/api/players",
-		"/api/items/search?q=premium",
+		"/api/points",
+		"/api/admin/auth",
+		"/api/shop/bundles",
+		"/api/shop/search?q=premium",
 	}
 	for _, ep := range endpoints {
 		req := httptest.NewRequest(http.MethodGet, ep, nil)
@@ -117,6 +120,13 @@ func TestHTTPAPIHandlers(t *testing.T) {
 				t.Errorf("GET %s invalid JSON: %v", ep, err)
 			}
 		}
+	}
+	// Admin-only endpoint must reject when locked.
+	req := httptest.NewRequest(http.MethodGet, "/api/items/search?q=premium", nil)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusForbidden {
+		t.Errorf("GET /api/items/search when locked returned %d, want 403", rec.Code)
 	}
 }
 
@@ -223,5 +233,116 @@ func TestCompassDirectionAndActiveTime(t *testing.T) {
 	}
 	if got := activeTimeLabelFor("eel"); got != "Nacht (19–09 Uhr)" {
 		t.Errorf("activeTimeLabelFor(eel) = %q, want Nacht (19–09 Uhr)", got)
+	}
+}
+
+func TestPointsSystemSpotUnlockShopAndAdminAuth(t *testing.T) {
+	tmp := filepath.Join(t.TempDir(), "points_test.db")
+	db, err := openReadWriteDB(tmp)
+	if err != nil {
+		t.Fatalf("open tmp db: %v", err)
+	}
+	_, err = db.Exec(`
+		CREATE TABLE profile(uid INTEGER PRIMARY KEY, name TEXT, level INTEGER, xp INTEGER, silver INTEGER, gold INTEGER, membership INTEGER, membership_exp INTEGER, updated_ts REAL);
+		INSERT INTO profile VALUES(1001001, 'TestAngler', 20, 0, 5000, 0, 0, 0, 0);
+		CREATE TABLE catch_log(id INTEGER PRIMARY KEY AUTOINCREMENT, uid INTEGER, fish_key TEXT, grade INTEGER, weight_g INTEGER);
+		CREATE TABLE tunables(key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_by TEXT NOT NULL DEFAULT '', updated_ts REAL NOT NULL DEFAULT 0);
+		CREATE TABLE admin_queue(id INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL, created_ts REAL NOT NULL);
+	`)
+	if err != nil {
+		t.Fatalf("create tables: %v", err)
+	}
+	_ = db.Close()
+
+	root, _ := filepath.Abs(filepath.Join("..", ".."))
+	mgr := &Manager{root: root, dbPath: tmp}
+
+	// 1. Initial welcome points = 20.
+	st, err := mgr.SyncAndGetPoints(1001001)
+	if err != nil || st.Balance != 20 {
+		t.Fatalf("expected 20 initial welcome points, got %+v err=%v", st, err)
+	}
+
+	// 2. Insert 4 new catches: normal(+1), chat(+2), trophy(+10), super(+25) => +38 => 58 pts.
+	db, _ = openReadWriteDB(tmp)
+	_, err = db.Exec(`
+		INSERT INTO catch_log(uid, fish_key, grade, weight_g) VALUES
+			(1001001, 'c.roach', 1, 120),
+			(1001001, 'c.roach', 2, 450),
+			(1001001, 'tench', 3, 4200),
+			(1001001, 'eel', 4, 4900);
+	`)
+	_ = db.Close()
+	if err != nil {
+		t.Fatalf("insert catches: %v", err)
+	}
+
+	st, err = mgr.SyncAndGetPoints(1001001)
+	if err != nil || st.Balance != 58 || st.NewlyEarned != 38 {
+		t.Fatalf("expected balance=58 newly=38, got %+v err=%v", st, err)
+	}
+	// Re-syncing must NOT double-count catches!
+	st2, err := mgr.SyncAndGetPoints(1001001)
+	if err != nil || st2.Balance != 58 || st2.NewlyEarned != 0 {
+		t.Fatalf("double-count detected: %+v err=%v", st2, err)
+	}
+
+	// 3. Unlock a spot costs 10 pts once per 5h period.
+	now := time.Date(2026, 12, 25, 18, 0, 0, 0, time.UTC)
+	st, err = mgr.UnlockSpot(1001001, "白河", "riv_brown_trout", now)
+	if err != nil || st.Balance != 48 {
+		t.Fatalf("expected balance=48 after spot unlock, got %+v err=%v", st, err)
+	}
+	// Second unlock for same spot in same period is free.
+	st, err = mgr.UnlockSpot(1001001, "白河", "riv_brown_trout", now)
+	if err != nil || st.Balance != 48 {
+		t.Fatalf("expected repeat unlock free (48), got %+v err=%v", st, err)
+	}
+
+	// Verify spot locking masks unowned spots and reveals unlocked / free-tip spots.
+	unlockedMap := mgr.UnlockedSpotsMap(1001001, now)
+	cards := []ActiveSpotCard{
+		{Loc: "克马羚诺也湖", FishKey: "eel", StandHUD: "50:80", TopBaits: []string{"Fischfetzen"}},
+		{Loc: "白河", FishKey: "riv_brown_trout", StandHUD: "72:39", TopBaits: []string{"Spiker #2"}},
+		{Loc: "白河", FishKey: "taimen", StandHUD: "71:70", TopBaits: []string{"Wobbler"}},
+	}
+	masked := applySpotLocks(cards, unlockedMap, false, true)
+	if masked[0].Locked || !masked[0].IsFreeTip {
+		t.Fatalf("first card should be free tip, got %+v", masked[0])
+	}
+	if masked[1].Locked || masked[1].StandHUD != "72:39" {
+		t.Fatalf("unlocked card should be visible, got %+v", masked[1])
+	}
+	if !masked[2].Locked || len(masked[2].TopBaits) != 0 || masked[2].StandHUD == "71:70" {
+		t.Fatalf("locked card leaked spot data: %+v", masked[2])
+	}
+
+	// 4. Redeem silver_250 bundle (-25 pts => 23 pts).
+	st, _, err = mgr.RedeemShopBundle(1001001, "silver_250")
+	if err != nil || st.Balance != 23 {
+		t.Fatalf("expected balance=23 after silver_250 redeem, got %+v err=%v", st, err)
+	}
+
+	// 5. Admin password setup, wrong login rejected, right login unlocks, adjust points works.
+	if _, err := mgr.AdminAdjustPoints(1001001, 100, "test"); err == nil {
+		t.Fatal("AdminAdjustPoints must fail when admin is locked")
+	}
+	auth, err := mgr.SetupAdminPassword("geheim123")
+	if err != nil || !auth.Unlocked || !auth.Configured {
+		t.Fatalf("SetupAdminPassword failed: %+v err=%v", auth, err)
+	}
+	auth = mgr.LogoutAdmin()
+	if auth.Unlocked {
+		t.Fatal("expected locked after logout")
+	}
+	if _, err := mgr.LoginAdmin("falsch"); err == nil {
+		t.Fatal("wrong admin password must be rejected")
+	}
+	if auth, err := mgr.LoginAdmin("geheim123"); err != nil || !auth.Unlocked {
+		t.Fatalf("valid admin login failed: %+v err=%v", auth, err)
+	}
+	st, err = mgr.AdminAdjustPoints(1001001, 100, "Bonus")
+	if err != nil || st.Balance != 123 {
+		t.Fatalf("expected balance=123 after admin +100, got %+v err=%v", st, err)
 	}
 }

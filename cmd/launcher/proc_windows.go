@@ -84,6 +84,7 @@ type Manager struct {
 	busyKind      string // starting, stopping, hosts
 	actionMessage string
 	lastError     string
+	adminUnlocked bool
 }
 
 func NewManager() (*Manager, error) {

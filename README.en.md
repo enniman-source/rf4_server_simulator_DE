@@ -35,7 +35,7 @@ Play solo on your own PC or host a private LAN session with friends. All progres
    - Bait preferences were thoroughly reworked so fish respond to their proper baits and ignore unsuitable ones, including natural day/night behavior.
    - Realistic trophy odds, specialized rigs (including Zig-Rig, Maggot-Rig, Chod-Rig, Hinged Stiff, Pop-Up, Snowman, Method, and classic float/bottom rigs), as well as active-rig skill points and rod/reel bonuses are built directly into the fishing mechanics.
 4. **Native Windows Desktop Launcher (`RF4_Launcher.exe`)**
-   - One-click Server Start/Stop, RF4 launch (`-region DE`), Live Top-Spots, 18-Water Spot-Finder, Catch Log, exclusive switcher for all 6 New Year & Anniversary events with visible reward paths and trophies, built-in Game & Player Control Center, database backups, live logs, and one-click Local / Official Online switching.
+   - One-click Server Start/Stop, RF4 launch (`-region DE`), **Fishing Points & Spot Unlocks** (earn points per catch to reveal 5-hour hotspots with compass directions or redeem items in the Point Shop), **Visual Catch Book & Personal Bests** (cards with water, spot, bait, and method), exclusive switcher for all 6 New Year & Anniversary events with visible reward paths and trophies, password-protected **Admin Control Center**, database backups, live logs, and one-click Local / Official Online switching.
 
 ![Live Spot-Finder](docs/screenshots/02-spot-finder-belaja.jpg)
 

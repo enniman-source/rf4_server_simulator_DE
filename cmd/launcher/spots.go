@@ -83,6 +83,9 @@ type ActiveSpotCard struct {
 	Weight       int      `json:"weight"`
 	IsMarine     bool     `json:"is_marine"`
 	BankDepth    string   `json:"bank_depth,omitempty"`
+	Locked       bool     `json:"locked"`
+	UnlockCost   int      `json:"unlock_cost"`
+	IsFreeTip    bool     `json:"is_free_tip,omitempty"`
 }
 
 type WaterSpotsResponse struct {
@@ -95,29 +98,52 @@ type WaterSpotsResponse struct {
 }
 
 type CatchRecord struct {
-	ID         int64  `json:"id"`
-	TimeStr    string `json:"time_str"`
-	WaterDE    string `json:"water_de"`
+	ID           int64  `json:"id"`
+	TimeStr      string `json:"time_str"`
+	WaterDE      string `json:"water_de"`
+	SpotHUD      string `json:"spot_hud"`
+	MethodDE     string `json:"method_de"`
+	FishKey      string `json:"fish_key"`
+	FishDE       string `json:"fish_de"`
+	WeightG      int    `json:"weight_g"`
+	WeightTxt    string `json:"weight_txt"`
+	LengthTxt    string `json:"length_txt"`
+	BaitDE       string `json:"bait_de"`
+	Grade        int    `json:"grade"`
+	GradeLabel   string `json:"grade_label"` // Untermäßig, Normal, Chat, Trophäe, Super-Trophäe
+	XP           int    `json:"xp"`
+	Silver       int    `json:"silver"`
+	PointsEarned int    `json:"points_earned"`
+}
+
+type FishRecordCard struct {
 	FishKey    string `json:"fish_key"`
 	FishDE     string `json:"fish_de"`
+	WaterDE    string `json:"water_de"`
+	SpotHUD    string `json:"spot_hud"`
+	MethodDE   string `json:"method_de"`
+	BaitDE     string `json:"bait_de"`
 	WeightG    int    `json:"weight_g"`
 	WeightTxt  string `json:"weight_txt"`
-	BaitDE     string `json:"bait_de"`
+	LengthTxt  string `json:"length_txt"`
 	Grade      int    `json:"grade"`
-	GradeLabel string `json:"grade_label"` // Untermäßig, Normal, Chat, Trophäe, Super-Trophäe
-	XP         int    `json:"xp"`
-	Silver     int    `json:"silver"`
+	GradeLabel string `json:"grade_label"`
+	TimeStr    string `json:"time_str"`
+	CatchCount int    `json:"catch_count"`
 }
 
 type CatchSummary struct {
-	TotalCatches     int           `json:"total_catches"`
-	TodayCatches     int           `json:"today_catches"`
-	Trophies         int           `json:"trophies"`
-	SuperTrophies    int           `json:"super_trophies"`
-	BiggestFishDE    string        `json:"biggest_fish_de"`
-	BiggestWaterDE   string        `json:"biggest_water_de"`
-	BiggestWeightTxt string        `json:"biggest_weight_txt"`
-	Recent           []CatchRecord `json:"recent"`
+	TotalCatches     int              `json:"total_catches"`
+	TodayCatches     int              `json:"today_catches"`
+	Trophies         int              `json:"trophies"`
+	SuperTrophies    int              `json:"super_trophies"`
+	SpeciesCaught    int              `json:"species_caught"`
+	BiggestFishDE    string           `json:"biggest_fish_de"`
+	BiggestWaterDE   string           `json:"biggest_water_de"`
+	BiggestWeightTxt string           `json:"biggest_weight_txt"`
+	WatersCaught     []string         `json:"waters_caught"`
+	PersonalBests    []FishRecordCard `json:"personal_bests"`
+	Recent           []CatchRecord    `json:"recent"`
 }
 
 // --- Exact parity with internal/gameserver/spot_zones.go ---
@@ -1010,30 +1036,252 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 
 	rows, err := db.Query(`
 		SELECT id, ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
-		       COALESCE(weight_g,0), COALESCE(bait,''), COALESCE(grade,0), COALESCE(xp,0), COALESCE(silver,0)
+		       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
+		       COALESCE(xp,0), COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
+		       COALESCE(stand_x,0), COALESCE(stand_z,0)
 		FROM catch_log
 		ORDER BY id DESC
 		LIMIT ?
 	`, limit)
 	if err != nil {
-		return out, err
+		// Fallback for older DBs before Migration 00156 (without stand_x/stand_z).
+		rows, err = db.Query(`
+			SELECT id, ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
+			       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
+			       COALESCE(xp,0), COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
+			       0, 0
+			FROM catch_log
+			ORDER BY id DESC
+			LIMIT ?
+		`, limit)
+		if err != nil {
+			return out, err
+		}
 	}
 	defer rows.Close()
 
 	for rows.Next() {
 		var rec CatchRecord
-		var ts float64
+		var ts, lengthM, standX, standZ float64
 		var locLvl, loc, baitID string
-		if err := rows.Scan(&rec.ID, &ts, &locLvl, &loc, &rec.FishKey, &rec.WeightG, &baitID, &rec.Grade, &rec.XP, &rec.Silver); err != nil {
+		var rigType, tackleCat int
+		if err := rows.Scan(&rec.ID, &ts, &locLvl, &loc, &rec.FishKey, &rec.WeightG, &lengthM, &baitID, &rec.Grade, &rec.XP, &rec.Silver, &rigType, &tackleCat, &standX, &standZ); err != nil {
 			continue
 		}
 		rec.TimeStr = time.Unix(int64(ts), 0).Format("02.01. 15:04")
 		rec.WaterDE = resolveWater(locLvl, loc)
+		rec.SpotHUD = formatCatchSpotHUD(locLvl, loc, standX, standZ)
+		rec.MethodDE = rigMethodLabelDE(rigType, tackleCat)
 		rec.FishDE = fishNameDE(rec.FishKey)
 		rec.WeightTxt = formatWeight(rec.WeightG)
+		rec.LengthTxt = formatLengthCM(lengthM)
 		rec.BaitDE = baitNameDE(baitID)
 		rec.GradeLabel = gradeLabelDE(rec.Grade)
+		rec.PointsEarned = pointsForGrade(rec.Grade)
 		out.Recent = append(out.Recent, rec)
 	}
+
+	// Build personal bests per species & list of waters fished.
+	out.PersonalBests = []FishRecordCard{}
+	out.WatersCaught = []string{}
+	waterSet := map[string]bool{}
+	allRows, err := db.Query(`
+		SELECT ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
+		       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
+		       COALESCE(rig_type,0), COALESCE(tackle_cat,0), COALESCE(stand_x,0), COALESCE(stand_z,0)
+		FROM catch_log
+		WHERE fish_key <> '' AND weight_g > 0
+		ORDER BY weight_g DESC, id DESC
+	`)
+	if err != nil {
+		allRows, err = db.Query(`
+			SELECT ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
+			       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
+			       COALESCE(rig_type,0), COALESCE(tackle_cat,0), 0, 0
+			FROM catch_log
+			WHERE fish_key <> '' AND weight_g > 0
+			ORDER BY weight_g DESC, id DESC
+		`)
+	}
+	if err == nil {
+		defer allRows.Close()
+		bestByFish := map[string]*FishRecordCard{}
+		for allRows.Next() {
+			var ts, lengthM, standX, standZ float64
+			var locLvl, loc, fk, baitID string
+			var weightG, grade, rigType, tackleCat int
+			if err := allRows.Scan(&ts, &locLvl, &loc, &fk, &weightG, &lengthM, &baitID, &grade, &rigType, &tackleCat, &standX, &standZ); err != nil {
+				continue
+			}
+			wName := resolveWater(locLvl, loc)
+			if wName != "" {
+				waterSet[wName] = true
+			}
+			if existing, ok := bestByFish[fk]; ok {
+				existing.CatchCount++
+				continue
+			}
+			bestByFish[fk] = &FishRecordCard{
+				FishKey:    fk,
+				FishDE:     fishNameDE(fk),
+				WaterDE:    wName,
+				SpotHUD:    formatCatchSpotHUD(locLvl, loc, standX, standZ),
+				MethodDE:   rigMethodLabelDE(rigType, tackleCat),
+				BaitDE:     baitNameDE(baitID),
+				WeightG:    weightG,
+				WeightTxt:  formatWeight(weightG),
+				LengthTxt:  formatLengthCM(lengthM),
+				Grade:      grade,
+				GradeLabel: gradeLabelDE(grade),
+				TimeStr:    time.Unix(int64(ts), 0).Format("02.01. 15:04"),
+				CatchCount: 1,
+			}
+		}
+		out.SpeciesCaught = len(bestByFish)
+		for _, card := range bestByFish {
+			out.PersonalBests = append(out.PersonalBests, *card)
+		}
+		sort.Slice(out.PersonalBests, func(i, j int) bool {
+			if out.PersonalBests[i].Grade != out.PersonalBests[j].Grade {
+				return out.PersonalBests[i].Grade > out.PersonalBests[j].Grade
+			}
+			return out.PersonalBests[i].WeightG > out.PersonalBests[j].WeightG
+		})
+		for w := range waterSet {
+			out.WatersCaught = append(out.WatersCaught, w)
+		}
+		sort.Strings(out.WatersCaught)
+	}
 	return out, nil
+}
+
+func formatLengthCM(lengthM float64) string {
+	if lengthM <= 0 {
+		return ""
+	}
+	cm := int(math.Round(lengthM * 100))
+	if cm <= 0 {
+		return ""
+	}
+	return fmt.Sprintf("%d cm", cm)
+}
+
+func formatCatchSpotHUD(locLevel, loc string, standX, standZ float64) string {
+	if standX != 0 || standZ != 0 {
+		ox, oz := sceneOriginFor(locLevel)
+		px := int(math.Round((standX - ox) / 5.0))
+		pz := int(math.Round((standZ - oz) / 5.0))
+		return fmt.Sprintf("%d:%d", px, pz)
+	}
+	if strings.TrimSpace(loc) != "" {
+		// Short clean sector tag fallback for historical catches before Migration 00156.
+		return "Sektor " + strings.TrimSpace(loc)
+	}
+	return "—"
+}
+
+func rigMethodLabelDE(rigType, tackleCat int) string {
+	switch rigType {
+	case 1:
+		return "Stipprute (Pose)"
+	case 2:
+		return "Bolognese (Pose)"
+	case 3, 21:
+		return "Match-Pose"
+	case 4:
+		return "Köderfisch-Pose"
+	case 5:
+		return "Spinnrute (Kunstköder)"
+	case 6:
+		return "Jig-Montage"
+	case 7:
+		return "Drop-Shot"
+	case 8:
+		return "Texas-Rig"
+	case 9:
+		return "Carolina-Rig"
+	case 10:
+		return "Wacky-Rig"
+	case 11:
+		return "Sbirolino"
+	case 12:
+		return "Grund · Einfach"
+	case 13:
+		return "Grund · Paternoster"
+	case 14:
+		return "Grund · Inline"
+	case 15:
+		return "Grund · Schlaufe"
+	case 16:
+		return "Karpfen · Method"
+	case 17:
+		return "Grund · Köderfisch"
+	case 22:
+		return "Spinn · Jerkbait"
+	case 24:
+		return "Karpfen · Haarmontage"
+	case 25:
+		return "Karpfen · Snowman"
+	case 26:
+		return "Karpfen · Pop-Up"
+	case 27:
+		return "Karpfen · Hinged Stiff"
+	case 28:
+		return "Karpfen · Chod-Rig"
+	case 29:
+		return "Karpfen · Maggot-Rig"
+	case 30, 31:
+		return "Karpfen · Pop-Up Method"
+	case 32:
+		return "Karpfen · Klassisch Method"
+	case 34:
+		return "Karpfen · Zig-Rig"
+	case 40, 41, 42, 43, 44, 45, 50, 51, 52, 53:
+		return "Meeresangeln"
+	}
+	switch tackleCat {
+	case 1:
+		return "Posenangeln"
+	case 2:
+		return "Spinnangeln"
+	case 3:
+		return "Grundangeln"
+	case 11:
+		return "Meeresangeln"
+	default:
+		return "Angeln"
+	}
+}
+
+// applySpotLocks redacts coordinates, direction, clip, depth, and baits for locked spots
+// when the user is in normal player mode and has not yet unlocked the spot for the current 5h period.
+func applySpotLocks(cards []ActiveSpotCard, unlocked map[string]bool, adminUnlocked bool, freeFirst bool) []ActiveSpotCard {
+	out := make([]ActiveSpotCard, len(cards))
+	for i, c := range cards {
+		c.UnlockCost = spotUnlockCost
+		key := c.Loc + "|" + c.FishKey
+		if adminUnlocked || unlocked[key] {
+			c.Locked = false
+			out[i] = c
+			continue
+		}
+		if freeFirst && i == 0 {
+			c.Locked = false
+			c.IsFreeTip = true
+			out[i] = c
+			continue
+		}
+		c.Locked = true
+		c.StandHUD = "🔒 Verdeckt"
+		c.TargetHUD = ""
+		c.Direction = "Mit 10 Pkt. aufdecken"
+		c.ClipLabel = "•••"
+		c.ClipM = 0
+		c.DepthLabel = "•••"
+		c.DepthM = 0
+		c.TopBaits = nil
+		c.CoActiveFish = nil
+		out[i] = c
+	}
+	return out
 }

@@ -421,6 +421,91 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
   .toast.err { background: #4a1e26; border-color: var(--no-text); }
+
+  /* Angelpunkte, Locked Spots, Visual Catch Book, Point Shop & Admin Modal */
+  .points-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    background: linear-gradient(135deg, rgba(217,185,128,.22), rgba(217,185,128,.08));
+    border: 1px solid rgba(217,185,128,.55); color: #f6ddb0; transition: .15s;
+  }
+  .points-chip:hover { filter: brightness(1.12); transform: translateY(-1px); }
+
+  .admin-foot-btn {
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .admin-foot-btn:hover { color: #fff; border-color: var(--gold); }
+  .admin-foot-btn.unlocked { background: rgba(217,185,128,.22); border-color: var(--gold); color: #f6ddb0; }
+
+  .spot-card.locked { border-style: dashed; border-color: rgba(217,185,128,.35); }
+  .spot-lock-box {
+    margin: 10px 0; padding: 16px 14px; border-radius: 12px; text-align: center;
+    background: linear-gradient(180deg, rgba(20,27,29,.78), rgba(26,38,43,.88));
+    border: 1px dashed rgba(217,185,128,.4);
+  }
+  .spot-lock-box p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+  .free-tip-badge {
+    display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; background: rgba(52,211,153,.18);
+    border: 1px solid rgba(52,211,153,.45); color: #7ef0c4; vertical-align: middle;
+  }
+
+  /* Visual Catch Book */
+  .kpi-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  @media (max-width: 1050px) { .kpi-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .catch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 12px; }
+  .catch-card {
+    background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px;
+    transition: transform .12s ease, border-color .15s ease;
+  }
+  .catch-card:hover { transform: translateY(-2px); border-color: rgba(217,185,128,.45); }
+  .catch-card.g2 { border-left-color: #34d399; }
+  .catch-card.g3 { border-left-color: #f4c668; background: linear-gradient(135deg, rgba(217,185,128,.12), var(--panel)); }
+  .catch-card.g4 { border-left-color: #60a5fa; background: linear-gradient(135deg, rgba(96,165,250,.15), var(--panel)); }
+  .catch-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .catch-title { font-size: 16px; font-weight: 800; color: #fff; line-height: 1.2; }
+  .catch-weight { font-size: 15px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+  .catch-meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;
+    background: rgba(0,0,0,.18); border-radius: 10px; padding: 8px 10px; font-size: 12px;
+  }
+  .catch-meta-item small { display: block; color: var(--dim); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; }
+  .catch-meta-item strong { color: #e6f0f2; font-weight: 700; }
+  .catch-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+  .pts-pill {
+    padding: 2px 7px; border-radius: 999px; font-weight: 800; font-size: 11px;
+    background: rgba(217,185,128,.18); color: #f6ddb0; border: 1px solid rgba(217,185,128,.35);
+  }
+
+  /* Point Shop */
+  .shop-hero {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    padding: 16px 18px; border-radius: 14px; margin-bottom: 14px;
+    background: linear-gradient(135deg, rgba(217,185,128,.18), rgba(37,54,61,.9));
+    border: 1px solid rgba(217,185,128,.4);
+  }
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .shop-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .ledger-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 12.5px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(8,12,14,.74); z-index: 120;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 410px; background: var(--panel); border: 1px solid var(--gold);
+    border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.6);
+  }
 </style>
 </head>
 <body>
@@ -439,8 +524,9 @@
       <button class="nav-btn active" data-tab="home">🏠 Startseite</button>
       <button class="nav-btn" data-tab="spots">🗺️ Spot-Finder <span class="nav-pill soft">18</span></button>
       <button class="nav-btn" data-tab="catches">🏆 Fangbuch</button>
+      <button class="nav-btn" data-tab="shop">🎁 Punkte-Shop <span class="nav-pill" id="navPointsBadge">0</span></button>
       <button class="nav-btn" data-tab="events">🎄 Events &amp; Preise <span class="nav-pill" id="navEventBadge">Live</span></button>
-      <button class="nav-btn" data-tab="control">🎛️ Spiel-Steuerung</button>
+      <button class="nav-btn" data-tab="control" id="navControlBtn" style="display:none;">🎛️ Spiel-Steuerung</button>
       <button class="nav-btn" data-tab="settings">⚙️ System &amp; Logs</button>
     </nav>
 
@@ -453,7 +539,7 @@
 
     <div class="sidebar-footer">
       <span id="clockText">--:--:--</span>
-      <span>127.0.0.1</span>
+      <button class="admin-foot-btn" id="btnAdminLock" title="Admin-Login für versteckte Spiel-Steuerung">🔒 Admin</button>
     </div>
   </aside>
 
@@ -465,6 +551,7 @@
         <span id="overallText">Server gestoppt</span>
       </div>
       <div id="hostsChip" class="hosts-chip official">🌐 Prüfe hosts...</div>
+      <div id="topPointsChip" class="points-chip" onclick="switchTab('shop')" title="Angelpunkte-Konto, Spot-Freischaltungen & Belohnungen">🪙 <span id="topPointsVal">0</span> Pkt.</div>
       <div id="topEventChip" class="event-chip" onclick="switchTab('events')" title="Klicken, um Events & Belohnungen einzustellen">🎄 Event: ...</div>
 
       <div class="topbar-actions">
@@ -559,40 +646,86 @@
         </div>
       </section>
 
-      <!-- TAB 3: FANGBUCH -->
+      <!-- TAB 3: FANGBUCH (VISUELLES FANG- & SPOT-LEXIKON) -->
       <section class="tab-panel" id="tab-catches">
         <div class="section-head">
           <div>
-            <h3>🏆 Dein Fangbuch &amp; Rekorde</h3>
-            <div class="section-sub">Live aus deiner lokalen Datenbank — inkl. Trophäen, Super-Trophäen und verwendetem Köder.</div>
+            <h3>🏆 Dein Fangbuch &amp; Persönliche Rekorde</h3>
+            <div class="section-sub">Alle Fänge als übersichtliche Karten inkl. Gewässer, Spot, Köder, Angelmethode und gesammelten Angelpunkten.</div>
           </div>
-          <button class="btn btn-soft" id="btnRefreshCatches">🔄 Aktualisieren</button>
+          <div style="display:flex;gap:8px;">
+            <button class="water-chip active catch-view-btn" data-view="cards">🐟 Fangkarten</button>
+            <button class="water-chip catch-view-btn" data-view="records">🏅 Persönliche Rekorde</button>
+            <button class="btn btn-soft" id="btnRefreshCatches">🔄 Aktualisieren</button>
+          </div>
         </div>
 
-        <div class="kpi-grid">
+        <div class="kpi-grid-5">
           <div class="kpi"><label>Gesamtfänge</label><div class="val" id="kpiTotal">0</div><div class="sub" id="kpiToday">Heute: 0</div></div>
-          <div class="kpi"><label>Trophäen</label><div class="val" id="kpiTrophies" style="color:var(--gold);">0</div><div class="sub">Gold-Abzeichen</div></div>
-          <div class="kpi"><label>Super-Trophäen</label><div class="val" id="kpiSuper" style="color:var(--violet);">0</div><div class="sub">Blaues Abzeichen</div></div>
-          <div class="kpi"><label>Größter Fang</label><div class="val" id="kpiBigWeight" style="font-size:20px;">—</div><div class="sub" id="kpiBigInfo">—</div></div>
+          <div class="kpi"><label>Fischarten</label><div class="val" id="kpiSpecies" style="color:var(--accent);">0</div><div class="sub">Verschiedene Arten</div></div>
+          <div class="kpi"><label>Trophäen</label><div class="val" id="kpiTrophies" style="color:var(--gold);">0</div><div class="sub">Gold-Abzeichen (+10 Pkt.)</div></div>
+          <div class="kpi"><label>Super-Trophäen</label><div class="val" id="kpiSuper" style="color:#60a5fa;">0</div><div class="sub">Blaues Abzeichen (+25 Pkt.)</div></div>
+          <div class="kpi"><label>Größter Fang</label><div class="val" id="kpiBigWeight" style="font-size:19px;">—</div><div class="sub" id="kpiBigInfo">—</div></div>
         </div>
 
-        <div class="panel-card" style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Zeit</th>
-                <th>Gewässer</th>
-                <th>Fischart</th>
-                <th>Gewicht</th>
-                <th>Wertung</th>
-                <th>Köder</th>
-                <th>XP</th>
-              </tr>
-            </thead>
-            <tbody id="catchesTbody">
-              <tr><td colspan="7" style="color:var(--muted);">Lade Fangbuch...</td></tr>
-            </tbody>
-          </table>
+        <div class="filter-bar">
+          <select id="catchWaterFilter" class="search-input" style="max-width:220px;">
+            <option value="all">Alle Gewässer</option>
+          </select>
+          <input type="text" class="search-input" style="min-width:240px;" id="catchSearchInput" placeholder="🔍 Nach Fischart, Köder, Methode oder Spot suchen..." />
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="catchGradeFilters">
+            <button class="water-chip active" data-grade="all">Alle Fänge</button>
+            <button class="water-chip" data-grade="2">Chat+</button>
+            <button class="water-chip" data-grade="3">Nur Trophäen 🏆</button>
+          </div>
+        </div>
+
+        <div class="catch-grid" id="catchesCardGrid">
+          <div class="panel-card">Lade Fangbuch...</div>
+        </div>
+        <div class="catch-grid" id="recordsCardGrid" style="display:none;"></div>
+      </section>
+
+      <!-- TAB 3b: ANGELPUNKTE & BELOHNUNGS-SHOP -->
+      <section class="tab-panel" id="tab-shop">
+        <div class="section-head">
+          <div>
+            <h3>🎁 Angelpunkte &amp; Belohnungs-Shop</h3>
+            <div class="section-sub">Sammle durch jeden gefangenen Fisch automatisch Angelpunkte und schalte damit heiße 5h-Spots oder Belohnungen frei.</div>
+          </div>
+          <button class="btn btn-soft" id="btnRefreshShop">🔄 Punkte synchronisieren</button>
+        </div>
+
+        <div class="shop-hero">
+          <div>
+            <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);font-weight:800;">Dein aktuelles Punktekonto</div>
+            <div style="font-size:28px;font-weight:900;color:#fff;margin-top:2px;">🪙 <span id="shopPointsBalance">0</span> Angelpunkte</div>
+            <div style="font-size:12.5px;color:#cddce0;margin-top:4px;">Normal: <strong>+1 Pkt.</strong> · Chat-Größe: <strong>+2 Pkt.</strong> · Trophäe: <strong>+10 Pkt.</strong> · Super-Trophäe: <strong>+25 Pkt.</strong> · Spot aufdecken: <strong>10 Pkt.</strong></div>
+          </div>
+          <button class="btn btn-play" onclick="switchTab('spots')">🗺️ Zum Spot-Finder</button>
+        </div>
+
+        <h4 style="margin:0 0 10px;">✨ Direkt-Belohnungen</h4>
+        <div class="shop-grid" id="shopBundlesGrid">
+          <div class="panel-card">Lade Belohnungen...</div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel-card">
+            <h4 style="margin-top:0;">🎣 Wunsch-Item gegen Angelpunkte</h4>
+            <div class="section-sub" style="margin-bottom:10px;">Suche nach einem beliebigen RF4-Gegenstand (z.B. Köder, Pose, Blinker, Rute oder Rolle). Der Punktepreis richtet sich fair nach dem echten Spielwert.</div>
+            <div class="field-row">
+              <input type="text" class="search-input" id="shopItemSearch" placeholder="🔍 Item-Name oder ID suchen (mind. 2 Zeichen)..." />
+              <input type="number" class="search-input" id="shopItemQty" value="1" min="1" max="20" style="width:76px;flex:0 0 auto;" title="Anzahl" />
+              <button class="btn btn-play" id="btnShopSearch">Suchen</button>
+            </div>
+            <div class="item-results" id="shopItemResults" style="display:none;"></div>
+          </div>
+
+          <div class="panel-card">
+            <h4 style="margin-top:0;">📒 Letzte Punkte-Bewegungen</h4>
+            <div id="pointsLedgerList" style="max-height:260px;overflow-y:auto;">Lade Verlauf...</div>
+          </div>
         </div>
       </section>
 
@@ -646,14 +779,17 @@
         </div>
       </section>
 
-      <!-- TAB 5: SPIEL-STEUERUNG (ADMIN-ZENTRALE IM LAUNCHER) -->
+      <!-- TAB 5: SPIEL-STEUERUNG (ADMIN-ZENTRALE IM LAUNCHER, HINTER ADMIN-LOGIN VERSTECKT) -->
       <section class="tab-panel" id="tab-control">
         <div class="section-head">
           <div>
-            <h3>🎛️ Spiel-Steuerung &amp; Spieler-Verwaltung</h3>
-            <div class="section-sub">Alle wichtigen Einstellungen direkt im Launcher — die Browser-Weboberfläche brauchst du dafür nicht mehr. Fischbestände, Hotspots &amp; Köder-Regeln bleiben hier bewusst geschützt.</div>
+            <h3>🎛️ Spiel-Steuerung &amp; Spieler-Verwaltung (Admin-Modus)</h3>
+            <div class="section-sub">Nur im entsperrten Admin-Modus sichtbar. Alle Spots sind im Admin-Modus automatisch ohne Punktabzug offen.</div>
           </div>
-          <button class="btn btn-soft" id="btnRefreshControl">🔄 Neu laden</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-soft" id="btnRefreshControl">🔄 Neu laden</button>
+            <button class="btn btn-stop" id="btnLockAdminTop">🔒 Admin sperren</button>
+          </div>
         </div>
 
         <div class="control-grid">
@@ -760,16 +896,32 @@
           </div>
         </div>
 
-        <!-- Item / Geschenk senden -->
-        <div class="panel-card">
-          <h4>📦 Gegenstand / Geschenk direkt ins Spieler-Inventar senden</h4>
-          <div class="section-sub" style="margin-bottom:10px;">Suche nach beliebigen RF4-Items (z.B. <code>premium</code>, <code>coffee</code>, <code>coupon</code>, <code>spiker</code>, <code>boils</code> oder deutschem Namen) und schicke sie direkt an den ausgewählten Spieler.</div>
-          <div class="field-row">
-            <input type="text" class="search-input" id="itemSearchInput" placeholder="🔍 Item-Name oder Item-ID eingeben (mind. 2 Zeichen)..." />
-            <input type="number" class="search-input" id="itemGrantQty" value="1" min="1" max="999" style="width:95px;flex:0 0 auto;" title="Anzahl" />
-            <button class="btn btn-admin" id="btnSearchItems">Suchen</button>
+        <!-- Item / Geschenk senden + Admin-Punkte -->
+        <div class="two-col" style="margin-bottom:16px;">
+          <div class="panel-card">
+            <h4>📦 Gegenstand / Geschenk direkt ins Spieler-Inventar senden</h4>
+            <div class="section-sub" style="margin-bottom:10px;">Suche nach beliebigen RF4-Items (z.B. <code>premium</code>, <code>coffee</code>, <code>spin_5390</code>, <code>pomor_rod_4o</code>) und schicke sie direkt an den ausgewählten Spieler.</div>
+            <div class="field-row">
+              <input type="text" class="search-input" id="itemSearchInput" placeholder="🔍 Item-Name oder Item-ID eingeben (mind. 2 Zeichen)..." />
+              <input type="number" class="search-input" id="itemGrantQty" value="1" min="1" max="999" style="width:95px;flex:0 0 auto;" title="Anzahl" />
+              <button class="btn btn-admin" id="btnSearchItems">Suchen</button>
+            </div>
+            <div class="item-results" id="itemResults" style="display:none;"></div>
           </div>
-          <div class="item-results" id="itemResults" style="display:none;"></div>
+
+          <div class="panel-card">
+            <h4>🪙 Angelpunkte verwalten (Admin)</h4>
+            <div class="section-sub" style="margin-bottom:10px;">Guthaben des ausgewählten Spielers direkt anpassen (aktuell: <strong id="adminPointsNow">0 Pkt.</strong>).</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <button class="btn btn-soft" onclick="adminAddPoints(50)">+50 Pkt.</button>
+              <button class="btn btn-soft" onclick="adminAddPoints(200)">+200 Pkt.</button>
+              <button class="btn btn-soft" onclick="adminAddPoints(1000)">+1.000 Pkt.</button>
+            </div>
+            <div class="field-row">
+              <input type="number" class="search-input" id="adminPtsDelta" value="100" placeholder="Punkte (+/-)" />
+              <button class="btn btn-play" id="btnAdminPtsApply">Anwenden</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -825,6 +977,18 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal-box">
+    <h3 id="adminModalTitle" style="margin:0 0 6px;">🔒 Admin-Login</h3>
+    <p id="adminModalSub" style="margin:0 0 14px;font-size:12.5px;color:var(--muted);">Gib dein lokales Admin-Passwort ein, um die Spiel-Steuerung und alle Spots freizuschalten.</p>
+    <input type="password" class="search-input" id="adminPassInput" placeholder="Admin-Passwort..." style="width:100%;margin-bottom:12px;" />
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button class="btn btn-soft" id="btnAdminCancel">Abbrechen</button>
+      <button class="btn btn-play" id="btnAdminSubmit">Entsperren</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -838,7 +1002,12 @@ const state = {
   logService: 'gameserver',
   lastStatus: null,
   eventsState: null,
-  players: []
+  players: [],
+  points: null,
+  adminAuth: { unlocked: false, configured: false, uses_build_hash: false },
+  catchData: null,
+  catchView: 'cards',
+  catchGradeMin: 'all'
 };
 
 function toast(msg, isErr = false) {
@@ -857,13 +1026,18 @@ async function api(url, opts = {}) {
 }
 
 function switchTab(tab) {
+  if (tab === 'control' && !state.adminAuth.unlocked) {
+    openAdminModal();
+    return;
+  }
   state.tab = tab;
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
   if (tab === 'spots' && !state.waterData) loadWaterSpots(state.selectedLoc);
   if (tab === 'catches') loadCatches();
+  if (tab === 'shop') loadShop();
   if (tab === 'events') loadEvents();
-  if (tab === 'control') { loadTuning(); loadPlayers(); }
+  if (tab === 'control') { loadTuning(); loadPlayers(); loadPoints(); }
   if (tab === 'settings') loadLogs();
 }
 
@@ -874,18 +1048,42 @@ function esc(s) {
 }
 
 function renderSpotCard(s) {
+  const timeBadge = s.active_time ? `<span class="bait-chip" style="border-color:rgba(217,185,128,.45);color:#f3d79e;">🌙 ${esc(s.active_time)}</span>` : '';
+  const freeBadge = s.is_free_tip ? `<span class="free-tip-badge">✨ Gratis-Tipp</span>` : '';
+  if (s.locked) {
+    const cost = s.unlock_cost || 10;
+    return `
+      <article class="spot-card locked" data-method="${esc(s.method_code)}">
+        <div class="spot-top">
+          <div>
+            <div class="spot-water">${esc(s.water_de)} · Lvl ${s.water_level} · ${esc(s.tier_label)}</div>
+            <div class="spot-fish">${esc(s.fish_de)}</div>
+          </div>
+          <span class="method-badge m-${esc(s.method_code)}">${esc(s.method)}</span>
+        </div>
+        <div class="spot-lock-box">
+          <p>Standpunkt, Kompass-Richtung, Clip, Tiefe &amp; Top-Köder sind verdeckt.<br>Einmal freigeschaltet bleibt der Spot <strong>5 Stunden lang</strong> sichtbar.</p>
+          <button class="btn btn-play unlock-spot-btn" data-loc="${esc(s.loc)}" data-fish="${esc(s.fish_key)}">🔓 Spot aufdecken (${cost} Pkt.)</button>
+        </div>
+        <div class="bait-list">${timeBadge}</div>
+        <div class="spot-foot">
+          <span class="countdown">⏱ ${esc(s.remaining_txt)}</span>
+          <span style="opacity:.78;">${esc(s.active_pool)}</span>
+        </div>
+      </article>
+    `;
+  }
   const baits = (s.top_baits || []).map(b => `<span class="bait-chip">${esc(b)}</span>`).join('');
   const co = (s.co_active_fish && s.co_active_fish.length)
     ? `<div class="co-fish">Ebenfalls aktiv hier: <strong>${esc(s.co_active_fish.join(', '))}</strong></div>`
     : '';
   const dirText = s.direction ? `🧭 ${s.direction}` : `Ziel ${s.target_hud}`;
-  const timeBadge = s.active_time ? `<span class="bait-chip" style="border-color:rgba(217,185,128,.45);color:#f3d79e;">🌙 ${esc(s.active_time)}</span>` : '';
   const copyText = `${s.water_de} | ${s.fish_de} | Stand ${s.stand_hud} · Richtung ${s.direction || s.target_hud} | ${s.clip_label} | ${s.depth_label}${s.active_time ? ' | Zeit: ' + s.active_time : ''} | Methode: ${s.method} | Köder: ${(s.top_baits||[]).join(', ')}`;
   return `
     <article class="spot-card" data-method="${esc(s.method_code)}">
       <div class="spot-top">
         <div>
-          <div class="spot-water">${esc(s.water_de)} · Lvl ${s.water_level} · ${esc(s.tier_label)}</div>
+          <div class="spot-water">${esc(s.water_de)} · Lvl ${s.water_level} · ${esc(s.tier_label)}${freeBadge}</div>
           <div class="spot-fish">${esc(s.fish_de)}</div>
         </div>
         <span class="method-badge m-${esc(s.method_code)}">${esc(s.method)}</span>
@@ -906,10 +1104,32 @@ function renderSpotCard(s) {
   `;
 }
 
-document.addEventListener('click', e => {
-  const btn = e.target.closest('.copy-btn[data-copy]');
-  if (!btn) return;
-  navigator.clipboard.writeText(btn.dataset.copy).then(() => toast('Spot-Daten in die Zwischenablage kopiert!'));
+document.addEventListener('click', async e => {
+  const copyBtn = e.target.closest('.copy-btn[data-copy]');
+  if (copyBtn) {
+    navigator.clipboard.writeText(copyBtn.dataset.copy).then(() => toast('In die Zwischenablage kopiert!'));
+    return;
+  }
+  const unlockBtn = e.target.closest('.unlock-spot-btn');
+  if (unlockBtn) {
+    const loc = unlockBtn.dataset.loc;
+    const fishKey = unlockBtn.dataset.fish;
+    unlockBtn.disabled = true;
+    try {
+      const res = await api('/api/spots/unlock', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ loc, fish_key: fishKey })
+      });
+      if (res.points) applyPointsUI(res.points);
+      toast('🔓 Spot freigeschaltet! Bleibt für die laufende 5h-Rotation sichtbar.');
+      await loadFeatured();
+      if (state.waterData && state.selectedLoc) await loadWaterSpots(state.selectedLoc);
+    } catch (err) {
+      toast(err.message, true);
+      unlockBtn.disabled = false;
+    }
+  }
 });
 
 async function refreshStatus() {
@@ -1371,13 +1591,23 @@ document.querySelectorAll('#methodFilters .water-chip').forEach(btn => {
 
 async function loadCatches() {
   try {
-    const data = await api('/api/catches?limit=40');
+    const data = await api('/api/catches?limit=80');
+    state.catchData = data;
     document.getElementById('kpiTotal').textContent = data.total_catches ?? 0;
     document.getElementById('kpiToday').textContent = 'Heute: ' + (data.today_catches ?? 0);
+    document.getElementById('kpiSpecies').textContent = data.species_caught ?? 0;
     document.getElementById('kpiTrophies').textContent = data.trophies ?? 0;
     document.getElementById('kpiSuper').textContent = data.super_trophies ?? 0;
     document.getElementById('kpiBigWeight').textContent = data.biggest_weight_txt || '—';
     document.getElementById('kpiBigInfo').textContent = data.biggest_fish_de ? `${data.biggest_fish_de} (${data.biggest_water_de})` : 'Noch kein Fang';
+
+    // Populate water filter dropdown while keeping current choice.
+    const sel = document.getElementById('catchWaterFilter');
+    const prevWater = sel.value || 'all';
+    const waters = data.waters_caught || [];
+    sel.innerHTML = '<option value="all">Alle Gewässer (' + waters.length + ')</option>' +
+      waters.map(w => `<option value="${esc(w)}">${esc(w)}</option>`).join('');
+    if (waters.includes(prevWater)) sel.value = prevWater;
 
     const rows = data.recent || [];
     const mini = document.getElementById('miniCatches');
@@ -1388,35 +1618,358 @@ async function loadCatches() {
         <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);gap:8px;">
           <div>
             <strong>${esc(r.fish_de)}</strong>
-            <span style="color:var(--muted);font-size:12px;">· ${esc(r.water_de)}</span>
+            <span style="color:var(--muted);font-size:12px;">· ${esc(r.water_de)}${r.spot_hud && r.spot_hud !== '—' ? ' (' + esc(r.spot_hud) + ')' : ''}</span>
           </div>
-          <div style="display:flex;align-items:center;gap:8px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="pts-pill">+${r.points_earned || 1} Pkt.</span>
             <span class="grade-badge g${Math.min(4, Math.max(0, r.grade))}">${esc(r.weight_txt)}</span>
           </div>
         </div>
       `).join('');
     }
-
-    const tbody = document.getElementById('catchesTbody');
-    if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">Noch keine Fänge aufgezeichnet.</td></tr>';
-    } else {
-      tbody.innerHTML = rows.map(r => `
-        <tr>
-          <td style="color:var(--muted);">${esc(r.time_str)}</td>
-          <td>${esc(r.water_de)}</td>
-          <td><strong>${esc(r.fish_de)}</strong></td>
-          <td><strong>${esc(r.weight_txt)}</strong></td>
-          <td><span class="grade-badge g${Math.min(4, Math.max(0, r.grade))}">${esc(r.grade_label)}</span></td>
-          <td style="color:var(--muted);">${esc(r.bait_de)}</td>
-          <td style="color:var(--gold);">${r.xp}</td>
-        </tr>
-      `).join('');
-    }
+    renderCatchBook();
   } catch (e) {
     document.getElementById('miniCatches').textContent = 'Fehler: ' + e.message;
   }
 }
+
+function renderCatchBook() {
+  const data = state.catchData;
+  if (!data) return;
+  const waterF = document.getElementById('catchWaterFilter').value;
+  const q = (document.getElementById('catchSearchInput').value || '').trim().toLowerCase();
+  const minGrade = state.catchGradeMin === 'all' ? 0 : parseInt(state.catchGradeMin, 10);
+
+  const cardsGrid = document.getElementById('catchesCardGrid');
+  const recGrid = document.getElementById('recordsCardGrid');
+  cardsGrid.style.display = state.catchView === 'cards' ? 'grid' : 'none';
+  recGrid.style.display = state.catchView === 'records' ? 'grid' : 'none';
+
+  if (state.catchView === 'cards') {
+    const list = (data.recent || []).filter(r => {
+      if (waterF !== 'all' && r.water_de !== waterF) return false;
+      if (r.grade < minGrade) return false;
+      if (!q) return true;
+      return [r.fish_de, r.water_de, r.spot_hud, r.bait_de, r.method_de, r.grade_label].join(' ').toLowerCase().includes(q);
+    });
+    if (!list.length) {
+      cardsGrid.innerHTML = '<div class="panel-card" style="color:var(--muted);">Keine Fänge für diesen Filter gefunden.</div>';
+      return;
+    }
+    cardsGrid.innerHTML = list.map(r => {
+      const g = Math.min(4, Math.max(0, r.grade));
+      const copyTxt = `${r.fish_de} (${r.weight_txt}) | ${r.water_de} · Spot ${r.spot_hud} | Methode: ${r.method_de} | Köder: ${r.bait_de}`;
+      return `
+        <article class="catch-card g${g}">
+          <div class="catch-head">
+            <div>
+              <div class="catch-title">${esc(r.fish_de)}</div>
+              <div style="margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <span class="grade-badge g${g}">${esc(r.grade_label)}</span>
+                <span class="pts-pill">+${r.points_earned || 1} Pkt.</span>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="catch-weight">${esc(r.weight_txt)}</div>
+              ${r.length_txt ? `<div style="font-size:11.5px;color:var(--muted);">${esc(r.length_txt)}</div>` : ''}
+            </div>
+          </div>
+          <div class="catch-meta-grid">
+            <div class="catch-meta-item"><small>📍 Gewässer &amp; Spot</small><strong>${esc(r.water_de)} · ${esc(r.spot_hud)}</strong></div>
+            <div class="catch-meta-item"><small>🪝 Köder</small><strong>${esc(r.bait_de)}</strong></div>
+            <div class="catch-meta-item"><small>🎣 Methode</small><strong>${esc(r.method_de)}</strong></div>
+            <div class="catch-meta-item"><small>✨ Erfahrung</small><strong>${r.xp} EP</strong></div>
+          </div>
+          <div class="catch-foot">
+            <span>🕒 ${esc(r.time_str)}</span>
+            <button class="copy-btn" data-copy="${esc(copyTxt)}">📋 Spot merken</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  } else {
+    const list = (data.personal_bests || []).filter(r => {
+      if (waterF !== 'all' && r.water_de !== waterF) return false;
+      if (r.grade < minGrade) return false;
+      if (!q) return true;
+      return [r.fish_de, r.water_de, r.spot_hud, r.bait_de, r.method_de].join(' ').toLowerCase().includes(q);
+    });
+    if (!list.length) {
+      recGrid.innerHTML = '<div class="panel-card" style="color:var(--muted);">Keine persönlichen Rekorde für diesen Filter gefunden.</div>';
+      return;
+    }
+    recGrid.innerHTML = list.map(r => {
+      const g = Math.min(4, Math.max(0, r.grade));
+      const copyTxt = `Rekord: ${r.fish_de} (${r.weight_txt}) | ${r.water_de} · Spot ${r.spot_hud} | Methode: ${r.method_de} | Köder: ${r.bait_de}`;
+      return `
+        <article class="catch-card g${g}">
+          <div class="catch-head">
+            <div>
+              <div class="catch-title">🏅 ${esc(r.fish_de)}</div>
+              <div style="margin-top:4px;display:flex;gap:6px;align-items:center;">
+                <span class="grade-badge g${g}">${esc(r.grade_label)}</span>
+                <span style="font-size:11.5px;color:var(--muted);">${r.catch_count}× gefangen</span>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="catch-weight">${esc(r.weight_txt)}</div>
+              ${r.length_txt ? `<div style="font-size:11.5px;color:var(--muted);">${esc(r.length_txt)}</div>` : ''}
+            </div>
+          </div>
+          <div class="catch-meta-grid">
+            <div class="catch-meta-item"><small>📍 Rekord-Gewässer &amp; Spot</small><strong>${esc(r.water_de)} · ${esc(r.spot_hud)}</strong></div>
+            <div class="catch-meta-item"><small>🪝 Erfolgsköder</small><strong>${esc(r.bait_de)}</strong></div>
+            <div class="catch-meta-item"><small>🎣 Methode</small><strong>${esc(r.method_de)}</strong></div>
+            <div class="catch-meta-item"><small>🕒 Datum</small><strong>${esc(r.time_str)}</strong></div>
+          </div>
+          <div class="catch-foot">
+            <span>Persönliche Bestmarke</span>
+            <button class="copy-btn" data-copy="${esc(copyTxt)}">📋 Spot kopieren</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+}
+
+document.querySelectorAll('.catch-view-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.catchView = btn.dataset.view;
+    document.querySelectorAll('.catch-view-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderCatchBook();
+  });
+});
+document.getElementById('catchWaterFilter').addEventListener('change', renderCatchBook);
+document.getElementById('catchSearchInput').addEventListener('input', renderCatchBook);
+document.querySelectorAll('#catchGradeFilters .water-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.catchGradeMin = btn.dataset.grade;
+    document.querySelectorAll('#catchGradeFilters .water-chip').forEach(b => b.classList.toggle('active', b === btn));
+    renderCatchBook();
+  });
+});
+
+// --- ANGELPUNKTE, SHOP & ADMIN-LOGIN ---
+function applyPointsUI(pts) {
+  if (!pts) return;
+  state.points = pts;
+  const bal = pts.balance ?? 0;
+  document.getElementById('topPointsVal').textContent = bal;
+  document.getElementById('navPointsBadge').textContent = bal;
+  const shopBal = document.getElementById('shopPointsBalance');
+  if (shopBal) shopBal.textContent = bal;
+  const admPts = document.getElementById('adminPointsNow');
+  if (admPts) admPts.textContent = bal + ' Pkt.';
+  const ledger = document.getElementById('pointsLedgerList');
+  if (ledger) {
+    const entries = pts.ledger || [];
+    if (!entries.length) {
+      ledger.innerHTML = '<div style="color:var(--muted);font-size:12.5px;">Noch keine Punkte-Bewegungen.</div>';
+    } else {
+      ledger.innerHTML = entries.map(e => `
+        <div class="ledger-row">
+          <div>
+            <strong>${esc(e.reason)}</strong>
+            <div style="font-size:11px;color:var(--dim);">${esc(e.time_str)}</div>
+          </div>
+          <span style="font-weight:800;color:${e.delta >= 0 ? '#7ef0c4' : '#f49797'};white-space:nowrap;">${e.delta >= 0 ? '+' : ''}${e.delta} Pkt.</span>
+        </div>
+      `).join('');
+    }
+  }
+}
+
+async function loadPoints() {
+  try {
+    const pts = await api('/api/points');
+    applyPointsUI(pts);
+    if (pts.newly_earned > 0) {
+      toast(`🪙 +${pts.newly_earned} neue Angelpunkte aus deinen Fängen gutgeschrieben!`);
+    }
+  } catch (_) {}
+}
+
+async function loadShop() {
+  try {
+    const data = await api('/api/shop/bundles');
+    if (data.points) applyPointsUI(data.points);
+    const grid = document.getElementById('shopBundlesGrid');
+    const bundles = data.bundles || [];
+    grid.innerHTML = bundles.map(b => `
+      <div class="shop-card">
+        <div>
+          <div style="font-size:22px;margin-bottom:4px;">${esc(b.icon)}</div>
+          <div style="font-size:15px;font-weight:800;color:#fff;">${esc(b.title)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">${esc(b.description)}</div>
+        </div>
+        <button class="btn btn-play redeem-bundle-btn" data-bundle="${esc(b.id)}">🪙 Einlösen (${b.cost} Pkt.)</button>
+      </div>
+    `).join('');
+    grid.querySelectorAll('.redeem-bundle-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        try {
+          const res = await api('/api/shop/redeem_bundle', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ bundle_id: btn.dataset.bundle })
+          });
+          if (res.points) applyPointsUI(res.points);
+          toast(res.message || 'Belohnung eingelöst!');
+        } catch (err) { toast(err.message, true); }
+        btn.disabled = false;
+      });
+    });
+  } catch (e) { toast(e.message, true); }
+}
+
+async function searchShopItems() {
+  const q = document.getElementById('shopItemSearch').value.trim();
+  const box = document.getElementById('shopItemResults');
+  if (q.length < 2) {
+    box.style.display = 'none';
+    toast('Bitte mindestens 2 Zeichen eingeben.', true);
+    return;
+  }
+  try {
+    const data = await api('/api/shop/search?q=' + encodeURIComponent(q));
+    const list = data.items || [];
+    box.style.display = 'block';
+    if (!list.length) {
+      box.innerHTML = '<div class="item-row" style="color:var(--muted);">Keine passenden Gegenstände gefunden.</div>';
+      return;
+    }
+    const qty = Math.max(1, Math.min(20, parseInt(document.getElementById('shopItemQty').value, 10) || 1));
+    box.innerHTML = list.map(it => `
+      <div class="item-row">
+        <div><strong>${esc(it.name_de)}</strong> <span style="color:var(--dim);">(${esc(it.item_id)})</span></div>
+        <button class="btn btn-play" style="padding:4px 10px;font-size:12px;" data-shop-id="${esc(it.item_id)}" data-shop-cost="${it.cost_points}">🪙 ${it.cost_points * qty} Pkt.</button>
+      </div>
+    `).join('');
+    box.querySelectorAll('button[data-shop-id]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        try {
+          const curQty = Math.max(1, Math.min(20, parseInt(document.getElementById('shopItemQty').value, 10) || 1));
+          const res = await api('/api/shop/redeem_item', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ item_id: btn.dataset.shopId, qty: curQty })
+          });
+          if (res.points) applyPointsUI(res.points);
+          toast(res.message || 'Item eingelöst!');
+        } catch (err) { toast(err.message, true); }
+        btn.disabled = false;
+      });
+    });
+  } catch (e) { toast(e.message, true); }
+}
+
+document.getElementById('btnRefreshShop').addEventListener('click', loadShop);
+document.getElementById('btnShopSearch').addEventListener('click', searchShopItems);
+document.getElementById('shopItemSearch').addEventListener('keydown', e => { if (e.key === 'Enter') searchShopItems(); });
+
+function applyAdminUI(auth) {
+  state.adminAuth = auth || { unlocked: false, configured: false, uses_build_hash: false };
+  const unlocked = !!state.adminAuth.unlocked;
+  const navBtn = document.getElementById('navControlBtn');
+  if (navBtn) navBtn.style.display = unlocked ? 'flex' : 'none';
+  const lockBtn = document.getElementById('btnAdminLock');
+  if (lockBtn) {
+    lockBtn.textContent = unlocked ? '🔓 Admin' : '🔒 Admin';
+    lockBtn.classList.toggle('unlocked', unlocked);
+  }
+  if (!unlocked && state.tab === 'control') {
+    switchTab('home');
+  }
+}
+
+async function loadAdminAuth() {
+  try {
+    const auth = await api('/api/admin/auth');
+    applyAdminUI(auth);
+  } catch (_) {}
+}
+
+function openAdminModal() {
+  const modal = document.getElementById('adminModal');
+  const title = document.getElementById('adminModalTitle');
+  const sub = document.getElementById('adminModalSub');
+  const submit = document.getElementById('btnAdminSubmit');
+  const inp = document.getElementById('adminPassInput');
+  inp.value = '';
+  if (!state.adminAuth.configured && !state.adminAuth.uses_build_hash) {
+    title.textContent = '🔐 Admin-Passwort einmalig festlegen';
+    sub.textContent = 'Lege ein lokales Admin-Passwort (mind. 4 Zeichen) fest. Es wird als sicherer Hash lokal in deiner Datenbank gespeichert.';
+    submit.textContent = 'Passwort speichern & entsperren';
+  } else {
+    title.textContent = '🔒 Admin-Login';
+    sub.textContent = 'Gib dein Admin-Passwort ein, um die versteckte Spiel-Steuerung und alle Spots freizuschalten.';
+    submit.textContent = 'Entsperren';
+  }
+  modal.classList.add('open');
+  setTimeout(() => inp.focus(), 50);
+}
+
+function closeAdminModal() {
+  document.getElementById('adminModal').classList.remove('open');
+}
+
+async function logoutAdmin() {
+  try {
+    const res = await api('/api/admin/logout', { method: 'POST' });
+    applyAdminUI(res.auth);
+    toast('Admin-Modus gesperrt. Spiel-Steuerung wieder ausgeblendet.');
+    await loadFeatured();
+    if (state.waterData && state.selectedLoc) await loadWaterSpots(state.selectedLoc);
+  } catch (e) { toast(e.message, true); }
+}
+
+document.getElementById('btnAdminLock').addEventListener('click', () => {
+  if (state.adminAuth.unlocked) {
+    logoutAdmin();
+  } else {
+    openAdminModal();
+  }
+});
+document.getElementById('btnLockAdminTop').addEventListener('click', logoutAdmin);
+document.getElementById('btnAdminCancel').addEventListener('click', closeAdminModal);
+
+async function submitAdminModal() {
+  const pass = document.getElementById('adminPassInput').value.trim();
+  const isSetup = !state.adminAuth.configured && !state.adminAuth.uses_build_hash;
+  try {
+    const res = await api(isSetup ? '/api/admin/setup' : '/api/admin/login', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ password: pass })
+    });
+    applyAdminUI(res.auth);
+    closeAdminModal();
+    toast(isSetup ? 'Admin-Passwort eingerichtet & Admin-Modus entsperrt!' : 'Admin-Modus entsperrt!');
+    await loadFeatured();
+    if (state.waterData && state.selectedLoc) await loadWaterSpots(state.selectedLoc);
+    switchTab('control');
+  } catch (e) { toast(e.message, true); }
+}
+document.getElementById('btnAdminSubmit').addEventListener('click', submitAdminModal);
+document.getElementById('adminPassInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitAdminModal(); });
+
+async function adminAddPoints(delta) {
+  try {
+    const p = getSelectedPlayer();
+    const res = await api('/api/points/admin_adjust', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ uid: p ? p.uid : 0, delta: parseInt(delta, 10) || 0, reason: 'Admin-Anpassung' })
+    });
+    if (res.points) applyPointsUI(res.points);
+    toast(`Angelpunkte aktualisiert (${delta >= 0 ? '+' : ''}${delta} Pkt.)!`);
+  } catch (e) { toast(e.message, true); }
+}
+document.getElementById('btnAdminPtsApply').addEventListener('click', () => {
+  adminAddPoints(document.getElementById('adminPtsDelta').value);
+});
 
 async function loadLogs() {
   try {
@@ -1514,8 +2067,10 @@ document.getElementById('btnRefreshLogs').addEventListener('click', loadLogs);
 
 // Initial load
 (async function init() {
-  await Promise.all([refreshStatus(), loadWaters(), loadFeatured(), loadCatches(), loadEvents()]);
+  await loadAdminAuth();
+  await Promise.all([refreshStatus(), loadWaters(), loadFeatured(), loadCatches(), loadEvents(), loadPoints()]);
   setInterval(refreshStatus, 2500);
+  setInterval(loadPoints, 12000);
 })();
 </script>
 </body>

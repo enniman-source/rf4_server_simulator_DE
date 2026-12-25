@@ -142,7 +142,9 @@ type CatchRecord struct {
 	// GUID 是这尾鱼的实例 guid（catch_log.catch_guid）。3/17 纪录卡的预览模型族
 	// 与渔护/溜鱼必须由同一尾鱼推导（见 fishModelVariantForFish），缺了它就退化
 	// 成鱼种默认族——也就是玩家在渔夫稀有鱼面板里看到的那个淘汰老模型。
-	GUID string
+	GUID   string
+	StandX float64
+	StandZ float64
 }
 
 // PlayerCatchRecords 按记录顺序返回玩家的全部个人钓获。
