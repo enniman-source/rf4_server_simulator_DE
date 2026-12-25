@@ -1,0 +1,15 @@
+title: ""
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 💬 Allgemeiner Austausch & Feedback
+        Hier ist Platz für allgemeines Feedback zur **Deutschen Community Edition**, Testberichte über Gewässer oder lockeren RF4-Austausch.
+
+  - type: textarea
+    id: message
+    attributes:
+      label: Dein Beitrag
+      placeholder: "Schreib einfach los..."
+    validations:
+      required: true

@@ -1,25 +1,24 @@
-## 1. 解决的问题
+## 1. Was wird gelöst / geändert?
 
-<!-- 从玩家/运维视角描述问题。 -->
+<!-- Kurz aus Spieler- oder Entwickler-Sicht beschreiben. -->
 
-## 2. 实现方式
+## 2. Umsetzung
 
-<!-- 改了哪些模块、哪些接口/字段。协议改动需写客户端版本、真实报文依据。 -->
+<!-- Welche Dateien/Module wurden angepasst? -->
 
-## 3. 测试命令与结果
-
-<!-- 贴实际执行的命令和输出，不要写"应该没问题"。 -->
+## 3. Getestete Befehle & Ergebnisse
 
 ```text
-go test ./...
-go vet ./...
+gofmt -l cmd internal
 go build ./...
+go vet ./...
+go test ./...
 ```
 
-## 4. 已知风险或未验证内容
+## 4. Bekannte Hinweise / Risiken
 
-<!-- 与本改动无关的既有失败、未实机验证的部分，如实列出。 -->
+<!-- Falls keine: „Keine“. -->
 
-## 5. 相关 Issue
+## 5. Zugehöriges Issue / Discussion
 
-<!-- 无则填「无」。 -->
+<!-- z. B. Closes #12 oder „Keine“. -->

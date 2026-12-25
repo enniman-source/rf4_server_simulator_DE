@@ -1,0 +1,57 @@
+title: "[Hilfe] "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 🆘 Hilfe bei Installation, Start oder Launcher
+        Bitte schaue vorab kurz in die [Installationsanleitung in der README](https://github.com/enniman-source/rf4_server_simulator_DE#readme) (insbesondere den Abschnitt zum **Steam-Client `4.0.25034`**).
+        Je genauer deine Angaben sind, desto schneller können wir dir helfen!
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Worum geht es?
+      options:
+        - Installation / Steam-Client 4.0.25034
+        - RF4_Launcher.exe startet nicht / Windows Defender
+        - Server startet nicht / Login-Fehler im Spiel
+        - Online-Rückkehr (hosts-Datei / Zertifikat)
+        - Events & Belohnungen
+        - Sonstige Frage
+    validations:
+      required: true
+
+  - type: input
+    id: release_version
+    attributes:
+      label: Verwendetes Release / Version
+      placeholder: "z. B. v1.0 (RF4_Lokal_DE_v1.0.zip)"
+    validations:
+      required: true
+
+  - type: input
+    id: client_version
+    attributes:
+      label: RF4 Spielclient-Version
+      description: Wird im RF4-Startbildschirm unten angezeigt.
+      placeholder: "z. B. 4.0.25034"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Was genau passiert?
+      description: Beschreibe kurz, was du gemacht hast und welche Fehlermeldung erscheint.
+      placeholder: "Ich habe den Launcher gestartet, auf 'Server starten' geklickt und danach..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevante Zeilen aus „System & Logs“ (optional)
+      description: Falls vorhanden, kopiere hier die letzten Fehlermeldungen aus dem Tab „System & Logs“ im Launcher hinein (bitte keine privaten Passwörter/Tokens).
+      render: text

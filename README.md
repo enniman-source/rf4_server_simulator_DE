@@ -1,5 +1,11 @@
 # 🎣 RF4 Server Simulator — Deutsche Community Edition
 
+[![CI](https://github.com/enniman-source/rf4_server_simulator_DE/actions/workflows/ci.yml/badge.svg)](https://github.com/enniman-source/rf4_server_simulator_DE/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/enniman-source/rf4_server_simulator_DE?label=Release&color=d9b980)](https://github.com/enniman-source/rf4_server_simulator_DE/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/enniman-source/rf4_server_simulator_DE/total?label=Downloads&color=7db9c2)](https://github.com/enniman-source/rf4_server_simulator_DE/releases)
+[![RF4 Client](https://img.shields.io/badge/RF4%20Client-4.0.25034-25363d)](#schritt-1-die-richtige-rf4-client-version-4025034-besorgen)
+[![Lizenz](https://img.shields.io/github/license/enniman-source/rf4_server_simulator_DE?label=Lizenz&color=2e7d5b)](LICENSE)
+
 **Deutsch** · [English](README.en.md) · [Original-Projekt (OpenFisherCommunity)](https://github.com/OpenFisherCommunity/rf4_server_simulator)
 
 Eine komplett auf **Deutsch lokalisierte**, biologisch überarbeitete und mit eigenem **Desktop-Launcher** ausgestattete Community-Edition des lokalen Server-Simulators für **Russian Fishing 4 (RF4)** — basierend auf dem Open-Source-Projekt [OpenFisherCommunity/rf4_server_simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator) (MIT-Lizenz).

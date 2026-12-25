@@ -1,0 +1,39 @@
+title: "[Spot / Fang] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 🎣 Fänge, Trophäen & laufende Spots teilen
+        Zeig der Community deine schönsten Fänge, Trophäen oder funktionierende Spots & Montagen in der Deutschen Community Edition!
+
+  - type: input
+    id: water
+    attributes:
+      label: Gewässer
+      placeholder: "z. B. Windenbach, Belaja, Bernsteinsee, Europäisches Nordmeer"
+    validations:
+      required: true
+
+  - type: input
+    id: coords
+    attributes:
+      label: Koordinaten, Clip / Weite & Tiefe
+      placeholder: "z. B. 72:39 · Clip 20 m · Tiefe 1,5 m"
+    validations:
+      required: true
+
+  - type: input
+    id: method_bait
+    attributes:
+      label: Angelmethode & Köder / Kunstköder
+      placeholder: "z. B. Spinnrute · Spiker #2-018 oder Pop-Up Boilies 16 mm"
+    validations:
+      required: true
+
+  - type: textarea
+    id: report
+    attributes:
+      label: Fangbericht / Erfahrung (gerne auch mit Screenshot!)
+      placeholder: "Welche Fische haben gebissen? Wie lief die Aktivität?"
+    validations:
+      required: true

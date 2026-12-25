@@ -1,0 +1,49 @@
+name: 🐟 Balance-, Spot- oder Köder-Fehler
+description: Unrealistischer Fang, falscher Fisch am falschen Spot oder unpassender Köder auf einem der 18 Gewässer.
+title: "[Balance] "
+labels:
+  - balance
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hilf mit, die 18 Gewässer noch realistischer zu machen!
+        Bitte gib Gewässer, Koordinaten, Methode und Köder möglichst genau an, damit wir den Fall direkt prüfen können.
+
+  - type: input
+    id: water
+    attributes:
+      label: Gewässer
+      placeholder: "z. B. Belaja, Windenbach, Bernsteinsee, Kuori"
+    validations:
+      required: true
+
+  - type: input
+    id: spot
+    attributes:
+      label: Spot-Koordinaten, Clip / Weite & Tiefe
+      placeholder: "z. B. 72:39 · 20 m Clip · 1,5 m Tiefe"
+    validations:
+      required: true
+
+  - type: input
+    id: rig_bait
+    attributes:
+      label: Angelmethode / Montage & Köder
+      placeholder: "z. B. Spinnrute · Blinker / Grundrute · Pop-Up 20 mm / Posenrute · Mistwurm"
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: Was hat gebissen — und was passt daran nicht?
+      placeholder: "z. B. Mehrfach Hasel auf 15g Blinker gefangen oder Fischart X kommt an diesem Spot im echten RF4 nicht vor."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: Referenz (optional, z. B. RF4-Stat / RF4-Spots)
+      placeholder: "Optional: Erfahrung aus dem echten RF4 oder Link zu Fangmeldungen"

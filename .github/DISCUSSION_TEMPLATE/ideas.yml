@@ -1,0 +1,38 @@
+title: "[Idee] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 💡 Ideen & Vorschläge für RF4 Lokal (DE)
+        Du hast eine Idee für den **Desktop-Launcher**, die **18 Gewässer**, **Spot-Rotation**, **Köder-Vorlieben** oder **Komfort-Funktionen**? Teile sie gerne hier!
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Bereich
+      options:
+        - Desktop-Launcher (UI / Funktionen)
+        - Spot-Finder & Spot-Rotation
+        - Fisch- & Köder-Balance
+        - Events & Spiel-Steuerung
+        - Dokumentation / Anleitung
+        - Sonstiges
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Deine Idee im Detail
+      description: Was soll verbessert oder ergänzt werden, und wie hilft es beim Spielen?
+      placeholder: "Es wäre super, wenn man im Launcher..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Bezug zum Original-RF4 / Quellen (optional)
+      placeholder: "Optional: z. B. Vergleich zum echten RF4 oder Screenshot/Link"
