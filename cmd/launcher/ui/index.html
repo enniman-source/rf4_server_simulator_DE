@@ -149,8 +149,8 @@
     display: inline-flex; align-items: center; gap: 6px;
     padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
   }
-  .hosts-chip.local { background: rgba(125, 185, 194, 0.18); color: #b7e2e8; border: 1px solid rgba(125, 185, 194, 0.38); }
-  .hosts-chip.official { background: var(--ok-bg); color: var(--ok-text); border: 1px solid rgba(134, 239, 172, 0.32); }
+  .hosts-chip.local { background: rgba(220, 38, 38, 0.24); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.65); }
+  .hosts-chip.official { background: rgba(22, 163, 74, 0.24); color: #bbf7d0; border: 1px solid rgba(74, 222, 128, 0.58); }
 
   .event-chip {
     display: inline-flex; align-items: center; gap: 6px;
@@ -200,14 +200,75 @@
   .banner.info { background: rgba(125, 185, 194, 0.18); border: 1px solid rgba(125, 185, 194, 0.42); color: #d5f0f4; }
   .banner.error { background: var(--no-bg); border: 1px solid rgba(252, 165, 165, 0.4); color: var(--no-text); }
 
+  .home-top-grid {
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 20px; align-items: stretch;
+  }
+  @media (max-width: 1120px) { .home-top-grid { grid-template-columns: 1fr; } }
+
   .hero {
     background: var(--panel-grad);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
-    padding: 20px 22px;
-    margin-bottom: 20px;
+    padding: 18px 20px;
     box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between;
   }
+
+  .safety-card {
+    background: var(--panel); border: 2px solid var(--border-strong); border-radius: var(--radius);
+    padding: 16px 18px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .safety-card.mode-local {
+    border-color: rgba(248, 113, 113, 0.78);
+    background: linear-gradient(145deg, rgba(153, 27, 27, 0.32), var(--panel));
+  }
+  .safety-card.mode-official {
+    border-color: rgba(74, 222, 128, 0.72);
+    background: linear-gradient(145deg, rgba(22, 101, 52, 0.30), var(--panel));
+  }
+  .safety-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .safety-mode-pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .02em;
+  }
+  .safety-mode-pill.local { background: rgba(220, 38, 38, 0.32); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.7); }
+  .safety-mode-pill.official { background: rgba(22, 163, 74, 0.30); color: #bbf7d0; border: 1px solid rgba(74, 222, 128, 0.65); }
+  .safety-mode-pill.unknown { background: var(--warn-bg); color: var(--warn-text); border: 1px solid rgba(252, 211, 77, 0.5); }
+
+  .btn-mode-local {
+    background: rgba(220, 38, 38, 0.24); border-color: rgba(248, 113, 113, 0.6); color: #fecaca;
+  }
+  .btn-mode-local:hover { background: rgba(220, 38, 38, 0.38); color: #fff; }
+  .btn-mode-local.is-active { background: #dc2626; border-color: #f87171; color: #fff; box-shadow: 0 0 12px rgba(220,38,38,.4); }
+  .btn-mode-official {
+    background: rgba(22, 163, 74, 0.24); border-color: rgba(74, 222, 128, 0.55); color: #bbf7d0;
+  }
+  .btn-mode-official:hover { background: rgba(22, 163, 74, 0.38); color: #fff; }
+  .btn-mode-official.is-active { background: #16a34a; border-color: #4ade80; color: #fff; box-shadow: 0 0 12px rgba(22,163,74,.4); }
+
+  .traffic-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(0, 0, 0, 0.30); border: 1px solid var(--border-strong); border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .traffic-bar.tl-green { border-color: rgba(74, 222, 128, 0.6); background: rgba(20, 83, 45, 0.32); }
+  .traffic-bar.tl-yellow { border-color: rgba(251, 191, 36, 0.65); background: rgba(120, 53, 15, 0.30); }
+  .traffic-bar.tl-red { border-color: rgba(248, 113, 113, 0.6); background: rgba(127, 29, 29, 0.30); }
+  .tl-housing {
+    display: flex; gap: 6px; align-items: center; flex-shrink: 0;
+    background: #111618; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 5px 8px;
+  }
+  .tl-lamp { width: 13px; height: 13px; border-radius: 50%; opacity: 0.22; transition: all .2s ease; }
+  .tl-lamp.red { background: #ef4444; }
+  .tl-lamp.yellow { background: #fbbf24; }
+  .tl-lamp.green { background: #22c55e; }
+  .tl-lamp.lit { opacity: 1; transform: scale(1.1); }
+  .tl-lamp.red.lit { box-shadow: 0 0 10px #ef4444; }
+  .tl-lamp.yellow.lit { box-shadow: 0 0 10px #fbbf24; }
+  .tl-lamp.green.lit { box-shadow: 0 0 10px #22c55e; }
+  .tl-text strong { display: block; font-size: 13px; color: #fff; line-height: 1.25; }
+  .tl-text span { display: block; font-size: 11.5px; color: #d1e0e4; margin-top: 2px; }
   .hero h2 { margin: 0 0 6px; font-size: 21px; color: #fff; }
   .hero p { margin: 0; color: #d3e1e5; max-width: 740px; }
   .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
@@ -618,14 +679,44 @@
 
       <!-- TAB 1: STARTSEITE -->
       <section class="tab-panel active" id="tab-home">
-        <div class="hero">
-          <h2>Willkommen in deiner RF4 Lokal Angel-Zentrale</h2>
-          <p>Alles an einem Ort, ganz ohne Browser-Weboberfläche: Server starten, 3 entspannte Farm-Spots für Silber &amp; EP nutzen, lockere Wochen-Quests und 30-Tage-Login-Boni mitnehmen und den kompletten 18-Gewässer-Spot-Finder mit Angelpunkten freischalten.</p>
-          <div class="hero-badges">
-            <span class="mini-tag">🔥 3 Gratis-Farm-Spots (Moskitosee · Windenbach · Alte Festung)</span>
-            <span class="mini-tag">🎯 3-Stufen-Questreihe &amp; 30-Tage-Login-Bonus</span>
-            <span class="mini-tag">🗺️ Kompletter 18-Gewässer-Spot-Finder (30 Pkt.)</span>
-            <span class="mini-tag">🪱 Goldköder, Happy Hour &amp; Punkte-Shop</span>
+        <div class="home-top-grid">
+          <div class="hero">
+            <div>
+              <h2>Willkommen in deiner RF4 Lokal Angel-Zentrale</h2>
+              <p>Alles an einem Ort, ganz ohne Browser-Weboberfläche: Server starten, 3 entspannte Farm-Spots für Silber &amp; EP nutzen, lockere Wochen-Quests und 30-Tage-Login-Boni mitnehmen und den kompletten 18-Gewässer-Spot-Finder mit Angelpunkten freischalten.</p>
+            </div>
+            <div class="hero-badges">
+              <span class="mini-tag">🔥 3 Gratis-Farm-Spots (Moskitosee · Windenbach · Alte Festung)</span>
+              <span class="mini-tag">🎯 3-Stufen-Questreihe &amp; 30-Tage-Login-Bonus</span>
+              <span class="mini-tag">🗺️ Kompletter 18-Gewässer-Spot-Finder (30 Pkt.)</span>
+              <span class="mini-tag">🪱 Goldköder, Happy Hour &amp; Punkte-Shop</span>
+            </div>
+          </div>
+
+          <div class="safety-card" id="safetyCard">
+            <div>
+              <div class="safety-head">
+                <h4 style="margin:0;font-size:15px;color:#fff;">🛡️ Online-Sicherheit &amp; Schnellwechsel</h4>
+                <span class="safety-mode-pill unknown" id="safetyModePill">Prüfe...</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button class="btn btn-mode-local" id="btnQuickLocal">🔴 Lokal-Modus aktivieren</button>
+                <button class="btn btn-mode-official" id="btnQuickOfficial">🟢 Offiziell Online</button>
+              </div>
+              <div id="hostsDetailBox" style="margin-top:7px;font-size:11.5px;color:var(--muted);"></div>
+            </div>
+
+            <div class="traffic-bar tl-red" id="trafficBar">
+              <div class="tl-housing" title="Spielbereitschafts-Ampel">
+                <span class="tl-lamp red lit" id="tlRed"></span>
+                <span class="tl-lamp yellow" id="tlYellow"></span>
+                <span class="tl-lamp green" id="tlGreen"></span>
+              </div>
+              <div class="tl-text">
+                <strong id="tlTitle">Prüfe Server &amp; Modus...</strong>
+                <span id="tlSub">Bitte kurz warten.</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -644,26 +735,12 @@
           <div class="panel-card">Lade aktive Top-Spots...</div>
         </div>
 
-        <div class="two-col">
-          <div class="panel-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <h4 style="margin:0;">🎣 Letzte Fänge</h4>
-              <button class="copy-btn" onclick="switchTab('catches')">Komplettes Fangbuch →</button>
-            </div>
-            <div id="miniCatches">Lade Fänge...</div>
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h4 style="margin:0;">🎣 Letzte Fänge</h4>
+            <button class="copy-btn" onclick="switchTab('catches')">Komplettes Fangbuch →</button>
           </div>
-
-          <div class="panel-card">
-            <h4>🛡️ Online-Sicherheit &amp; Schnellwechsel</h4>
-            <p style="color:var(--muted);font-size:13px;margin:0 0 12px;">
-              Bevor du wieder auf dem offiziellen RF4-Server spielst, reicht ein Klick auf <strong>Offiziell Online</strong>: alle lokalen Server werden gestoppt, die <code>hosts</code>-Datei bereinigt und der DNS-Cache geleert.
-            </p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-soft" id="btnQuickLocal">🏠 Lokal-Modus aktivieren</button>
-              <button class="btn btn-soft" id="btnQuickOfficial">🌐 Offiziell Online wiederherstellen</button>
-            </div>
-            <div id="hostsDetailBox" style="margin-top:10px;font-size:12px;color:var(--dim);"></div>
-          </div>
+          <div id="miniCatches">Lade Fänge...</div>
         </div>
       </section>
 
@@ -1242,17 +1319,81 @@ async function refreshStatus() {
     txt.textContent = label;
 
     const hChip = document.getElementById('hostsChip');
+    const safetyCard = document.getElementById('safetyCard');
+    const safetyPill = document.getElementById('safetyModePill');
+    const btnQL = document.getElementById('btnQuickLocal');
+    const btnQO = document.getElementById('btnQuickOfficial');
+
     if (st.hosts_mode === 'local') {
       hChip.className = 'hosts-chip local';
-      hChip.textContent = '🏠 Lokal-Modus';
+      hChip.textContent = '🔴 Lokal-Modus';
+      if (safetyCard) safetyCard.className = 'safety-card mode-local';
+      if (safetyPill) { safetyPill.className = 'safety-mode-pill local'; safetyPill.textContent = '🔴 LOKAL-MODUS AKTIV'; }
+      if (btnQL) btnQL.classList.add('is-active');
+      if (btnQO) btnQO.classList.remove('is-active');
     } else if (st.hosts_mode === 'official') {
       hChip.className = 'hosts-chip official';
-      hChip.textContent = '🌐 Offiziell Online';
+      hChip.textContent = '🟢 Offiziell Online';
+      if (safetyCard) safetyCard.className = 'safety-card mode-official';
+      if (safetyPill) { safetyPill.className = 'safety-mode-pill official'; safetyPill.textContent = '🟢 OFFIZIELL ONLINE'; }
+      if (btnQL) btnQL.classList.remove('is-active');
+      if (btnQO) btnQO.classList.add('is-active');
     } else {
       hChip.className = 'hosts-chip';
       hChip.textContent = '⚠️ hosts unbekannt';
+      if (safetyCard) safetyCard.className = 'safety-card';
+      if (safetyPill) { safetyPill.className = 'safety-mode-pill unknown'; safetyPill.textContent = '⚠️ UNBEKANNT'; }
+      if (btnQL) btnQL.classList.remove('is-active');
+      if (btnQO) btnQO.classList.remove('is-active');
     }
-    document.getElementById('hostsDetailBox').textContent = 'Aktueller Status: ' + (st.hosts_detail || '');
+
+    // Traffic-light readiness indicator: shows at a glance what is ready or still missing!
+    const tlBar = document.getElementById('trafficBar');
+    const tlR = document.getElementById('tlRed');
+    const tlY = document.getElementById('tlYellow');
+    const tlG = document.getElementById('tlGreen');
+    const tlTitle = document.getElementById('tlTitle');
+    const tlSub = document.getElementById('tlSub');
+    if (tlBar && tlR && tlY && tlG && tlTitle && tlSub) {
+      tlR.classList.remove('lit');
+      tlY.classList.remove('lit');
+      tlG.classList.remove('lit');
+      const isLocal = st.hosts_mode === 'local';
+      const isOfficial = st.hosts_mode === 'official';
+      if (isLocal && st.overall === 'online') {
+        tlBar.className = 'traffic-bar tl-green';
+        tlG.classList.add('lit');
+        tlTitle.textContent = 'Bereit zum lokalen Zocken!';
+        tlSub.textContent = 'Lokal-Modus aktiv & alle Server laufen. Klicke oben auf 🎣 RF4 starten.';
+      } else if (st.overall === 'starting' || st.overall === 'stopping' || st.overall === 'partial') {
+        tlBar.className = 'traffic-bar tl-yellow';
+        tlY.classList.add('lit');
+        tlTitle.textContent = st.overall === 'stopping' ? 'Server wird gestoppt...' : 'Server startet gerade...';
+        tlSub.textContent = 'Bitte einen kurzen Moment warten, bis alle Dienste bereit sind.';
+      } else if (isLocal && st.overall === 'offline') {
+        tlBar.className = 'traffic-bar tl-yellow';
+        tlY.classList.add('lit');
+        tlTitle.textContent = 'Fast bereit: Server ist noch gestoppt!';
+        tlSub.textContent = 'Lokal-Modus ist aktiv, aber es fehlt noch der Serverstart (▶ Server starten).';
+      } else if (!isLocal && st.overall === 'online') {
+        tlBar.className = 'traffic-bar tl-yellow';
+        tlY.classList.add('lit');
+        tlTitle.textContent = 'Achtung: Server läuft, aber Lokal-Modus ist AUS!';
+        tlSub.textContent = 'Aktiviere zuerst 🔴 Lokal-Modus, damit sich RF4 mit deinem lokalen Server verbindet.';
+      } else if (isOfficial && st.overall === 'offline') {
+        tlBar.className = 'traffic-bar tl-red';
+        tlR.classList.add('lit');
+        tlTitle.textContent = 'Lokal noch nicht bereit (Server gestoppt · Offiziell Online)';
+        tlSub.textContent = 'Sicher für offizielles RF4. Für lokales Spielen: Lokal-Modus aktivieren & Server starten.';
+      } else {
+        tlBar.className = 'traffic-bar tl-red';
+        tlR.classList.add('lit');
+        tlTitle.textContent = 'Noch nicht spielbereit';
+        tlSub.textContent = 'Bitte Lokal-Modus prüfen und den Server starten.';
+      }
+    }
+
+    document.getElementById('hostsDetailBox').textContent = st.hosts_detail || '';
     document.getElementById('settingsHostsDetail').textContent = st.hosts_detail || '';
 
     document.getElementById('btnStart').disabled = st.busy || st.overall === 'online';
