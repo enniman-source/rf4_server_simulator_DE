@@ -259,6 +259,11 @@ func (s *Server) applyBiteGates(ctx context.Context, keys []string, wts []float6
 		if freshwaterLakes17[statLoc] && isDaytimeBlockedNocturnal(key, c.now) {
 			continue
 		}
+		// Realistic nocturnal eel pacing: after an eel bite, pause further eels for 5-7 real minutes
+		// so a full RF4 night yields ~2-3 eels plus natural burbot/catfish bycatch instead of nonstop eels.
+		if key == "eel" && c.eelCooldown {
+			continue
+		}
 		// Strictly benthic freshwater species (crayfish and bivalves) require the
 		// float bait to sit within 10 cm of the bottom when water depth is known.
 		if waterM := c.floatWaterDepthM(); freshwaterBenthicSpecies[key] && floatRigTypes[c.rigType] && layerKnown &&

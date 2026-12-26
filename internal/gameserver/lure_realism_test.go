@@ -288,3 +288,42 @@ func TestFreshwaterInsectBiologicalSelectivity(t *testing.T) {
 		}
 	}
 }
+
+func TestEelCooldownBurbotCatfishBycatchAndDaytimeSleeper(t *testing.T) {
+	// 1. Amur Sleeper MUST still bite fish_pieces freely during the day with normal hooks (#6..#1).
+	if got := freshwaterBiologicalNaturalBaitFactor("旧奥斯特罗格湖", "a.sleeper", ruleBait{id: "fish_pieces", category: catBait, baitType: 14}); got != 1.0 {
+		t.Fatalf("a.sleeper on fish_pieces biological factor = %v, want 1.0", got)
+	}
+	for _, sz := range []int64{12, 14, 16, 17} {
+		if got := freshwaterHookSizeFactor("旧奥斯特罗格湖", "a.sleeper", gearPhysicsSpec{HookPresent: true, HookSize: sz}); got != 1.0 {
+			t.Fatalf("a.sleeper on normal hook size=%d got %v, want 1.0", sz, got)
+		}
+	}
+
+	// 2. Per-session nocturnal eel cooldown: 7 min dry, 5 min rainy.
+	sess := &Session{}
+	t0 := time.Date(2026, 12, 26, 22, 0, 0, 0, time.UTC)
+	dry := fishingWeather{known: true, kind: fishingWeatherClear}
+	rainy := fishingWeather{known: true, kind: fishingWeatherRain}
+	if sess.eelCooldownActive(t0, dry) {
+		t.Fatal("fresh session must not start in eel cooldown")
+	}
+	sess.markEelBite(t0)
+	if !sess.eelCooldownActive(t0.Add(6*time.Minute), dry) {
+		t.Fatal("dry weather eel cooldown should still be active at +6 min")
+	}
+	if sess.eelCooldownActive(t0.Add(7*time.Minute+time.Second), dry) {
+		t.Fatal("dry weather eel cooldown should expire after 7 min")
+	}
+	if !sess.eelCooldownActive(t0.Add(4*time.Minute), rainy) {
+		t.Fatal("rainy weather eel cooldown should be active at +4 min")
+	}
+	if sess.eelCooldownActive(t0.Add(5*time.Minute+time.Second), rainy) {
+		t.Fatal("rainy weather eel cooldown should expire after 5 min")
+	}
+
+	// 3. Burbot (0.35 in 2m shallows) and catfish stay available as off-spot fish-piece bycatch.
+	if got := freshwaterShallowDepthFactor("旧奥斯特罗格湖", "burbot", 2.0); got < 0.30 {
+		t.Fatalf("burbot shallow 2m factor = %v, want >= 0.30 for night shore bycatch", got)
+	}
+}

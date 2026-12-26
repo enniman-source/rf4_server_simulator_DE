@@ -827,6 +827,16 @@ func freshwaterShallowDepthFactor(loc, fishKey string, waterM float64) float64 {
 		return 1.0
 	}
 	if deepColdwaterShallowBlocked[fishKey] {
+		if fishKey == "burbot" {
+			// Burbot roam shallower 1.5-2.5m bottom edges at night (natural bycatch on eel spots).
+			if waterM < 2.5 {
+				return 0.35
+			}
+			if waterM < 3.5 {
+				return 0.65
+			}
+			return 1.0
+		}
 		if waterM < 2.5 {
 			return 0.04
 		}

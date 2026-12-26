@@ -39,6 +39,7 @@ type fishRollContext struct {
 	marineLayer      float64
 	marineLayerKnown bool
 	weather          fishingWeather
+	eelCooldown      bool
 	rigType          int64
 	happyBite        float64
 	onBoat           bool

@@ -514,6 +514,8 @@ func evaluateSpotZoneForCast(loc, fishKey string, p paint.FishPaint, wx, wz floa
 	case spotTierRare:
 		if trolling {
 			mult = 0.16 // boat trolling can encounter occasional cruising exotics/predators
+		} else if fishKey == "w_catfish" {
+			mult = 0.12 // occasional smaller catfish roam bottom edges as natural fish-piece bycatch
 		} else {
 			mult = 0.02 // rare/exotics remain genuinely rare off-spot from shore
 		}
@@ -521,6 +523,8 @@ func evaluateSpotZoneForCast(loc, fishKey string, p paint.FishPaint, wx, wz floa
 		if spotStrictSpotSpecies[fishKey] {
 			if trolling {
 				mult = 0.18 // open-water trolling still encounters cruising salmonids/char/zander
+			} else if fishKey == "burbot" {
+				mult = 0.18 // burbot roam bottom edges at night as natural bycatch on eel/fish-piece spots
 			} else {
 				mult = 0.015 // strict current/salmonid/whitefish/channel fish stay off wrong banks
 			}
@@ -655,4 +659,14 @@ func (s *Server) applySpotZoneHuntModifiers(ctx context.Context, key string, c f
 	trolling := c.onBoat && (c.lureBait || rigTypeLureFamily[c.rigType])
 	eval := evaluateSpotZoneForCast(statLoc, key, p, c.x, c.z, c.now, idx, trolling)
 	applySpotZoneToHuntWeights(eval, w1, w2, w3, w4, force)
+	// Eel Trophy rarity tuning: eel trophies are genuinely rare and slightly favor rainy/gloomy nights.
+	if key == "eel" && w3 != nil && w4 != nil {
+		if isRainyFishingWeather(c.weather) {
+			*w3 *= 0.65
+			*w4 *= 0.45
+		} else {
+			*w3 *= 0.35
+			*w4 *= 0.25
+		}
+	}
 }

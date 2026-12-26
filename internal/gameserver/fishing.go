@@ -3923,6 +3923,7 @@ func (s *Server) scheduleBiteStateWithHook(sess *Session, st *FishState, preserv
 	if s.baitFirstEnabled() && st.Armed == nil && st.Bait != "" {
 		rollCtx := s.baitFirstContext(st, st.Loc, now, sess.weatherAt(st.Loc, now))
 		rollCtx.happyBite = sess.currentHappyHour().BiteBonus
+		rollCtx.eelCooldown = sess.eelCooldownActive(now, rollCtx.weather)
 		dbCtx, cancelDB := newDBContext()
 		statLoc := s.cachedResolveStatLoc(dbCtx, rollCtx, st.Loc)
 		cancelDB()
@@ -3941,6 +3942,9 @@ func (s *Server) scheduleBiteStateWithHook(sess *Session, st *FishState, preserv
 		st.BaitFirstLureReroll = false
 		if !pick.Empty && pick.Species != "" {
 			s.applyFishPaceTier(st, pick.Tier)
+			if pick.Species == "eel" {
+				sess.markEelBite(now)
+			}
 		}
 	} else {
 		st.BaitFirstSpecies = ""
@@ -3961,6 +3965,15 @@ func (s *Server) scheduleBiteStateWithHook(sess *Session, st *FishState, preserv
 		}
 	} else {
 		delay := s.scheduledBiteDelay(sess, st, now, bonus)
+		if st.BaitFirstSpecies == "eel" && s.tunableF("lure_realism_enabled", 1) != 0 {
+			minWait := 60.0 + rand.Float64()*65.0
+			if isRainyFishingWeather(sess.weatherAt(st.Loc, now)) {
+				minWait = 45.0 + rand.Float64()*50.0
+			}
+			if delay < minWait {
+				delay = minWait
+			}
+		}
 		// 路亚"操竿才给口"：玩家还没开始收线时不排 timer，等 14/7 里第一次出现
 		// 0x400 收线位，由 hFishingStep 调回来再排（见 lureWorking）。
 		if s.lureOneCastMode(st.RigType) && !lureWorking(st) {
@@ -4244,6 +4257,7 @@ func (s *Server) rollBiteCheckpointLocked(sess *Session, st *FishState, now time
 	}
 	rollCtx := s.baitFirstContext(st, st.Loc, now, sess.weatherAt(st.Loc, now))
 	rollCtx.happyBite = sess.currentHappyHour().BiteBonus
+	rollCtx.eelCooldown = sess.eelCooldownActive(now, rollCtx.weather)
 	dbCtx, cancelDB := newDBContext()
 	statLoc := s.cachedResolveStatLoc(dbCtx, rollCtx, st.Loc)
 	cancelDB()
@@ -4265,6 +4279,9 @@ func (s *Server) rollBiteCheckpointLocked(sess *Session, st *FishState, now time
 	st.BaitFirstTierTries = [3]uint32{}
 	st.BaitFirstLureReroll = false
 	s.applyFishPaceTier(st, pick.Tier)
+	if pick.Species == "eel" {
+		sess.markEelBite(now)
+	}
 	return true
 }
 

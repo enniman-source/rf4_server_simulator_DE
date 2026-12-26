@@ -78,7 +78,44 @@ type Session struct {
 	drinkReportText string
 	drinkReportAt   time.Time
 
+	// Per-session nocturnal eel pacing: prevents 16 eels in 5 min when only eel remains in bait pool.
+	eelCooldownMu sync.Mutex
+	lastEelBiteAt time.Time
+
 	log *slog.Logger
+}
+
+func isRainyFishingWeather(w fishingWeather) bool {
+	return w.known && (w.kind == fishingWeatherRain || w.kind == fishingWeatherHeavyRain || w.kind == fishingWeatherThunderstorm)
+}
+
+func eelCooldownDuration(w fishingWeather) time.Duration {
+	if isRainyFishingWeather(w) {
+		return 5 * time.Minute
+	}
+	return 7 * time.Minute
+}
+
+func (sess *Session) eelCooldownActive(now time.Time, w fishingWeather) bool {
+	if sess == nil {
+		return false
+	}
+	sess.eelCooldownMu.Lock()
+	last := sess.lastEelBiteAt
+	sess.eelCooldownMu.Unlock()
+	if last.IsZero() {
+		return false
+	}
+	return now.Sub(last) < eelCooldownDuration(w)
+}
+
+func (sess *Session) markEelBite(now time.Time) {
+	if sess == nil {
+		return
+	}
+	sess.eelCooldownMu.Lock()
+	sess.lastEelBiteAt = now
+	sess.eelCooldownMu.Unlock()
 }
 
 func newSession(srv *Server, id uint64, token string, userid int64, c *tunnel.Conn) *Session {
