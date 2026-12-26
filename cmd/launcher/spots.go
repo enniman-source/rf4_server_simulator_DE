@@ -394,7 +394,9 @@ func fallbackBaitsDE(fishKey string, isMarine bool) []string {
 		return []string{"Jig-Gummifisch", "Köderfisch (Ukelei)", "Tauwurm"}
 	case predatorBottomSet[fishKey]:
 		return []string{"Maulwurfsgrille", "Nashornkäferlarve", "Tauwurm / Köderfisch"}
-	case fishKey == "c_bleak" || fishKey == "frog":
+	case fishKey == "frog":
+		return []string{"Fliege (17–30 cm)", "Eintagsfliege"}
+	case fishKey == "c_bleak":
 		return []string{"Fliege (17–30 cm)", "Mücke / Eintagsfliege", "Made"}
 	case fishKey == "tench" || fishKey == "g_tench":
 		return []string{"Quarkteig", "Honigteig / Käse", "Mistwurm"}

@@ -326,4 +326,23 @@ func TestEelCooldownBurbotCatfishBycatchAndDaytimeSleeper(t *testing.T) {
 	if got := freshwaterShallowDepthFactor("旧奥斯特罗格湖", "burbot", 2.0); got < 0.30 {
 		t.Fatalf("burbot shallow 2m factor = %v, want >= 0.30 for night shore bycatch", got)
 	}
+
+	// 4. Grass Frog (frog) strictly takes fly & mayfly only (no maggot, bloodworm, or earthworm).
+	for _, okBait := range []ruleBait{
+		{id: "fly", category: catBait, baitType: 7},
+		{id: "mayfly", category: catBait, baitType: 7},
+	} {
+		if got := freshwaterBiologicalNaturalBaitFactor("旧奥斯特罗格湖", "frog", okBait); got != 1.0 {
+			t.Fatalf("frog on %s got %v, want 1.0", okBait.id, got)
+		}
+	}
+	for _, badBait := range []ruleBait{
+		{id: "maggot", category: catBait, baitType: 6},
+		{id: "bloodworm", category: catBait, baitType: 6},
+		{id: "worm_01", category: catBait, baitType: 6},
+	} {
+		if got := freshwaterBiologicalNaturalBaitFactor("旧奥斯特罗格湖", "frog", badBait); got != 0.0 {
+			t.Fatalf("frog on %s got %v, want 0.0", badBait.id, got)
+		}
+	}
 }

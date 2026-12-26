@@ -480,6 +480,13 @@ func freshwaterBiologicalNaturalBaitFactor(loc, fishKey string, b ruleBait) floa
 			return 0.0
 		}
 	}
+	// Grass Frog (Grasfrosch): strictly takes surface fly (Fliege) and mayfly (Eintagsfliege) only.
+	if fishKey == "frog" {
+		if b.id == "fly" || b.id == "mayfly" {
+			return 1.0
+		}
+		return 0.0
+	}
 	// Small cyprinids / panfish never take giant carp tigernuts (baitType == 11).
 	if b.baitType == 11 {
 		switch fishKey {
