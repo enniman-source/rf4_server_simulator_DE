@@ -17,7 +17,7 @@ import (
 )
 
 const (
-	spotUnlockCost       = 10
+	spotFinderPassCost   = 30
 	initialWelcomePoints = 20
 	sandboxUnlockCode    = "rf4SuperAdmin"
 )
@@ -30,14 +30,15 @@ type PointLedgerEntry struct {
 }
 
 type PointsState struct {
-	UID            int64              `json:"uid"`
-	PlayerName     string             `json:"player_name"`
-	Balance        int                `json:"balance"`
-	SpotUnlockCost int                `json:"spot_unlock_cost"`
-	AdminUnlocked  bool               `json:"admin_unlocked"`
-	NewlyEarned    int                `json:"newly_earned"`
-	UnlockedCount  int                `json:"unlocked_count"`
-	Ledger         []PointLedgerEntry `json:"ledger"`
+	UID                  int64              `json:"uid"`
+	PlayerName           string             `json:"player_name"`
+	Balance              int                `json:"balance"`
+	SpotPassCost         int                `json:"spot_pass_cost"`
+	SpotPassActive       bool               `json:"spot_pass_active"`
+	SpotPassRemainingTxt string             `json:"spot_pass_remaining_txt"`
+	AdminUnlocked        bool               `json:"admin_unlocked"`
+	NewlyEarned          int                `json:"newly_earned"`
+	Ledger               []PointLedgerEntry `json:"ledger"`
 }
 
 type AdminAuthStatus struct {
@@ -61,11 +62,43 @@ type ShopItemOption struct {
 
 func defaultShopBundles() []ShopBundle {
 	return []ShopBundle{
-		{ID: "silver_1000", Title: "+1.000 Silber", Description: "Direkt +1.000 Silber aufs Konto", Cost: 100, Icon: "🪙"},
-		{ID: "gold_100", Title: "+100 Gold", Description: "Direkt +100 Gold aufs Konto", Cost: 5000, Icon: "💰"},
-		{ID: "premium_30d", Title: "+1 Monat Premium (30 Tage)", Description: "30 Tage Premium-Bonus zum Zusammensparen", Cost: 2000, Icon: "👑"},
-		{ID: "event_mystery_box", Title: "Event-Überraschungsgeschenk", Description: "Zufälliger Preis aus allen Weihnachts- & Jubiläums-Events (Boxen, Sets, Köder, Zubehör, Ruten & Rollen)", Cost: 60, Icon: "🎁"},
+		{ID: "gold_bait_10", Title: "10× Echte Goldköder", Description: "Zufälliges 10er-Pack seltener RF4-Goldköder (z.B. Maulwurfsgrille, Larven, Muschel- & Krebsfleisch)", Cost: 60, Icon: "🪱"},
+		{ID: "silver_1000", Title: "+1.000 Silber", Description: "Direkt +1.000 Silber aufs Konto", Cost: 1000, Icon: "🪙"},
+		{ID: "event_mystery_box", Title: "Event-Überraschungspaket", Description: "Seltene Event-Ruten, Vintage-Rollen & große Event-Boxen aus allen Weihnachts- & Jubiläums-Events", Cost: 1500, Icon: "🎁"},
+		{ID: "premium_30d", Title: "+1 Monat Premium (30 Tage)", Description: "30 Tage Premium-Bonus inkl. täglicher Happy Hour", Cost: 3000, Icon: "👑"},
+		{ID: "gold_100", Title: "+100 Gold", Description: "Direkt +100 Gold aufs Konto (besonderes Langzeitziel)", Cost: 5000, Icon: "💰"},
 	}
+}
+
+type goldBaitItem struct {
+	ItemID  string
+	LabelDE string
+}
+
+var goldBaitsPool = []goldBaitItem{
+	{ItemID: "gryllotalpa", LabelDE: "Maulwurfsgrille"},
+	{ItemID: "maybug_larva", LabelDE: "Maikäferlarve"},
+	{ItemID: "unibeetle_larva", LabelDE: "Nashornkäferlarve"},
+	{ItemID: "crab_meat", LabelDE: "Krabbenfleisch"},
+	{ItemID: "crawfish_meat", LabelDE: "Flusskrebsfleisch"},
+	{ItemID: "unio_crassus", LabelDE: "Flussmuschelfleisch"},
+	{ItemID: "bait_dreissena", LabelDE: "Zebramuschelfleisch"},
+	{ItemID: "gammarus_fresh", LabelDE: "Bachflohkrebs"},
+	{ItemID: "waterbug", LabelDE: "Wasserwanze"},
+	{ItemID: "black_leech", LabelDE: "Schwarzer Blutegel"},
+	{ItemID: "caviar", LabelDE: "Kaviar"},
+	{ItemID: "baitfrog", LabelDE: "Frosch (Köder)"},
+	{ItemID: "vypolzok_01", LabelDE: "Tauwurm (Goldpack)"},
+	{ItemID: "fb_mussel", LabelDE: "Miesmuschel (Nordmeer)"},
+	{ItemID: "fb_scallop", LabelDE: "Jakobsmuschel (Nordmeer)"},
+	{ItemID: "fb_squid", LabelDE: "Kalmar (Nordmeer)"},
+	{ItemID: "fb_lugworm", LabelDE: "Wattwurm (Nordmeer)"},
+	{ItemID: "fb_nereis", LabelDE: "Seeringelwurm (Nordmeer)"},
+	{ItemID: "fb_shrimp", LabelDE: "Garnele (Nordmeer)"},
+}
+
+func rollGoldBait() goldBaitItem {
+	return goldBaitsPool[cryptoRandIntn(len(goldBaitsPool))]
 }
 
 type mysteryReward struct {
@@ -179,16 +212,13 @@ func cryptoRandIntn(n int) int {
 }
 
 func rollEventMysteryReward() mysteryReward {
-	// 65% Event Boxes & Sets, 15% Event Gear/Drinks, 20% Grand Prize Event Rods & Reels.
+	// High-value 1,500-point Event Mystery Box:
+	// 60% Grand Prize Event Rods & Vintage Reels, 40% Event Boxes & Sets.
 	roll := cryptoRandIntn(100)
-	switch {
-	case roll < 65:
-		return eventMysteryBoxesPool[cryptoRandIntn(len(eventMysteryBoxesPool))]
-	case roll < 80:
-		return eventMysteryExtrasPool[cryptoRandIntn(len(eventMysteryExtrasPool))]
-	default:
+	if roll < 60 {
 		return eventMysteryGrandPool[cryptoRandIntn(len(eventMysteryGrandPool))]
 	}
+	return eventMysteryBoxesPool[cryptoRandIntn(len(eventMysteryBoxesPool))]
 }
 
 func pointsForGrade(grade int) int {
@@ -228,6 +258,26 @@ func ensurePointsSchema(db *sql.DB) error {
 			period      INTEGER NOT NULL,
 			unlocked_ts REAL    NOT NULL DEFAULT 0,
 			PRIMARY KEY(uid, loc, fish_key, period)
+		);
+		CREATE TABLE IF NOT EXISTS launcher_spot_pass (
+			uid         INTEGER NOT NULL,
+			period      INTEGER NOT NULL,
+			unlocked_ts REAL    NOT NULL DEFAULT 0,
+			PRIMARY KEY(uid, period)
+		);
+		CREATE TABLE IF NOT EXISTS launcher_weekly_quests (
+			uid        INTEGER NOT NULL,
+			week_key   TEXT    NOT NULL,
+			state_json TEXT    NOT NULL,
+			updated_ts REAL    NOT NULL DEFAULT 0,
+			PRIMARY KEY(uid, week_key)
+		);
+		CREATE TABLE IF NOT EXISTS launcher_login_bonus (
+			uid            INTEGER PRIMARY KEY,
+			day_count      INTEGER NOT NULL DEFAULT 0,
+			last_claim_day TEXT    NOT NULL DEFAULT '',
+			cycle          INTEGER NOT NULL DEFAULT 1,
+			updated_ts     REAL    NOT NULL DEFAULT 0
 		);
 	`)
 	return err
@@ -279,9 +329,9 @@ func resolvePrimaryUID(db *sql.DB, requestedUID int64) (int64, string) {
 // SyncAndGetPoints credits any newly caught fish from catch_log and returns the player's current PointsState.
 func (m *Manager) SyncAndGetPoints(requestedUID int64) (PointsState, error) {
 	out := PointsState{
-		SpotUnlockCost: spotUnlockCost,
-		AdminUnlocked:  m.IsAdminUnlocked(),
-		Ledger:         []PointLedgerEntry{},
+		SpotPassCost:  spotFinderPassCost,
+		AdminUnlocked: m.IsAdminUnlocked(),
+		Ledger:        []PointLedgerEntry{},
 	}
 	if !fileExists(m.dbPath) {
 		return out, nil
@@ -400,8 +450,12 @@ func (m *Manager) SyncAndGetPoints(requestedUID int64) (PointsState, error) {
 	out.Balance = balance
 	out.NewlyEarned = earned
 
-	period := time.Now().Unix() / spotRotationPeriodSec
-	_ = db.QueryRow(`SELECT COUNT(*) FROM launcher_spot_unlocks WHERE uid = ? AND period = ?`, uid, period).Scan(&out.UnlockedCount)
+	now := time.Now()
+	period := now.Unix() / spotRotationPeriodSec
+	var hasPass int
+	_ = db.QueryRow(`SELECT COUNT(*) FROM launcher_spot_pass WHERE uid = ? AND period = ?`, uid, period).Scan(&hasPass)
+	out.SpotPassActive = m.IsAdminUnlocked() || hasPass > 0
+	out.SpotPassRemainingTxt = formatPassRemaining(now)
 
 	if lRows, err := db.Query(`
 		SELECT id, delta, reason, created_ts
@@ -423,46 +477,53 @@ func (m *Manager) SyncAndGetPoints(requestedUID int64) (PointsState, error) {
 	return out, nil
 }
 
-func (m *Manager) UnlockedSpotsMap(requestedUID int64, now time.Time) map[string]bool {
-	unlocked := map[string]bool{}
-	if !fileExists(m.dbPath) {
-		return unlocked
-	}
-	db, err := openReadOnlyDB(m.dbPath)
-	if err != nil {
-		return unlocked
-	}
-	defer db.Close()
-
-	uid, _ := resolvePrimaryUID(db, requestedUID)
+func formatPassRemaining(now time.Time) string {
 	if now.IsZero() {
 		now = time.Now()
 	}
 	period := now.Unix() / spotRotationPeriodSec
-	rows, err := db.Query(`SELECT loc, fish_key FROM launcher_spot_unlocks WHERE uid = ? AND period = ?`, uid, period)
-	if err != nil {
-		return unlocked
+	nextEdge := (period + 1) * spotRotationPeriodSec
+	remMin := int((nextEdge - now.Unix()) / 60)
+	if remMin < 1 {
+		remMin = 1
 	}
-	defer rows.Close()
-	for rows.Next() {
-		var loc, fk string
-		if err := rows.Scan(&loc, &fk); err == nil {
-			unlocked[loc+"|"+fk] = true
-		}
+	if remMin >= 60 {
+		return fmt.Sprintf("noch %dh %dm", remMin/60, remMin%60)
 	}
-	return unlocked
+	return fmt.Sprintf("noch %d Min.", remMin)
 }
 
-func (m *Manager) UnlockSpot(requestedUID int64, loc, fishKey string, now time.Time) (PointsState, error) {
-	loc = strings.TrimSpace(loc)
-	fishKey = strings.TrimSpace(fishKey)
-	if loc == "" || fishKey == "" {
-		return PointsState{}, errors.New("Gewässer und Fischart erforderlich")
-	}
+// HasSpotFinderPass checks whether the player has unlocked the full 18-water Spot-Finder
+// for the current 5-hour rotation (or has admin mode active).
+func (m *Manager) HasSpotFinderPass(requestedUID int64, now time.Time) (bool, string) {
 	if now.IsZero() {
 		now = time.Now()
 	}
-	// First sync latest catches so player never misses freshly earned points.
+	remTxt := formatPassRemaining(now)
+	if m.IsAdminUnlocked() {
+		return true, "Admin-Modus (immer offen)"
+	}
+	if !fileExists(m.dbPath) {
+		return false, remTxt
+	}
+	db, err := openReadOnlyDB(m.dbPath)
+	if err != nil {
+		return false, remTxt
+	}
+	defer db.Close()
+
+	uid, _ := resolvePrimaryUID(db, requestedUID)
+	period := now.Unix() / spotRotationPeriodSec
+	var cnt int
+	_ = db.QueryRow(`SELECT COUNT(*) FROM launcher_spot_pass WHERE uid = ? AND period = ?`, uid, period).Scan(&cnt)
+	return cnt > 0, remTxt
+}
+
+// UnlockSpotFinderPass unlocks all 18 waters in the Spot-Finder for the current 5-hour rotation (30 points).
+func (m *Manager) UnlockSpotFinderPass(requestedUID int64, now time.Time) (PointsState, error) {
+	if now.IsZero() {
+		now = time.Now()
+	}
 	st, err := m.SyncAndGetPoints(requestedUID)
 	if err != nil {
 		return st, err
@@ -478,8 +539,7 @@ func (m *Manager) UnlockSpot(requestedUID int64, loc, fishKey string, now time.T
 
 	period := now.Unix() / spotRotationPeriodSec
 	var already int
-	_ = db.QueryRow(`SELECT COUNT(*) FROM launcher_spot_unlocks WHERE uid = ? AND loc = ? AND fish_key = ? AND period = ?`,
-		st.UID, loc, fishKey, period).Scan(&already)
+	_ = db.QueryRow(`SELECT COUNT(*) FROM launcher_spot_pass WHERE uid = ? AND period = ?`, st.UID, period).Scan(&already)
 	if already > 0 {
 		return st, nil
 	}
@@ -494,27 +554,23 @@ func (m *Manager) UnlockSpot(requestedUID int64, loc, fishKey string, now time.T
 	if err := tx.QueryRow(`SELECT balance FROM launcher_points WHERE uid = ?`, st.UID).Scan(&bal); err != nil {
 		return st, err
 	}
-	if bal < spotUnlockCost {
-		return st, fmt.Errorf("Nicht genug Angelpunkte (%d Pkt. vorhanden, benötigt: %d Pkt.) — geh ein paar Fische fangen!", bal, spotUnlockCost)
+	if bal < spotFinderPassCost {
+		return st, fmt.Errorf("Nicht genug Angelpunkte (%d Pkt. vorhanden, benötigt: %d Pkt.). Geh erst ein paar Fische fangen!", bal, spotFinderPassCost)
 	}
 	nowTs := float64(now.Unix())
 	if _, err := tx.Exec(`UPDATE launcher_points SET balance = balance - ?, updated_ts = ? WHERE uid = ?`,
-		spotUnlockCost, nowTs, st.UID); err != nil {
+		spotFinderPassCost, nowTs, st.UID); err != nil {
 		return st, err
 	}
 	if _, err := tx.Exec(`
-		INSERT OR IGNORE INTO launcher_spot_unlocks(uid, loc, fish_key, period, unlocked_ts)
-		VALUES (?, ?, ?, ?, ?)
-	`, st.UID, loc, fishKey, period, nowTs); err != nil {
+		INSERT OR IGNORE INTO launcher_spot_pass(uid, period, unlocked_ts)
+		VALUES (?, ?, ?)
+	`, st.UID, period, nowTs); err != nil {
 		return st, err
 	}
-	waterName := loc
-	if w, ok := waterByLoc[loc]; ok {
-		waterName = w.NameDE
-	}
-	reason := fmt.Sprintf("Spot aufgedeckt: %s · %s (5h aktiv)", waterName, fishNameDE(fishKey))
+	reason := "Spot-Finder Pass: Alle 18 Gewässer freigeschaltet (5h aktiv)"
 	if _, err := tx.Exec(`INSERT INTO launcher_point_ledger(uid, delta, reason, created_ts) VALUES (?, ?, ?, ?)`,
-		st.UID, -spotUnlockCost, reason, nowTs); err != nil {
+		st.UID, -spotFinderPassCost, reason, nowTs); err != nil {
 		return st, err
 	}
 	if err := tx.Commit(); err != nil {
@@ -750,6 +806,14 @@ func (m *Manager) RedeemShopBundle(requestedUID int64, bundleID string) (PointsS
 	msg := ""
 	ledgerReason := "Punkte-Shop: " + target.Title
 	switch target.ID {
+	case "gold_bait_10":
+		won := rollGoldBait()
+		payload, _ := json.Marshal(map[string]any{"op": "grant_item", "uid": st.UID, "item_id": won.ItemID, "qty": 10})
+		if _, err := tx.Exec(`INSERT INTO admin_queue(payload, created_ts) VALUES (?, ?)`, string(payload), nowTs); err != nil {
+			return st, "", err
+		}
+		ledgerReason = fmt.Sprintf("Goldköder-Pack: 10× %s (%s)", won.LabelDE, won.ItemID)
+		msg = fmt.Sprintf("🪱 10× %s direkt ins Inventar gesendet!", won.LabelDE)
 	case "silver_1000":
 		if _, err := tx.Exec(`UPDATE profile SET silver = silver + 100000, updated_ts = ? WHERE uid = ?`, nowTs, st.UID); err != nil {
 			return st, "", err

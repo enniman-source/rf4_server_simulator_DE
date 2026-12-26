@@ -89,12 +89,15 @@ type ActiveSpotCard struct {
 }
 
 type WaterSpotsResponse struct {
-	Water      WaterInfo        `json:"water"`
-	UpdatedAt  string           `json:"updated_at"`
-	SpotCount  int              `json:"spot_count"`
-	SpeciesCnt int              `json:"species_count"`
-	Spots      []ActiveSpotCard `json:"spots"`
-	IsMarine   bool             `json:"is_marine"`
+	Water                  WaterInfo        `json:"water"`
+	UpdatedAt              string           `json:"updated_at"`
+	SpotCount              int              `json:"spot_count"`
+	SpeciesCnt             int              `json:"species_count"`
+	Spots                  []ActiveSpotCard `json:"spots"`
+	IsMarine               bool             `json:"is_marine"`
+	SpotFinderUnlocked     bool             `json:"spot_finder_unlocked"`
+	SpotFinderPassCost     int              `json:"spot_finder_pass_cost"`
+	SpotFinderRemainingTxt string           `json:"spot_finder_remaining_txt"`
 }
 
 type CatchRecord struct {
@@ -910,9 +913,22 @@ func (e *SpotEngine) loadMarineBanks(db *sql.DB, w WaterInfo, baitsMap map[strin
 	return cards
 }
 
-// FeaturedSpots picks 5 diverse currently active spots across 5 distinct waters:
-//   - 2 spots from 2 different free starter waters (Moskitosee, Windenbach, Elk Lake)
-//   - 3 spots from 3 different higher-level waters across spin, carp, and predator/marine
+// isCasualFarmFish returns true for beginner-friendly coarse/float fish
+// suited for relaxed Silver & XP farming with standard bottom/float tackle
+// (no specialized carp boilie, pike, zander, or catfish setups).
+func isCasualFarmFish(fishKey string) bool {
+	switch fishKey {
+	case "c.roach", "bream", "s.bream", "crucian", "c.carp", "rudd",
+		"tench", "c_bleak", "gudgeon", "ruffe", "ruffe_n", "nase",
+		"e.chub", "s.orfe", "ide", "dace", "perch", "frog", "a.sleeper", "vjun":
+		return true
+	default:
+		return false
+	}
+}
+
+// FeaturedSpots picks 3 relaxed, beginner-friendly farming spots on the Home page:
+// 1x Moskitosee, 1x Windenbach, 1x Alter Festungssee (always unlocked for everyone).
 func (e *SpotEngine) FeaturedSpots(shuffle int, now time.Time) ([]ActiveSpotCard, error) {
 	if now.IsZero() {
 		now = time.Now()
@@ -920,107 +936,49 @@ func (e *SpotEngine) FeaturedSpots(shuffle int, now time.Time) ([]ActiveSpotCard
 	hourSeed := now.Unix() / 3600
 	seed := uint64(hourSeed)*31 + uint64(shuffle)*131
 
-	// 1. Pick 2 distinct starter waters out of {Moskitosee, Windenbach, Elk Lake}.
-	starterPool := []string{"克马羚诺也湖", "惟有诺克河", "埃尔克湖"}
-	sort.Slice(starterPool, func(i, j int) bool {
-		hi := spotHash64("starter_order", fmt.Sprintf("%d", seed), starterPool[i], "", "")
-		hj := spotHash64("starter_order", fmt.Sprintf("%d", seed), starterPool[j], "", "")
-		return hi > hj
-	})
+	homeWaters := []string{"克马羚诺也湖", "惟有诺克河", "旧奥斯特罗格湖"}
+	selected := make([]ActiveSpotCard, 0, 3)
 
-	usedWaters := map[string]bool{}
-	selected := make([]ActiveSpotCard, 0, 5)
-
-	for _, loc := range starterPool {
-		if len(selected) >= 2 {
-			break
-		}
+	for _, loc := range homeWaters {
 		ws, err := e.WaterSpots(loc, now)
 		if err != nil || len(ws.Spots) == 0 {
 			continue
 		}
+		// Prefer casual coarse/float farm fish with real shore coordinates + clip.
 		cands := make([]ActiveSpotCard, 0, len(ws.Spots))
 		for _, c := range ws.Spots {
+			if !isCasualFarmFish(c.FishKey) {
+				continue
+			}
 			if c.StandHUD == c.TargetHUD && c.ClipM == 0 {
 				continue
 			}
 			cands = append(cands, c)
 		}
 		if len(cands) == 0 {
+			for _, c := range ws.Spots {
+				if isCasualFarmFish(c.FishKey) {
+					cands = append(cands, c)
+				}
+			}
+		}
+		if len(cands) == 0 {
 			cands = ws.Spots
 		}
 		sort.Slice(cands, func(i, j int) bool {
-			hi := spotHash64("featured_starter", fmt.Sprintf("%d", seed), loc, cands[i].FishKey, "")
-			hj := spotHash64("featured_starter", fmt.Sprintf("%d", seed), loc, cands[j].FishKey, "")
+			hi := spotHash64("featured_farm", fmt.Sprintf("%d", seed), loc, cands[i].FishKey, "")
+			hj := spotHash64("featured_farm", fmt.Sprintf("%d", seed), loc, cands[j].FishKey, "")
 			if (cands[i].RemainingMin >= 25) != (cands[j].RemainingMin >= 25) {
 				return cands[i].RemainingMin >= 25
 			}
 			return hi > hj
 		})
-		selected = append(selected, cands[0])
-		usedWaters[loc] = true
-	}
-
-	// 2. Gather candidate spots across the remaining 15 higher-level waters.
-	buckets := map[string][]ActiveSpotCard{
-		"spin":     {},
-		"carp":     {},
-		"predator": {},
-	}
-	for _, w := range AllWaters {
-		if isStarterFreeWater(w.Loc) {
-			continue
-		}
-		ws, err := e.WaterSpots(w.Loc, now)
-		if err != nil {
-			continue
-		}
-		for _, c := range ws.Spots {
-			if !c.IsMarine && c.StandHUD == c.TargetHUD && c.ClipM == 0 {
-				continue
-			}
-			bKey := c.MethodCode
-			if bKey == "float" || bKey == "coarse" || bKey == "marine" {
-				bKey = "predator"
-			}
-			if _, ok := buckets[bKey]; ok {
-				buckets[bKey] = append(buckets[bKey], c)
-			}
-		}
-	}
-
-	order := []string{"spin", "carp", "predator"}
-	for idx, bKey := range order {
-		cands := buckets[bKey]
-		if len(cands) == 0 {
-			continue
-		}
-		sort.Slice(cands, func(i, j int) bool {
-			hi := spotHash64("featured", fmt.Sprintf("%d", seed), bKey, cands[i].Loc, cands[i].FishKey)
-			hj := spotHash64("featured", fmt.Sprintf("%d", seed), bKey, cands[j].Loc, cands[j].FishKey)
-			if (cands[i].RemainingMin >= 25) != (cands[j].RemainingMin >= 25) {
-				return cands[i].RemainingMin >= 25
-			}
-			return hi > hj
-		})
-		picked := false
-		for _, c := range cands {
-			if !usedWaters[c.Loc] {
-				selected = append(selected, c)
-				usedWaters[c.Loc] = true
-				picked = true
-				break
-			}
-		}
-		if !picked && len(cands) > idx%len(cands) {
-			selected = append(selected, cands[0])
-		}
+		card := cands[0]
+		card.Locked = false
+		card.IsFreeTip = true
+		selected = append(selected, card)
 	}
 	return selected, nil
-}
-
-func isStarterFreeWater(loc string) bool {
-	return loc == "克马羚诺也湖" || loc == "惟有诺克河" || loc == "埃尔克湖"
 }
 
 // RecentCatches reads player catch statistics and latest catches from catch_log.
@@ -1420,32 +1378,21 @@ func rigMethodLabelDE(rigType, tackleCat int) string {
 	}
 }
 
-// applySpotLocks redacts coordinates, direction, clip, depth, and baits for locked spots
-// when the user is in normal player mode and has not yet unlocked the spot for the current 5h period.
-// Up to freeStarterLimit cards belonging to the 3 free starter waters (Moskitosee, Windenbach, Elk Lake)
-// are revealed for free as starter tips.
-func applySpotLocks(cards []ActiveSpotCard, unlocked map[string]bool, adminUnlocked bool, freeStarterLimit int) []ActiveSpotCard {
+// applySpotFinderPassLock reveals all Spot-Finder cards when the 5h Spot-Finder pass
+// (or admin mode) is active; otherwise coordinates, direction, clip, depth, and baits are masked.
+func applySpotFinderPassLock(cards []ActiveSpotCard, passActive bool) []ActiveSpotCard {
 	out := make([]ActiveSpotCard, len(cards))
-	freeUsed := 0
 	for i, c := range cards {
-		c.UnlockCost = spotUnlockCost
-		key := c.Loc + "|" + c.FishKey
-		if adminUnlocked || unlocked[key] {
+		c.UnlockCost = spotFinderPassCost
+		if passActive {
 			c.Locked = false
-			out[i] = c
-			continue
-		}
-		if freeUsed < freeStarterLimit && isStarterFreeWater(c.Loc) {
-			c.Locked = false
-			c.IsFreeTip = true
-			freeUsed++
 			out[i] = c
 			continue
 		}
 		c.Locked = true
-		c.StandHUD = "🔒 Verdeckt"
+		c.StandHUD = "🔒 Gesperrt"
 		c.TargetHUD = ""
-		c.Direction = "Mit 10 Pkt. aufdecken"
+		c.Direction = "Spot-Finder für 30 Pkt. freischalten"
 		c.ClipLabel = "•••"
 		c.ClipM = 0
 		c.DepthLabel = "•••"

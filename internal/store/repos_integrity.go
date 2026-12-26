@@ -51,8 +51,9 @@ var RuntimeTables = []string{
 	"gw_account", "gw_account_log", "gw_ip_uid",
 	// 后台咖啡厅悬赏覆盖：按水域的运营配置，不随玩家存档迁移。
 	"cafe_bounty_water", "cafe_bounty_slot", "cafe_bounty_refresh",
-	// 桌面启动器积分、积分明细与 5 小时钓点解锁状态。
+	// 桌面启动器积分、积分明细、5 小时钓点通行证、周常任务与 30 天签到奖励。
 	"launcher_points", "launcher_point_ledger", "launcher_spot_unlocks",
+	"launcher_spot_pass", "launcher_weekly_quests", "launcher_login_bonus",
 }
 
 // TableOwnership 返回每张用户表的唯一归属。静态、玩家、运行时三组必须互不相交。

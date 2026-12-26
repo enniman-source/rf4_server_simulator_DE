@@ -26,15 +26,19 @@ func TestFeaturedSpotsDiverseAndValid(t *testing.T) {
 	if err != nil {
 		t.Fatalf("FeaturedSpots failed: %v", err)
 	}
-	if len(cards) != 5 {
-		t.Fatalf("expected 5 featured spots, got %d", len(cards))
+	if len(cards) != 3 {
+		t.Fatalf("expected 3 featured farm spots, got %d", len(cards))
 	}
-	if !isStarterFreeWater(cards[0].Loc) || !isStarterFreeWater(cards[1].Loc) {
-		t.Errorf("first 2 featured spots must be from free starter waters, got %s and %s", cards[0].WaterDE, cards[1].WaterDE)
-	}
-	for i := 2; i < 5; i++ {
-		if isStarterFreeWater(cards[i].Loc) {
-			t.Errorf("featured spot %d should be a non-starter water, got %s", i, cards[i].WaterDE)
+	wantWaters := []string{"克马羚诺也湖", "惟有诺克河", "旧奥斯特罗格湖"}
+	for i, wLoc := range wantWaters {
+		if cards[i].Loc != wLoc {
+			t.Errorf("featured spot %d got loc=%s (%s), want %s", i, cards[i].Loc, cards[i].WaterDE, wLoc)
+		}
+		if cards[i].Locked || !cards[i].IsFreeTip {
+			t.Errorf("featured spot %d must be unlocked free farm spot", i)
+		}
+		if !isCasualFarmFish(cards[i].FishKey) {
+			t.Errorf("featured spot %d (%s) should be a casual farm fish", i, cards[i].FishKey)
 		}
 	}
 	seenWaters := map[string]bool{}
@@ -110,6 +114,7 @@ func TestHTTPAPIHandlers(t *testing.T) {
 		"/api/tuning",
 		"/api/players",
 		"/api/points",
+		"/api/quests",
 		"/api/admin/auth",
 		"/api/shop/bundles",
 		"/api/shop/search?q=premium",
@@ -308,43 +313,39 @@ func TestPointsSystemSpotUnlockShopAndAdminAuth(t *testing.T) {
 		t.Fatalf("double-count detected: %+v err=%v", st2, err)
 	}
 
-	// 3. Unlock a spot costs 10 pts once per 5h period.
+	// 3. Unlock full 18-water Spot-Finder Pass costs 30 pts once per 5h period.
 	now := time.Date(2026, 12, 25, 18, 0, 0, 0, time.UTC)
-	st, err = mgr.UnlockSpot(1001001, "白河", "riv_brown_trout", now)
-	if err != nil || st.Balance != 48 {
-		t.Fatalf("expected balance=48 after spot unlock, got %+v err=%v", st, err)
+	if active, _ := mgr.HasSpotFinderPass(1001001, now); active {
+		t.Fatal("Spot-Finder pass should be inactive initially")
 	}
-	// Second unlock for same spot in same period is free.
-	st, err = mgr.UnlockSpot(1001001, "白河", "riv_brown_trout", now)
-	if err != nil || st.Balance != 48 {
-		t.Fatalf("expected repeat unlock free (48), got %+v err=%v", st, err)
-	}
-
-	// Verify spot locking: 2 free starter tips (Moskitosee & Windenbach), 1 unlocked Belaja, 1 locked Belaja, 1 locked Kuori.
-	unlockedMap := mgr.UnlockedSpotsMap(1001001, now)
 	cards := []ActiveSpotCard{
-		{Loc: "克马羚诺也湖", FishKey: "eel", StandHUD: "50:80", TopBaits: []string{"Fischfetzen"}},
-		{Loc: "惟有诺克河", FishKey: "burbot", StandHUD: "108:101", TopBaits: []string{"Köderfisch"}},
 		{Loc: "白河", FishKey: "riv_brown_trout", StandHUD: "72:39", TopBaits: []string{"Spiker #2"}},
-		{Loc: "白河", FishKey: "taimen", StandHUD: "71:70", TopBaits: []string{"Wobbler"}},
 		{Loc: "廓里湖", FishKey: "lake_trout", StandHUD: "120:105", TopBaits: []string{"Blinker"}},
 	}
-	masked := applySpotLocks(cards, unlockedMap, false, 2)
-	if masked[0].Locked || !masked[0].IsFreeTip || masked[1].Locked || !masked[1].IsFreeTip {
-		t.Fatalf("first 2 starter cards should be free tips, got %+v and %+v", masked[0], masked[1])
-	}
-	if masked[2].Locked || masked[2].StandHUD != "72:39" {
-		t.Fatalf("unlocked card should be visible, got %+v", masked[2])
-	}
-	if !masked[3].Locked || len(masked[3].TopBaits) != 0 || masked[3].StandHUD == "71:70" {
-		t.Fatalf("locked card leaked spot data: %+v", masked[3])
-	}
-	if !masked[4].Locked || masked[4].IsFreeTip {
-		t.Fatalf("non-starter card must stay locked: %+v", masked[4])
+	lockedCards := applySpotFinderPassLock(cards, false)
+	if !lockedCards[0].Locked || len(lockedCards[0].TopBaits) != 0 || lockedCards[0].StandHUD == "72:39" {
+		t.Fatalf("locked card leaked spot data: %+v", lockedCards[0])
 	}
 
-	// 4. Test hidden rf4SuperAdmin code unlock + silver_1000 (-100), gold_100 (-5000),
-	// event_mystery_box (-60), and premium_30d (-2000).
+	st, err = mgr.UnlockSpotFinderPass(1001001, now)
+	if err != nil || st.Balance != 28 {
+		t.Fatalf("expected balance=28 after Spot-Finder pass (-30), got %+v err=%v", st, err)
+	}
+	// Repeat unlock in same 5h period is free.
+	st, err = mgr.UnlockSpotFinderPass(1001001, now)
+	if err != nil || st.Balance != 28 {
+		t.Fatalf("expected repeat pass unlock free (28), got %+v err=%v", st, err)
+	}
+	if active, _ := mgr.HasSpotFinderPass(1001001, now); !active {
+		t.Fatal("Spot-Finder pass should be active after purchase")
+	}
+	openCards := applySpotFinderPassLock(cards, true)
+	if openCards[0].Locked || openCards[0].StandHUD != "72:39" || openCards[1].Locked {
+		t.Fatalf("cards should be unlocked with active pass: %+v", openCards)
+	}
+
+	// 4. Test hidden rf4SuperAdmin code unlock + all 5 balanced shop bundles:
+	// gold_bait_10 (-60), silver_1000 (-1000), event_mystery_box (-1500), premium_30d (-3000), gold_100 (-5000).
 	if _, err := mgr.AdminAdjustPoints(1001001, 100, "test"); err == nil {
 		t.Fatal("AdminAdjustPoints must fail when admin is locked")
 	}
@@ -365,25 +366,29 @@ func TestPointsSystemSpotUnlockShopAndAdminAuth(t *testing.T) {
 	if auth, err := mgr.UnlockAdminByCode("rf4SuperAdmin"); err != nil || !auth.Unlocked {
 		t.Fatalf("re-unlock failed: %+v err=%v", auth, err)
 	}
-	st, err = mgr.AdminAdjustPoints(1001001, 7200, "Bonus")
-	if err != nil || st.Balance != 7248 {
-		t.Fatalf("expected balance=7248 after admin +7200, got %+v err=%v", st, err)
+	st, err = mgr.AdminAdjustPoints(1001001, 10600, "Bonus")
+	if err != nil || st.Balance != 10628 {
+		t.Fatalf("expected balance=10628 after admin +10600, got %+v err=%v", st, err)
+	}
+	st, msgGB, err := mgr.RedeemShopBundle(1001001, "gold_bait_10")
+	if err != nil || st.Balance != 10568 || msgGB == "" {
+		t.Fatalf("expected balance=10568 after gold_bait_10 (-60), got %+v msg=%q err=%v", st, msgGB, err)
 	}
 	st, _, err = mgr.RedeemShopBundle(1001001, "silver_1000")
-	if err != nil || st.Balance != 7148 {
-		t.Fatalf("expected balance=7148 after silver_1000 (-100), got %+v err=%v", st, err)
-	}
-	st, _, err = mgr.RedeemShopBundle(1001001, "gold_100")
-	if err != nil || st.Balance != 2148 {
-		t.Fatalf("expected balance=2148 after gold_100 (-5000), got %+v err=%v", st, err)
+	if err != nil || st.Balance != 9568 {
+		t.Fatalf("expected balance=9568 after silver_1000 (-1000), got %+v err=%v", st, err)
 	}
 	st, msg, err := mgr.RedeemShopBundle(1001001, "event_mystery_box")
-	if err != nil || st.Balance != 2088 || msg == "" {
-		t.Fatalf("expected balance=2088 after event_mystery_box (-60), got %+v msg=%q err=%v", st, msg, err)
+	if err != nil || st.Balance != 8068 || msg == "" {
+		t.Fatalf("expected balance=8068 after event_mystery_box (-1500), got %+v msg=%q err=%v", st, msg, err)
 	}
 	st, _, err = mgr.RedeemShopBundle(1001001, "premium_30d")
-	if err != nil || st.Balance != 88 {
-		t.Fatalf("expected balance=88 after premium_30d (-2000), got %+v err=%v", st, err)
+	if err != nil || st.Balance != 5068 {
+		t.Fatalf("expected balance=5068 after premium_30d (-3000), got %+v err=%v", st, err)
+	}
+	st, _, err = mgr.RedeemShopBundle(1001001, "gold_100")
+	if err != nil || st.Balance != 68 {
+		t.Fatalf("expected balance=68 after gold_100 (-5000), got %+v err=%v", st, err)
 	}
 
 	// Verify profile balances updated correctly: silver=5000+100000, gold=0+10000, membership=1.
@@ -428,7 +433,132 @@ func TestEventMysteryBoxItemsExistInStaticDB(t *testing.T) {
 			t.Errorf("mystery reward item_id %q (%s) missing from static.sqlite3 item_def: %v", r.ItemID, r.LabelDE, err)
 		}
 	}
-	t.Logf("Verified %d unique Event Mystery Box items exist in static.sqlite3", len(all))
+	for _, gb := range goldBaitsPool {
+		var found string
+		if err := db.QueryRow(`SELECT item_id FROM item_def WHERE item_id=?`, gb.ItemID).Scan(&found); err != nil {
+			t.Errorf("gold bait %q (%s) missing from static.sqlite3 item_def: %v", gb.ItemID, gb.LabelDE, err)
+		}
+	}
+	for _, sc := range shopConsumablesPool {
+		var found string
+		if err := db.QueryRow(`SELECT item_id FROM item_def WHERE item_id=?`, sc.ItemID).Scan(&found); err != nil {
+			t.Errorf("shop consumable %q (%s) missing from static.sqlite3 item_def: %v", sc.ItemID, sc.LabelDE, err)
+		}
+	}
+	for _, qc := range questConsumableRewardsPool {
+		var found string
+		if err := db.QueryRow(`SELECT item_id FROM item_def WHERE item_id=?`, qc.ItemID).Scan(&found); err != nil {
+			t.Errorf("quest consumable %q (%s) missing from static.sqlite3 item_def: %v", qc.ItemID, qc.LabelDE, err)
+		}
+	}
+	t.Logf("Verified %d mystery + %d gold baits + %d shop consumables + %d quest consumables exist in static.sqlite3",
+		len(all), len(goldBaitsPool), len(shopConsumablesPool), len(questConsumableRewardsPool))
+}
+
+func TestWeeklyQuestChainAnd30DayLoginBonus(t *testing.T) {
+	tmp := filepath.Join(t.TempDir(), "quests_test.db")
+	db, err := openReadWriteDB(tmp)
+	if err != nil {
+		t.Fatalf("open tmp db: %v", err)
+	}
+	_, err = db.Exec(`
+		CREATE TABLE profile(uid INTEGER PRIMARY KEY, name TEXT, level INTEGER, xp INTEGER, silver INTEGER, gold INTEGER, membership INTEGER, membership_exp INTEGER, updated_ts REAL);
+		INSERT INTO profile VALUES(1001001, 'QuestAngler', 15, 0, 1000, 0, 0, 0, 0);
+		CREATE TABLE catch_log(id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, uid INTEGER, fish_key TEXT, grade INTEGER, weight_g INTEGER);
+		CREATE TABLE tunables(key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_by TEXT NOT NULL DEFAULT '', updated_ts REAL NOT NULL DEFAULT 0);
+		CREATE TABLE admin_queue(id INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL, created_ts REAL NOT NULL);
+		CREATE TABLE happy_hour_state(uid INTEGER PRIMARY KEY, local_day TEXT, used_millis INTEGER, last_tick INTEGER, session_key TEXT, active INTEGER, started INTEGER);
+	`)
+	if err != nil {
+		t.Fatalf("create tables: %v", err)
+	}
+	_ = db.Close()
+
+	root, _ := filepath.Abs(filepath.Join("..", ".."))
+	mgr := &Manager{root: root, dbPath: tmp}
+	t0 := time.Date(2026, 12, 26, 10, 0, 0, 0, time.UTC)
+
+	// 1. Weekly quest chain: Stage 1 unlocked, Stage 2 & 3 locked.
+	qs, err := mgr.GetWeeklyQuests(1001001, t0)
+	if err != nil || len(qs.Stages) != 3 || !qs.Stages[0].Unlocked || qs.Stages[1].Unlocked {
+		t.Fatalf("unexpected initial quest state: %+v err=%v", qs, err)
+	}
+	// Fulfill every objective of Stage 1 by inserting matching catches into catch_log.
+	insertMatchingCatches := func(stage WeeklyQuestStage, catchTS float64) {
+		db, err := openReadWriteDB(tmp)
+		if err != nil {
+			t.Fatalf("open db for catches: %v", err)
+		}
+		defer db.Close()
+		for _, obj := range stage.Objectives {
+			fk := "c.roach"
+			if len(obj.FishKeys) > 0 {
+				fk = obj.FishKeys[0]
+			}
+			grade := 2
+			if obj.MinGrade > grade {
+				grade = obj.MinGrade
+			}
+			wt := 2500
+			if obj.MinWeightG > wt {
+				wt = obj.MinWeightG
+			}
+			for n := 0; n < obj.Target; n++ {
+				if _, err := db.Exec(`INSERT INTO catch_log(ts, uid, fish_key, grade, weight_g) VALUES (?, 1001001, ?, ?, ?)`, catchTS, fk, grade, wt); err != nil {
+					t.Fatalf("insert catch: %v", err)
+				}
+			}
+		}
+	}
+
+	insertMatchingCatches(qs.Stages[0], float64(t0.Unix()+10))
+	qs, msg1, err := mgr.ClaimWeeklyQuestStage(1001001, 1, t0.Add(2*time.Minute))
+	if err != nil || !qs.Stages[0].Claimed || !qs.Stages[1].Unlocked || msg1 == "" {
+		t.Fatalf("ClaimWeeklyQuestStage(1) failed: err=%v msg=%q stage2Unlocked=%v", err, msg1, qs.Stages[1].Unlocked)
+	}
+	// Verify +60 Min. Happy Hour actually wrote negative used_millis in happy_hour_state!
+	db, _ = openReadOnlyDB(tmp)
+	var usedMs int64
+	if err := db.QueryRow(`SELECT used_millis FROM happy_hour_state WHERE uid=1001001`).Scan(&usedMs); err != nil || usedMs >= 0 {
+		t.Fatalf("expected negative used_millis after +60m Happy Hour grant, got %d err=%v", usedMs, err)
+	}
+	_ = db.Close()
+
+	// Complete Stage 2 and Stage 3, then claim Series Bonus and start a new series!
+	t2 := t0.Add(5 * time.Minute)
+	insertMatchingCatches(qs.Stages[1], float64(t2.Unix()+10))
+	qs, _, err = mgr.ClaimWeeklyQuestStage(1001001, 2, t2.Add(time.Minute))
+	if err != nil || !qs.Stages[2].Unlocked {
+		t.Fatalf("ClaimWeeklyQuestStage(2) failed: err=%v", err)
+	}
+	t3 := t2.Add(5 * time.Minute)
+	insertMatchingCatches(qs.Stages[2], float64(t3.Unix()+10))
+	qs, _, err = mgr.ClaimWeeklyQuestStage(1001001, 3, t3.Add(time.Minute))
+	if err != nil || !qs.SeriesBonusReady {
+		t.Fatalf("ClaimWeeklyQuestStage(3) failed: err=%v ready=%v", err, qs.SeriesBonusReady)
+	}
+	qs, bonusMsg, err := mgr.ClaimWeeklySeriesBonus(1001001, t3.Add(2*time.Minute))
+	if err != nil || !qs.SeriesBonusClaimed || !qs.CanStartNewSeries || bonusMsg == "" {
+		t.Fatalf("ClaimWeeklySeriesBonus failed: err=%v msg=%q", err, bonusMsg)
+	}
+	qsNext, err := mgr.StartNewWeeklyQuestSeries(1001001, t3.Add(3*time.Minute))
+	if err != nil || qsNext.SeriesNumber != 2 || !qsNext.Stages[0].Unlocked || qsNext.Stages[0].Claimed {
+		t.Fatalf("StartNewWeeklyQuestSeries failed: %+v err=%v", qsNext, err)
+	}
+
+	// 2. 30-Day Login Bonus: Day 1 claimable once per day, missed days NEVER reset progress!
+	lb, msgLB, err := mgr.ClaimLoginBonus(1001001, t0)
+	if err != nil || lb.DaysClaimed != 1 || lb.CanClaimToday || msgLB == "" {
+		t.Fatalf("ClaimLoginBonus day 1 failed: %+v msg=%q err=%v", lb, msgLB, err)
+	}
+	if _, _, err := mgr.ClaimLoginBonus(1001001, t0.Add(2*time.Hour)); err == nil {
+		t.Fatal("second login bonus claim on same day must fail")
+	}
+	// Skip 4 days -> must continue smoothly at Day 2 (NO reset!).
+	lb2, _, err := mgr.ClaimLoginBonus(1001001, t0.AddDate(0, 0, 4))
+	if err != nil || lb2.DaysClaimed != 2 {
+		t.Fatalf("expected day 2 without reset after 4 missed days, got %+v err=%v", lb2, err)
+	}
 }
 
 func TestCatchBookHighlightsAndLimit30(t *testing.T) {

@@ -51,11 +51,12 @@ Wer nicht lange suchen möchte, kann im eingebauten **Live Spot-Finder** im Laun
 ### 4. Windows Desktop-Launcher (`RF4_Launcher.exe`)
 Alles läuft bequem über eine Oberfläche, ohne schwarze Konsolenfenster oder separate Browser-Weboberfläche:
 - **Server & Spiel:** Server mit einem Klick starten oder stoppen und RF4 direkt auf Deutsch (`-region DE`) starten.
-- **Angelpunkte & Spot-Freischaltung:** Jeder gefangene Fisch bringt automatisch Angelpunkte (Normal +1, Chat +2, Trophäe +10, Super-Trophäe +25). Auf der Startseite warten 5 aktive 5-Stunden-Spots (2 kostenlose Tipps an den Starter-Gewässern Moskitosee, Windenbach oder Elk Lake plus 3 weitere Top-Gewässer). Auch im Spot-Finder gibt es pro Starter-Gewässer jeweils 1 Gratis-Spot; weitere gezielte Spots (inkl. Kompass-Wurfrichtung und Nacht-Hinweis) lassen sich für 10 Punkte aufdecken.
-- **Punkte-Shop:** Ersammelte Angelpunkte lassen sich gegen +1.000 Silber, +100 Gold, 1 Monat Premium, Event-Überraschungsgeschenke (Boxen, Sets, Zubehör, Ruten & Rollen aus allen Weihnachts- und Jubiläums-Events) oder Wunsch-Items eintauschen.
+- **Startseite mit 3 Gratis-Farm-Spots:** Drei einfache, jederzeit offene Grund- und Posen-Spots an Moskitosee, Windenbach und Altem Festungssee zum entspannten Silber- und EP-Farmen.
+- **Angelpunkte & 18-Gewässer-Spot-Finder:** Jeder gefangene Fisch bringt automatisch Angelpunkte (Normal +1, Chat +2, Trophäe +10, Super-Trophäe +25). Für **30 Punkte** schaltest du den kompletten Spot-Finder für alle 18 Gewässer (inkl. Kompass-Wurfrichtung und Nacht-Hinweis) für die laufende 5-Stunden-Rotation frei.
+- **Wochen-Questreihe & 30-Tage-Login-Bonus:** Drei aufeinanderfolgende, in 1 bis 1,5 Stunden machbare Casual-Quests (zählen live aus deinen Fängen mit) mit Silber, Gold, 3 Tagen Premium, 60 bis 120 Minuten Happy Hour, Goldködern, Shop-Zubehör und einem Weihnachtsmarkt-/Event-Verbrauchsgeschenk als Wochenabschluss. Dazu ein 30-Tage-Login-Kalender ohne Reset-Strafe bei verpassten Tagen.
+- **Ausbalancierter Punkte-Shop:** Ersammelte Angelpunkte lassen sich gegen 10× echte RF4-Goldköder (60 Pkt.), +1.000 Silber (1.000 Pkt.), Event-Überraschungspakete mit Ruten & Vintage-Rollen (1.500 Pkt.), 1 Monat Premium (3.000 Pkt.), +100 Gold (5.000 Pkt.) oder Wunsch-Items eintauschen.
 - **Fangbuch & Persönliche Rekorde:** Statistik-Übersicht (Gesamtfänge, Fischarten, Trophäen, Super-Trophäen, Größter Fang, Meistes Silber, Kampfstärkster & Riskantester Fisch) sowie eine kompakte Tabelle der letzten 30 Fänge inkl. Gewässer, Spot, Köder, Methode, Silber, EP und Punkten.
-- **Events & Preise:** Alle 6 RF4-Events (Weihnachten/Neujahr 2024, 2025, 2026 sowie 7-, 8- und 9-Jahre-Jubiläum) lassen sich einzeln ein- oder ausschalten, inklusive der zugehörigen Belohnungspfade und Pokale.
-- **System, Backups & Sicherheit:** Datenbank-Backups per Klick (`data/backups/`), Live-Logs und schneller Wechsel zwischen **Lokal-Modus** und **Offiziell Online**.
+- **System, Backups & Sicherheit:** Datenbank-Backups per Klick (`data/backups/`), Live-Logs, sauberes automatisches Beenden beim Fensterschließen und schneller Wechsel zwischen **Lokal-Modus** und **Offiziell Online**.
 
 | Fangbuch & Rekorde | Alle 6 Events inkl. Belohnungspfaden & Pokalen |
 | --- | --- |

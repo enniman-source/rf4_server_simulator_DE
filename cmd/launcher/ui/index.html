@@ -221,14 +221,57 @@
   .section-sub { font-size: 12.5px; color: var(--muted); }
 
   .spots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(315px, 1fr)); gap: 14px; margin-bottom: 22px; }
-  #featuredGrid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  #featuredGrid > .spot-card:nth-child(1),
-  #featuredGrid > .spot-card:nth-child(2) { grid-column: span 3; }
-  #featuredGrid > .spot-card:nth-child(n+3) { grid-column: span 2; }
+  #featuredGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 1050px) {
     #featuredGrid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-    #featuredGrid > .spot-card { grid-column: auto !important; }
   }
+
+  /* Spot-Finder Pass Banner, Quests & 30-Day Login Calendar */
+  .pass-banner {
+    background: var(--panel-grad); border: 1px dashed rgba(217,185,128,.55); border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .pass-banner.active {
+    border-style: solid; border-color: rgba(52,211,153,.55);
+    background: linear-gradient(135deg, rgba(16,80,58,.45), var(--panel));
+  }
+  .quest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  @media (max-width: 1100px) { .quest-grid { grid-template-columns: 1fr; } }
+  .quest-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .quest-card.active { border-color: rgba(217,185,128,.65); background: linear-gradient(160deg, rgba(217,185,128,.09), var(--panel)); }
+  .quest-card.done { border-color: rgba(52,211,153,.55); background: linear-gradient(160deg, rgba(52,211,153,.09), var(--panel)); }
+  .quest-card.locked { opacity: .66; border-style: dashed; }
+  .quest-obj { margin: 6px 0; }
+  .quest-obj-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 3px; }
+  .quest-bar { height: 7px; border-radius: 999px; background: rgba(0,0,0,.35); overflow: hidden; }
+  .quest-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .25s ease; }
+  .quest-bar-fill.done { background: #34d399; }
+  .quest-reward-box {
+    background: rgba(0,0,0,.22); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 11px; font-size: 12px; color: #f3dfb8;
+  }
+  .quest-bonus-bar {
+    background: linear-gradient(135deg, rgba(217,185,128,.16), rgba(45,63,70,.95));
+    border: 1px solid rgba(217,185,128,.55); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .login-cal-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+  @media (max-width: 1150px) { .login-cal-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .login-day {
+    background: rgba(0,0,0,.24); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 6px; text-align: center; font-size: 11px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .login-day.milestone { border-color: rgba(217,185,128,.55); background: rgba(217,185,128,.11); }
+  .login-day.claimed { border-color: rgba(52,211,153,.5); background: rgba(16,80,58,.35); opacity: .88; }
+  .login-day.next { border: 2px solid var(--gold); box-shadow: 0 0 12px rgba(217,185,128,.28); background: rgba(217,185,128,.18); }
+  .login-day .d-num { font-weight: 800; color: var(--gold); font-size: 10.5px; text-transform: uppercase; }
+  .login-day .d-ico { font-size: 16px; line-height: 1.1; }
+  .login-day .d-lbl { font-size: 10px; color: #d5e4e8; line-height: 1.2; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .spot-card {
     background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 15px 16px; display: flex; flex-direction: column; gap: 10px;
@@ -531,9 +574,9 @@
     <nav class="nav">
       <button class="nav-btn active" data-tab="home">🏠 Startseite</button>
       <button class="nav-btn" data-tab="spots">🗺️ Spot-Finder <span class="nav-pill soft">18</span></button>
+      <button class="nav-btn" data-tab="quests">🎯 Quests &amp; Login <span class="nav-pill" id="navQuestBadge">Neu</span></button>
       <button class="nav-btn" data-tab="catches">🏆 Fangbuch</button>
       <button class="nav-btn" data-tab="shop">🎁 Punkte-Shop <span class="nav-pill" id="navPointsBadge">0</span></button>
-      <button class="nav-btn" data-tab="events">🎄 Events &amp; Preise <span class="nav-pill" id="navEventBadge">Live</span></button>
       <button class="nav-btn" data-tab="control" id="navControlBtn" style="display:none;">🎛️ Spiel-Steuerung</button>
       <button class="nav-btn" data-tab="settings">⚙️ System &amp; Logs</button>
     </nav>
@@ -559,8 +602,8 @@
         <span id="overallText">Server gestoppt</span>
       </div>
       <div id="hostsChip" class="hosts-chip official">🌐 Prüfe hosts...</div>
-      <div id="topPointsChip" class="points-chip" onclick="switchTab('shop')" title="Angelpunkte-Konto, Spot-Freischaltungen & Belohnungen">🪙 <span id="topPointsVal">0</span> Pkt.</div>
-      <div id="topEventChip" class="event-chip" onclick="switchTab('events')" title="Klicken, um Events & Belohnungen einzustellen">🎄 Event: ...</div>
+      <div id="topPointsChip" class="points-chip" onclick="switchTab('shop')" title="Angelpunkte-Konto, Spot-Finder-Pass & Belohnungen">🪙 <span id="topPointsVal">0</span> Pkt.</div>
+      <div id="topQuestChip" class="event-chip" onclick="switchTab('quests')" title="Wochen-Questreihe & 30-Tage-Login-Bonus">🎯 Quests &amp; Bonus</div>
 
       <div class="topbar-actions">
         <button class="btn btn-start" id="btnStart">▶ Server starten</button>
@@ -577,23 +620,23 @@
       <section class="tab-panel active" id="tab-home">
         <div class="hero">
           <h2>Willkommen in deiner RF4 Lokal Angel-Zentrale</h2>
-          <p>Alles an einem Ort, ganz ohne Browser-Weboberfläche: Server starten, 5 aktuelle 5-Stunden-Spots entdecken (2 Gratis-Starter-Spots + 3 weitere Top-Gewässer), Angelpunkte sammeln und Events samt Belohnungspfaden &amp; Pokalen steuern.</p>
+          <p>Alles an einem Ort, ganz ohne Browser-Weboberfläche: Server starten, 3 entspannte Farm-Spots für Silber &amp; EP nutzen, lockere Wochen-Quests und 30-Tage-Login-Boni mitnehmen und den kompletten 18-Gewässer-Spot-Finder mit Angelpunkten freischalten.</p>
           <div class="hero-badges">
-            <span class="mini-tag">🔥 Echte 5h-Spot-Rotation</span>
-            <span class="mini-tag">🗺️ Alle 18 Gewässer + Nordmeer-Bänke</span>
-            <span class="mini-tag">✨ 2 Gratis-Spots an Starter-Gewässern</span>
-            <span class="mini-tag">🎁 Alle 6 Events inkl. Belohnungen &amp; Pokalen</span>
+            <span class="mini-tag">🔥 3 Gratis-Farm-Spots (Moskitosee · Windenbach · Alte Festung)</span>
+            <span class="mini-tag">🎯 3-Stufen-Questreihe &amp; 30-Tage-Login-Bonus</span>
+            <span class="mini-tag">🗺️ Kompletter 18-Gewässer-Spot-Finder (30 Pkt.)</span>
+            <span class="mini-tag">🪱 Goldköder, Happy Hour &amp; Punkte-Shop</span>
           </div>
         </div>
 
         <div class="section-head">
           <div>
-            <h3>🔥 5 Aktive Top-Spots jetzt <span class="section-sub" id="featuredTime"></span></h3>
-            <div class="section-sub">2 kostenlose Starter-Spots (Moskitosee, Windenbach oder Elk Lake) + 3 weitere Top-Gewässer zum Aufdecken mit Angelpunkten.</div>
+            <h3>🔥 3 Kostenlose Farm-Spots jetzt <span class="section-sub" id="featuredTime"></span></h3>
+            <div class="section-sub">Einfache Grund- &amp; Posen-Spots an Moskitosee, Windenbach und Altem Festungssee, ideal zum entspannten Silber- &amp; EP-Farmen.</div>
           </div>
           <div style="display:flex;gap:8px;">
             <button class="btn btn-soft" id="btnShuffle">🎲 Neu mischen</button>
-            <button class="btn btn-soft" onclick="switchTab('spots')">Alle 18 Gewässer →</button>
+            <button class="btn btn-soft" onclick="switchTab('spots')">Kompletter Spot-Finder (18 Gewässer) →</button>
           </div>
         </div>
 
@@ -628,10 +671,18 @@
       <section class="tab-panel" id="tab-spots">
         <div class="section-head">
           <div>
-            <h3>🗺️ Live Spot-Finder — Alle 18 Gewässer</h3>
-            <div class="section-sub" id="waterTagline">Wähle ein Gewässer, um alle aktuell aktiven Hotspots inkl. Stand-Koordinaten, Clip, Tiefe und Top-Köder zu sehen.</div>
+            <h3>🗺️ Live Spot-Finder (Alle 18 Gewässer)</h3>
+            <div class="section-sub" id="waterTagline">Schalte den Spot-Finder mit 30 Angelpunkten für die laufende 5-Stunden-Rotation komplett für alle 18 Gewässer frei.</div>
           </div>
           <button class="btn btn-soft" id="btnRefreshWater">🔄 Spots aktualisieren</button>
+        </div>
+
+        <div class="pass-banner" id="spotPassBanner">
+          <div>
+            <div style="font-size:15px;font-weight:800;color:#fff;" id="spotPassTitle">🔒 Spot-Finder Pass nicht aktiv</div>
+            <div style="font-size:12.5px;color:#cddce0;margin-top:2px;" id="spotPassDesc">Investiere einmalig <strong>30 Angelpunkte</strong> und sieh alle aktiven Hotspots, Kompass-Richtungen, Clips, Tiefen und Köder auf allen 18 Gewässern für die laufende 5h-Rotation.</div>
+          </div>
+          <button class="btn btn-play" id="btnUnlockSpotPass">🔓 Spot-Finder komplett freischalten (30 Pkt.)</button>
         </div>
 
         <div class="water-chips" id="waterChips"></div>
@@ -745,7 +796,7 @@
           <div>
             <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);font-weight:800;">Dein aktuelles Punktekonto</div>
             <div style="font-size:28px;font-weight:900;color:#fff;margin-top:2px;">🪙 <span id="shopPointsBalance">0</span> Angelpunkte</div>
-            <div style="font-size:12.5px;color:#cddce0;margin-top:4px;">Normal: <strong>+1 Pkt.</strong> · Chat-Größe: <strong>+2 Pkt.</strong> · Trophäe: <strong>+10 Pkt.</strong> · Super-Trophäe: <strong>+25 Pkt.</strong> · Spot aufdecken: <strong>10 Pkt.</strong></div>
+            <div style="font-size:12.5px;color:#cddce0;margin-top:4px;">Normal: <strong>+1 Pkt.</strong> · Chat-Größe: <strong>+2 Pkt.</strong> · Trophäe: <strong>+10 Pkt.</strong> · Super-Trophäe: <strong>+25 Pkt.</strong> · Kompletter Spot-Finder (5h): <strong>30 Pkt.</strong></div>
           </div>
           <button class="btn btn-play" onclick="switchTab('spots')">🗺️ Zum Spot-Finder</button>
         </div>
@@ -774,53 +825,50 @@
         </div>
       </section>
 
-      <!-- TAB 4: EVENTS & BELOHNUNGSPFADE -->
-      <section class="tab-panel" id="tab-events">
+      <!-- TAB 4: QUESTS & 30-TAGE-LOGIN-BONUS -->
+      <section class="tab-panel" id="tab-quests">
         <div class="section-head">
           <div>
-            <h3>🎄 Saison- &amp; Jubiläums-Events inkl. Belohnungspfaden</h3>
-            <div class="section-sub">Immer <strong>höchstens 1 Event aktiv</strong> (oder alle aus). <strong>Wichtig:</strong> Nach dem Aktivieren/Ändern von Belohnungen den RF4-Spielclient kurz neu starten, damit alle Geschenke-Symbole &amp; Pokale im Spiel angezeigt werden.</div>
+            <h3>🎯 Wochen-Questreihe &amp; 30-Tage-Login-Bonus</h3>
+            <div class="section-sub">Lockere, in 1 bis 1,5 Stunden machbare Aufgaben (zählen automatisch aus deinen Fängen mit) plus täglicher Login-Kalender ohne Reset-Strafe.</div>
           </div>
-          <button class="btn btn-soft" id="btnRefreshEvents">🔄 Status prüfen</button>
+          <button class="btn btn-soft" id="btnRefreshQuests">🔄 Fortschritt prüfen</button>
         </div>
 
-        <div class="event-status-bar">
+        <!-- 30-Tage Login-Bonus -->
+        <div class="panel-card" style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h4 style="margin:0;">📅 30-Tage-Login-Bonus <span class="section-sub" id="loginCycleLbl"></span></h4>
+              <div class="section-sub" id="loginStatusSub">Täglich einmal abholen. Verpasste Tage setzen deinen Fortschritt nicht zurück!</div>
+            </div>
+            <button class="btn btn-play" id="btnClaimLogin">🎁 Tagesbonus abholen</button>
+          </div>
+          <div class="login-cal-grid" id="loginCalGrid">
+            <div class="login-day">Lade Kalender...</div>
+          </div>
+        </div>
+
+        <!-- 3-stufige Wochen-Questreihe -->
+        <div class="section-head" style="margin-top:4px;">
           <div>
-            <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);font-weight:700;">Aktuell im Spiel konfiguriert</div>
-            <div id="eventCurrentTitle" style="font-size:18px;font-weight:800;color:#fff;margin-top:2px;">Lade Event-Status...</div>
-            <div id="eventCurrentHint" style="font-size:12.5px;color:#cddce0;margin-top:3px;"></div>
+            <h3>📋 Wochen-Questreihe <span class="section-sub" id="questWeekLbl"></span></h3>
+            <div class="section-sub">Quest 1 → Quest 2 → Quest 3 rollen sich nacheinander auf. Nach allen 3 Stufen wartet das Weihnachts-/Event-Verbrauchsgeschenk!</div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-stop" id="btnDisableAllEvents">⏸ Alle Events ausschalten</button>
-          </div>
+          <button class="btn btn-soft" id="btnNewQuestSeries" style="display:none;">🎲 Neue Questreihe starten</button>
         </div>
 
-        <div class="event-options-bar">
-          <label class="check-label">
-            <input type="checkbox" id="chkIncludeRewards" checked />
-            🎁 Inkl. Event-Belohnungen &amp; Geschenke (Ruten, Rollen, Boxen, Premium &amp; Pokale)
-          </label>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Zweige:</span>
-            <select id="selBranchMode" class="search-input" style="padding:6px 10px;">
-              <option value="both">Standard + Extra (Beide)</option>
-              <option value="main">Nur Standard-Zweig</option>
-              <option value="extra">Nur Extra-/Spezial-Zweig</option>
-            </select>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Laufzeit:</span>
-            <select id="selDurationDays" class="search-input" style="padding:6px 10px;">
-              <option value="30">30 Tage</option>
-              <option value="90">90 Tage</option>
-              <option value="180" selected>180 Tage</option>
-              <option value="365">365 Tage</option>
-            </select>
-          </div>
+        <div class="quest-grid" id="questStagesGrid">
+          <div class="panel-card">Lade Questreihe...</div>
         </div>
 
-        <div class="events-grid" id="eventsGrid">
-          <div class="panel-card">Lade Events &amp; Belohnungspfade...</div>
+        <div class="quest-bonus-bar" id="questBonusBar">
+          <div>
+            <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);font-weight:800;">🏆 Wochen-Abschlussbonus (nach Quest 1, 2 &amp; 3)</div>
+            <div style="font-size:14px;font-weight:700;color:#fff;margin-top:3px;" id="questBonusDesc">Lade Abschlussbonus...</div>
+            <div style="font-size:12px;color:#7ef0c4;margin-top:2px;" id="questBonusClaimedDetail"></div>
+          </div>
+          <button class="btn btn-play" id="btnClaimQuestBonus" disabled>🏆 Abschlussbonus abholen</button>
         </div>
       </section>
 
@@ -1060,16 +1108,15 @@ async function api(url, opts = {}) {
 
 function switchTab(tab) {
   if (tab === 'control' && !state.adminAuth.unlocked) {
-    openAdminModal();
     return;
   }
   state.tab = tab;
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
-  if (tab === 'spots' && !state.waterData) loadWaterSpots(state.selectedLoc);
+  if (tab === 'spots') loadWaterSpots(state.selectedLoc);
+  if (tab === 'quests') loadQuests();
   if (tab === 'catches') loadCatches();
   if (tab === 'shop') loadShop();
-  if (tab === 'events') loadEvents();
   if (tab === 'control') { loadTuning(); loadPlayers(); loadPoints(); }
   if (tab === 'settings') loadLogs();
 }
@@ -1084,7 +1131,7 @@ function renderSpotCard(s) {
   const timeBadge = s.active_time ? `<span class="bait-chip" style="border-color:rgba(217,185,128,.45);color:#f3d79e;">🌙 ${esc(s.active_time)}</span>` : '';
   const freeBadge = s.is_free_tip ? `<span class="free-tip-badge">✨ Gratis-Tipp</span>` : '';
   if (s.locked) {
-    const cost = s.unlock_cost || 10;
+    const cost = s.unlock_cost || 30;
     return `
       <article class="spot-card locked" data-method="${esc(s.method_code)}">
         <div class="spot-top">
@@ -1095,8 +1142,8 @@ function renderSpotCard(s) {
           <span class="method-badge m-${esc(s.method_code)}">${esc(s.method)}</span>
         </div>
         <div class="spot-lock-box">
-          <p>Standpunkt, Kompass-Richtung, Clip, Tiefe &amp; Top-Köder sind verdeckt.<br>Einmal freigeschaltet bleibt der Spot <strong>5 Stunden lang</strong> sichtbar.</p>
-          <button class="btn btn-play unlock-spot-btn" data-loc="${esc(s.loc)}" data-fish="${esc(s.fish_key)}">🔓 Spot aufdecken (${cost} Pkt.)</button>
+          <p>Standpunkt, Kompass-Richtung, Clip, Tiefe &amp; Top-Köder sind gesperrt.<br>Mit dem <strong>Spot-Finder Pass (${cost} Pkt.)</strong> werden alle 18 Gewässer für 5 Stunden komplett freigeschaltet.</p>
+          <button class="btn btn-play unlock-pass-btn">🔓 Spot-Finder komplett freischalten (${cost} Pkt.)</button>
         </div>
         <div class="bait-list">${timeBadge}</div>
         <div class="spot-foot">
@@ -1137,33 +1184,31 @@ function renderSpotCard(s) {
   `;
 }
 
+async function unlockSpotFinderPass(btn) {
+  if (btn) btn.disabled = true;
+  try {
+    const res = await api('/api/spots/unlock_pass', { method: 'POST' });
+    if (res.points) applyPointsUI(res.points);
+    toast(res.message || '🔓 Spot-Finder für alle 18 Gewässer freigeschaltet!');
+    await loadWaterSpots(state.selectedLoc);
+  } catch (err) {
+    toast(err.message, true);
+    if (btn) btn.disabled = false;
+  }
+}
+
 document.addEventListener('click', async e => {
   const copyBtn = e.target.closest('.copy-btn[data-copy]');
   if (copyBtn) {
     navigator.clipboard.writeText(copyBtn.dataset.copy).then(() => toast('In die Zwischenablage kopiert!'));
     return;
   }
-  const unlockBtn = e.target.closest('.unlock-spot-btn');
-  if (unlockBtn) {
-    const loc = unlockBtn.dataset.loc;
-    const fishKey = unlockBtn.dataset.fish;
-    unlockBtn.disabled = true;
-    try {
-      const res = await api('/api/spots/unlock', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ loc, fish_key: fishKey })
-      });
-      if (res.points) applyPointsUI(res.points);
-      toast('🔓 Spot freigeschaltet! Bleibt für die laufende 5h-Rotation sichtbar.');
-      await loadFeatured();
-      if (state.waterData && state.selectedLoc) await loadWaterSpots(state.selectedLoc);
-    } catch (err) {
-      toast(err.message, true);
-      unlockBtn.disabled = false;
-    }
+  const passBtn = e.target.closest('.unlock-pass-btn');
+  if (passBtn) {
+    unlockSpotFinderPass(passBtn);
   }
 });
+document.getElementById('btnUnlockSpotPass').addEventListener('click', e => unlockSpotFinderPass(e.currentTarget));
 
 async function refreshStatus() {
   try {
@@ -1250,129 +1295,192 @@ async function refreshStatus() {
   } catch (e) {}
 }
 
-// --- EVENTS & REWARD PATHS ---
-async function loadEvents() {
+// --- WOCHEN-QUESTREIHE & 30-TAGE-LOGIN-BONUS ---
+async function loadQuests() {
   try {
-    const ev = await api('/api/events');
-    renderEvents(ev);
+    const data = await api('/api/quests');
+    if (data.points) applyPointsUI(data.points);
+    renderLoginBonus(data.login_bonus);
+    renderWeeklyQuests(data.quests);
+    updateQuestBadges(data.quests, data.login_bonus);
   } catch (e) {
-    document.getElementById('eventsGrid').innerHTML = `<div class="panel-card">Fehler beim Laden: ${esc(e.message)}</div>`;
+    const g = document.getElementById('questStagesGrid');
+    if (g) g.innerHTML = `<div class="panel-card">Fehler beim Laden: ${esc(e.message)}</div>`;
   }
 }
 
-function renderRewardPathsHTML(paths) {
-  if (!paths || !paths.length) return '';
-  const body = paths.map(br => {
-    const stagesHTML = (br.stages || []).map(st => {
-      const itemsTxt = (st.items || []).map(it => it.qty > 1 ? `${esc(it.name_de)} ×${it.qty}` : esc(it.name_de)).join(' · ');
-      return `<div class="reward-stage-row"><span class="reward-stage-lbl">${esc(st.label)}</span><span class="reward-stage-items">${itemsTxt}</span></div>`;
-    }).join('');
+function updateQuestBadges(q, lb) {
+  const topChip = document.getElementById('topQuestChip');
+  const navBadge = document.getElementById('navQuestBadge');
+  const stageReady = (q && q.stages || []).some(s => s.unlocked && s.completed && !s.claimed);
+  const bonusReady = !!(q && q.series_bonus_ready);
+  const loginReady = !!(lb && lb.can_claim_today);
+  const claimedCnt = (q && q.stages || []).filter(s => s.claimed).length;
+
+  if (stageReady || bonusReady) {
+    topChip.textContent = '🎁 Quest-Belohnung bereit!';
+    navBadge.textContent = 'Abholen!';
+    navBadge.className = 'nav-pill';
+  } else if (loginReady) {
+    topChip.textContent = `📅 Tagesbonus Tag ${lb.next_day} bereit!`;
+    navBadge.textContent = 'Bonus!';
+    navBadge.className = 'nav-pill';
+  } else {
+    topChip.textContent = `🎯 Quests: ${claimedCnt}/3`;
+    navBadge.textContent = `${claimedCnt}/3`;
+    navBadge.className = 'nav-pill soft';
+  }
+}
+
+function renderLoginBonus(lb) {
+  if (!lb) return;
+  document.getElementById('loginCycleLbl').textContent = `· Monat ${lb.cycle} (${lb.days_claimed}/30 Tage)`;
+  const sub = document.getElementById('loginStatusSub');
+  const btn = document.getElementById('btnClaimLogin');
+  if (lb.can_claim_today) {
+    sub.textContent = `Dein Bonus für Tag ${lb.next_day} wartet auf dich! Verpasste Tage setzen den Fortschritt nie zurück.`;
+    btn.disabled = false;
+    btn.textContent = `🎁 Tagesbonus Tag ${lb.next_day} abholen`;
+  } else {
+    sub.textContent = `Heutiger Bonus (${lb.today_str}) bereits abgeholt. Morgen geht es direkt mit Tag ${lb.days_claimed >= 30 ? 1 : lb.days_claimed + 1} weiter!`;
+    btn.disabled = true;
+    btn.textContent = '✔ Heute bereits abgeholt';
+  }
+  const grid = document.getElementById('loginCalGrid');
+  grid.innerHTML = (lb.days || []).map(d => {
+    const cls = ['login-day'];
+    if (d.milestone) cls.push('milestone');
+    if (d.claimed) cls.push('claimed');
+    if (d.is_next) cls.push('next');
     return `
-      <div class="reward-branch">
-        <div class="reward-branch-title">
-          <span>${esc(br.title)}</span>
-          ${br.cup_de ? `<span class="cup-badge">🏆 ${esc(br.cup_de)}</span>` : ''}
-        </div>
-        ${stagesHTML}
+      <div class="${cls.join(' ')}" title="Tag ${d.day}: ${esc(d.reward && d.reward.summary_de || d.title)}">
+        <div class="d-num">Tag ${d.day}</div>
+        <div class="d-ico">${d.claimed ? '✅' : esc(d.icon)}</div>
+        <div class="d-lbl">${esc(d.title)}</div>
       </div>
     `;
   }).join('');
-  return `
-    <details class="reward-details">
-      <summary>🎁 Belohnungspfad &amp; Pokale ansehen (${paths.length} Zweige)</summary>
-      ${body}
-    </details>
-  `;
 }
 
-function renderEvents(ev) {
-  state.eventsState = ev;
-  document.getElementById('eventCurrentTitle').textContent = ev.active_label || 'Alle Events aus';
-  const topChip = document.getElementById('topEventChip');
-  const navBadge = document.getElementById('navEventBadge');
+function renderWeeklyQuests(q) {
+  if (!q) return;
+  document.getElementById('questWeekLbl').textContent = `· Woche ${q.week_key} · Reihe #${q.series_number || 1}`;
+  const grid = document.getElementById('questStagesGrid');
+  grid.innerHTML = (q.stages || []).map(st => {
+    const cardCls = st.claimed ? 'quest-card done' : (st.unlocked ? 'quest-card active' : 'quest-card locked');
+    const badge = st.claimed
+      ? '<span class="active-pill" style="background:#34d399;color:#082f22;">✔ Abgeschlossen</span>'
+      : (st.unlocked
+          ? (st.completed ? '<span class="active-pill">🎁 Bereit zum Abholen!</span>' : '<span class="active-pill">🔓 Aktiv</span>')
+          : `<span class="nav-pill soft">🔒 Nach Quest ${st.stage - 1}</span>`);
 
-  if (ev.active_id === 'off') {
-    topChip.textContent = '⏸ Events: Aus';
-    navBadge.textContent = 'Aus';
-    navBadge.className = 'nav-pill soft';
-    document.getElementById('eventCurrentHint').textContent = 'Kein Saison- oder Jubiläums-Event aktiv. Wähle unten ein Event inkl. Belohnungen aus.';
-  } else if (ev.is_factory_all) {
-    topChip.textContent = '⚠️ Events: Werkszustand (Alle)';
-    navBadge.textContent = 'Alle';
-    navBadge.className = 'nav-pill';
-    document.getElementById('eventCurrentHint').textContent = 'Im Werkszustand sind alle 12 Event-Zweige gleichzeitig aktiv. Wähle unten 1 einzelnes Event oder schalte alle aus.';
-  } else {
-    const rewTxt = ev.rewards_active ? '🎁 Stufen-Belohnungen & Pokale AKTIV' : '⚠️ Stufen-Belohnungen noch NICHT aktiv — unten auf "Mit Belohnungen aktivieren" klicken!';
-    topChip.textContent = (ev.rewards_active ? '🎁 ' : '🎄 ') + ev.active_label;
-    navBadge.textContent = ev.rewards_active ? 'Aktiv' : 'Ohne Geschenke';
-    navBadge.className = 'nav-pill';
-    document.getElementById('eventCurrentHint').textContent =
-      `Zweige: ${ev.current_branches} · ${rewTxt}${ev.end_date_str ? ' · Läuft bis ' + ev.end_date_str : ''}`;
-  }
+    const objsHTML = (st.objectives || []).map(o => {
+      const pct = o.target > 0 ? Math.min(100, Math.round((o.current / o.target) * 100)) : 0;
+      return `
+        <div class="quest-obj">
+          <div class="quest-obj-head">
+            <span>${o.done ? '✅' : '🎣'} ${esc(o.label_de)}</span>
+            <strong style="color:${o.done ? '#7ef0c4' : '#fff'};">${o.current} / ${o.target}</strong>
+          </div>
+          <div class="quest-bar"><div class="quest-bar-fill ${o.done ? 'done' : ''}" style="width:${pct}%;"></div></div>
+        </div>
+      `;
+    }).join('');
 
-  const grid = document.getElementById('eventsGrid');
-  grid.innerHTML = (ev.options || []).map(opt => {
-    const isActive = ev.active_id === opt.id;
-    let actionBtn = '';
-    if (opt.id === 'off') {
-      actionBtn = isActive
-        ? `<button class="btn btn-soft" disabled>✔ Alle Events sind aus</button>`
-        : `<button class="btn btn-stop" data-event-id="off">⏸ Alle Events ausschalten</button>`;
-    } else if (isActive) {
-      actionBtn = `<button class="btn btn-play" data-event-id="${esc(opt.id)}">🔄 Mit gewählten Optionen &amp; Belohnungen aktualisieren</button>`;
+    let actionHTML = '';
+    if (st.claimed) {
+      actionHTML = `<div style="font-size:12px;color:#7ef0c4;font-weight:700;">✔ Erhalten: ${esc(st.reward.claimed_detail || st.reward.summary_de)}</div>`;
+    } else if (st.unlocked && st.completed) {
+      actionHTML = `<button class="btn btn-play claim-quest-btn" data-stage="${st.stage}">🎁 Belohnung abholen</button>`;
+    } else if (st.unlocked) {
+      actionHTML = `<button class="btn btn-soft" disabled>⏳ Fänge zählen live mit...</button>`;
     } else {
-      actionBtn = `<button class="btn btn-play" data-event-id="${esc(opt.id)}">✨ Dieses Event aktivieren</button>`;
+      actionHTML = `<button class="btn btn-soft" disabled>🔒 Erst Quest ${st.stage - 1} abschließen</button>`;
     }
+
     return `
-      <article class="event-card ${isActive ? 'active' : ''}">
-        <div class="event-head">
-          <h4><span>${opt.icon}</span> ${esc(opt.title)}</h4>
-          ${isActive ? '<span class="active-pill">✔ AKTIV</span>' : ''}
+      <article class="${cardCls}">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="font-size:11.5px;font-weight:800;color:var(--gold);text-transform:uppercase;">Quest ${st.stage} von 3</span>
+            ${badge}
+          </div>
+          <h4 style="margin:0 0 4px;font-size:16px;color:#fff;">${esc(st.title)}</h4>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">${esc(st.subtitle)}</div>
+          ${objsHTML}
         </div>
-        <p>${esc(opt.subtitle)}</p>
-        <div class="event-meta">
-          <span>📋 ${esc(opt.task_summary)}</span>
-          ${opt.has_rewards ? '<span>🎁 Kompletter Belohnungspfad + Pokale</span>' : ''}
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="quest-reward-box"><strong>Belohnung:</strong> ${esc(st.reward.summary_de)}</div>
+          ${actionHTML}
         </div>
-        ${renderRewardPathsHTML(opt.reward_paths)}
-        <div style="margin-top:4px;">${actionBtn}</div>
       </article>
     `;
   }).join('');
 
-  grid.querySelectorAll('button[data-event-id]').forEach(btn => {
-    btn.addEventListener('click', () => selectEvent(btn.dataset.eventId));
-  });
-}
-
-async function selectEvent(eventID) {
-  try {
-    const includeRewards = document.getElementById('chkIncludeRewards').checked;
-    const branchMode = document.getElementById('selBranchMode').value;
-    const durationDays = parseInt(document.getElementById('selDurationDays').value, 10) || 180;
-    const res = await api('/api/events', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        event_id: eventID,
-        include_rewards: includeRewards,
-        branch_mode: branchMode,
-        duration_days: durationDays
-      })
+  grid.querySelectorAll('.claim-quest-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      try {
+        const res = await api('/api/quests/claim_stage', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ stage: parseInt(btn.dataset.stage, 10) })
+        });
+        toast(res.message || 'Quest-Belohnung erhalten!');
+        await loadQuests();
+      } catch (err) { toast(err.message, true); btn.disabled = false; }
     });
-    renderEvents(res.events);
-    if (eventID === 'off') {
-      toast('Alle Events wurden deaktiviert! RF4-Client kurz neu starten.');
-    } else {
-      const rewNote = includeRewards ? ' inkl. aller Stufen-Belohnungen & Pokale' : ' (ohne Stufen-Belohnungen)';
-      toast(`Aktiviert: ${res.events.active_label}${rewNote}! RF4-Client kurz neu starten.`);
-    }
-  } catch (e) {
-    toast(e.message, true);
+  });
+
+  document.getElementById('questBonusDesc').textContent = (q.series_bonus && q.series_bonus.summary_de) || '';
+  const detailEl = document.getElementById('questBonusClaimedDetail');
+  const bonusBtn = document.getElementById('btnClaimQuestBonus');
+  const newBtn = document.getElementById('btnNewQuestSeries');
+
+  if (q.series_bonus_claimed) {
+    detailEl.textContent = '✔ Abgeholt: ' + (q.series_bonus.claimed_detail || '');
+    bonusBtn.disabled = true;
+    bonusBtn.textContent = '✔ Abschlussbonus abgeholt';
+    newBtn.style.display = 'inline-flex';
+  } else if (q.series_bonus_ready) {
+    detailEl.textContent = 'Alle 3 Quests erfüllt! Du kannst jetzt dein Verbrauchsgeschenk abholen.';
+    bonusBtn.disabled = false;
+    bonusBtn.textContent = '🏆 Abschlussbonus jetzt abholen';
+    newBtn.style.display = 'none';
+  } else {
+    detailEl.textContent = '';
+    bonusBtn.disabled = true;
+    bonusBtn.textContent = '🔒 Erst alle 3 Quests erledigen';
+    newBtn.style.display = state.adminAuth.unlocked ? 'inline-flex' : 'none';
   }
 }
-document.getElementById('btnDisableAllEvents').addEventListener('click', () => selectEvent('off'));
-document.getElementById('btnRefreshEvents').addEventListener('click', loadEvents);
+
+document.getElementById('btnRefreshQuests').addEventListener('click', loadQuests);
+document.getElementById('btnClaimLogin').addEventListener('click', async () => {
+  const btn = document.getElementById('btnClaimLogin');
+  btn.disabled = true;
+  try {
+    const res = await api('/api/login_bonus/claim', { method: 'POST' });
+    toast(res.message || 'Tagesbonus abgeholt!');
+    await loadQuests();
+  } catch (err) { toast(err.message, true); btn.disabled = false; }
+});
+document.getElementById('btnClaimQuestBonus').addEventListener('click', async () => {
+  const btn = document.getElementById('btnClaimQuestBonus');
+  btn.disabled = true;
+  try {
+    const res = await api('/api/quests/claim_bonus', { method: 'POST' });
+    toast(res.message || 'Wochen-Abschlussbonus erhalten!');
+    await loadQuests();
+  } catch (err) { toast(err.message, true); btn.disabled = false; }
+});
+document.getElementById('btnNewQuestSeries').addEventListener('click', async () => {
+  try {
+    const res = await api('/api/quests/new_series', { method: 'POST' });
+    toast(res.message || 'Neue Questreihe gestartet!');
+    await loadQuests();
+  } catch (err) { toast(err.message, true); }
+});
 
 // --- SPIEL-STEUERUNG (TUNING, PLAYERS, ITEMS) ---
 async function loadTuning() {
@@ -1589,7 +1697,25 @@ async function loadWaterSpots(loc) {
     const data = await api('/api/spots/water?loc=' + encodeURIComponent(loc));
     state.waterData = data;
     document.getElementById('waterTagline').textContent =
-      `${data.water.name_de} (ab Level ${data.water.level}) — ${data.water.tagline} · ${data.spot_count} aktive Ziel-Spots`;
+      `${data.water.name_de} (ab Level ${data.water.level}) · ${data.water.tagline} · ${data.spot_count} aktive Ziel-Spots`;
+    const banner = document.getElementById('spotPassBanner');
+    const title = document.getElementById('spotPassTitle');
+    const desc = document.getElementById('spotPassDesc');
+    const btn = document.getElementById('btnUnlockSpotPass');
+    if (data.spot_finder_unlocked) {
+      banner.className = 'pass-banner active';
+      title.textContent = `✅ Spot-Finder aktiv (${data.spot_finder_remaining_txt || '5h aktiv'})`;
+      desc.textContent = 'Alle 18 Gewässer, Standpunkte, Kompass-Richtungen, Clips, Tiefen und Köder sind für die laufende 5-Stunden-Rotation freigeschaltet.';
+      btn.style.display = 'none';
+    } else {
+      const cost = data.spot_finder_pass_cost || 30;
+      banner.className = 'pass-banner';
+      title.textContent = '🔒 Spot-Finder Pass nicht aktiv';
+      desc.innerHTML = `Investiere einmalig <strong>${cost} Angelpunkte</strong> und schalte alle 18 Gewässer samt Hotspots, Kompass-Richtung, Clip &amp; Ködern für die laufende 5h-Rotation (${esc(data.spot_finder_remaining_txt || '')}) frei.`;
+      btn.style.display = 'inline-flex';
+      btn.disabled = false;
+      btn.textContent = `🔓 Spot-Finder komplett freischalten (${cost} Pkt.)`;
+    }
     renderFilteredWaterSpots();
   } catch (e) {
     grid.innerHTML = `<div class="panel-card">Fehler: ${esc(e.message)}</div>`;
@@ -2059,9 +2185,10 @@ window.addEventListener('pagehide', () => {
 // Initial load
 (async function init() {
   await loadAdminAuth();
-  await Promise.all([refreshStatus(), loadWaters(), loadFeatured(), loadCatches(), loadEvents(), loadPoints()]);
+  await Promise.all([refreshStatus(), loadWaters(), loadFeatured(), loadCatches(), loadQuests(), loadPoints()]);
   setInterval(refreshStatus, 2500);
   setInterval(loadPoints, 12000);
+  setInterval(loadQuests, 18000);
 })();
 </script>
 </body>
