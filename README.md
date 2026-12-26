@@ -49,14 +49,13 @@ Wer nicht lange suchen möchte, kann im eingebauten **Live Spot-Finder** im Laun
 - **Montagen, Rigs und Skillpunkte:** Die verschiedenen Montagen und Rigs (darunter auch Zig-Rig, Maggot-Rig, Chod-Rig, Hinged Stiff, Pop-Up, Snowman, Method sowie klassische Grund- und Posenmontagen) sind direkt in der Spielmechanik umgesetzt und berücksichtigen Tiefe, Untergrund und Zielfisch. Auch investierte Skillpunkte in die aktive Montage sowie Ruten- und Rollenboni fließen sauber in die Berechnung ein.
 
 ### 4. Windows Desktop-Launcher (`RF4_Launcher.exe`)
-Alles läuft bequem über eine Oberfläche, ohne schwarze Konsolenfenster oder separate Browser-Weboberfläche:
-- **Server & Spiel:** Server mit einem Klick starten oder stoppen und RF4 direkt auf Deutsch (`-region DE`) starten.
-- **Startseite mit 3 Gratis-Farm-Spots:** Drei einfache, jederzeit offene Grund- und Posen-Spots an Moskitosee, Windenbach und Altem Festungssee zum entspannten Silber- und EP-Farmen.
-- **Angelpunkte & 18-Gewässer-Spot-Finder:** Jeder gefangene Fisch bringt automatisch Angelpunkte (Normal +1, Chat +2, Trophäe +10, Super-Trophäe +25). Für **30 Punkte** schaltest du den kompletten Spot-Finder für alle 18 Gewässer (inkl. Kompass-Wurfrichtung und Nacht-Hinweis) für die laufende 5-Stunden-Rotation frei.
-- **Wochen-Questreihe & 30-Tage-Login-Bonus:** Drei aufeinanderfolgende, in 1 bis 1,5 Stunden machbare Casual-Quests (zählen live aus deinen Fängen mit) mit Silber, Gold, 3 Tagen Premium, 60 bis 120 Minuten Happy Hour, Goldködern, Shop-Zubehör und einem Weihnachtsmarkt-/Event-Verbrauchsgeschenk als Wochenabschluss. Dazu ein 30-Tage-Login-Kalender ohne Reset-Strafe bei verpassten Tagen.
-- **Ausbalancierter Punkte-Shop:** Ersammelte Angelpunkte lassen sich gegen 10× echte RF4-Goldköder (60 Pkt.), +1.000 Silber (1.000 Pkt.), Event-Überraschungspakete mit Ruten & Vintage-Rollen (1.500 Pkt.), 1 Monat Premium (3.000 Pkt.), +100 Gold (5.000 Pkt.) oder Wunsch-Items eintauschen.
-- **Fangbuch & Persönliche Rekorde:** Statistik-Übersicht (Gesamtfänge, Fischarten, Trophäen, Super-Trophäen, Größter Fang, Meistes Silber, Kampfstärkster & Riskantester Fisch) sowie eine kompakte Tabelle der letzten 30 Fänge inkl. Gewässer, Spot, Köder, Methode, Silber, EP und Punkten.
-- **System, Backups & Sicherheit:** Datenbank-Backups per Klick (`data/backups/`), Live-Logs, sauberes automatisches Beenden beim Fensterschließen und schneller Wechsel zwischen **Lokal-Modus** und **Offiziell Online**.
+Alles läuft kompakt über eine lokale Desktop-Oberfläche ohne separate Weboberfläche:
+- **Server-Steuerung & Status-Ampel:** Server mit einem Klick starten/stoppen, RF4 auf Deutsch (`-region DE`) starten und per Status-Ampel direkt sehen, ob Lokal-Modus oder Offiziell Online aktiv und der Server spielbereit ist.
+- **Startseite & 18-Gewässer-Spot-Finder:** Kostenlose Basis-Spots direkt auf der Startseite; der komplette Spot-Finder über alle 18 Gewässer lässt sich per Angelpunkte-Pass freischalten.
+- **Quests & 30-Tage-Login-Bonus:** Mehrstufige Wochen-Quests mit automatischer Fang-Auswertung aus der lokalen Datenbank sowie ein täglicher Login-Kalender ohne Reset bei verpassten Tagen.
+- **Punkte-Shop:** Ersammelte Angelpunkte lassen sich gegen In-Game-Belohnungen, Goldköder, Überraschungspakete oder Wunsch-Items einlösen.
+- **Fangbuch & Persönliche Rekorde:** Statistik-Übersicht sowie Tabelle der letzten 30 Fänge inkl. Gewässer, Spot, Köder, Methode, Silber, EP und Punkten.
+- **System & Backups:** Datenbank-Backups per Klick (`data/backups/`), Live-Logs, sauberes Beenden beim Fensterschließen und schneller Hosts-Wechsel zwischen Lokal-Modus und Offiziell Online.
 
 | Fangbuch & Rekorde | Alle 6 Events inkl. Belohnungspfaden & Pokalen |
 | --- | --- |
