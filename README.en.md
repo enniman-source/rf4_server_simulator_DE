@@ -78,4 +78,6 @@ By default, the launcher runs in normal Fishing Points mode to keep progression 
 
 If you want access to the extended **Game Control** tab (comfort rules, player profile, Silver/Gold, direct item grants, and all spots unlocked without spending points) for testing or LAN play, open the **🎁 Punkte-Shop** tab, enter **`rf4SuperAdmin`** into the wish-item search box, and click **Suchen**. This unlocks the **🎛️ Spiel-Steuerung** tab for the current session and can be hidden again at any time.
 
+Entering **`rf4TopEvent`** in the same search box unlocks the **🎄 Events & Preise** tab for all 6 classic Christmas, New Year, and Anniversary events (including reward paths and trophies) for the current session.
+
 </details>

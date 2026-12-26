@@ -79,12 +79,13 @@ type Manager struct {
 	ports      serverPorts
 	httpClient *http.Client
 
-	mu            sync.Mutex
-	busy          bool
-	busyKind      string // starting, stopping, hosts
-	actionMessage string
-	lastError     string
-	adminUnlocked bool
+	mu             sync.Mutex
+	busy           bool
+	busyKind       string // starting, stopping, hosts
+	actionMessage  string
+	lastError      string
+	adminUnlocked  bool
+	eventsUnlocked bool
 }
 
 func NewManager() (*Manager, error) {

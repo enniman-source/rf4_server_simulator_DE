@@ -638,6 +638,7 @@
       <button class="nav-btn" data-tab="quests">🎯 Quests &amp; Login <span class="nav-pill" id="navQuestBadge">Neu</span></button>
       <button class="nav-btn" data-tab="catches">🏆 Fangbuch</button>
       <button class="nav-btn" data-tab="shop">🎁 Punkte-Shop <span class="nav-pill" id="navPointsBadge">0</span></button>
+      <button class="nav-btn" data-tab="events" id="navEventsBtn" style="display:none;">🎄 Events &amp; Preise</button>
       <button class="nav-btn" data-tab="control" id="navControlBtn" style="display:none;">🎛️ Spiel-Steuerung</button>
       <button class="nav-btn" data-tab="settings">⚙️ System &amp; Logs</button>
     </nav>
@@ -949,6 +950,59 @@
         </div>
       </section>
 
+      <!-- TAB 4b: KLASSISCHE EVENTS & BELOHNUNGSPFADE (VERSTECKT PER CODE) -->
+      <section class="tab-panel" id="tab-events">
+        <div class="section-head">
+          <div>
+            <h3>🎄 Saison- &amp; Jubiläums-Events inkl. Belohnungspfaden</h3>
+            <div class="section-sub">Alle 6 Weihnachts-, Neujahrs- &amp; Jubiläums-Events (7, 8 &amp; 9 Jahre). Immer höchstens 1 Event aktiv oder alle aus. Nach dem Umstellen den RF4-Client kurz neu starten.</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-soft" id="btnRefreshEvents">🔄 Status prüfen</button>
+            <button class="btn btn-stop" id="btnLockEventsTop">🔒 Events-Tab ausblenden</button>
+          </div>
+        </div>
+
+        <div class="event-status-bar">
+          <div>
+            <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);font-weight:700;">Aktuell im Spiel konfiguriert</div>
+            <div id="eventCurrentTitle" style="font-size:18px;font-weight:800;color:#fff;margin-top:2px;">Lade Event-Status...</div>
+            <div id="eventCurrentHint" style="font-size:12.5px;color:#cddce0;margin-top:3px;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-stop" id="btnDisableAllEvents">⏸ Alle Events ausschalten</button>
+          </div>
+        </div>
+
+        <div class="event-options-bar">
+          <label class="check-label">
+            <input type="checkbox" id="chkIncludeRewards" checked />
+            🎁 Inkl. Event-Belohnungen &amp; Geschenke (Ruten, Rollen, Boxen, Premium &amp; Pokale)
+          </label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Zweige:</span>
+            <select id="selBranchMode" class="search-input" style="padding:6px 10px;">
+              <option value="both">Standard + Extra (Beide)</option>
+              <option value="main">Nur Standard-Zweig</option>
+              <option value="extra">Nur Extra-/Spezial-Zweig</option>
+            </select>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:12.5px;color:var(--muted);font-weight:700;">Laufzeit:</span>
+            <select id="selDurationDays" class="search-input" style="padding:6px 10px;">
+              <option value="30">30 Tage</option>
+              <option value="90">90 Tage</option>
+              <option value="180" selected>180 Tage</option>
+              <option value="365">365 Tage</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="events-grid" id="eventsGrid">
+          <div class="panel-card">Lade Events &amp; Belohnungspfade...</div>
+        </div>
+      </section>
+
       <!-- TAB 5: SPIEL-STEUERUNG (ADMIN-ZENTRALE IM LAUNCHER, HINTER ADMIN-LOGIN VERSTECKT) -->
       <section class="tab-panel" id="tab-control">
         <div class="section-head">
@@ -1187,6 +1241,9 @@ function switchTab(tab) {
   if (tab === 'control' && !state.adminAuth.unlocked) {
     return;
   }
+  if (tab === 'events' && !state.adminAuth.events_unlocked) {
+    return;
+  }
   state.tab = tab;
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
@@ -1194,6 +1251,7 @@ function switchTab(tab) {
   if (tab === 'quests') loadQuests();
   if (tab === 'catches') loadCatches();
   if (tab === 'shop') loadShop();
+  if (tab === 'events') loadEvents();
   if (tab === 'control') { loadTuning(); loadPlayers(); loadPoints(); }
   if (tab === 'settings') loadLogs();
 }
@@ -2143,6 +2201,14 @@ async function searchShopItems() {
       switchTab('control');
       return;
     }
+    if (data.events_unlocked) {
+      input.value = '';
+      box.style.display = 'none';
+      applyAdminUI(data.auth || { events_unlocked: true });
+      toast('🎄 Klassische Weihnachts- & Jubiläums-Events für diese Sitzung freigeschaltet!');
+      switchTab('events');
+      return;
+    }
     const list = data.items || [];
     box.style.display = 'block';
     if (!list.length) {
@@ -2180,14 +2246,123 @@ document.getElementById('btnShopSearch').addEventListener('click', searchShopIte
 document.getElementById('shopItemSearch').addEventListener('keydown', e => { if (e.key === 'Enter') searchShopItems(); });
 
 function applyAdminUI(auth) {
-  state.adminAuth = auth || { unlocked: false };
+  state.adminAuth = auth || { unlocked: false, events_unlocked: false };
   const unlocked = !!state.adminAuth.unlocked;
+  const evUnlocked = !!state.adminAuth.events_unlocked;
   const navBtn = document.getElementById('navControlBtn');
   if (navBtn) navBtn.style.display = unlocked ? 'flex' : 'none';
+  const evBtn = document.getElementById('navEventsBtn');
+  if (evBtn) evBtn.style.display = evUnlocked ? 'flex' : 'none';
   if (!unlocked && state.tab === 'control') {
     switchTab('home');
   }
+  if (!evUnlocked && state.tab === 'events') {
+    switchTab('home');
+  }
 }
+
+async function loadEvents() {
+  try {
+    const ev = await api('/api/events');
+    renderEvents(ev);
+  } catch (e) {
+    const g = document.getElementById('eventsGrid');
+    if (g) g.innerHTML = `<div class="panel-card">Fehler beim Laden: ${esc(e.message)}</div>`;
+  }
+}
+
+function renderRewardPathsHTML(paths) {
+  if (!paths || !paths.length) return '';
+  const body = paths.map(br => {
+    const stagesHTML = (br.stages || []).map(st => {
+      const itemsTxt = (st.items || []).map(it => it.qty > 1 ? `${esc(it.name_de)} ×${it.qty}` : esc(it.name_de)).join(' · ');
+      return `<div class="reward-stage-row"><span class="reward-stage-lbl">${esc(st.label)}</span><span class="reward-stage-items">${itemsTxt}</span></div>`;
+    }).join('');
+    return `
+      <div class="reward-branch">
+        <div class="reward-branch-title">
+          <span>${esc(br.title)}</span>
+          ${br.cup_de ? `<span class="cup-badge">🏆 ${esc(br.cup_de)}</span>` : ''}
+        </div>
+        ${stagesHTML}
+      </div>
+    `;
+  }).join('');
+  return `<details class="reward-details"><summary>🎁 Belohnungspfad &amp; Pokale ansehen (${paths.length} Zweige)</summary>${body}</details>`;
+}
+
+function renderEvents(ev) {
+  state.eventsState = ev;
+  const titleEl = document.getElementById('eventCurrentTitle');
+  const hintEl = document.getElementById('eventCurrentHint');
+  const grid = document.getElementById('eventsGrid');
+  if (!titleEl || !hintEl || !grid) return;
+  titleEl.textContent = ev.active_label || 'Alle Events aus';
+  if (ev.active_id === 'off') {
+    hintEl.textContent = 'Kein Saison- oder Jubiläums-Event aktiv. Wähle unten ein Event inkl. Belohnungen aus.';
+  } else if (ev.is_factory_all) {
+    hintEl.textContent = 'Im Werkszustand sind alle 12 Event-Zweige gleichzeitig aktiv. Wähle unten 1 einzelnes Event oder schalte alle aus.';
+  } else {
+    const rewTxt = ev.rewards_active ? '🎁 Stufen-Belohnungen & Pokale AKTIV' : '⚠️ Stufen-Belohnungen noch NICHT aktiv';
+    hintEl.textContent = `Zweige: ${ev.current_branches} · ${rewTxt}${ev.end_date_str ? ' · Läuft bis ' + ev.end_date_str : ''}`;
+  }
+  grid.innerHTML = (ev.options || []).map(opt => {
+    const isActive = ev.active_id === opt.id;
+    let actionBtn = '';
+    if (opt.id === 'off') {
+      actionBtn = isActive ? `<button class="btn btn-soft" disabled>✔ Alle Events sind aus</button>` : `<button class="btn btn-stop" data-event-id="off">⏸ Alle Events ausschalten</button>`;
+    } else if (isActive) {
+      actionBtn = `<button class="btn btn-play" data-event-id="${esc(opt.id)}">🔄 Mit gewählten Optionen aktualisieren</button>`;
+    } else {
+      actionBtn = `<button class="btn btn-play" data-event-id="${esc(opt.id)}">✨ Dieses Event aktivieren</button>`;
+    }
+    return `
+      <article class="event-card ${isActive ? 'active' : ''}">
+        <div class="event-head">
+          <h4><span>${opt.icon}</span> ${esc(opt.title)}</h4>
+          ${isActive ? '<span class="active-pill">✔ AKTIV</span>' : ''}
+        </div>
+        <p>${esc(opt.subtitle)}</p>
+        <div class="event-meta">
+          <span>📋 ${esc(opt.task_summary)}</span>
+          ${opt.has_rewards ? '<span>🎁 Kompletter Belohnungspfad + Pokale</span>' : ''}
+        </div>
+        ${renderRewardPathsHTML(opt.reward_paths)}
+        <div style="margin-top:4px;">${actionBtn}</div>
+      </article>
+    `;
+  }).join('');
+  grid.querySelectorAll('button[data-event-id]').forEach(btn => {
+    btn.addEventListener('click', () => selectEvent(btn.dataset.eventId));
+  });
+}
+
+async function selectEvent(eventID) {
+  try {
+    const includeRewards = document.getElementById('chkIncludeRewards').checked;
+    const branchMode = document.getElementById('selBranchMode').value;
+    const durationDays = parseInt(document.getElementById('selDurationDays').value, 10) || 180;
+    const res = await api('/api/events', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ event_id: eventID, include_rewards: includeRewards, branch_mode: branchMode, duration_days: durationDays })
+    });
+    renderEvents(res.events);
+    toast(eventID === 'off' ? 'Alle Events deaktiviert! RF4-Client kurz neu starten.' : `Aktiviert: ${res.events.active_label}! RF4-Client kurz neu starten.`);
+  } catch (e) { toast(e.message, true); }
+}
+
+async function logoutEvents() {
+  try {
+    const res = await api('/api/events/logout', { method: 'POST' });
+    applyAdminUI(res.auth);
+    toast('Events-Tab wieder ausgeblendet.');
+  } catch (e) { toast(e.message, true); }
+}
+
+document.getElementById('btnDisableAllEvents').addEventListener('click', () => selectEvent('off'));
+document.getElementById('btnRefreshEvents').addEventListener('click', loadEvents);
+document.getElementById('btnLockEventsTop').addEventListener('click', logoutEvents);
 
 async function loadAdminAuth() {
   try {

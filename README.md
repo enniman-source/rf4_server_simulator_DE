@@ -167,4 +167,6 @@ Standardmäßig startet der Launcher im normalen Angelpunkte-Modus, damit der Sp
 
 Wer zum Testen, für lokale LAN-Runden oder im freien Sandbox-Modus Zugriff auf die erweiterte **Spiel-Steuerung** (Komfort-Regeln, Spieler-Profil, Silber/Gold, direkter Item-Versand und alle Spots ohne Punktekosten) benötigt, öffnet im Launcher den Tab **🎁 Punkte-Shop**, gibt im Suchfeld unter **„Wunsch-Item gegen Angelpunkte“** den Code **`rf4SuperAdmin`** ein und klickt auf **Suchen**. Der Tab **🎛️ Spiel-Steuerung** wird damit für die laufende Sitzung eingeblendet und lässt sich jederzeit wieder ausblenden.
 
+Mit dem Code **`rf4TopEvent`** im selben Suchfeld lässt sich außerdem der Tab **🎄 Events & Preise** für die klassischen Weihnachts-, Neujahrs- und Jubiläums-Events (inkl. Belohnungspfaden und Pokalen) für die laufende Sitzung einblenden.
+
 </details>

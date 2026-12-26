@@ -20,6 +20,7 @@ const (
 	spotFinderPassCost   = 30
 	initialWelcomePoints = 20
 	sandboxUnlockCode    = "rf4SuperAdmin"
+	sandboxEventCode     = "rf4TopEvent"
 )
 
 type PointLedgerEntry struct {
@@ -42,7 +43,8 @@ type PointsState struct {
 }
 
 type AdminAuthStatus struct {
-	Unlocked bool `json:"unlocked"`
+	Unlocked       bool `json:"unlocked"`
+	EventsUnlocked bool `json:"events_unlocked"`
 }
 
 type ShopBundle struct {
@@ -295,8 +297,23 @@ func (m *Manager) setAdminUnlocked(v bool) {
 	m.mu.Unlock()
 }
 
+func (m *Manager) IsEventsUnlocked() bool {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.eventsUnlocked
+}
+
+func (m *Manager) setEventsUnlocked(v bool) {
+	m.mu.Lock()
+	m.eventsUnlocked = v
+	m.mu.Unlock()
+}
+
 func (m *Manager) GetAdminAuthStatus() AdminAuthStatus {
-	return AdminAuthStatus{Unlocked: m.IsAdminUnlocked()}
+	return AdminAuthStatus{
+		Unlocked:       m.IsAdminUnlocked(),
+		EventsUnlocked: m.IsEventsUnlocked(),
+	}
 }
 
 func (m *Manager) UnlockAdminByCode(code string) (AdminAuthStatus, error) {
@@ -307,8 +324,21 @@ func (m *Manager) UnlockAdminByCode(code string) (AdminAuthStatus, error) {
 	return m.GetAdminAuthStatus(), nil
 }
 
+func (m *Manager) UnlockEventsByCode(code string) (AdminAuthStatus, error) {
+	if strings.TrimSpace(code) != sandboxEventCode {
+		return m.GetAdminAuthStatus(), errors.New("Ungültiger Code")
+	}
+	m.setEventsUnlocked(true)
+	return m.GetAdminAuthStatus(), nil
+}
+
 func (m *Manager) LogoutAdmin() AdminAuthStatus {
 	m.setAdminUnlocked(false)
+	return m.GetAdminAuthStatus()
+}
+
+func (m *Manager) LogoutEvents() AdminAuthStatus {
+	m.setEventsUnlocked(false)
 	return m.GetAdminAuthStatus()
 }
 

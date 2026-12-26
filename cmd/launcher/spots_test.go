@@ -148,6 +148,19 @@ func TestHTTPAPIHandlers(t *testing.T) {
 	if rec.Code != http.StatusOK || !mgr.IsAdminUnlocked() {
 		t.Errorf("GET /api/shop/search?q=rf4SuperAdmin failed to unlock: code=%d unlocked=%v body=%s", rec.Code, mgr.IsAdminUnlocked(), rec.Body.String())
 	}
+	// Hidden shop search code rf4TopEvent unlocks classic Christmas & Anniversary events tab (case-sensitive).
+	if _, err := mgr.UnlockEventsByCode("rf4topevent"); err == nil {
+		t.Errorf("wrong case rf4topevent must be rejected")
+	}
+	req = httptest.NewRequest(http.MethodGet, "/api/shop/search?q=rf4TopEvent", nil)
+	rec = httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || !mgr.IsEventsUnlocked() {
+		t.Errorf("GET /api/shop/search?q=rf4TopEvent failed to unlock events: code=%d unlocked=%v body=%s", rec.Code, mgr.IsEventsUnlocked(), rec.Body.String())
+	}
+	if st := mgr.LogoutEvents(); st.EventsUnlocked {
+		t.Errorf("LogoutEvents should hide events tab")
+	}
 	req = httptest.NewRequest(http.MethodGet, "/api/items/search?q=premium", nil)
 	rec = httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)

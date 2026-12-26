@@ -369,6 +369,15 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 			})
 			return
 		}
+		if q == sandboxEventCode {
+			st, _ := mgr.UnlockEventsByCode(q)
+			writeJSON(w, http.StatusOK, map[string]any{
+				"items":           []ShopItemOption{},
+				"events_unlocked": true,
+				"auth":            st,
+			})
+			return
+		}
 		items, err := mgr.SearchPointShopItems(q, 20)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
@@ -453,6 +462,15 @@ func registerRoutes(mux *http.ServeMux, mgr *Manager, spots *SpotEngine, trigger
 			return
 		}
 		st := mgr.LogoutAdmin()
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "auth": st})
+	})
+
+	mux.HandleFunc("/api/events/logout", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			writeJSON(w, http.StatusMethodNotAllowed, map[string]any{"error": "POST erforderlich"})
+			return
+		}
+		st := mgr.LogoutEvents()
 		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "auth": st})
 	})
 
