@@ -55,7 +55,7 @@ If Steam has already updated RF4, download `4.0.25034` into a separate folder:
 4. Copy the downloaded folder from `steamapps\content\app_766570\depot_766571\` to e.g. `C:\Games\RF4_Lokal\`.
 
 ### 2. Run via Release ZIP or Build from Source
-- **Release ZIP:** Download `RF4_Lokal_DE_v1.1.zip` from **Releases**, extract it, and double-click **`RF4_Launcher.exe`**.
+- **Release ZIP:** Download `RF4_Lokal_DE_v1.1.1.zip` from **Releases**, extract it, and double-click **`RF4_Launcher.exe`**.
 - **From Source (Go 1.27+):**
   ```powershell
   .\build.ps1
