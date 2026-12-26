@@ -63,7 +63,7 @@ Alles läuft kompakt über eine lokale Desktop-Oberfläche ohne separate Webober
 
 | Punkte-Shop mit Goldködern & Belohnungen | System, Pfad, Hosts-Wechsel & Live-Logs |
 | --- | --- |
-| ![Punkte-Shop](docs/screenshots/05-punkte-shop.jpg) | ![System & Logs](docs/screenshots/06-system-und-logs.jpg) |
+| ![Punkte-Shop](docs/screenshots/05-punkte-shop.jpg) | ![System & Logs](docs/screenshots/06-system-und-logs.png) |
 
 ---
 

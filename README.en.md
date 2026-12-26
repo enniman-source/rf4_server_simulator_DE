@@ -47,7 +47,7 @@ Play solo on your own PC or host a private LAN session with friends. All progres
 
 | Point Shop & Rewards | System, Hosts Switch & Live Logs |
 | --- | --- |
-| ![Point Shop](docs/screenshots/05-punkte-shop.jpg) | ![System & Logs](docs/screenshots/06-system-und-logs.jpg) |
+| ![Point Shop](docs/screenshots/05-punkte-shop.jpg) | ![System & Logs](docs/screenshots/06-system-und-logs.png) |
 
 ---
 
