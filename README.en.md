@@ -13,7 +13,7 @@ A **German-localized**, rebalanced community edition of the local server simulat
 
 Play solo on your own PC or host a private LAN session with friends. All progress is stored locally in your own SQLite database.
 
-![RF4 Lokal Launcher: Home & Live Top Spots](docs/screenshots/01-startseite-top-spots.jpg)
+![RF4 Lokal Launcher: Home, Status Traffic Light & 3 Free Farm Spots](docs/screenshots/01-startseite-top-spots.jpg)
 
 > [!IMPORTANT]
 > **Version, Legal & Support Notice:**
@@ -39,11 +39,15 @@ Play solo on your own PC or host a private LAN session with friends. All progres
    - Free starter spots on Home plus a full 18-water Spot-Finder unlockable with fishing points.
    - Multi-stage weekly quests tracked live from your local catch log, a 30-day login calendar (no reset on missed days), a balanced Point Shop, a Catch Book table with personal records, one-click backups, and live logs.
 
-![Live Spot-Finder](docs/screenshots/02-spot-finder-belaja.jpg)
+![Live Spot-Finder](docs/screenshots/02-spot-finder.png)
 
-| Catch Log & Trophies | Event Switcher & Reward Paths |
+| Catch Book & Stats | Weekly Quest Chain & 30-Day Login Bonus |
 | --- | --- |
-| ![Catch Log](docs/screenshots/03-fangbuch.jpg) | ![Events & Rewards](docs/screenshots/04-events-und-preise.jpg) |
+| ![Catch Book](docs/screenshots/03-fangbuch.jpg) | ![Quests & Login Bonus](docs/screenshots/04-quests-und-login.jpg) |
+
+| Point Shop & Rewards | System, Hosts Switch & Live Logs |
+| --- | --- |
+| ![Point Shop](docs/screenshots/05-punkte-shop.jpg) | ![System & Logs](docs/screenshots/06-system-und-logs.jpg) |
 
 ---
 

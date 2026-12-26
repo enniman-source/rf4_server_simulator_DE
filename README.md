@@ -13,7 +13,7 @@ Eine auf **Deutsch lokalisierte**, überarbeitete und mit eigenem **Desktop-Laun
 
 Damit kannst du Russian Fishing 4 komplett **offline und lokal auf deinem eigenen PC** (oder im privaten LAN mit Freunden) spielen. Enthalten sind alle 18 Gewässer, eine dynamische Spot-Rotation, eine eigene Event-Steuerung und ein kompakter Desktop-Launcher ohne Browser-Weboberfläche.
 
-![RF4 Lokal Launcher: Startseite mit Live Top-Spots](docs/screenshots/01-startseite-top-spots.jpg)
+![RF4 Lokal Launcher: Startseite mit Ampel & 3 Gratis-Farm-Spots](docs/screenshots/01-startseite-top-spots.jpg)
 
 > [!IMPORTANT]
 > **Wichtige Hinweise zu Version, Rechtlichem & Support:**
@@ -41,7 +41,7 @@ Nicht an jeder Stelle eines Gewässers beißt jeder Fisch gleich gut. In jedem G
 
 Wer nicht lange suchen möchte, kann im eingebauten **Live Spot-Finder** im Launcher nachsehen, welche Spots auf allen 18 Gewässern aktuell laufen, inklusive Position, Ziel, Clip, Tiefe und passenden Ködern.
 
-![Live Spot-Finder für alle 18 Gewässer](docs/screenshots/02-spot-finder-belaja.jpg)
+![Live Spot-Finder für alle 18 Gewässer](docs/screenshots/02-spot-finder.png)
 
 ### 3. Realistische Köder, Rigs und Trophäen
 - **Abgestimmte Ködervorlieben:** Die Fische nehmen die zu ihnen passenden Köder und beißen nicht mehr einfach auf unpassende Fehlköder. Auch Tages- und Nachtaktivität sowie das Beißverhalten bei Grund-, Posen- und Spinnmethoden wurden sauber angepasst.
@@ -57,13 +57,13 @@ Alles läuft kompakt über eine lokale Desktop-Oberfläche ohne separate Webober
 - **Fangbuch & Persönliche Rekorde:** Statistik-Übersicht sowie Tabelle der letzten 30 Fänge inkl. Gewässer, Spot, Köder, Methode, Silber, EP und Punkten.
 - **System & Backups:** Datenbank-Backups per Klick (`data/backups/`), Live-Logs, sauberes Beenden beim Fensterschließen und schneller Hosts-Wechsel zwischen Lokal-Modus und Offiziell Online.
 
-| Fangbuch & Rekorde | Alle 6 Events inkl. Belohnungspfaden & Pokalen |
+| Fangbuch & Statistiken (letzte 30 Fänge) | Wochen-Questreihe & 30-Tage-Login-Bonus |
 | --- | --- |
-| ![Fangbuch](docs/screenshots/03-fangbuch.jpg) | ![Events & Preise](docs/screenshots/04-events-und-preise.jpg) |
+| ![Fangbuch](docs/screenshots/03-fangbuch.jpg) | ![Quests & Login-Bonus](docs/screenshots/04-quests-und-login.jpg) |
 
-| Spiel-Steuerung & Profil direkt im Launcher | System, Pfad, Hosts-Wechsel & Live-Logs |
+| Punkte-Shop mit Goldködern & Belohnungen | System, Pfad, Hosts-Wechsel & Live-Logs |
 | --- | --- |
-| ![Spiel-Steuerung](docs/screenshots/05-spiel-steuerung.jpg) | ![System & Logs](docs/screenshots/06-system-und-logs.jpg) |
+| ![Punkte-Shop](docs/screenshots/05-punkte-shop.jpg) | ![System & Logs](docs/screenshots/06-system-und-logs.jpg) |
 
 ---
 
