@@ -255,11 +255,55 @@ var inlineFinesseSpecies = map[string]bool{
 	"crucian": true, "c.carp": true, "s.bream": true,
 }
 
+// mountedLeaderLengthCM reads the physical leader length (in cm) from the rod's
+// mounted leader component (catLead=13) so Fixed Zig-Rig computes real bottom-up
+// bait height above the lakebed.
+func (s *Server) mountedLeaderLengthCM(ctx context.Context, comps map[int64]rigComp) float64 {
+	if s == nil || s.DB == nil || comps == nil {
+		return 0
+	}
+	for _, key := range rigCompKeysOfCategory(comps, catLead) {
+		guid := comps[key].GUID
+		if guid == "" {
+			continue
+		}
+		row, err := s.DB.GetItemByGUID(ctx, guid)
+		if err != nil || row == nil {
+			continue
+		}
+		def, err := s.itemDefForRow(ctx, row)
+		if err != nil || def == nil {
+			continue
+		}
+		if lenCM := itemDefF32(def, gearAttrLength); lenCM > 0 {
+			return lenCM
+		}
+	}
+	return 0
+}
+
 // zigRigWaterLayer returns the suspended mid-water / upper-column layer for Fixed Zig-Rig (34).
+// Depth is measured downward from the water surface (0 = surface, 1 = bottom).
+// Because a Zig-Rig sinker sits on the bottom and the floating foam/pop-up rises up by the
+// mounted leader length, baitDepthFromSurface = waterDepth - leaderLength.
 func zigRigWaterLayer(c fishRollContext) float64 {
-	if c.depthCM > 0 && c.spotEnv.Known && c.spotEnv.DepthM > 0.5 {
-		// DepthCM on Zig-Rig represents suspended leader height/depth; keep it clearly off-bottom.
-		layer := clampFloat(float64(c.depthCM)/100.0/c.spotEnv.DepthM, 0.15, 0.62)
+	waterM := 0.0
+	if c.spotEnv.Known && c.spotEnv.DepthM > 0.3 {
+		waterM = c.spotEnv.DepthM
+	} else if d := c.floatWaterDepthM(); d > 0.3 {
+		waterM = d
+	}
+	if c.zigLeaderCM > 0 && waterM > 0.3 {
+		leaderM := c.zigLeaderCM / 100.0
+		baitFromSurfaceM := waterM - leaderM
+		if baitFromSurfaceM < 0.15 {
+			baitFromSurfaceM = 0.15
+		}
+		layer := clampFloat(baitFromSurfaceM/waterM, 0.08, 0.88)
+		return normalizeWaterLayer(layer)
+	}
+	if c.depthCM > 0 && waterM > 0.5 {
+		layer := clampFloat(float64(c.depthCM)/100.0/waterM, 0.15, 0.62)
 		return normalizeWaterLayer(layer)
 	}
 	// Default suspended mid-water / upper-column presentation (38% down from surface).

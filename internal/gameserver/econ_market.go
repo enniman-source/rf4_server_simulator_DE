@@ -322,6 +322,7 @@ func hMarketRate(ctx *Ctx) ([]byte, bool) {
 	cctx, cancel := ctx.Sess.newPushContext()
 	defer cancel()
 	now := float64(time.Now().Unix())
+	premium := srv.hasActivePremium(cctx, uid, time.Now())
 	sellMapKey := srv.currentLevel(uid)
 	out := proto.Args(proto.S("111"))
 	rotten := 0
@@ -340,7 +341,7 @@ func hMarketRate(ctx *Ctx) ([]byte, bool) {
 			rotten++
 		}
 		// 鱼市按卖鱼时所在水域计价：同一批鱼在不同地图卖出，价格随该图倍率变化。
-		price := marketPriceCentsForMap(e, now, sellMapKey)
+		price := applyPremiumFishMarketSilver(marketPriceCentsForMap(e, now, sellMapKey), premium)
 		out.Items = append(out.Items, wiregen.MustMakeObj("jpmlmnfkbfn", map[int]*proto.Value{
 			0: proto.Guid(g),
 			1: proto.U64(uint64(price)),
@@ -375,6 +376,7 @@ func hMarketSell(ctx *Ctx) ([]byte, bool) {
 	// 地图解析使用连接池，必须在事务前完成；事务内只重读护网行并核价。
 	// 鱼市按卖鱼时所在水域计价，与鱼的钓获地图无关。
 	sellMapKey := srv.currentLevel(uid)
+	premium := srv.hasActivePremium(cctx, uid, time.Now())
 
 	type soldPair struct {
 		guid  string
@@ -418,7 +420,7 @@ func hMarketSell(ctx *Ctx) ([]byte, bool) {
 			return []byte{0x0F}, true
 		}
 		mapKey := sellMapKey
-		price := marketPriceCentsForMap(e, now, mapKey)
+		price := applyPremiumFishMarketSilver(marketPriceCentsForMap(e, now, mapKey), premium)
 		sold = append(sold, soldPair{guid: g, price: price})
 		total += price
 		removed = append(removed, g)
@@ -1092,7 +1094,10 @@ func workshopMultiplier(ctx *Ctx) float64 {
 	if ids := treeStrs(ctx.Tree); len(ids) > 0 {
 		storeID = ids[0]
 	}
-	return repairMultiplierForLocation(storeID, ctx.Sess.Srv.currentLevel(ctx.Sess.Userid))
+	mult := repairMultiplierForLocation(storeID, ctx.Sess.Srv.currentLevel(ctx.Sess.Userid))
+	cctx, cancel := ctx.Sess.newPushContext()
+	defer cancel()
+	return applyPremiumWorkshopMult(mult, ctx.Sess.Srv.hasActivePremium(cctx, ctx.Sess.Userid, time.Now()))
 }
 
 // hWorkshopDiag 处理 21/2，返回物品诊断与可选工单。
@@ -1693,6 +1698,9 @@ func hWorkshopRepair(useGold bool) Handler {
 		}
 		levelKey := srv.currentLevel(ctx.Sess.Userid)
 		mapMult := repairMultiplierForLocation(storeID, levelKey)
+		if !useGold {
+			mapMult = applyPremiumWorkshopMult(mapMult, srv.hasActivePremium(cctx, ctx.Sess.Userid, time.Now()))
+		}
 		cost := repairCost(partCount, useGold, wear, mapMult)
 		if clientCost > 0 && !workshopQuoteMatches(clientCost, cost) {
 			// 客户端报价只作诊断：实际扣费始终是上面的服务端价格。

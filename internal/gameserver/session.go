@@ -4,7 +4,9 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"log/slog"
+	"math"
 	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -78,11 +80,159 @@ type Session struct {
 	drinkReportText string
 	drinkReportAt   time.Time
 
-	// Per-session nocturnal eel pacing: prevents 16 eels in 5 min when only eel remains in bait pool.
+	// Per-session nocturnal eel & rare purple-species pacing:
+	// prevents 16 eels in 5 min or 19 Golden Tench in 15 min on active rare spots.
 	eelCooldownMu sync.Mutex
 	lastEelBiteAt time.Time
+	rareLastBite  map[string]time.Time
+
+	// Per-session organic bite-wave & heavy-fish pacing:
+	// Prevents robotic 1-minute monster chains on carp/big-fish spots while keeping
+	// natural 2–3 fish bursts (including double/triple rod hits) followed by calm breathers.
+	bitePacingMu     sync.Mutex
+	clusterBites     []time.Time
+	calmWaveUntil    time.Time
+	heavyBiteUntil   time.Time
+	heavyBitePenalty float64
 
 	log *slog.Logger
+}
+
+func isCarpPacingContext(loc string, rigType int64) bool {
+	if hairClipRigTypes[rigType] || rigType == rigTypeBottomMethod {
+		return true
+	}
+	return loc == "铜湖" || loc == "梅德韦杰湖" || loc == "琥珀湖" ||
+		strings.HasPrefix(loc, "loc18_") || strings.HasPrefix(loc, "loc_007_") || strings.HasPrefix(loc, "loc14_")
+}
+
+// recordSessionBite updates per-session heavy-fish recovery and carp wave clusters.
+func (sess *Session) recordSessionBite(now time.Time, loc string, rigType int64, weightG, grade int64, w fishingWeather) {
+	if sess == nil || rigTypeLureFamily[rigType] || marineRigType(rigType) {
+		return
+	}
+	sess.bitePacingMu.Lock()
+	defer sess.bitePacingMu.Unlock()
+
+	// 1. Heavy / valuable fish breathing window (>= 6 kg, or Trophy >= 5 kg).
+	if weightG >= 12000 || (grade >= 3 && weightG >= 5000) {
+		dur := 120 * time.Second
+		if isRainyFishingWeather(w) {
+			dur = 150 * time.Second
+		}
+		if until := now.Add(dur); until.After(sess.heavyBiteUntil) {
+			sess.heavyBiteUntil = until
+		}
+		sess.heavyBitePenalty = 1.60
+	} else if weightG >= 6000 {
+		dur := 75 * time.Second
+		if until := now.Add(dur); until.After(sess.heavyBiteUntil) {
+			sess.heavyBiteUntil = until
+		}
+		if sess.heavyBitePenalty < 1.35 {
+			sess.heavyBitePenalty = 1.35
+		}
+	}
+
+	// 2. Carp-lake / carp-rig organic wave rhythm:
+	//    2–3 quick catches in a 6-min window -> natural calm breather -> next wave.
+	//    Copper Lake (high-value Koi/Carp) uses a slightly longer 4.5–7.5 min breather
+	//    so hourly Silver stays balanced around ~1,000 Silver/h without monster spam.
+	if isCarpPacingContext(loc, rigType) {
+		cutoff := now.Add(-6 * time.Minute)
+		kept := sess.clusterBites[:0]
+		for _, ts := range sess.clusterBites {
+			if ts.After(cutoff) {
+				kept = append(kept, ts)
+			}
+		}
+		kept = append(kept, now)
+		sess.clusterBites = kept
+
+		if len(kept) >= 3 && now.After(sess.calmWaveUntil) {
+			isCopper := loc == "铜湖" || strings.HasPrefix(loc, "loc18_") || loc == "level_018_moskitnoe"
+			jitter := float64((now.UnixNano()/1000)%120) / 60.0 // 0.0 .. 2.0 min
+			baseMin := 2.5 + jitter                             // 2.5 .. 4.5 min (Bear/Amber)
+			if isCopper {
+				baseMin = 4.5 + jitter*1.5 // 4.5 .. 7.5 min (Copper Lake)
+			}
+			if isRainyFishingWeather(w) {
+				baseMin += 1.5
+			} else if w.known && (w.kind == fishingWeatherClear || w.kind == fishingWeatherFewClouds) {
+				baseMin -= 0.4
+			}
+			sess.calmWaveUntil = now.Add(time.Duration(baseMin * float64(time.Minute)))
+			sess.clusterBites = sess.clusterBites[:0]
+		}
+	}
+}
+
+// applyBitePacingDelay adjusts a scheduled bottom/float bite delay (seconds) for
+// weather activity rotation, heavy-fish cooldown, and carp wave breathers.
+func (sess *Session) applyBitePacingDelay(now time.Time, loc string, rigType int64, w fishingWeather, baseDelayS float64) float64 {
+	if sess == nil || rigTypeLureFamily[rigType] || marineRigType(rigType) {
+		return baseDelayS
+	}
+	mult := sess.bitePacingDelayMultiplier(now, loc, rigType, w)
+	d := baseDelayS * mult
+
+	sess.bitePacingMu.Lock()
+	heavyUntil := sess.heavyBiteUntil
+	calmUntil := sess.calmWaveUntil
+	sess.bitePacingMu.Unlock()
+
+	if !heavyUntil.IsZero() && now.Before(heavyUntil) {
+		rem := heavyUntil.Sub(now).Seconds()
+		d += math.Min(55.0, rem*0.45)
+	}
+	if isCarpPacingContext(loc, rigType) && !calmUntil.IsZero() && now.Before(calmUntil) {
+		rem := calmUntil.Sub(now).Seconds()
+		// 15% chance of an organic stray bite mid-breather so pauses feel natural, not robotic.
+		strayRoll := (now.UnixNano() / 997) % 100
+		if strayRoll >= 15 && rem > 15 {
+			floorCalm := rem * (0.78 + float64(strayRoll%22)/100.0)
+			if floorCalm > d {
+				d = floorCalm
+			}
+		}
+	}
+	return math.Max(0.05, d)
+}
+
+// bitePacingDelayMultiplier returns the live-session delay multiplier for bottom/float
+// casts combining weather wave modulation, heavy-fish cooldown, and carp wave breathers.
+func (sess *Session) bitePacingDelayMultiplier(now time.Time, loc string, rigType int64, w fishingWeather) float64 {
+	if sess == nil || rigTypeLureFamily[rigType] || marineRigType(rigType) {
+		return 1.0
+	}
+	mult := 1.0
+	// Gentle weather wave rotation (~20-25 fish/20min sunny vs ~10-14 fish/20min rain).
+	if w.known {
+		switch w.kind {
+		case fishingWeatherClear, fishingWeatherFewClouds:
+			mult *= 0.90
+		case fishingWeatherCloudy:
+			mult *= 1.05
+		case fishingWeatherRain:
+			mult *= 1.28
+		case fishingWeatherHeavyRain, fishingWeatherThunderstorm:
+			mult *= 1.48
+		}
+	}
+
+	sess.bitePacingMu.Lock()
+	heavyUntil := sess.heavyBiteUntil
+	heavyPen := sess.heavyBitePenalty
+	calmUntil := sess.calmWaveUntil
+	sess.bitePacingMu.Unlock()
+
+	if !heavyUntil.IsZero() && now.Before(heavyUntil) && heavyPen > 1.0 {
+		mult *= heavyPen
+	}
+	if isCarpPacingContext(loc, rigType) && !calmUntil.IsZero() && now.Before(calmUntil) {
+		mult *= 2.35
+	}
+	return clampFloat(mult, 0.75, 4.0)
 }
 
 func isRainyFishingWeather(w fishingWeather) bool {
@@ -116,6 +266,71 @@ func (sess *Session) markEelBite(now time.Time) {
 	sess.eelCooldownMu.Lock()
 	sess.lastEelBiteAt = now
 	sess.eelCooldownMu.Unlock()
+}
+
+var copperKoiRareSpecies = map[string]bool{
+	"hi_utsri": true, "kohaku": true, "m_goshiki": true,
+	"n_asagi": true, "o_ogon": true, "s_freaks": true, "yotsushiro": true,
+}
+
+// rareFishCooldownDuration returns the per-species pacing cooldown for rare/purple species
+// (other than eel, which has its own 5–7 min nocturnal cooldown). Keeps rare spots rewarding
+// (~3–5 catches/hour for Golden Tench, Albino Barbel, Sturgeons, Taimen, etc.) while leaving
+// companion species free to bite normally.
+func rareFishCooldownDuration(species string, w fishingWeather) time.Duration {
+	if species == "" || species == "eel" || species == "w_catfish" || species == "a_catfish" {
+		return 0
+	}
+	if !spotRareSpecies[species] {
+		return 0
+	}
+	if copperKoiRareSpecies[species] {
+		if isRainyFishingWeather(w) {
+			return 3 * time.Minute
+		}
+		return 4 * time.Minute
+	}
+	if isRainyFishingWeather(w) {
+		return 9 * time.Minute
+	}
+	return 11 * time.Minute
+}
+
+func (sess *Session) markRareFishBite(species string, now time.Time) {
+	if sess == nil || rareFishCooldownDuration(species, fishingWeather{}) <= 0 {
+		return
+	}
+	sess.eelCooldownMu.Lock()
+	if sess.rareLastBite == nil {
+		sess.rareLastBite = make(map[string]time.Time)
+	}
+	sess.rareLastBite[species] = now
+	sess.eelCooldownMu.Unlock()
+}
+
+func (sess *Session) activeRareCooldowns(now time.Time, w fishingWeather) map[string]bool {
+	if sess == nil {
+		return nil
+	}
+	sess.eelCooldownMu.Lock()
+	defer sess.eelCooldownMu.Unlock()
+	if len(sess.rareLastBite) == 0 {
+		return nil
+	}
+	var active map[string]bool
+	for sp, last := range sess.rareLastBite {
+		dur := rareFishCooldownDuration(sp, w)
+		if dur <= 0 || last.IsZero() {
+			continue
+		}
+		if now.Sub(last) < dur {
+			if active == nil {
+				active = make(map[string]bool)
+			}
+			active[sp] = true
+		}
+	}
+	return active
 }
 
 func newSession(srv *Server, id uint64, token string, userid int64, c *tunnel.Conn) *Session {

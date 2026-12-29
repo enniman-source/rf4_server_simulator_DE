@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -257,13 +259,21 @@ func TestCompassDirectionAndActiveTime(t *testing.T) {
 		want   string
 	}{
 		{0, 15, "Norden (N)"},
+		{6, 15, "Nord-Nordost (NNO)"},
 		{15, 15, "Nordosten (NO)"},
+		{15, 6, "Ost-Nordost (ONO)"},
 		{15, 0, "Osten (O)"},
+		{15, -6, "Ost-Südost (OSO)"},
 		{15, -15, "Südosten (SO)"},
+		{6, -15, "Süd-Südost (SSO)"},
 		{0, -15, "Süden (S)"},
+		{-17, -31, "Süd-Südwest (SSW)"},
 		{-15, -15, "Südwesten (SW)"},
-		{-15, -5, "Westen (W)"},
+		{-15, -5, "West-Südwest (WSW)"},
+		{-15, 0, "Westen (W)"},
+		{-15, 6, "West-Nordwest (WNW)"},
 		{-15, 15, "Nordwesten (NW)"},
+		{-6, 15, "Nord-Nordwest (NNW)"},
 	}
 	for _, tc := range cases {
 		if got := compassDirectionDE(tc.dx, tc.dz); got != tc.want {
@@ -477,10 +487,10 @@ func TestWeeklyQuestChainAnd30DayLoginBonus(t *testing.T) {
 	_, err = db.Exec(`
 		CREATE TABLE profile(uid INTEGER PRIMARY KEY, name TEXT, level INTEGER, xp INTEGER, silver INTEGER, gold INTEGER, membership INTEGER, membership_exp INTEGER, updated_ts REAL);
 		INSERT INTO profile VALUES(1001001, 'QuestAngler', 15, 0, 1000, 0, 0, 0, 0);
-		CREATE TABLE catch_log(id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, uid INTEGER, fish_key TEXT, grade INTEGER, weight_g INTEGER);
+		CREATE TABLE catch_log(id INTEGER PRIMARY KEY AUTOINCREMENT, ts REAL, uid INTEGER, fish_key TEXT, grade INTEGER, weight_g INTEGER, loc_level TEXT DEFAULT '', loc TEXT DEFAULT '', tackle_cat INTEGER DEFAULT 0);
 		CREATE TABLE tunables(key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_by TEXT NOT NULL DEFAULT '', updated_ts REAL NOT NULL DEFAULT 0);
 		CREATE TABLE admin_queue(id INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL, created_ts REAL NOT NULL);
-		CREATE TABLE happy_hour_state(uid INTEGER PRIMARY KEY, local_day TEXT, used_millis INTEGER, last_tick INTEGER, session_key TEXT, active INTEGER, started INTEGER);
+		CREATE TABLE happy_hour_state(uid INTEGER PRIMARY KEY, local_day TEXT NOT NULL, used_millis INTEGER NOT NULL DEFAULT 0 CHECK(used_millis >= 0), bonus_millis INTEGER NOT NULL DEFAULT 0 CHECK(bonus_millis >= 0), last_tick INTEGER NOT NULL, session_key TEXT NOT NULL DEFAULT '', active INTEGER NOT NULL DEFAULT 0, started INTEGER NOT NULL DEFAULT 0);
 	`)
 	if err != nil {
 		t.Fatalf("create tables: %v", err)
@@ -496,6 +506,19 @@ func TestWeeklyQuestChainAnd30DayLoginBonus(t *testing.T) {
 	if err != nil || len(qs.Stages) != 3 || !qs.Stages[0].Unlocked || qs.Stages[1].Unlocked {
 		t.Fatalf("unexpected initial quest state: %+v err=%v", qs, err)
 	}
+	// Test 1x free reroll on Stage 1: succeeds once, produces a different template, 2nd attempt rejected.
+	origKey := qs.Stages[0].TemplateKey
+	qs, rrMsg, err := mgr.RerollWeeklyQuestStage(1001001, 1, t0.Add(15*time.Second))
+	if err != nil || !qs.Stages[0].Rerolled || rrMsg == "" {
+		t.Fatalf("first RerollWeeklyQuestStage(1) failed: err=%v msg=%q rerolled=%v", err, rrMsg, qs.Stages[0].Rerolled)
+	}
+	if origKey != "" && qs.Stages[0].TemplateKey == origKey {
+		t.Fatalf("reroll should avoid repeating same template_key %q", origKey)
+	}
+	if _, _, err := mgr.RerollWeeklyQuestStage(1001001, 1, t0.Add(20*time.Second)); err == nil {
+		t.Fatal("second RerollWeeklyQuestStage(1) without admin must fail")
+	}
+
 	// Fulfill every objective of Stage 1 by inserting matching catches into catch_log.
 	insertMatchingCatches := func(stage WeeklyQuestStage, catchTS float64) {
 		db, err := openReadWriteDB(tmp)
@@ -512,28 +535,36 @@ func TestWeeklyQuestChainAnd30DayLoginBonus(t *testing.T) {
 			if obj.MinGrade > grade {
 				grade = obj.MinGrade
 			}
-			wt := 2500
+			wt := 3500
 			if obj.MinWeightG > wt {
 				wt = obj.MinWeightG
 			}
+			locLvl := obj.LocLevel
+			if locLvl == "" {
+				locLvl = "level_001_lake"
+			}
+			tackleCat := obj.TackleCat
+			if tackleCat == 0 {
+				tackleCat = 3
+			}
 			for n := 0; n < obj.Target; n++ {
-				if _, err := db.Exec(`INSERT INTO catch_log(ts, uid, fish_key, grade, weight_g) VALUES (?, 1001001, ?, ?, ?)`, catchTS, fk, grade, wt); err != nil {
+				if _, err := db.Exec(`INSERT INTO catch_log(ts, uid, fish_key, grade, weight_g, loc_level, tackle_cat) VALUES (?, 1001001, ?, ?, ?, ?, ?)`, catchTS, fk, grade, wt, locLvl, tackleCat); err != nil {
 					t.Fatalf("insert catch: %v", err)
 				}
 			}
 		}
 	}
 
-	insertMatchingCatches(qs.Stages[0], float64(t0.Unix()+10))
+	insertMatchingCatches(qs.Stages[0], float64(t0.Unix()+30))
 	qs, msg1, err := mgr.ClaimWeeklyQuestStage(1001001, 1, t0.Add(2*time.Minute))
 	if err != nil || !qs.Stages[0].Claimed || !qs.Stages[1].Unlocked || msg1 == "" {
 		t.Fatalf("ClaimWeeklyQuestStage(1) failed: err=%v msg=%q stage2Unlocked=%v", err, msg1, qs.Stages[1].Unlocked)
 	}
-	// Verify +60 Min. Happy Hour actually wrote negative used_millis in happy_hour_state!
+	// Verify +60 Min. Happy Hour wrote non-negative used_millis and positive bonus_millis (respecting CHECK(used_millis >= 0))!
 	db, _ = openReadOnlyDB(tmp)
-	var usedMs int64
-	if err := db.QueryRow(`SELECT used_millis FROM happy_hour_state WHERE uid=1001001`).Scan(&usedMs); err != nil || usedMs >= 0 {
-		t.Fatalf("expected negative used_millis after +60m Happy Hour grant, got %d err=%v", usedMs, err)
+	var usedMs, bonusMs int64
+	if err := db.QueryRow(`SELECT used_millis, bonus_millis FROM happy_hour_state WHERE uid=1001001`).Scan(&usedMs, &bonusMs); err != nil || usedMs < 0 || bonusMs != 60*60*1000 {
+		t.Fatalf("expected used_millis>=0 and bonus_millis=3600000 after +60m Happy Hour grant, got used=%d bonus=%d err=%v", usedMs, bonusMs, err)
 	}
 	_ = db.Close()
 
@@ -599,5 +630,427 @@ func TestCatchBookHighlightsAndLimit30(t *testing.T) {
 			sum.BestSilverTxt, sum.BestSilverInfo,
 			sum.StrongestFishDE, sum.StrongestInfo,
 			sum.RiskiestFishDE, sum.RiskiestBadgeTxt, sum.RiskiestInfo)
+	}
+}
+
+func TestFormatCatchSpotHUDNoDoubleOrigin(t *testing.T) {
+	// catch_log.stand_x/stand_z are already scene-relative (3/9 PlayerPos frame).
+	// On non-zero-origin maps like Copper Lake (Origin=-128) or Kuori (Origin=-500),
+	// formatCatchSpotHUD must NOT subtract Origin a second time.
+	cases := []struct {
+		level string
+		x, z  float64
+		want  string
+	}{
+		{"level_018_moskitnoe", 331.44, 295.13, "66:59"},
+		{"level_007_grass_lake", 275.65, 315.00, "55:63"},
+		{"level_003_viiveri_lake", 600.0, 525.0, "120:105"},
+		{"level_001_lake", 405.0, 305.0, "81:61"},
+	}
+	for _, tc := range cases {
+		if got := formatCatchSpotHUD(tc.level, "", tc.x, tc.z); got != tc.want {
+			t.Errorf("formatCatchSpotHUD(%s, %.2f, %.2f) = %q, want %q", tc.level, tc.x, tc.z, got, tc.want)
+		}
+	}
+}
+
+func TestLoadWaterMapAllInlandWaters(t *testing.T) {
+	eng := NewSpotEngine(testDBPath(t))
+	for _, w := range AllWaters {
+		m, err := eng.LoadWaterMap(w.Loc)
+		if err != nil {
+			t.Fatalf("LoadWaterMap(%s) failed: %v", w.NameDE, err)
+		}
+		if w.IsMarine {
+			if !m.IsMarine {
+				t.Errorf("expected IsMarine=true for %s", w.NameDE)
+			}
+			continue
+		}
+		if len(m.Cells) == 0 || m.MaxDepth <= 0 {
+			t.Errorf("water %s returned empty water map (cells=%d maxDepth=%v)", w.NameDE, len(m.Cells), m.MaxDepth)
+		}
+	}
+}
+
+func TestProceduralQuestGeneratorAllFishKeysAndLevelGating(t *testing.T) {
+	db, err := openReadOnlyDB(testDBPath(t))
+	if err != nil {
+		t.Fatalf("open db: %v", err)
+	}
+	defer db.Close()
+
+	validFish := make(map[string]bool)
+	rows, err := db.Query(`SELECT DISTINCT fish_key FROM fish_paint WHERE enabled = 1`)
+	if err != nil {
+		t.Fatalf("query fish_paint: %v", err)
+	}
+	for rows.Next() {
+		var fk string
+		if rows.Scan(&fk) == nil {
+			validFish[fk] = true
+		}
+	}
+	rows.Close()
+
+	waterMinLvl := make(map[string]int, len(AllWaters))
+	for _, w := range AllWaters {
+		waterMinLvl[w.LevelKey] = w.Level
+	}
+
+	seenKeys := make(map[string]bool)
+	now := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
+	levels := []int{1, 12, 16, 18, 22, 26, 29, 34}
+	for _, lvl := range levels {
+		var recent []string
+		for run := 0; run < 20; run++ {
+			st := generateWeeklyQuestSeries(1001001, "2026-W52", run+1, lvl, recent, now)
+			if len(st.Stages) != 3 {
+				t.Fatalf("expected 3 stages, got %d", len(st.Stages))
+			}
+			for _, stage := range st.Stages {
+				seenKeys[stage.TemplateKey] = true
+				if len(stage.Objectives) == 0 {
+					t.Errorf("stage %d (%s) has no objectives", stage.Stage, stage.Title)
+				}
+				for _, obj := range stage.Objectives {
+					if obj.Target <= 0 {
+						t.Errorf("invalid target %d in %s", obj.Target, obj.LabelDE)
+					}
+					for _, fk := range obj.FishKeys {
+						if !validFish[fk] {
+							t.Errorf("invalid/missing fish_key %q in quest %q -> %q", fk, stage.Title, obj.LabelDE)
+						}
+					}
+					if obj.LocLevel != "" {
+						reqLvl, ok := waterMinLvl[obj.LocLevel]
+						if !ok {
+							t.Errorf("unknown loc_level %q in quest %q", obj.LocLevel, stage.Title)
+						} else if reqLvl > lvl {
+							t.Errorf("level %d player received water %s requiring level %d", lvl, obj.LocLevel, reqLvl)
+						}
+					}
+				}
+			}
+			recent = st.RecentKeys
+		}
+	}
+	if len(seenKeys) < 25 {
+		t.Errorf("expected rich procedural quest variety (>=25 distinct keys), got %d", len(seenKeys))
+	}
+	t.Logf("Verified %d distinct procedural quest templates across %d player levels, 0 invalid fish_keys, 0 level-gate violations", len(seenKeys), len(levels))
+}
+
+// TestEverySpotWalkableStandAndClipAll18Waters verifies EVERY SINGLE active spot
+// across all 17 inland waters + North Sea:
+//   - Target is inside fish_water_mask (depth > 0)
+//   - Boat spots (px=0, pz=0) exist ONLY on genuine boat waters (never on shore-only maps)
+//   - Shore stands are NEVER in known unwalkable cliff/fence/island zones
+//     (Belaja East Cliff X>=75, Bear Lake West Bank X<42, Amber Lake Middle Island, Winding outer East bend)
+//   - Cast clip is realistic (4 m .. 55 m) with 0 land crossing along the cast ray
+//   - Following the displayed 16-way German compass at clip distance lands IN WATER (not on dry land)
+func TestEverySpotWalkableStandAndClipAll18Waters(t *testing.T) {
+	dbPath := testDBPath(t)
+	db, err := openReadOnlyDB(dbPath)
+	if err != nil {
+		t.Fatalf("open db: %v", err)
+	}
+	defer db.Close()
+
+	boatWaters := map[string]bool{
+		"廓里湖":    true,
+		"沃尔霍夫河":  true,
+		"苏拉河":    true,
+		"拉多加湖":   true,
+		"拉多加湖群岛": true,
+		"阿赫图巴河":  true,
+		"下通古斯卡河": true,
+		"北顿涅茨河":  true,
+	}
+
+	type cellKey struct{ gx, gz int }
+	waterMask := map[string]map[cellKey]float64{}
+	wRows, err := db.Query(`SELECT loc, gx, gz, depth FROM fish_water_mask WHERE kind != 'dead' AND depth > 0`)
+	if err != nil {
+		t.Fatalf("load fish_water_mask: %v", err)
+	}
+	for wRows.Next() {
+		var loc string
+		var gx, gz int
+		var depth float64
+		if err := wRows.Scan(&loc, &gx, &gz, &depth); err == nil {
+			if waterMask[loc] == nil {
+				waterMask[loc] = map[cellKey]float64{}
+			}
+			waterMask[loc][cellKey{gx, gz}] = depth
+		}
+	}
+	wRows.Close()
+
+	isWater := func(loc string, x, z float64) bool {
+		m := waterMask[loc]
+		if m == nil {
+			return false
+		}
+		_, ok := m[cellKey{int(math.Floor(x / 8.0)), int(math.Floor(z / 8.0))}]
+		return ok
+	}
+
+	type fpRow struct {
+		X      float64 `json:"x"`
+		Z      float64 `json:"z"`
+		PX     float64 `json:"px"`
+		PZ     float64 `json:"pz"`
+		Active bool    `json:"active"`
+		Source string  `json:"source"`
+	}
+
+	rows, err := db.Query(`SELECT loc, fish_key, zone_fixed_points_json FROM fish_paint WHERE zone_fixed_points_json != '' AND zone_fixed_points_json != '[]'`)
+	if err != nil {
+		t.Fatalf("query fish_paint: %v", err)
+	}
+	defer rows.Close()
+
+	totalSpots := 0
+	shoreSpots := 0
+	boatSpots := 0
+	marineSpots := 0
+	watersSeen := map[string]int{}
+	violations := 0
+
+	for rows.Next() {
+		var loc, fishKey, raw string
+		if err := rows.Scan(&loc, &fishKey, &raw); err != nil {
+			continue
+		}
+		var pts []fpRow
+		if err := json.Unmarshal([]byte(raw), &pts); err != nil {
+			t.Errorf("%s/%s invalid json: %v", loc, fishKey, err)
+			continue
+		}
+		if loc == "挪威海" {
+			marineSpots += len(pts)
+			watersSeen[loc] += len(pts)
+			continue
+		}
+		w, ok := waterByLoc[loc]
+		if !ok {
+			continue
+		}
+		ox, oz := sceneOriginFor(w.LevelKey)
+		for _, p := range pts {
+			if !p.Active {
+				continue
+			}
+			totalSpots++
+			watersSeen[loc]++
+
+			if !isWater(loc, p.X, p.Z) {
+				violations++
+				if violations <= 20 {
+					t.Errorf("%s/%s target (%.1f,%.1f) not in water mask", loc, fishKey, p.X, p.Z)
+				}
+				continue
+			}
+
+			if p.PX == 0 && p.PZ == 0 {
+				boatSpots++
+				if !boatWaters[loc] {
+					violations++
+					if violations <= 20 {
+						t.Errorf("%s/%s has boat spot (px=0,pz=0) on shore-only water", loc, fishKey)
+					}
+				}
+				continue
+			}
+
+			shoreSpots++
+			hx := (p.PX - ox) / 5.0
+			hz := (p.PZ - oz) / 5.0
+			if (loc == "白河" && hx >= 75.0) ||
+				(loc == "梅德韦杰湖" && hx < 42.0) ||
+				(loc == "琥珀湖" && hx >= 103.0 && hx <= 123.0 && hz >= 112.0 && hz <= 131.0) ||
+				(loc == "惟有诺克河" && hx >= 122.0 && hz >= 118.0) {
+				violations++
+				if violations <= 20 {
+					t.Errorf("%s/%s stand %.0f:%.0f lies in forbidden unwalkable zone", loc, fishKey, hx, hz)
+				}
+				continue
+			}
+
+			dist := math.Hypot(p.X-p.PX, p.Z-p.PZ)
+			if dist < 4.0 || dist > 55.0 {
+				violations++
+				if violations <= 20 {
+					t.Errorf("%s/%s stand %.0f:%.0f unrealistic clip %.1fm", loc, fishKey, hx, hz, dist)
+				}
+				continue
+			}
+
+			// Direct cast ray must stay in water (no casting over land)
+			steps := int(math.Max(12, dist/2.0))
+			rayFailed := false
+			for i := 1; i < steps; i++ {
+				frac := float64(i) / float64(steps)
+				if frac < 0.22 || frac > 0.95 {
+					continue
+				}
+				sx := p.PX + (p.X-p.PX)*frac
+				sz := p.PZ + (p.Z-p.PZ)*frac
+				if !isWater(loc, sx, sz) {
+					rayFailed = true
+					break
+				}
+			}
+			if rayFailed {
+				violations++
+				if violations <= 20 {
+					t.Errorf("%s/%s stand %.0f:%.0f cast ray crosses land (dist=%.1fm)", loc, fishKey, hx, hz, dist)
+				}
+				continue
+			}
+
+			// Displayed 16-way compass center ray at clip distance must land in water
+			deg := math.Atan2(p.X-p.PX, p.Z-p.PZ) * 180.0 / math.Pi
+			if deg < 0 {
+				deg += 360.0
+			}
+			cdeg := float64(int(math.Floor((deg+11.25)/22.5))%16) * 22.5
+			rad := cdeg * math.Pi / 180.0
+			cx := p.PX + math.Sin(rad)*dist
+			cz := p.PZ + math.Cos(rad)*dist
+			if !isWater(loc, cx, cz) {
+				violations++
+				if violations <= 20 {
+					t.Errorf("%s/%s stand %.0f:%.0f 16-way compass (%s, %.0fm) lands on dry land",
+						loc, fishKey, hx, hz, compassDirectionDE(p.X-p.PX, p.Z-p.PZ), dist)
+				}
+			}
+		}
+	}
+
+	if len(watersSeen) < 18 {
+		t.Errorf("expected all 18 waters covered, saw %d", len(watersSeen))
+	}
+	if violations > 0 {
+		t.Fatalf("spot walkability/clip audit failed with %d violations across %d inland spots", violations, totalSpots)
+	}
+	t.Logf("100%% PASS: audited %d waters (%d inland spots: %d shore + %d boat, plus %d North Sea spots) — 0 unwalkable stands, 0 land casts, 0 bad clips",
+		len(watersSeen), totalSpots, shoreSpots, boatSpots, marineSpots)
+}
+
+func TestLauncherCreateCharacterAndCommunityDefaults(t *testing.T) {
+	tmp := filepath.Join(t.TempDir(), "chars_test.db")
+	db, err := openReadWriteDB(tmp)
+	if err != nil {
+		t.Fatalf("open tmp db: %v", err)
+	}
+	_, err = db.Exec(`
+		CREATE TABLE kv(k TEXT PRIMARY KEY, v TEXT NOT NULL);
+		CREATE TABLE tunables(key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_by TEXT NOT NULL DEFAULT '', updated_ts REAL NOT NULL DEFAULT 0);
+		CREATE TABLE admin_queue(id INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL, created_ts REAL NOT NULL);
+		CREATE TABLE gw_ip_uid(ip TEXT PRIMARY KEY, userid INTEGER NOT NULL);
+		CREATE TABLE gw_account(
+			userid INTEGER PRIMARY KEY,
+			username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+			password_sha1 TEXT NOT NULL,
+			created_ts REAL NOT NULL DEFAULT 0,
+			status TEXT NOT NULL DEFAULT 'active',
+			note TEXT NOT NULL DEFAULT '',
+			created_by TEXT NOT NULL DEFAULT '',
+			updated_ts REAL NOT NULL DEFAULT 0,
+			instance_id TEXT NOT NULL DEFAULT ''
+		);
+		CREATE TABLE profile(
+			uid INTEGER PRIMARY KEY,
+			name TEXT NOT NULL DEFAULT 'Angler',
+			level INTEGER NOT NULL DEFAULT 1,
+			xp INTEGER NOT NULL DEFAULT 0,
+			silver INTEGER NOT NULL DEFAULT 0,
+			gold INTEGER NOT NULL DEFAULT 0,
+			membership INTEGER NOT NULL DEFAULT 0,
+			membership_exp INTEGER NOT NULL DEFAULT 0,
+			created_ts REAL NOT NULL DEFAULT 0,
+			updated_ts REAL NOT NULL DEFAULT 0,
+			instance_id TEXT NOT NULL DEFAULT ''
+		);
+	`)
+	db.Close()
+	if err != nil {
+		t.Fatalf("init schema: %v", err)
+	}
+
+	mgr := &Manager{dbPath: tmp, root: t.TempDir()}
+	mgr.EnsureCommunityDefaults()
+
+	ts, err := mgr.GetTuningState()
+	if err != nil {
+		t.Fatalf("GetTuningState: %v", err)
+	}
+	if !ts.CommunityLevelSets || !ts.EarlyDoubleSkillPoints {
+		t.Fatalf("expected community defaults enabled, got %+v", ts)
+	}
+
+	// Create first Level-1 character via HTTP route
+	mux := http.NewServeMux()
+	registerRoutes(mux, mgr, NewSpotEngine(tmp), func() {})
+
+	rec := httptest.NewRecorder()
+	b1, _ := json.Marshal(map[string]any{"username": "TestLvl1", "password": "secret123", "nickname": "TestAngler"})
+	req := httptest.NewRequest(http.MethodPost, "/api/accounts/create", bytes.NewReader(b1))
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("create character failed: status=%d body=%s", rec.Code, rec.Body.String())
+	}
+	var resp struct {
+		OK       bool               `json:"ok"`
+		Account  CharacterAccount   `json:"account"`
+		Accounts []CharacterAccount `json:"accounts"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode create response: %v", err)
+	}
+	if !resp.OK || resp.Account.Username != "TestLvl1" || resp.Account.Nickname != "TestAngler" || resp.Account.Level != 1 {
+		t.Fatalf("unexpected created character: %+v", resp.Account)
+	}
+	if len(resp.Accounts) != 1 {
+		t.Fatalf("expected 1 account listed, got %d", len(resp.Accounts))
+	}
+
+	// Duplicate username (case-insensitive) must be rejected cleanly
+	recDup := httptest.NewRecorder()
+	b2, _ := json.Marshal(map[string]any{"username": "testlvl1", "password": "secret123"})
+	reqDup := httptest.NewRequest(http.MethodPost, "/api/accounts/create", bytes.NewReader(b2))
+	mux.ServeHTTP(recDup, reqDup)
+	if recDup.Code != http.StatusBadRequest {
+		t.Fatalf("expected 400 on duplicate username, got %d: %s", recDup.Code, recDup.Body.String())
+	}
+
+	// Delete the character: everything must disappear, a backup must be written first,
+	// and the username must be immediately free again.
+	recDel := httptest.NewRecorder()
+	bDel, _ := json.Marshal(map[string]any{"uid": resp.Account.UID})
+	mux.ServeHTTP(recDel, httptest.NewRequest(http.MethodPost, "/api/accounts/delete", bytes.NewReader(bDel)))
+	if recDel.Code != http.StatusOK {
+		t.Fatalf("delete character failed: status=%d body=%s", recDel.Code, recDel.Body.String())
+	}
+	list, err := mgr.ListCharacters()
+	if err != nil || len(list) != 0 {
+		t.Fatalf("expected no characters after delete, got %v err=%v", list, err)
+	}
+	backups, _ := filepath.Glob(filepath.Join(mgr.root, "data", "backups", "*.db"))
+	if len(backups) == 0 {
+		t.Fatal("expected an automatic backup before deleting")
+	}
+	recDel2 := httptest.NewRecorder()
+	mux.ServeHTTP(recDel2, httptest.NewRequest(http.MethodPost, "/api/accounts/delete", bytes.NewReader(bDel)))
+	if recDel2.Code == http.StatusOK {
+		t.Fatal("deleting a non-existing character must fail")
+	}
+	recAgain := httptest.NewRecorder()
+	b3, _ := json.Marshal(map[string]any{"username": "TestLvl1", "password": "secret123"})
+	mux.ServeHTTP(recAgain, httptest.NewRequest(http.MethodPost, "/api/accounts/create", bytes.NewReader(b3)))
+	if recAgain.Code != http.StatusOK {
+		t.Fatalf("username must be free again after delete: status=%d body=%s", recAgain.Code, recAgain.Body.String())
 	}
 }

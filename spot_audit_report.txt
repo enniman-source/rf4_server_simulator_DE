@@ -1,0 +1,85 @@
+=== KOMPLETT-AUDIT: 18 GEWAESSER ===
+
+[下通古斯卡河] Roster: 34 Arten | Spots: 23 (38 Eintraege)
+  Vorhandene Spots: 103:100, 105:100, 106:101, 107:102, 11, 112:109, 112:110, 116:118, 119:122, 141:147, 153:142, 154:142, 161:133, 162:134, 183:173, 66:109, 67:108, 70:95, 73:160, 82:100, 86:97, 95:173, 98:98
+  OHNE SPOT (14): a_char, a_smelt, b_omul, barb_toni, bullhead_syb, chir, e_bream, freshwater_mussel, s.orfe, sig_p, stickleback_threesp, syb_gudgeon, syb_roach, valyok
+
+[亚马河] Roster: 26 Arten | Spots: 4 (5 Eintraege)
+  Vorhandene Spots: 146:141, 175:206, 188:200, 206:193
+  OHNE SPOT (21): a_char, a_smelt, barb_toni, burbot, chan_m, chavycha, chukuchan, fe_lamprey, golets_lev, gorbusha, kaluga, lenok_o, malma, mikija, neiva, nerka, onkor_m, os_grayling, stickleback_ninesp, trib_h, valyok
+
+[克马羚诺也湖] Roster: 18 Arten | Spots: 17 (29 Eintraege)
+  Vorhandene Spots: 52:87, 52:89, 53:74, 53:87, 53:89, 59:90, 70:87, 71:86, 71:87, 81:90, 82:72, 83:86, 86:49, 87:87, 88:87, 92:56, 92:65
+  OHNE SPOT (5): carp, e.chub, m_carp, ruffe, w_catfish
+
+[北顿涅茨河] Roster: 33 Arten | Spots: 9 (9 Eintraege)
+  Vorhandene Spots: 156:93, 159:79, 20:160, 28:138, 28:139, 40:144, 41:132, 41:145, 95:141
+  OHNE SPOT (26): asp, bream, bs_salmon, c.carp, c_nase, ch_beluga, common_carp, crucian, dace, dreissena, e.chub, frog, g_carp, perch, pumps_sunfish, r_sturgeon, rudd, ruffe, ruffe_n, s.bream, s.orfe, sabrefish, shemaya_cha, tench, vyrezub, wa_bream
+  IN SPOT ABER NICHT IM ROSTER (1): n.pike
+
+[埃尔克湖] Roster: 19 Arten | Spots: 11 (20 Eintraege)
+  Vorhandene Spots: 103:84, 105:90, 106:97, 107:84, 110:90, 110:91, 116:89, 123:100, 143:113, 82:83, 84:83
+  OHNE SPOT (7): bp_bass, s_bass, sgar, sm_bass, sp_bass, walleye, white_crappie
+
+[廓里湖] Roster: 12 Arten | Spots: 8 (13 Eintraege)
+  Vorhandene Spots: 113:92, 130:87, 15, 7.5, 81:118, 92:100, 96:95, 98:97
+  OHNE SPOT (4): a_grayling, peled, sig_kuor, vendace
+
+[惟有诺克河] Roster: 20 Arten | Spots: 9 (17 Eintraege)
+  Vorhandene Spots: 107:90, 110:125, 115:125, 117:124, 120:121, 72:85, 74:89, 76:96, 99:121
+  OHNE SPOT (9): asp, b_bream, barsch, burbot, c_bleak, frog, perch, ruffe, w_catfish
+  IN SPOT ABER NICHT IM ROSTER (2): crucian, s.orfe
+
+[拉多加湖] Roster: 23 Arten | Spots: 5 (6 Eintraege)
+  Vorhandene Spots: 14, 15, 18, 266:295, 48
+  OHNE SPOT (18): b_omul, bream, burbot, e.pikeperch, gc_smelt, l_salmon, l_sturgeon, osetr_balt, palia_kr, perch, ripus, sig, sig_black, sig_ludoga, sig_o_l, sig_valaam, sv_sig, v_bream
+  IN SPOT ABER NICHT IM ROSTER (1): vendace
+
+[拉多加湖群岛] Roster: 23 Arten | Spots: 5 (6 Eintraege)
+  Vorhandene Spots: 14, 15, 18, 266:295, 48
+  OHNE SPOT (18): b_omul, bream, burbot, e.pikeperch, gc_smelt, l_salmon, l_sturgeon, osetr_balt, palia_kr, perch, ripus, sig, sig_black, sig_ludoga, sig_o_l, sig_valaam, sv_sig, v_bream
+  IN SPOT ABER NICHT IM ROSTER (1): vendace
+
+[挪威海] Roster: 57 Arten | Spots: 19 (84 Eintraege)
+  Vorhandene Spots: 119, 120, 133, 144, 170, 30, 34, 41, 41:543, 42:543, 439:473, 462:316, 542:546, 55, 55 noname, 554:112, 668:475, 75, 80
+  OHNE SPOT (11): centroloph_n, chlamys_isl, halibut_b, hippoglos_p, lycodes_e, m_zubatka, macrourus_b, molva, ostrea_ed, poutassou, sebastes_m
+
+[旧奥斯特罗格湖] Roster: 16 Arten | Spots: 11 (16 Eintraege)
+  Vorhandene Spots: 09:50, 10:44, 21:67, 22:67, 23:67, 24:33, 25:34, 35:58, 42:20, 63:59, 64:18
+  OHNE SPOT (9): burbot, c.carp, eel, frog, perch, ruffe, s.orfe, sig_ostr, tench
+  IN SPOT ABER NICHT IM ROSTER (2): crucian, w_catfish
+
+[梅德韦杰湖] Roster: 7 Arten | Spots: 1 (3 Eintraege)
+  Vorhandene Spots: 55:63
+  OHNE SPOT (5): alb_barbel, b_carp, c.carp, c_barbel, g_carp_albino
+  IN SPOT ABER NICHT IM ROSTER (1): carp
+
+[沃尔霍夫河] Roster: 20 Arten | Spots: 10 (15 Eintraege)
+  Vorhandene Spots: 105:92, 111:126, 127:43, 127:90, 128:90, 128:91, 131:97, 95:100, 95:110, 97:123
+  OHNE SPOT (12): a_salmon, asp, b_bream, c.carp, c.roach, c_bleak, dreissena, eel, l_salmon, ruffe, v_bream, w_catfish
+  IN SPOT ABER NICHT IM ROSTER (2): frog, perch
+
+[琥珀湖] Roster: 26 Arten | Spots: 6 (19 Eintraege)
+  Vorhandene Spots: 135:147, 161:78, 162:78, 40:133, 83:145, 84:146
+  OHNE SPOT (14): bream, c.carp, c.roach, c_barbel, crucian, eel, g_carp, l_carp_albino, l_carp_ghost, m_carp_red, n_carp, n_carp_albino, r_carp_albino, r_carp_ghost
+
+[白河] Roster: 19 Arten | Spots: 9 (10 Eintraege)
+  Vorhandene Spots: 69:51, 70:54, 70:56, 72:40, 72:60, 72:61, 73:48, 73:49, 73:53
+  OHNE SPOT (14): asp, burbot, c_bleak, crawfish, e.chub, e.pikeperch, n.pike, perch, s.bream, sig_p, sterlet, w_catfish, wa_bream, zs_grayling
+  IN SPOT ABER NICHT IM ROSTER (1): c.roach
+
+[苏拉河] Roster: 14 Arten | Spots: 5 (5 Eintraege)
+  Vorhandene Spots: 29:99, 44:65, 7, 81:32, 81:89
+  OHNE SPOT (10): barsch, common_carp, crawfish, dreissena, e.chub, e.pikeperch, freshwater_mussel, perch, rudd, w_catfish
+  IN SPOT ABER NICHT IM ROSTER (1): c.carp
+
+[铜湖] Roster: 26 Arten | Spots: 13 (45 Eintraege)
+  Vorhandene Spots: 34:31, 42:33, 47:51, 48:51, 51:63, 56:50, 57:50, 58:50, 58:51, 58:62, 59:51, 61:53, 67:57
+  OHNE SPOT (9): c_barbel, crucian, din_l_carp, din_n_carp, e.chub, frog, m_goshiki, ruffe, s.bream
+
+[阿赫图巴河] Roster: 37 Arten | Spots: 17 (27 Eintraege)
+  Vorhandene Spots: 100:57, 101:57, 121:27, 122:27, 128:119, 141:97, 141:98, 142:98, 15, 33:103, 51:138, 51:85, 60:133, 63:133, 67:108, 91:70, 93:111
+  OHNE SPOT (25): asp, b_herring, beluga, bh_carp, c.roach, c_herring, c_lamprey, e.chub, e.pikeperch, freshwater_mussel, g_carp, k_salmon, n.pike, osetr_ship, rudd, s.orfe, s_carp, sabrefish, shemaya, st_sturgeon, sterlet, stickleback_ss, vjun, w_catfish_a, wfish
+  IN SPOT ABER NICHT IM ROSTER (1): c.carp
+
+=== SUMME: 231 Fisch-Gew?sser-Kombinationen ohne Eintrag in spot_fish ===

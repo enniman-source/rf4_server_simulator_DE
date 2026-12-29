@@ -74,12 +74,11 @@ func (s *Server) huntStateEnabled() bool {
 // effectiveHookSpawnMatchStrength 返回真正参与发鱼的钩型软匹配强度。
 // 档位比例开启后由配置比例独占档位权重，钩型不得再改写派鱼结果。
 func (s *Server) effectiveHookSpawnMatchStrength() float64 {
-	if s == nil || s.gradeRatioEnabled() {
+	if s == nil {
 		return 0
 	}
-	return s.tunableF(tunableHookSpawnMatchStrength, 0)
+	return s.tunableF(tunableHookSpawnMatchStrength, 1.0)
 }
-
 // gradeRatioGradeWeights 把可用档位及其配置权重展开为四档数组，供海图声呐等只读预览复用。
 func (s *Server) gradeRatioGradeWeights(lines cachedGradeLines, modeMult, scale, capG float64) ([4]float64, bool) {
 	model, handled := s.gradeRatioModel(lines, modeMult, scale, capG)
@@ -598,14 +597,16 @@ func hookSpawnCompatibility(weightG int64, spec gearPhysicsSpec) float64 {
 	}
 	r := float64(weightG) / gape
 	if r < .25 {
-		return clampFloat(.35+2.6*r, .35, 1)
+		return clampFloat(.10+2.0*r, .10, 1)
+	}
+	if r < .50 {
+		return clampFloat(.60+1.6*(r-.25), .60, 1)
 	}
 	if r <= 1 {
 		return 1
 	}
 	return clampFloat(1/(1+.80*(r-1)), .10, 1)
 }
-
 // applyHookSpawnMatch 对非蓝冠档位应用钩型软匹配，并同比缩放 w4，保持蓝冠
 // 的绝对概率不受钩型影响。strength=0 时不改变任何档位权重。
 func applyHookSpawnMatch(w1, w2, w3, w4 *float64, compat [4]float64, strength float64) {

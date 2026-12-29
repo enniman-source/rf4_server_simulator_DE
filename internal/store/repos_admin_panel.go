@@ -252,6 +252,15 @@ func (d *DB) SkillPointsAvailable(ctx context.Context, uid int64) (total, spent,
 	p, err := d.EnsureProfile(ctx, uid)
 	if err == nil && p != nil {
 		total = skillPointsTotalForAdmin(p.Level)
+		if tv, tok, terr := d.TunableGet(ctx, "early_double_skill_points"); terr == nil && tok {
+			if f, ferr := strconv.ParseFloat(strings.TrimSpace(tv), 64); ferr == nil && f > 0 && p.Level >= 2 {
+				early := p.Level - 1
+				if early > 18 {
+					early = 18
+				}
+				total += early
+			}
+		}
 	}
 	spent, _ = d.SkillNodeLevelSum(ctx, uid)
 	if v, ok, kerr := d.KVGet(ctx, skillBonusKey(uid)); kerr == nil && ok {

@@ -181,8 +181,7 @@ func TestBelayaWestVsEastBankSystemFix(t *testing.T) {
 		setWeatherTestTunable(t, s, k, v)
 	}
 
-	evalAt := func(wx, wz, waterM float64, rig int64, bait string, isLure bool) map[string]float64 {
-		now := time.Unix(worldDayEpochUnix+11*realSecPerGameHour, 0)
+	evalAtTime := func(wx, wz, waterM float64, rig int64, bait string, isLure bool, now time.Time) map[string]float64 {
 		lureMask := uint32(0)
 		if isLure {
 			lureMask = 0x400
@@ -226,6 +225,9 @@ func TestBelayaWestVsEastBankSystemFix(t *testing.T) {
 		}
 		return out
 	}
+	evalAt := func(wx, wz, waterM float64, rig int64, bait string, isLure bool) map[string]float64 {
+		return evalAtTime(wx, wz, waterM, rig, bait, isLure, time.Unix(worldDayEpochUnix+11*realSecPerGameHour, 0))
+	}
 
 	// 1. Calm West Bank (loc10_14: x=302, z=175) on Spiker #2 006:
 	//    Asp + Chub + Perch + Orfe + Pike must dominate; Trout + Grayling combined must stay < 10%.
@@ -242,8 +244,10 @@ func TestBelayaWestVsEastBankSystemFix(t *testing.T) {
 		t.Fatalf("West bank Spiker asp+chub+perch+orfe+pike too low: %.1f%% (want >= 85%%)", westCoarsePreds)
 	}
 
-	// 2. Rocky East Main Current (average across 5 classic rocky spots: 73:48, 73:46, 73:44, 73:47, 73:57)
-	//    on Spiker #2 006: Brown trout + European grayling must remain dominant (>= 45% average).
+	// 2. Rocky East Main Current (average across 5 classic rocky spots: 73:48, 73:46, 73:44, 73:47, 73:57
+	//    averaged across 6 staggered 5-hour spot rotation cycles at 11:00 game time so a single
+	//    hot asp cycle doesn't skew the habitat-separation check):
+	//    Brown trout + European grayling must remain dominant (>= 45% average).
 	eastCoords := [][2]float64{
 		{380, 228}, // 73:46 rocky main current
 		{372, 204}, // 73:44 gravel bar
@@ -251,16 +255,29 @@ func TestBelayaWestVsEastBankSystemFix(t *testing.T) {
 		{364, 220}, // 73:45 current seam
 		{380, 189}, // 71:37 grayling/trout stretch
 	}
+	const rotCycles = 6
 	eastSumSalm := 0.0
 	for _, pt := range eastCoords {
-		res := evalAt(pt[0], pt[1], 2.2, 5, "spinnerbaits_2228", true)
-		salm := res["riv_brown_trout"] + res["a_grayling"] + res["zs_grayling"] + res["taimen"]
-		eastSumSalm += salm
-		t.Logf("Belaya East (%.0f,%.0f) Spiker #2: salmonids=%.1f%% (trout=%.1f%% grayling=%.1f%%), asp=%.1f%% chub=%.1f%% perch=%.1f%%",
-			pt[0], pt[1], salm, res["riv_brown_trout"], res["a_grayling"], res["asp"], res["e.chub"], res["perch"])
+		ptSalm := 0.0
+		ptTrout := 0.0
+		ptGrayling := 0.0
+		ptAsp := 0.0
+		for cyc := 0; cyc < rotCycles; cyc++ {
+			// Advance by 5 real hours (1 full spot-rotation period, keeping 11:00 game hour: 5h = 120 game hours = 5 full game days!)
+			nowC := time.Unix(worldDayEpochUnix+11*realSecPerGameHour+int64(cyc)*spotRotationPeriodSec, 0)
+			res := evalAtTime(pt[0], pt[1], 2.2, 5, "spinnerbaits_2228", true, nowC)
+			ptSalm += res["riv_brown_trout"] + res["a_grayling"] + res["zs_grayling"] + res["taimen"]
+			ptTrout += res["riv_brown_trout"]
+			ptGrayling += res["a_grayling"]
+			ptAsp += res["asp"]
+		}
+		ptSalm /= rotCycles
+		eastSumSalm += ptSalm
+		t.Logf("Belaya East (%.0f,%.0f) Spiker #2 (%d-cycle avg): salmonids=%.1f%% (trout=%.1f%% grayling=%.1f%%), asp=%.1f%%",
+			pt[0], pt[1], rotCycles, ptSalm, ptTrout/rotCycles, ptGrayling/rotCycles, ptAsp/rotCycles)
 	}
 	eastAvgSalm := eastSumSalm / float64(len(eastCoords))
-	t.Logf("Belaya East 5-spot avg salmonids = %.1f%%", eastAvgSalm)
+	t.Logf("Belaya East 5-spot %d-cycle avg salmonids = %.1f%%", rotCycles, eastAvgSalm)
 	if eastAvgSalm < 45.0 {
 		t.Fatalf("East rocky current Spiker avg salmonids too low: %.1f%% (want >= 45%%)", eastAvgSalm)
 	}

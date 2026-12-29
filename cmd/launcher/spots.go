@@ -69,6 +69,11 @@ type ActiveSpotCard struct {
 	MethodCode   string   `json:"method_code"`
 	StandHUD     string   `json:"stand_hud"`
 	TargetHUD    string   `json:"target_hud"`
+	StandX       float64  `json:"stand_x,omitempty"`
+	StandZ       float64  `json:"stand_z,omitempty"`
+	TargetX      float64  `json:"target_x,omitempty"`
+	TargetZ      float64  `json:"target_z,omitempty"`
+	HasStand     bool     `json:"has_stand,omitempty"`
 	Direction    string   `json:"direction,omitempty"`   // e.g. "Westen (W)", "Nordosten (NO)"
 	ActiveTime   string   `json:"active_time,omitempty"` // e.g. "Nacht (19–09 Uhr)" for eel
 	ClipLabel    string   `json:"clip_label"`
@@ -398,6 +403,12 @@ func fallbackBaitsDE(fishKey string, isMarine bool) []string {
 		return []string{"Fliege (17–30 cm)", "Eintagsfliege"}
 	case fishKey == "c_bleak":
 		return []string{"Fliege (17–30 cm)", "Mücke / Eintagsfliege", "Made"}
+	case fishKey == "c.roach" || fishKey == "syb_roach" || fishKey == "taran" || fishKey == "vobla":
+		return []string{"Süßer Teig / Perlgraupen", "Made", "Borkenkäferlarve / Mistwurm"}
+	case fishKey == "crucian" || fishKey == "c.carp":
+		return []string{"Honigteig", "Süßer Teig / Grießbrei", "Mistwurm / Made"}
+	case fishKey == "ruffe":
+		return []string{"Mistwurm / Rotwurm", "Made", "Zuckmückenlarve"}
 	case fishKey == "tench" || fishKey == "g_tench":
 		return []string{"Quarkteig", "Honigteig / Käse", "Mistwurm"}
 	case fishKey == "bream" || fishKey == "e_bream":
@@ -578,8 +589,9 @@ func sceneOriginFor(levelKey string) (ox, oz float64) {
 	return 0, 0
 }
 
-// compassDirectionDE computes the German 8-way compass direction from shore stand (px, pz)
+// compassDirectionDE computes the German 16-way compass direction from shore stand (px, pz)
 // to cast target (x, z) in RF4 world coordinates (+X = East, +Z = North).
+// Using 16 sectors (22.5° each) prevents shoreline casts like 208° (SSW) from rounding to SW (225°) onto land.
 func compassDirectionDE(dx, dz float64) string {
 	if math.Hypot(dx, dz) < 1.5 {
 		return "Ufernah / Direkt"
@@ -590,15 +602,23 @@ func compassDirectionDE(dx, dz float64) string {
 	}
 	dirs := []string{
 		"Norden (N)",
+		"Nord-Nordost (NNO)",
 		"Nordosten (NO)",
+		"Ost-Nordost (ONO)",
 		"Osten (O)",
+		"Ost-Südost (OSO)",
 		"Südosten (SO)",
+		"Süd-Südost (SSO)",
 		"Süden (S)",
+		"Süd-Südwest (SSW)",
 		"Südwesten (SW)",
+		"West-Südwest (WSW)",
 		"Westen (W)",
+		"West-Nordwest (WNW)",
 		"Nordwesten (NW)",
+		"Nord-Nordwest (NNW)",
 	}
-	idx := int(math.Floor((deg+22.5)/45.0)) % 8
+	idx := int(math.Floor((deg+11.25)/22.5)) % 16
 	return dirs[idx]
 }
 
@@ -644,7 +664,7 @@ func formatSpotCoords(levelKey string, fp paint.FixedPoint, depthM float64, meth
 		if methodCode == "float" && depthM > 1.2 {
 			depthLabel = fmt.Sprintf("Pose %.1f–%.1f m (Grund %.1f m)", math.Min(0.6, depthM*0.4), math.Min(1.5, depthM*0.8), depthM)
 		} else {
-			depthLabel = fmt.Sprintf("%.1f m Tiefe", depthM)
+			depthLabel = fmt.Sprintf("Grund %.1f m", depthM)
 		}
 	} else {
 		depthLabel = "variabel"
@@ -780,6 +800,7 @@ func (e *SpotEngine) WaterSpots(loc string, now time.Time) (WaterSpotsResponse, 
 		depthM := lookupDepth(depths, bestFP.X, bestFP.Z, sr.prefDepth)
 		standHUD, targetHUD, direction, clipLabel, clipM, depthLabel := formatSpotCoords(w.LevelKey, bestFP, depthM, methodCode)
 
+		hasStand := bestFP.PX != 0 || bestFP.PZ != 0
 		resp.Spots = append(resp.Spots, ActiveSpotCard{
 			Loc:          loc,
 			WaterDE:      w.NameDE,
@@ -792,6 +813,11 @@ func (e *SpotEngine) WaterSpots(loc string, now time.Time) (WaterSpotsResponse, 
 			MethodCode:   methodCode,
 			StandHUD:     standHUD,
 			TargetHUD:    targetHUD,
+			StandX:       round2(bestFP.PX),
+			StandZ:       round2(bestFP.PZ),
+			TargetX:      round2(bestFP.X),
+			TargetZ:      round2(bestFP.Z),
+			HasStand:     hasStand,
 			Direction:    direction,
 			ActiveTime:   activeTimeLabelFor(sr.fishKey),
 			ClipLabel:    clipLabel,
@@ -1295,9 +1321,10 @@ func formatLengthCM(lengthM float64) string {
 
 func formatCatchSpotHUD(locLevel, loc string, standX, standZ float64) string {
 	if standX != 0 || standZ != 0 {
-		ox, oz := sceneOriginFor(locLevel)
-		px := int(math.Round((standX - ox) / 5.0))
-		pz := int(math.Round((standZ - oz) / 5.0))
+		// catch_log.stand_x/stand_z are stored in scene-relative meters (World - Origin),
+		// matching the 3/9 player position packet; RF4 HUD coords are 5 m per grid unit.
+		px := int(math.Round(standX / 5.0))
+		pz := int(math.Round(standZ / 5.0))
 		return fmt.Sprintf("%d:%d", px, pz)
 	}
 	if strings.TrimSpace(loc) != "" {
@@ -1394,6 +1421,11 @@ func applySpotFinderPassLock(cards []ActiveSpotCard, passActive bool) []ActiveSp
 		c.Locked = true
 		c.StandHUD = "🔒 Gesperrt"
 		c.TargetHUD = ""
+		c.StandX = 0
+		c.StandZ = 0
+		c.TargetX = 0
+		c.TargetZ = 0
+		c.HasStand = false
 		c.Direction = "Spot-Finder für 30 Pkt. freischalten"
 		c.ClipLabel = "•••"
 		c.ClipM = 0
@@ -1404,4 +1436,96 @@ func applySpotFinderPassLock(cards []ActiveSpotCard, passActive bool) []ActiveSp
 		out[i] = c
 	}
 	return out
+}
+
+// WaterMapData holds a compact, license-free schematic depth grid derived strictly
+// from the server's numeric fish_water_mask table (zero RF4 game map assets).
+type WaterMapData struct {
+	Loc      string   `json:"loc"`
+	WaterDE  string   `json:"water_de"`
+	LevelKey string   `json:"level_key"`
+	IsMarine bool     `json:"is_marine"`
+	OriginX  float64  `json:"origin_x"`
+	OriginZ  float64  `json:"origin_z"`
+	CellM    float64  `json:"cell_m"`
+	MinGX    int      `json:"min_gx"`
+	MaxGX    int      `json:"max_gx"`
+	MinGZ    int      `json:"min_gz"`
+	MaxGZ    int      `json:"max_gz"`
+	MaxDepth float64  `json:"max_depth"`
+	Cells    [][3]int `json:"cells"` // [gx, gz, depth_dm]
+}
+
+// LoadWaterMap returns the schematic numeric depth grid for the requested water.
+func (e *SpotEngine) LoadWaterMap(loc string) (WaterMapData, error) {
+	w, ok := waterByLoc[loc]
+	if !ok {
+		w = AllWaters[0]
+		loc = w.Loc
+	}
+	ox, oz := sceneOriginFor(w.LevelKey)
+	out := WaterMapData{
+		Loc:      loc,
+		WaterDE:  w.NameDE,
+		LevelKey: w.LevelKey,
+		IsMarine: w.IsMarine,
+		OriginX:  ox,
+		OriginZ:  oz,
+		CellM:    8.0,
+		Cells:    [][3]int{},
+	}
+	if w.IsMarine {
+		return out, nil
+	}
+	db, err := openReadOnlyDB(e.dbPath)
+	if err != nil {
+		return out, err
+	}
+	defer db.Close()
+
+	rows, err := db.Query(`SELECT gx, gz, depth FROM fish_water_mask WHERE loc = ?`, loc)
+	if err != nil {
+		return out, err
+	}
+	defer rows.Close()
+
+	first := true
+	for rows.Next() {
+		var gx, gz int
+		var d float64
+		if err := rows.Scan(&gx, &gz, &d); err != nil {
+			continue
+		}
+		if d < 0 {
+			d = 0
+		}
+		dm := int(math.Round(d * 10.0))
+		if dm < 1 {
+			dm = 1
+		}
+		if first {
+			out.MinGX, out.MaxGX = gx, gx
+			out.MinGZ, out.MaxGZ = gz, gz
+			first = false
+		} else {
+			if gx < out.MinGX {
+				out.MinGX = gx
+			}
+			if gx > out.MaxGX {
+				out.MaxGX = gx
+			}
+			if gz < out.MinGZ {
+				out.MinGZ = gz
+			}
+			if gz > out.MaxGZ {
+				out.MaxGZ = gz
+			}
+		}
+		if d > out.MaxDepth {
+			out.MaxDepth = d
+		}
+		out.Cells = append(out.Cells, [3]int{gx, gz, dm})
+	}
+	out.MaxDepth = round2(out.MaxDepth)
+	return out, nil
 }

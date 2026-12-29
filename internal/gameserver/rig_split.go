@@ -186,9 +186,29 @@ func naturalBaitHookTx(ctx context.Context, tx *sql.Tx, rod string, rt int64, co
 
 var errHookTooLarge = errors.New("鱼钩超过该鱼饵允许的最大钩号")
 
+// hairClipRigTypes are carp/hair rigs where baits hang from a hair, pop-up rig,
+// or maggot clip rather than being impaled directly onto the hook barb. Direct-on-hook
+// max hook size (baitAttrFlavor / acclagajcdn, e.g. maggot=16) must not reject
+// carp hooks on these rigs (notably Maggot Rig 29 with Pop-up Corn + 5/10/15 Maggots).
+var hairClipRigTypes = map[int64]bool{
+	24: true, // BottomHair
+	25: true, // BottomSnowman
+	26: true, // BottomPopup
+	27: true, // BottomHingedStiff
+	28: true, // BottomChod
+	29: true, // BottomMaggot
+	30: true, // FloatCarpHair
+	31: true, // FloatCarpPopUp
+	32: true, // BottomMethodPopUp
+	34: true, // BottomFixedZigRig
+}
+
 // 按最终装配校验，覆盖先挂饵再装钩、直接挂饵和自动补挂。拒绝时整个装配回滚。
 func checkMountedHookSizeTx(ctx context.Context, tx *sql.Tx, rod string, rig *proto.Value, mounted string) error {
 	_, rt, _ := rigIdentity(rig)
+	if hairClipRigTypes[rt] {
+		return nil
+	}
 	comps := rigCompsOf(rig)
 	for _, key := range rigCompKeysOfCategory(comps, catBait) {
 		bait := comps[key]

@@ -147,10 +147,17 @@ func (d *DB) AdvanceHappyHour(ctx context.Context, uid int64, owner string, now 
 		return HappyHourStatus{}, false, err
 	}
 	var day, previousOwner string
-	var used, last int64
+	var used, bonus, last int64
 	var previousActive, storedStarted bool
-	err = tx.QueryRowContext(ctx, `SELECT local_day,used_millis,last_tick,session_key,active,started FROM happy_hour_state WHERE uid=?`, uid).
-		Scan(&day, &used, &last, &previousOwner, &previousActive, &storedStarted)
+	hasBonusCol := true
+	err = tx.QueryRowContext(ctx, `SELECT local_day,used_millis,COALESCE(bonus_millis,0),last_tick,session_key,active,started FROM happy_hour_state WHERE uid=?`, uid).
+		Scan(&day, &used, &bonus, &last, &previousOwner, &previousActive, &storedStarted)
+	if err != nil && strings.Contains(err.Error(), "bonus_millis") {
+		hasBonusCol = false
+		bonus = 0
+		err = tx.QueryRowContext(ctx, `SELECT local_day,used_millis,last_tick,session_key,active,started FROM happy_hour_state WHERE uid=?`, uid).
+			Scan(&day, &used, &last, &previousOwner, &previousActive, &storedStarted)
+	}
 	exists := err == nil
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return HappyHourStatus{}, false, err
@@ -162,39 +169,49 @@ func (d *DB) AdvanceHappyHour(ctx context.Context, uid int64, owner string, now 
 	started := sameDay && storedStarted
 	if !sameDay {
 		// 新的一天从零开始；昨天的 active 不能跨天继续，也不能挡住新会话。
-		used, last, previousActive = 0, millis, false
+		used, bonus, last, previousActive = 0, 0, millis, false
 	}
+	effectiveDaily := daily + max(int64(0), bonus)
 	// 另一个在线会话仍在活跃时，新会话不能顶掉它，避免两个客户端同时吃加成。
 	if exists && previousOwner != owner && (!takeover || previousActive && millis-last < max(30000, maxGap.Milliseconds())) {
-		return happyHourStatus(enabled, ent, started, false, used, daily), false, nil
+		return happyHourStatus(enabled, ent, started, false, used, effectiveDaily), false, nil
 	}
 	if started && exists && previousOwner == owner && previousActive {
 		elapsed := max(int64(0), millis-last)
 		if maxGap > 0 {
 			elapsed = min(elapsed, maxGap.Milliseconds())
 		}
-		used = min(daily, used+elapsed)
+		used = min(effectiveDaily, used+elapsed)
 	}
 	activatedNow := false
 	if start && enabled && ent.Qualified && !started {
 		started = true
 		activatedNow = true
 	}
-	active := started && enabled && ent.Qualified && online && used < daily
+	active := started && enabled && ent.Qualified && online && used < effectiveDaily
 	if !exists && !started {
-		return happyHourStatus(enabled, ent, false, false, 0, daily), false, nil
+		return happyHourStatus(enabled, ent, false, false, 0, effectiveDaily), false, nil
 	}
-	if _, err := tx.ExecContext(ctx, `INSERT INTO happy_hour_state(uid,local_day,used_millis,last_tick,session_key,active,started)
-		VALUES(?,?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET local_day=excluded.local_day,
-		used_millis=excluded.used_millis,last_tick=excluded.last_tick,session_key=excluded.session_key,
-		active=excluded.active,started=excluded.started`,
-		uid, currentDay, used, millis, owner, active, started); err != nil {
+	if hasBonusCol {
+		_, err = tx.ExecContext(ctx, `INSERT INTO happy_hour_state(uid,local_day,used_millis,bonus_millis,last_tick,session_key,active,started)
+			VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET local_day=excluded.local_day,
+			used_millis=excluded.used_millis,bonus_millis=excluded.bonus_millis,last_tick=excluded.last_tick,session_key=excluded.session_key,
+			active=excluded.active,started=excluded.started`,
+			uid, currentDay, used, bonus, millis, owner, active, started)
+	} else {
+		_, err = tx.ExecContext(ctx, `INSERT INTO happy_hour_state(uid,local_day,used_millis,last_tick,session_key,active,started)
+			VALUES(?,?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET local_day=excluded.local_day,
+			used_millis=excluded.used_millis,last_tick=excluded.last_tick,session_key=excluded.session_key,
+			active=excluded.active,started=excluded.started`,
+			uid, currentDay, used, millis, owner, active, started)
+	}
+	if err != nil {
 		return HappyHourStatus{}, false, err
 	}
 	if err := tx.Commit(); err != nil {
 		return HappyHourStatus{}, false, err
 	}
-	return happyHourStatus(enabled, ent, started, active, used, daily), activatedNow, nil
+	return happyHourStatus(enabled, ent, started, active, used, effectiveDaily), activatedNow, nil
 }
 
 func (d *DB) GetHappyHourStatus(ctx context.Context, uid int64, now time.Time) (HappyHourStatus, error) {
@@ -215,17 +232,22 @@ func (d *DB) GetHappyHourStatus(ctx context.Context, uid int64, now time.Time) (
 		return HappyHourStatus{}, err
 	}
 	var day string
-	var used, last int64
+	var used, bonus, last int64
 	var active, started bool
-	err = d.SQL.QueryRowContext(ctx, `SELECT local_day,used_millis,active,last_tick,started FROM happy_hour_state WHERE uid=?`, uid).
-		Scan(&day, &used, &active, &last, &started)
+	err = d.SQL.QueryRowContext(ctx, `SELECT local_day,used_millis,COALESCE(bonus_millis,0),active,last_tick,started FROM happy_hour_state WHERE uid=?`, uid).
+		Scan(&day, &used, &bonus, &active, &last, &started)
+	if err != nil && strings.Contains(err.Error(), "bonus_millis") {
+		bonus = 0
+		err = d.SQL.QueryRowContext(ctx, `SELECT local_day,used_millis,active,last_tick,started FROM happy_hour_state WHERE uid=?`, uid).
+			Scan(&day, &used, &active, &last, &started)
+	}
 	if errors.Is(err, sql.ErrNoRows) || err == nil && day != happyHourDay(now) {
 		return happyHourStatus(enabled, ent, false, false, 0, daily), nil
 	}
 	if err != nil {
 		return HappyHourStatus{}, err
 	}
-	return happyHourStatus(enabled, ent, started, active && now.UnixMilli()-last <= 30000, used, daily), nil
+	return happyHourStatus(enabled, ent, started, active && now.UnixMilli()-last <= 30000, used, daily+max(int64(0), bonus)), nil
 }
 
 // ResetHappyHour 清掉玩家当天的激活状态与已用额度，回到当天首次登录、

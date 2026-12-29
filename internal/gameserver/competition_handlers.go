@@ -126,9 +126,11 @@ func buildCompetitionObject(c *store.Competition) *proto.Value {
 		durationPreset = 4
 	}
 	rules := readCompetitionRules(c)
-	fish := make([]*proto.Value, 0, len(rules.FishKeys))
+	// Field 22 of idmlhhjaepi is C# String[]: RF4 wire format uses 0x04 (KindArray of raw UTF-8 bytes),
+	// NOT 0x03 Args("1"), which decodes as mmlbolfocnd and crashes the client with InvalidCastException!
+	fishArr := &proto.Value{Kind: proto.KindArray}
 	for _, key := range rules.FishKeys {
-		fish = append(fish, proto.StrVal(key))
+		fishArr.Items = append(fishArr.Items, proto.BytesOf([]byte(key)))
 	}
 	var commission float32
 	if rules.Currency == 0 {
@@ -157,7 +159,7 @@ func buildCompetitionObject(c *store.Competition) *proto.Value {
 		19: proto.U32(rules.Options[3]),
 		20: proto.U32(uint32(rules.RodType)),
 		21: proto.U32(uint32(rules.WinCond)),
-		22: proto.Args(proto.S("1"), fish...),
+		22: fishArr,
 		23: competitionMemberList(c),
 		24: proto.U64(uint64(store.CompetitionPrizePool(c))),
 		25: proto.F32(commission),

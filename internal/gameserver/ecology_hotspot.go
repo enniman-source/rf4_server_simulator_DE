@@ -190,11 +190,16 @@ func (s *Server) applyFishHotspot(ctx context.Context, statLoc string, keys []st
 			eval := evaluateSpotZoneForCast(statLoc, key, p, c.x, c.z, c.now, waterIdx, c.onBoat && (c.lureBait || rigTypeLureFamily[c.rigType]))
 			switch eval.zone {
 			case spotZoneCore:
-				// Cap core boost to ~2.3x so active hotspot species land around 60-65%
-				// while the remaining lake roster provides a lively 35-40% background mix.
+				// Cap core boost so active hotspot species stand out clearly while normal
+				// companion species remain lively; rare/purple species use a gentler cap
+				// so a Goldschleie/rare spot feels truly special instead of 19 in 15 min.
 				coreBoost := hf
-				if coreBoost > spotCoreMaxBoost {
-					coreBoost = spotCoreMaxBoost
+				capBoost := spotCoreMaxBoost
+				if spotTierForLoc(statLoc, key) == spotTierRare {
+					capBoost = spotRareCoreMaxBoost
+				}
+				if coreBoost > capBoost {
+					coreBoost = capBoost
 				}
 				wts[i] *= coreBoost * eval.weightMult
 			case spotZoneEdge, spotZoneCold:

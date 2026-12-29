@@ -20,17 +20,18 @@ type fishRollContext struct {
 	loc           string
 	// uid 本次判鱼的玩家。窝料账本按 (uid, loc, 落点格子) 结算，
 	// 没有它就查不到窝。
-	uid        int64
-	now        time.Time
-	baits      []string
-	baitScores map[string]baitScores // 单钩组合饵按鱼种保留单饵分数，判中后抽取归属。
-	lureBait   bool
-	forRig     bool
-	depthCM    int64
-	lureLayer  float64
-	lureAction string
-	lureMask   uint32
-	lureSpeed  int64
+	uid         int64
+	now         time.Time
+	baits       []string
+	baitScores  map[string]baitScores // 单钩组合饵按鱼种保留单饵分数，判中后抽取归属。
+	lureBait    bool
+	forRig      bool
+	depthCM     int64
+	zigLeaderCM float64 // mounted leader length (cm) for Fixed Zig-Rig bottom-up suspension
+	lureLayer   float64
+	lureAction  string
+	lureMask    uint32
+	lureSpeed   int64
 	// 判鱼用本竿实测坐标，查鱼用假设水层。饵型由当前钩独立判断。
 	lureAtSurface bool
 	topwaterLure  bool
@@ -40,6 +41,7 @@ type fishRollContext struct {
 	marineLayerKnown bool
 	weather          fishingWeather
 	eelCooldown      bool
+	rareCooldown     map[string]bool
 	rigType          int64
 	happyBite        float64
 	onBoat           bool

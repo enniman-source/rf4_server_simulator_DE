@@ -1,6 +1,7 @@
 package gameserver
 
 import (
+	"encoding/hex"
 	"encoding/json"
 	"math"
 	"strings"
@@ -87,15 +88,32 @@ func competitionSettings(ctx *Ctx) (string, store.CompetitionPatch, bool) {
 			return "", patch, false
 		}
 		if fish := f[22].Val; fish != nil && !fish.IsKind(proto.KindNull) {
-			if !fish.IsKind(proto.KindArgs) || fish.ArgCodeStr() != "1" {
-				return "", patch, false
-			}
-			for _, v := range fish.Items {
-				key := strings.TrimSpace(v.StrOr())
-				if key == "" {
-					return "", patch, false
+			switch {
+			case fish.IsKind(proto.KindArray):
+				for _, v := range fish.Items {
+					if v == nil || v.IsNull {
+						return "", patch, false
+					}
+					raw, err := hex.DecodeString(v.Hex)
+					if err != nil {
+						return "", patch, false
+					}
+					key := strings.TrimSpace(string(raw))
+					if key == "" {
+						return "", patch, false
+					}
+					r.FishKeys = append(r.FishKeys, key)
 				}
-				r.FishKeys = append(r.FishKeys, key)
+			case fish.IsKind(proto.KindArgs) && fish.ArgCodeStr() == "1":
+				for _, v := range fish.Items {
+					key := strings.TrimSpace(v.StrOr())
+					if key == "" {
+						return "", patch, false
+					}
+					r.FishKeys = append(r.FishKeys, key)
+				}
+			default:
+				return "", patch, false
 			}
 		}
 		raw, _ := json.Marshal(r)

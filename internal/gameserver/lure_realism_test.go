@@ -346,3 +346,43 @@ func TestEelCooldownBurbotCatfishBycatchAndDaytimeSleeper(t *testing.T) {
 		}
 	}
 }
+
+func TestRareSpeciesCooldownAndGentlerCoreBoost(t *testing.T) {
+	if spotRareCoreMaxBoost >= spotCoreMaxBoost || spotRareCoreMaxBoost < 1.2 || spotRareCoreMaxBoost > 1.8 {
+		t.Fatalf("spotRareCoreMaxBoost=%v should stay gently below spotCoreMaxBoost=%v", spotRareCoreMaxBoost, spotCoreMaxBoost)
+	}
+	sess := &Session{}
+	t0 := time.Date(2026, 12, 26, 18, 0, 0, 0, time.UTC)
+	dry := fishingWeather{known: true, kind: fishingWeatherClear}
+	rainy := fishingWeather{known: true, kind: fishingWeatherRain}
+
+	// Normal fish must never trigger rare cooldown.
+	sess.markRareFishBite("c.roach", t0)
+	if m := sess.activeRareCooldowns(t0.Add(time.Minute), dry); len(m) != 0 {
+		t.Fatalf("staple species c.roach must not trigger rare cooldown, got %v", m)
+	}
+
+	// Golden Tench (g_tench): 11 min dry, 9 min rainy -> ~3-5 catches/hour on a hot spot.
+	sess.markRareFishBite("g_tench", t0)
+	if m := sess.activeRareCooldowns(t0.Add(10*time.Minute), dry); !m["g_tench"] {
+		t.Fatal("g_tench dry cooldown should still be active at +10 min")
+	}
+	if m := sess.activeRareCooldowns(t0.Add(11*time.Minute+time.Second), dry); m["g_tench"] {
+		t.Fatal("g_tench dry cooldown should expire after 11 min")
+	}
+	if m := sess.activeRareCooldowns(t0.Add(8*time.Minute), rainy); !m["g_tench"] {
+		t.Fatal("g_tench rainy cooldown should still be active at +8 min")
+	}
+	if m := sess.activeRareCooldowns(t0.Add(9*time.Minute+time.Second), rainy); m["g_tench"] {
+		t.Fatal("g_tench rainy cooldown should expire after 9 min")
+	}
+
+	// Copper Lake Koi (kohaku): shorter 4 min dry / 3 min rainy per species so Copper Lake stays lively.
+	sess.markRareFishBite("kohaku", t0)
+	if m := sess.activeRareCooldowns(t0.Add(3*time.Minute+30*time.Second), dry); !m["kohaku"] {
+		t.Fatal("kohaku dry cooldown should be active at +3m30s")
+	}
+	if m := sess.activeRareCooldowns(t0.Add(4*time.Minute+time.Second), dry); m["kohaku"] {
+		t.Fatal("kohaku dry cooldown should expire after 4 min")
+	}
+}

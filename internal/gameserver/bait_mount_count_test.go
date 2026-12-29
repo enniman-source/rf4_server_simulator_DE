@@ -549,3 +549,72 @@ func TestFoamSingleMountStillReplaces(t *testing.T) {
 		t.Fatalf("被替换泡沫未退回背包: %+v err=%v", back, err)
 	}
 }
+
+func TestMaggotRigAllowsCarpHookWithMaggotsInBothOrders(t *testing.T) {
+	t.Parallel()
+	s, _ := newRigTestServer(t)
+
+	// 1. Maggot Rig (29) + large Carp Hook (c_hook_20844, size 20 > maggot acclagajcdn 16)
+	//    + Pop-up Corn + 5 Maggots (mask 65536) MUST succeed in BOTH mount orders!
+	for _, hookFirst := range []bool{true, false} {
+		rod, err := s.CreateItem(t.Context(), 1000001, "feeder_10126_FD390", "backpack", 1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !s.rigSetType(t.Context(), 1000001, rod.GUID, 29) {
+			t.Fatal("rigSetType(29) failed")
+		}
+		saveMountTypeForTest(t, s, rod.GUID, 65536) // Pop-up Corn + 5 Maggots
+		hook, err := s.CreateItem(t.Context(), 1000001, "c_hook_20844", "backpack", 1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		maggots, err := s.CreateItem(t.Context(), 1000001, "maggot", "backpack", 1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		s.mustSetStackCount(t, maggots, 20)
+
+		mountHook := func() {
+			r := s.rigSetComponent(t.Context(), 1000001, rod.GUID, catHook, hook.GUID, 250,
+				rigSetOpts{ParentType: familyRod, EnforceCategory: true})
+			if r.Err != nil || r.Rejected {
+				t.Fatalf("hookFirst=%v: mount carp hook on Maggot Rig failed: %+v", hookFirst, r)
+			}
+		}
+		mountMaggots := func() {
+			r := s.rigSetComponent(t.Context(), 1000001, rod.GUID, catBait, maggots.GUID, 350,
+				rigSetOpts{ParentType: familyRod, EnforceCategory: true, SplitStack: true})
+			if r.Err != nil || r.Rejected {
+				t.Fatalf("hookFirst=%v: mount 5 maggots on Maggot Rig with carp hook failed: %+v", hookFirst, r)
+			}
+		}
+		if hookFirst {
+			mountHook()
+			mountMaggots()
+		} else {
+			mountMaggots()
+			mountHook()
+		}
+	}
+
+	// 2. Direct-on-hook Simple Bottom Rig (12) still rejects oversized hook (20) on maggot (16).
+	rodSimple, err := s.CreateItem(t.Context(), 1000001, "feeder_10126_FD390", "backpack", 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !s.rigSetType(t.Context(), 1000001, rodSimple.GUID, 12) {
+		t.Fatal("rigSetType(12) failed")
+	}
+	hookBig, _ := s.CreateItem(t.Context(), 1000001, "c_hook_20844", "backpack", 1)
+	maggotDirect, _ := s.CreateItem(t.Context(), 1000001, "maggot", "backpack", 1)
+	s.mustSetStackCount(t, maggotDirect, 10)
+	if r := s.rigSetComponent(t.Context(), 1000001, rodSimple.GUID, catHook, hookBig.GUID, 250,
+		rigSetOpts{ParentType: familyRod, EnforceCategory: true}); r.Err != nil || r.Rejected {
+		t.Fatalf("mount hook on simple bottom rig failed: %+v", r)
+	}
+	if r := s.rigSetComponent(t.Context(), 1000001, rodSimple.GUID, catBait, maggotDirect.GUID, 350,
+		rigSetOpts{ParentType: familyRod, EnforceCategory: true, SplitStack: true}); r.Err != errHookTooLarge {
+		t.Fatalf("simple bottom rig (12) should still reject oversized hook on maggot, got err=%v rejected=%v", r.Err, r.Rejected)
+	}
+}

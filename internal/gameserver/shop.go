@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"reflect"
 	"strings"
+	"time"
 
 	"rf4server/internal/proto"
 	"rf4server/internal/store"
@@ -40,10 +41,12 @@ func hStoreList(ctx *Ctx) ([]byte, bool) {
 	// 房产货架行必须保留：实测缺失时客户端点击房屋直接转圈（房屋 UI 的
 	// 必要数据源），所有权改由档案 f20/f22 携带（见 profilebuild.go）。
 	// f3 是货架展示余量：本地商店持续供货，购买只校验价格并扣款，不扣减该值。
+	premium := srv.hasActivePremium(cctx, ctx.Sess.Userid, time.Now())
 	for _, p := range items {
+		silverPrice := applyPremiumShopSilver(uint64(p.Silver), premium)
 		out.Items = append(out.Items, wiregen.MustMakeObj("ifdefblccde", map[int]*proto.Value{
 			0: proto.StrVal(p.ItemID),
-			1: proto.U64(uint64(p.Silver)),
+			1: proto.U64(silverPrice),
 			2: proto.U64(uint64(p.Gold)),
 			3: proto.U32(uint32(p.Stock)),
 		}))
@@ -161,6 +164,9 @@ func hStoreBuy(goldCol bool) Handler {
 		if err != nil {
 			ctx.Log.Warn("商店拒绝购买", "store", storeID, "item", itemID, "gold", goldCol, "err", err)
 			return fail("购买未完成，请刷新商店后重试")
+		}
+		if !goldCol {
+			price = applyPremiumShopSilver(price, srv.hasActivePremium(cctx, uid, time.Now()))
 		}
 		prepared, isBundle, err := srv.prepareStoreGoods(cctx, uid, itemID)
 		if err != nil {

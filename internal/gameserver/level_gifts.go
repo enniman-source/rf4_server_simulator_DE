@@ -69,6 +69,109 @@ func levelGiftFor(level, skillCat int64) ([]levelGift, bool) {
 	return g, ok
 }
 
+// communityLevelGiftTable 德语社区版分级升级套装与会员券（tunable community_level_sets_enabled>0 启用）：
+// Lvl 3 起按装备实际等级锁阶梯赠送开箱套装，Lvl 4/7/10/12/14 分阶段赠送可自选激活的 3天/7天会员券。
+var communityLevelGiftTable = map[int64][]levelGift{
+	2:  {{"box_baits_01", 1}, {"muckworm", 100}},
+	3:  {{"box_float_start", 1}, {"binoculars_01", 1}},
+	4:  {{"premium_7d", 1}, {"ef_land_net_3m", 1}},
+	5:  {{"shovel_ny25", 1}, {"camp_lamp_03", 1}},
+	6:  {{"box_float_start_plus", 1}},
+	7:  {{"float_set_ny25", 1}, {"hook_box_ny25", 1}},
+	8:  {{"box_feeder_pro", 1}},
+	9:  {{"fishing_pliers", 1}, {"feeder_bell", 1}},
+	10: {{"pom_mono_box", 1}, {"rivsinker_30165", 1}},
+	11: {{"feeder_10054_FD130", 1}, {"spin_5184", 1}},
+	12: {{"mono_15236", 1}},
+	13: {{"premium_3d", 1}, {"premium_3d", 1}},
+	14: {{"box_cast_belaya", 1}},
+	15: {{"tool_scoop", 1}},
+	16: {{"tour_norw_sea_120", 1}},
+	17: {{"premium_7d", 1}},
+	18: {{"tour_mednoe_120", 1}},
+	34: {{"box_sea_baits", 1}},
+}
+// --- Specialized Starter Tables (Lvl 1-16) ---
+var communityFloatGiftTable = map[int64][]levelGift{
+	2:  {{"box_float_start", 1}, {"box_ff_pearl_barley_10", 1}, {"worm_01", 30}},
+	3:  {{"box_float_start_plus", 1}, {"ef_land_net_3m", 1}},
+	4:  {{"premium_7d", 1}},
+	5:  {{"dough_honey", 30}, {"dough_sweet", 30}, {"porridge_semolina", 30}},
+	6:  {{"box_float_start_plus", 1}},
+	7:  {{"camp_lamp", 1}, {"box_bloodworm_20", 1}},
+	8:  {{"box_float_pro", 1}},
+	9:  {{"f_chair_03_camo", 1}, {"mono_15067", 1}},
+	10: {{"box_ff_pearl_barley_20", 1}, {"premium_3d", 1}},
+	11: {{"feeder_10048_FD390", 1}, {"box_float_pro", 1}},
+	12: {{"premium_3d", 2}},
+	13: {{"box_cast_belaya", 1}, {"box_bloodworm_50", 1}},
+	14: {{"premium_7d", 1}},
+	15: {{"box_ff_pearl_barley_50", 1}, {"premium_7d", 1}},
+	16: {{"premium_7d", 1}},
+}
+
+var communityBottomGiftTable = map[int64][]levelGift{
+	2:  {{"box_feeder_start", 1}, {"box_ff_pearl_barley_10", 1}, {"worm_01", 30}},
+	3:  {{"box_feeder_start_2", 1}, {"ef_land_net_3m", 1}},
+	4:  {{"premium_7d", 1}},
+	5:  {{"dough_honey", 30}, {"porridge_semolina", 30}, {"feeder_bell", 1}},
+	6:  {{"box_feeder_start_2", 1}},
+	7:  {{"feeder_bell_sq", 1}, {"camp_lamp", 1}},
+	8:  {{"box_feeder_pro", 1}},
+	9:  {{"f_chair_03_camo", 1}, {"feeder_bell_ro", 1}, {"mono_15097", 1}},
+	10: {{"premium_3d", 1}, {"feeder_10048_FD390", 1}},
+	11: {{"feeder_10048_FD420", 1}, {"box_feeder_pro", 1}},
+	12: {{"premium_3d", 2}},
+	13: {{"box_cast_belaya", 1}, {"feeder_10048_FD420", 1}},
+	14: {{"premium_7d", 1}},
+	15: {{"box_feeder_pro", 1}, {"premium_7d", 1}},
+	16: {{"premium_7d", 1}},
+}
+
+var communitySpinGiftTable = map[int64][]levelGift{
+	2:  {{"box_spin_l_start", 1}, {"s_leader_40001", 1}, {"worm_01", 20}},
+	3:  {{"box_cast", 1}, {"ef_land_net_3m", 1}},
+	4:  {{"premium_7d", 1}},
+	5:  {{"box_spin_l_pro", 1}, {"leader_40002", 1}, {"dough_honey", 20}},
+	6:  {{"box_cast_2", 1}},
+	7:  {{"camp_lamp", 1}, {"box_bloodworm_10", 1}},
+	8:  {{"box_cast_belaya", 1}},
+	9:  {{"f_chair_03_camo", 1}, {"mono_15249", 1}, {"hs_leader_40005", 1}},
+	10: {{"premium_3d", 1}, {"cast_10011_C80M", 1}},
+	11: {{"box_cast_belaya", 1}, {"premium_3d", 1}},
+	12: {{"premium_3d", 2}},
+	13: {{"box_cast_belaya", 1}, {"hs_leader_40006", 1}},
+	14: {{"premium_7d", 1}},
+	15: {{"box_cast_belaya", 1}, {"box_spin_l_pro", 1}},
+	16: {{"premium_7d", 1}},
+}
+
+func selectCommunityGiftTable(skillCat int64) map[int64][]levelGift {
+	switch skillCat {
+	case 1:
+		return communityFloatGiftTable
+	case 2:
+		return communitySpinGiftTable
+	case 3:
+		return communityBottomGiftTable
+	default:
+		return communityLevelGiftTable
+	}
+}
+
+// levelGiftForServer ?? tunable community_level_sets_enabled ??????????????
+func (s *Server) levelGiftForServer(level, skillCat int64) ([]levelGift, bool) {
+	if s != nil && s.tunableF("community_level_sets_enabled", 0) > 0 {
+		tbl := selectCommunityGiftTable(skillCat)
+		if g, ok := tbl[level]; ok {
+			return g, true
+		}
+		g, ok := communityLevelGiftTable[level]
+		return g, ok
+	}
+	return levelGiftFor(level, skillCat)
+}
+
 // levelGiftKey 每级一次的幂等键：先写键再发物品，二者同事务。
 func levelGiftKey(uid, level int64) string {
 	return fmt.Sprintf("level_gift:%d:%d", uid, level)
@@ -88,6 +191,28 @@ type levelGiftGrant struct {
 // 都不会重复发放。skillCat 是触发升级那尾鱼的钓法大类
 // （fishingSkillCatForRig 口径），只影响 11 级分套。tunable
 // level_gifts_enabled<=0 时整体关闭（旧行为）。
+func (s *Server) effectiveGiftSkillCat(ctx context.Context, uid, fallbackSkillCat int64) int64 {
+	if s == nil || s.DB == nil || uid <= 0 {
+		return fallbackSkillCat
+	}
+	raw, ok, err := s.DB.KVGet(ctx, fmt.Sprintf("angler_type:%d", uid))
+	if err != nil || !ok {
+		return fallbackSkillCat
+	}
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "float", "stippe", "1":
+		return 1
+	case "spin", "spinning", "2":
+		return 2
+	case "bottom", "grund", "3":
+		return 3
+	case "allrounder", "all", "0":
+		return 0
+	default:
+		return fallbackSkillCat
+	}
+}
+
 func (s *Server) grantLevelUpGifts(ctx context.Context, uid, fromLevel, toLevel, skillCat int64) []levelGiftGrant {
 	if s.DB == nil || toLevel <= fromLevel {
 		return nil
@@ -114,7 +239,7 @@ func (s *Server) grantLevelUpGifts(ctx context.Context, uid, fromLevel, toLevel,
 // notifyLevelUpGiftChat 升级礼物聊天播报："升级礼物：A×30、B×1"。
 // 与升级播报（k00）先后出现在玩家当前打开的频道里。
 func (s *Server) notifyLevelUpGiftChat(uid, level, skillCat int64) {
-	gifts, ok := levelGiftFor(level, skillCat)
+	gifts, ok := s.levelGiftForServer(level, skillCat)
 	if !ok {
 		return
 	}
@@ -282,7 +407,7 @@ func (s *Server) giftRows811Arg(ctx context.Context, newLevel int64, rows []*sto
 // 计件物品按官方件数精确发放（prepareNewItemWithCount），装备类逐件建行；
 // 任一物品构造失败则整体回滚，不留半份。
 func (s *Server) grantLevelUpGift(ctx context.Context, uid, level, skillCat int64) ([]*store.Item, error) {
-	gifts, ok := levelGiftFor(level, skillCat)
+	gifts, ok := s.levelGiftForServer(level, skillCat)
 	if !ok {
 		return nil, nil
 	}

@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"rf4server/internal/ecology/baitfirst"
+	"rf4server/internal/fishmaps"
 	"rf4server/internal/i18n"
 	"rf4server/internal/proto"
 	"rf4server/internal/store"
@@ -624,11 +625,15 @@ func (s *Server) biteDelayInWeather(st *FishState, weather fishingWeather, now t
 // scheduledBiteDelay 用同一份有效配置决定排期和钩型修正。固定秒数不随钩号变化。
 func (s *Server) scheduledBiteDelay(sess *Session, st *FishState, now time.Time, bonus fishingSkillBonus) float64 {
 	cfg := s.effectiveBiteDelaySettings(st)
-	delay := s.biteDelayWithSettings(st, sess.weatherAt(st.Loc, now), now, bonus, cfg)
+	weather := sess.weatherAt(st.Loc, now)
+	delay := s.biteDelayWithSettings(st, weather, now, bonus, cfg)
 	if cfg.fixed <= 0 {
 		pushCtx, cancelPush := sess.newPushContext()
 		delay *= s.hookBiteDelayFactorForRig(pushCtx, sess.Userid, st.GearGuid)
 		cancelPush()
+		if sess != nil && s.tunableF("heavy_fish_pacing_enabled", 1) != 0 {
+			delay = sess.applyBitePacingDelay(now, st.Loc, st.RigType, weather, delay)
+		}
 	}
 	return delay
 }
@@ -1495,6 +1500,11 @@ func (s *Server) rollFishForRig(ctx context.Context, uid int64, gearGUID, loc, b
 		var f5 *proto.Value
 		c.rigType, f5 = s.rigTypeAndObject(ctx, rod)
 		comps = rigCompsOf(f5)
+		if c.rigType == rigTypeBottomFixedZigRig && comps != nil {
+			if lenCM := s.mountedLeaderLengthCM(ctx, comps); lenCM > 0 {
+				c.zigLeaderCM = lenCM
+			}
+		}
 	}
 	if s.tunableF("fish_weather_enabled", 0) == 1 && s.weatherRigBroken(ctx, uid, gearGUID) {
 		return nil
@@ -2592,11 +2602,14 @@ func (s *Server) rollFishPoolsWithRules(loc string, gearCapKg float64, bonus fis
 	if !ok {
 		return nil
 	}
-	weightG, ok := r.sampleWeight(e, bonus.TrophyLuck)
+	wMult, tDelta := s.groundbaitSizeAndTrophyMod(context.Background(), r.c)
+	weightG, ok := r.sampleWeight(e, bonus.TrophyLuck+tDelta)
 	if !ok {
 		return nil
 	}
+	weightG = int64(math.Max(1, float64(weightG)*wMult))
 	f := r.buildFish(e, weightG)
+
 	// 备用池保留原有重量与判档方式，只补齐鱼猎记账和发鱼快照。
 	if s.huntStateEnabled() && r.c.uid > 0 {
 		defer s.lockHunt(r.c.uid)()
@@ -3924,6 +3937,8 @@ func (s *Server) scheduleBiteStateWithHook(sess *Session, st *FishState, preserv
 		rollCtx := s.baitFirstContext(st, st.Loc, now, sess.weatherAt(st.Loc, now))
 		rollCtx.happyBite = sess.currentHappyHour().BiteBonus
 		rollCtx.eelCooldown = sess.eelCooldownActive(now, rollCtx.weather)
+		rollCtx.rareCooldown = sess.activeRareCooldowns(now, rollCtx.weather)
+		rollCtx.rareCooldown = sess.activeRareCooldowns(now, rollCtx.weather)
 		dbCtx, cancelDB := newDBContext()
 		statLoc := s.cachedResolveStatLoc(dbCtx, rollCtx, st.Loc)
 		cancelDB()
@@ -3944,6 +3959,8 @@ func (s *Server) scheduleBiteStateWithHook(sess *Session, st *FishState, preserv
 			s.applyFishPaceTier(st, pick.Tier)
 			if pick.Species == "eel" {
 				sess.markEelBite(now)
+			} else {
+				sess.markRareFishBite(pick.Species, now)
 			}
 		}
 	} else {
@@ -4208,6 +4225,22 @@ func (s *Server) biteTimerWindowLocked(st *FishState) (time.Time, bool, time.Dur
 	return base, lure, floor, minWait
 }
 
+// catchStandCoords normalizes the player's stand coordinates to scene-relative
+// meters (World - Origin), matching the 3/9 PlayerPos frame so HUD coords are
+// consistently round(x/5):round(z/5) on all maps including non-zero-origin scenes.
+func catchStandCoords(locLevel string, st *FishState) (float64, float64) {
+	if st.HasPos {
+		return st.PosX, st.PosZ
+	}
+	if st.HasCastPos {
+		if sc, ok := fishmaps.Scenes[locLevel]; ok {
+			return st.CastPosX - sc.OriginX, st.CastPosZ - sc.OriginZ
+		}
+		return st.CastPosX, st.CastPosZ
+	}
+	return 0, 0
+}
+
 func (s *Server) prepareArmedBiteLocked(uid int64, sess *Session, st *FishState, now time.Time) *RolledFish {
 	// GM 武装的"下一杆必上"优先，且绕过两道重量上限（arm_next_fish）
 	f := st.Armed
@@ -4221,11 +4254,7 @@ func (s *Server) prepareArmedBiteLocked(uid int64, sess *Session, st *FishState,
 	f.OnBoat, _ = st.onBoatLocked(now.Unix())
 	f.Drift = st.LureMotionMask&lureMotionDriftBit != 0
 	f.CastM = st.CastM
-	if st.HasPos {
-		f.StandX, f.StandZ = st.PosX, st.PosZ
-	} else if st.HasCastPos {
-		f.StandX, f.StandZ = st.CastPosX, st.CastPosZ
-	}
+	f.StandX, f.StandZ = catchStandCoords(f.LocLevel, st)
 	f.IsNight = worldIsNight(now.Unix())
 	f.BiteUnix = now.Unix()
 	if !f.BaitsKnown {
@@ -4258,6 +4287,7 @@ func (s *Server) rollBiteCheckpointLocked(sess *Session, st *FishState, now time
 	rollCtx := s.baitFirstContext(st, st.Loc, now, sess.weatherAt(st.Loc, now))
 	rollCtx.happyBite = sess.currentHappyHour().BiteBonus
 	rollCtx.eelCooldown = sess.eelCooldownActive(now, rollCtx.weather)
+	rollCtx.rareCooldown = sess.activeRareCooldowns(now, rollCtx.weather)
 	dbCtx, cancelDB := newDBContext()
 	statLoc := s.cachedResolveStatLoc(dbCtx, rollCtx, st.Loc)
 	cancelDB()
@@ -4281,6 +4311,8 @@ func (s *Server) rollBiteCheckpointLocked(sess *Session, st *FishState, now time
 	s.applyFishPaceTier(st, pick.Tier)
 	if pick.Species == "eel" {
 		sess.markEelBite(now)
+	} else {
+		sess.markRareFishBite(pick.Species, now)
 	}
 	return true
 }
@@ -4406,11 +4438,7 @@ func (s *Server) prepareBiteHitLocked(uid int64, sess *Session, st *FishState, f
 	f.OnBoat = boatOn
 	f.Drift = lureMask&lureMotionDriftBit != 0
 	f.CastM = st.CastM
-	if st.HasPos {
-		f.StandX, f.StandZ = st.PosX, st.PosZ
-	} else if st.HasCastPos {
-		f.StandX, f.StandZ = st.CastPosX, st.CastPosZ
-	}
+	f.StandX, f.StandZ = catchStandCoords(f.LocLevel, st)
 	f.IsNight = worldIsNight(now.Unix())
 	f.BiteUnix = now.Unix()
 	dbCtx, cancelDB := newDBContext()
@@ -4418,6 +4446,9 @@ func (s *Server) prepareBiteHitLocked(uid int64, sess *Session, st *FishState, f
 	cancelDB()
 	f.SurfaceBite = st.surfaceBiteLocked(now)
 	f.FightBiteLayer = s.fightBiteLayerLocked(st, f, now)
+	if sess != nil {
+		sess.recordSessionBite(now, st.Loc, st.RigType, f.WeightG, f.Grade, rollCtx.weather)
+	}
 	// 多钩钓组：主鱼定下来后，其余已挂饵的钩位各自掷骰。
 	// 闸门在 rollExtraFishForRig 内部完成，返回的鱼已经绑定各自钩位。
 	cfg := s.multiHookConfig()

@@ -665,6 +665,8 @@ func fishWaterConditionsFor(profile fishEcologyProfile, c fishRollContext) fishW
 	switch {
 	case marineRigType(c.rigType) && c.marineLayerKnown:
 		layer = normalizeWaterLayer(c.marineLayer)
+	case c.rigType == rigTypeBottomFixedZigRig:
+		layer = zigRigWaterLayer(c)
 	case bottomRigTypes[c.rigType]:
 		layer = .93
 	case rigTypeLureFamily[c.rigType]:

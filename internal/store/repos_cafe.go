@@ -125,6 +125,14 @@ func (d *DB) CafeOrdersCompleted(ctx context.Context, uid int64) (int64, error) 
 
 // SubmitCafeOrder 原子扣鱼、支付银币并保存交付回执；同一玩家同单只支付一次。
 func (d *DB) SubmitCafeOrder(ctx context.Context, uid int64, scene, orderID string, fishGUIDs []string, now int64) (*CafeOrderSubmitResult, error) {
+	return d.SubmitCafeOrderEx(ctx, uid, scene, orderID, fishGUIDs, now, 100)
+}
+
+// SubmitCafeOrderEx supports an optional reward percentage (e.g. 115 for +15% Premium bonus).
+func (d *DB) SubmitCafeOrderEx(ctx context.Context, uid int64, scene, orderID string, fishGUIDs []string, now int64, rewardPct int64) (*CafeOrderSubmitResult, error) {
+	if rewardPct <= 0 {
+		rewardPct = 100
+	}
 	scene, orderID = strings.TrimSpace(scene), normalizeMarketOfferGUID(orderID)
 	if uid <= 0 || scene == "" || orderID == "" || now < 0 {
 		return nil, ErrCafeOrderInvalid
@@ -192,11 +200,15 @@ func (d *DB) SubmitCafeOrder(ctx context.Context, uid int64, scene, orderID stri
 		}
 		removed = append(removed, guid)
 	}
+	payout := order.RewardCents
+	if rewardPct != 100 && payout > 0 {
+		payout = (payout*rewardPct + 50) / 100
+	}
 	var silver int64
 	if err := tx.QueryRowContext(ctx, `SELECT silver FROM profile WHERE uid=?`, uid).Scan(&silver); err != nil {
 		return nil, err
 	}
-	if silver > math.MaxInt64-order.RewardCents {
+	if silver > math.MaxInt64-payout {
 		return nil, ErrCafeOrderInvalid
 	}
 	for _, guid := range removed {
@@ -208,23 +220,23 @@ func (d *DB) SubmitCafeOrder(ctx context.Context, uid int64, scene, orderID stri
 			return nil, ErrCafeOrderFishMismatch
 		}
 	}
-	if _, err := tx.ExecContext(ctx, `UPDATE profile SET silver=silver+?,updated_ts=? WHERE uid=?`, order.RewardCents, float64(now), uid); err != nil {
+	if _, err := tx.ExecContext(ctx, `UPDATE profile SET silver=silver+?,updated_ts=? WHERE uid=?`, payout, float64(now), uid); err != nil {
 		return nil, err
 	}
-	if _, err := tx.ExecContext(ctx, `INSERT INTO txn(uid,ts,kind,guid,silver_delta,gold_delta,note) VALUES(?,?,'cafe_order',?,?,0,?)`, uid, float64(now), order.ID, order.RewardCents, fmt.Sprintf("cafe %s", scene)); err != nil {
+	if _, err := tx.ExecContext(ctx, `INSERT INTO txn(uid,ts,kind,guid,silver_delta,gold_delta,note) VALUES(?,?,'cafe_order',?,?,0,?)`, uid, float64(now), order.ID, payout, fmt.Sprintf("cafe %s", scene)); err != nil {
 		return nil, err
 	}
 	raw, err := json.Marshal(removed)
 	if err != nil {
 		return nil, err
 	}
-	if _, err := tx.ExecContext(ctx, `INSERT INTO cafe_order_completion(uid,order_id,reward_cents,fish_guids_json,completed_at) VALUES(?,?,?,?,?)`, uid, order.ID, order.RewardCents, string(raw), now); err != nil {
+	if _, err := tx.ExecContext(ctx, `INSERT INTO cafe_order_completion(uid,order_id,reward_cents,fish_guids_json,completed_at) VALUES(?,?,?,?,?)`, uid, order.ID, payout, string(raw), now); err != nil {
 		return nil, err
 	}
 	if err := tx.Commit(); err != nil {
 		return nil, err
 	}
-	return &CafeOrderSubmitResult{RewardCents: order.RewardCents, RemovedGUIDs: removed}, nil
+	return &CafeOrderSubmitResult{RewardCents: payout, RemovedGUIDs: removed}, nil
 }
 
 func cafeFishLevelTx(ctx context.Context, tx *sql.Tx, loc string) (string, error) {

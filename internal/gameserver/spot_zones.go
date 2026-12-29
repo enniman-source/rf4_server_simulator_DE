@@ -61,7 +61,8 @@ const (
 	spotRotationPeriodSec = 5 * 3600 // 5 real hours, staggered per (loc, fish_key)
 	spotCoreMinRadiusM    = 12.0     // core zone 0..12 m for real pools (radius >= 5 m)
 	spotEdgeOuterRadiusM  = 25.0     // edge/mixed zone up to 25 m
-	spotCoreMaxBoost      = 2.30     // keeps ~60-65% hotspot share + ~35-40% lively background mix
+	spotCoreMaxBoost      = 3.30     // gently favors active hotspot species while keeping a lively colorful mix
+	spotRareCoreMaxBoost  = 1.55     // keeps rare/purple species (e.g. g_tench) special instead of flooding the spot
 )
 
 type waterMaskIndex struct {
@@ -516,6 +517,8 @@ func evaluateSpotZoneForCast(loc, fishKey string, p paint.FishPaint, wx, wz floa
 			mult = 0.16 // boat trolling can encounter occasional cruising exotics/predators
 		} else if fishKey == "w_catfish" {
 			mult = 0.12 // occasional smaller catfish roam bottom edges as natural fish-piece bycatch
+		} else if fishKey == "alb_barbel" && loc == "梅德韦杰湖" {
+			mult = 0.05 // occasional random Albino Barbel bycatch on Bear Lake
 		} else {
 			mult = 0.02 // rare/exotics remain genuinely rare off-spot from shore
 		}
@@ -525,6 +528,10 @@ func evaluateSpotZoneForCast(loc, fishKey string, p paint.FishPaint, wx, wz floa
 				mult = 0.18 // open-water trolling still encounters cruising salmonids/char/zander
 			} else if fishKey == "burbot" {
 				mult = 0.18 // burbot roam bottom edges at night as natural bycatch on eel/fish-piece spots
+			} else if fishKey == "c_barbel" && (loc == "梅德韦杰湖" || loc == "琥珀湖") {
+				mult = 0.16 // Barbel roam Bear/Amber carp lakes naturally as boilie/bottom bycatch even off-spot
+			} else if fishKey == "c_barbel" && loc == "铜湖" {
+				mult = 0.24 // Barbel roam Copper Lake as occasional boilie/bottom bycatch alongside 15+ carp/koi species
 			} else {
 				mult = 0.015 // strict current/salmonid/whitefish/channel fish stay off wrong banks
 			}

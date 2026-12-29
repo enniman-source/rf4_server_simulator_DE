@@ -77,3 +77,17 @@ func skillPointsTotal(level int64) int64 {
 	}
 	return sum
 }
+
+// skillPointsTotalWithEarlyDouble 在开启早期双倍技能点（2~19 级每级 2 点，而非 1 点）时
+// 汇总等级累计技能点；20 级起维持原曲线（2/3/4/5）。
+func skillPointsTotalWithEarlyDouble(level int64, earlyDouble bool) int64 {
+	total := skillPointsTotal(level)
+	if earlyDouble && level >= 2 {
+		earlyLevels := level - 1
+		if earlyLevels > 18 { // L2..L19 共 18 次升级
+			earlyLevels = 18
+		}
+		total += earlyLevels
+	}
+	return total
+}

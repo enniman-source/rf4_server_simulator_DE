@@ -206,6 +206,8 @@ func ensureDefaultRealisticFishingTunables(ctx context.Context, db *store.DB) er
 		{"bite_delay_scale", "0.90"},
 		{"pace_good_min", "5"},
 		{"pace_mid_max", "35"},
+		{"community_level_sets_enabled", "1"},
+		{"early_double_skill_points", "1"},
 	} {
 		if _, ok := existing[kv[0]]; ok {
 			continue

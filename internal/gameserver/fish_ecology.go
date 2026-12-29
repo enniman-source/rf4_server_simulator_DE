@@ -371,9 +371,14 @@ func (s *Server) fishBiteEnvironmentWeightEx(ctx context.Context, key string, c 
 	factors := []weightedFactor{{
 		value: s.fishLayerWeightProfile(p, c), tolerance: c.skill.LayerAccuracy,
 	}}
+	dielBlockedNight := false
 	if includeDiel {
 		_, hour := worldDayAndHour(c.now.Unix())
-		factors = append(factors, weightedFactor{fishDielWeight(p, hour), c.skill.EcologyInterest})
+		dw := fishDielWeight(p, hour)
+		if dielHalf(int(fishActivityForHour(hour))) == "night" && dw <= fishDielBlockedCap+1e-9 {
+			dielBlockedNight = true
+		}
+		factors = append(factors, weightedFactor{dw, c.skill.EcologyInterest})
 	}
 	water := fishWaterConditionsFor(p, c)
 	factors = append(factors,
@@ -415,6 +420,11 @@ func (s *Server) fishBiteEnvironmentWeightEx(ctx context.Context, key string, c 
 		floor, exponent := .25, .35
 		if i == 0 {
 			floor, exponent = .05, .60
+		} else if dielBlockedNight && i == 1 {
+			// Diurnal fish blocked at night (e.g. a.sleeper at 00:00): damp to a ~17% rare-outlier
+			// floor instead of inflating 0.05 -> 0.62 via 0.25^0.35, so night stays nocturnal/crepuscular
+			// while still allowing an occasional rare surprise catch.
+			floor, exponent = .14, .90
 		}
 		factor *= math.Pow(clampFloat(value, floor, 2.0), exponent)
 	}
@@ -503,6 +513,7 @@ func dielHalf(bit int) string {
 var strictNocturnalFish = map[string]bool{
 	"eel": true, "burbot": true, "w_catfish": true, "w_catfish_a": true,
 	"bullhead_syb": true, "ch_catfish": true, "fhcatfish": true,
+	"ruffe_n": true, "crawfish": true,
 }
 
 // fishDielNocturnalDayCap 是夜行鱼昼段权重的硬上限。

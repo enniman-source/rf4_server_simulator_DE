@@ -185,15 +185,17 @@ func hCafeLots(ctx *Ctx) ([]byte, bool) {
 			ctx.Log.Warn("咖啡厅读取订单失败", "err", err)
 			return nil, false
 		}
+		premium := srv.hasActivePremium(cctx, ctx.Sess.Userid, time.Now())
 		for _, o := range orders {
 			completed := uint32(0)
 			if o.Completed {
 				completed = 1
 			}
+			rewardCents := applyPremiumCafeSilver(o.RewardCents, premium)
 			out.Items = append(out.Items, wiregen.MustMakeObj("jbfajcjlfek", map[int]*proto.Value{
 				0: proto.Guid(o.ID), 1: proto.StrVal(o.Level), 2: proto.U64(uint64(o.ExpiresAt+11644473600) * 10000000),
 				3: proto.U32(completed), 4: proto.StrVal(o.Species), 5: proto.U32(uint32(o.OfferSize)),
-				6: proto.U32(proto.F32Bits(float32(o.MinWeightG) / 1000)), 7: proto.U32(uint32(o.Quantity)), 8: proto.U64(uint64(o.RewardCents)),
+				6: proto.U32(proto.F32Bits(float32(o.MinWeightG) / 1000)), 7: proto.U32(uint32(o.Quantity)), 8: proto.U64(uint64(rewardCents)),
 			}))
 		}
 	}
@@ -220,7 +222,11 @@ func hCafeSubmit(ctx *Ctx) ([]byte, bool) {
 	}
 	// 保留重复GUID交给事务校验，不能去重后冒充有效交付。
 	guids := deepGUIDs(ctx.Tree.ArgItem(2))
-	res, err := srv.DB.SubmitCafeOrder(cctx, ctx.Sess.Userid, scene, ctx.Tree.ArgItem(1).GuidHex(), guids, time.Now().Unix())
+	rewardPct := int64(100)
+	if srv.hasActivePremium(cctx, ctx.Sess.Userid, time.Now()) {
+		rewardPct = 100 + premiumCafeBonusPct
+	}
+	res, err := srv.DB.SubmitCafeOrderEx(cctx, ctx.Sess.Userid, scene, ctx.Tree.ArgItem(1).GuidHex(), guids, time.Now().Unix(), rewardPct)
 	if err != nil {
 		ctx.Log.Warn("咖啡厅交鱼失败", "err", err)
 		return encodeMarketSellOfferResult(ctx, 0, 1)

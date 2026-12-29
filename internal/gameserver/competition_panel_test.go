@@ -63,7 +63,8 @@ func TestCompetitionPaidPanelRoundTrip(t *testing.T) {
 	edited := request(host, 5, 2, settings(800, 8))
 	if edited.Class != "idmlhhjaepi" || edited.Fields[0].StrOr() != id || edited.Fields[21].Byte() != 8 || edited.Fields[24].U64() != 680 ||
 		edited.Fields[16].Byte() != 3 || edited.Fields[18].Byte() != 12 || edited.Fields[20].Byte() != 10 || edited.Fields[30].Byte() != 4 ||
-		singleListItem(t, edited.Fields[22].Val, "1").StrOr() != "perch" {
+		edited.Fields[22].Val == nil || !edited.Fields[22].Val.IsKind(proto.KindArray) || len(edited.Fields[22].Val.Items) != 1 ||
+		edited.Fields[22].Val.Items[0].Hex != proto.BytesOf([]byte("perch")).Hex {
 		t.Fatalf("应用设置未保留筛选条件: %+v", edited)
 	}
 	nextMailTestPush(t, host, 6, 16)

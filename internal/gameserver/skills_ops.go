@@ -738,9 +738,15 @@ func (s *Server) skillAvailablePoints(ctx context.Context, uid int64) int64 {
 	return s.skillAvailablePointsForLevel(ctx, uid, p.Level)
 }
 
+// skillPointsTotalForLevel 返回等级累计技能点（支持 early_double_skill_points 开关：2~19 级每级 2 点）。
+func (s *Server) skillPointsTotalForLevel(level int64) int64 {
+	earlyDouble := s != nil && s.tunableF("early_double_skill_points", 0) > 0
+	return skillPointsTotalWithEarlyDouble(level, earlyDouble)
+}
+
 // skillAvailablePointsForLevel 复用已读取的等级，统一档案与技能树的余额口径。
 func (s *Server) skillAvailablePointsForLevel(ctx context.Context, uid, level int64) int64 {
-	total := skillPointsTotal(level) + s.skillBonusPoints(ctx, uid)
+	total := s.skillPointsTotalForLevel(level) + s.skillBonusPoints(ctx, uid)
 	spent := s.skillSpentPoints(ctx, uid)
 	if total <= spent {
 		return 0
@@ -829,7 +835,7 @@ func (s *Server) skillLearn(ctx context.Context, uid, catID, nodeID int64) (bool
 			return err
 		}
 		bonus, _ := strconv.ParseInt(bonusRaw, 10, 64)
-		if skillPointsTotal(level)+bonus-ident.SpentPoints(levels) <= 0 {
+		if s.skillPointsTotalForLevel(level)+bonus-ident.SpentPoints(levels) <= 0 {
 			reason = "no-points"
 			return denied
 		}

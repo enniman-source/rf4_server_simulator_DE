@@ -65,6 +65,15 @@ Alles läuft kompakt über eine lokale Desktop-Oberfläche ohne separate Webober
 | --- | --- |
 | ![Punkte-Shop](docs/screenshots/05-punkte-shop.jpg) | ![System & Logs](docs/screenshots/06-system-und-logs.png) |
 
+### 5. Neu in Version 1.1.2
+- **Charakter-Verwaltung im Launcher:** Über **„👤 + Charakter“** legst du jederzeit neue Level-1-Charaktere an oder löschst Charaktere samt Account wieder komplett. Der Benutzername wird danach sofort wieder frei. Vor jedem Löschen erstellt der Launcher automatisch ein Datenbank-Backup.
+- **Level-Up-Belohnungen:** Beim Aufstieg gibt es Startsets (Posen-, Feeder-, Spinn- und Baitcast-Sets, Naturköder und Kunstköder) sowie kurze Premium-Gutscheine zum selbst Einlösen. So kommst du ohne teuren Silber-Start direkt ins Angeln.
+- **Mehr Skillpunkte am Anfang:** In den ersten Leveln gibt es 2 statt 1 Skillpunkt pro Level-Up.
+- **Echte Premium-Vorteile:** Mit aktivem Premium sind Geschäfte und Werkstatt günstiger, und Fischverkauf sowie Café-Aufträge bringen mehr Silber.
+- **Begehbare Spots & genauerer Kompass:** Alle Spots wurden gegen die Karten geprüft. Jeder Standpunkt ist zu Fuß oder per Boot erreichbar, die Wurflinien führen über Wasser, und der Spot-Finder nutzt einen 16-Wege-Kompass. Dazu kommt eine zoombare Gewässerkarte, die ohne Spiel-Assets auskommt.
+- **Wochen-Quests mit Neuwürfeln:** Die Quests passen sich deinem Level an, und pro Stufe darfst du einmal gratis neu würfeln.
+- **Behobene Fehler:** Login-Absturz bei aktivem Ingame-Wettbewerb, Maggot-Rig mit Karpfenhaken, Zig-Rig-Tiefe, Happy-Hour-Fehler beim Abholen von Quest-Belohnungen und seltene Fische wie die Goldschleie, die jetzt wirklich selten bleiben.
+
 ---
 
 ## 🛠️ Schritt-für-Schritt-Anleitung (für Einsteiger)

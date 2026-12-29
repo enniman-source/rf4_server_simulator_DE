@@ -77,7 +77,10 @@ func fishArea(loc string, c fishRollContext) string {
 func activityMultiplier(species string, hour int64) float64 {
 	daytime := hour >= 9 && hour < 19
 	night := hour >= 20 || hour < 6
+	dawnDusk := (hour >= 5 && hour < 9) || (hour >= 18 && hour < 22)
+
 	switch species {
+	// 1. Streng nachtaktiv
 	case "eel":
 		if daytime {
 			return 0.01
@@ -110,16 +113,35 @@ func activityMultiplier(species string, hour int64) float64 {
 			return 1.55
 		}
 		return 0.50
-	case "ruffe", "w_catfish", "w_catfish_a", "bullhead_syb", "ch_catfish", "fhcatfish":
+
+	// 2. Nacht- & dämmerungsaktiv
+	case "ruffe", "w_catfish", "w_catfish_a", "bullhead_syb", "ch_catfish", "fhcatfish",
+		"e.pikeperch", "bream", "s.bream", "wa_bream", "tench", "r_sturgeon", "sterlet", "ch_beluga":
 		if hour >= 19 || hour < 6 {
-			return 1.6
+			return 1.55
 		}
 		return 0.35
-	case "n.pike", "perch", "c_bleak", "rudd", "barb_toni":
+
+	// 3. Tagaktiv
+	case "n.pike", "perch", "c_bleak", "rudd", "barb_toni", "asp", "e.chub",
+		"riv_brown_trout", "riv_rb_trout", "sevan_trout", "a_grayling", "os_grayling",
+		"a_char", "a_salmon", "l_salmon", "gorbusha", "keta", "kijuch", "nerka",
+		"chavycha", "lenok_o", "lenok_t", "lm_b_bass", "sm_bass":
 		if hour >= 19 || hour < 6 {
-			return 0.45
+			return 0.40
 		}
-		return 1.4
+		return 1.40
+
+	// 4. Dämmerungsaktiv (Friedfisch & Karpfen)
+	case "carp", "common_carp", "m_carp", "l_carp", "n_carp", "r_carp", "g_carp",
+		"b_carp", "crucian", "c.carp", "c.roach", "s.orfe", "c_barbel", "taran", "vyrezub":
+		if dawnDusk {
+			return 1.45
+		}
+		if night {
+			return 0.85
+		}
+		return 0.75
 	}
 	return 1
 }

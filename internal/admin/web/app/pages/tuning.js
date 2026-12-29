@@ -253,7 +253,11 @@ export default async function tuning(params, scope) {
       out.push(pblock(++no, g.title, g.desc, mainKids, { id: 'pg-' + key }));
       for (const [title, desc, list] of (g.groups || [])) out.push(pblock(++no, title, desc, rows(list), { id: 'pg-' + key + '-' + (out.length + 1) }));
     }
-    if (CAT === 'reward') out.push(skillGainSection(form, tunables, val, ++no));
+    if (CAT === 'reward') {
+      const levelSetsOn = String(tunables.community_level_sets_enabled ?? '0') === '1';
+      out.push(h('div', { class: 'note', text: 'Community-Level-Sets (angler_type): ' + (levelSetsOn ? 'aktiv' : 'aus') }));
+      out.push(skillGainSection(form, tunables, val, ++no));
+    }
     body = out;
   }
   const blocks = Array.isArray(body) ? body : [body];

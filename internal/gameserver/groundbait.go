@@ -360,7 +360,9 @@ func (s *Server) depositGroundbaitUse(ctx context.Context, uid int64, loc string
 	if capHours > 0 && hours > capHours {
 		hours = capHours
 	}
-	bx, bz, hasPosInt := groundbaitCellFor(x, z, hasPos, spot)
+// Flüsse / Strömungsgewässer: -15 % Futter-Wirkdauer
+	hours *= groundbaitFlowFactor(loc)
+	bx, bz, hasPosInt := groundbaitCellFor(x, z, hasPos, spot)// groundbaitOverdoseP
 	acc := s.groundbaitGameHours(ctx, uid)
 	tx, err := s.DB.SQL.BeginTx(ctx, nil)
 	if err != nil {
@@ -672,12 +674,12 @@ func (s *Server) groundbaitStrength(units float64) float64 {
 
 // groundbaitOverdoseP 死窝闸门：净窝份数超过阈值后线性压开口率，22 份以上归零。
 func (s *Server) groundbaitOverdoseP(units float64) float64 {
-	from := s.tunableF("groundbait_overdose_from", 15.0)
+	from := s.tunableF("groundbait_overdose_from", 18.0)
 	step := s.tunableF("groundbait_overdose_step", 0.15)
 	if units <= from || step <= 0 {
 		return 1
 	}
-	return clampFloat(1-step*(units-from), 0, 1)
+	return clampFloat(1-step*(units-from), 0.15, 1)
 }
 
 // groundbaitDiffuseFall 落点未知投放的衰减系数。弹弓与手抛只上报距离、不上报坐标，
@@ -973,6 +975,7 @@ func (s *Server) applyGroundbaitWeight(ctx context.Context, c *fishRollContext, 
 		return
 	}
 	st := s.groundbaitSpotAt(ctx, c.uid, c.loc, c.x, c.z, c.hasPos, c.spot)
+	st.units *= groundbaitFlowFactor(c.loc)
 	if st.units <= 0 {
 		return
 	}
@@ -1117,4 +1120,51 @@ func groundbaitChannelFor(category, rigType int64) string {
 		return "spod"
 	}
 	return "feeder"
+}
+
+// groundbaitFlowFactor gibt 0.85 für Strömungsgewässer zurück (-15 % Wirkdauer), sonst 1.0.
+func groundbaitFlowFactor(loc string) float64 {
+switch loc {
+case "level_002_kirzah_river", // Windenbach
+"level_010_belaya",    // Belaja
+"level_005_volhov",    // Wolchow
+"level_008_sura_river", // Sura
+"level_009_ahtuba",    // Achtuba
+"level_015_tunguska",  // Untere Tunguska
+"level_013_sev_don",   // Donez
+"level_016_yama":      // Jama
+return 0.85
+default:
+return 1.0
+}
+}
+
+// groundbaitSizeAndTrophyMod berechnet ab dem Alten Festungssee einen Gewichts- und
+// Trophy-Modifikator anhand der Futtermenge. Startgewässer bleiben unbeeinflusst.
+func (s *Server) groundbaitSizeAndTrophyMod(ctx context.Context, c fishRollContext) (weightMult, trophyDelta float64) {
+switch c.loc {
+case "level_001_lake", "level_002_kirzah_river", "level_019_american_pond":
+// Moskitosee, Windenbach, Elk Lake: entspannt ohne Anfütter-Zwang
+return 1.0, 0.0
+}
+if !s.groundbaitEnabled() || c.uid == 0 {
+return 1.0, 0.0
+}
+st := s.groundbaitSpotAt(ctx, c.uid, c.loc, c.x, c.z, c.hasPos, c.spot)
+units := st.units * groundbaitFlowFactor(c.loc)
+switch {
+case units <= 0:
+// Ungefüttert ab Alter Festungssee: leicht gedämpft
+return 0.85, -0.25
+case units >= 20:
+// Überfüttert: eher Kleinkram / Grundrauschen
+return 0.65, -0.50
+case units >= 10:
+// Voll angefüttert (10-18 Bällchen): voller Chatgrößen- & Trophy-Bonus
+return 1.15, 0.20
+default:
+// Teilweise angefüttert: linearer Übergang von 0.85 -> 1.15
+t := units / 10.0
+return 0.85 + 0.30*t, -0.25 + 0.45*t
+}
 }

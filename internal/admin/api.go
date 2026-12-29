@@ -1009,6 +1009,10 @@ func (s *Server) handlePlayerDetail(w http.ResponseWriter, r *http.Request) {
 		v := newAccountView(*acc)
 		linkedAccount = v
 	}
+	anglerType := "allrounder"
+	if raw, ok, err := s.db.KVGet(ctx, fmt.Sprintf("angler_type:%d", uid)); err == nil && ok && strings.TrimSpace(raw) != "" {
+		anglerType = strings.TrimSpace(raw)
+	}
 	writeJSON(w, map[string]any{
 		"uid": p.UID, "profile_instance": p.InstanceID, "name": p.Name, "level": p.Level, "xp": p.XP,
 		"silver": p.Silver, "gold": p.Gold, "bank": p.Bank,
@@ -1020,7 +1024,7 @@ func (s *Server) handlePlayerDetail(w http.ResponseWriter, r *http.Request) {
 		"items": items, "keepnet": keepnet, "mails": mailRows, "skills": skillRows,
 		"skill_total": skillTotal, "skill_spent": skillSpent,
 		"skill_bonus": skillBonus, "available_points": skillAvail,
-		"happy_hour": happy,
+		"happy_hour": happy, "angler_type": anglerType,
 		"account":    linkedAccount,
 	})
 }

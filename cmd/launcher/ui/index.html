@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8" />
@@ -551,6 +551,57 @@
   .admin-foot-btn.unlocked { background: rgba(217,185,128,.22); border-color: var(--gold); color: #f6ddb0; }
 
   .spot-card.locked { border-style: dashed; border-color: rgba(217,185,128,.35); }
+  .spot-card.selected-map { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(217,185,128,.45), 0 10px 24px rgba(0,0,0,.35); }
+  .spots-workspace {
+    display: grid; grid-template-columns: minmax(460px, 48%) minmax(0, 1fr); gap: 16px; align-items: start;
+  }
+  .spots-workspace.no-map { grid-template-columns: 1fr; }
+  @media (max-width: 1120px) {
+    .spots-workspace { grid-template-columns: 1fr; }
+  }
+  .spot-map-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 14px; position: sticky; top: 10px; z-index: 5;
+  }
+  .spot-map-card.collapsed { position: static; }
+  .spot-map-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .spot-map-controls {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  }
+  .map-ctrl-btn {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #e6f0f2;
+    border-radius: 8px; padding: 4px 9px; font-size: 12px; font-weight: 800; cursor: pointer;
+    transition: .12s;
+  }
+  .map-ctrl-btn:hover { border-color: var(--gold); color: #fff; background: rgba(217,185,128,.16); }
+  .spot-map-body {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .spot-map-canvas-wrap {
+    position: relative; background: #10191d; border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px; overflow: hidden; height: clamp(380px, 56vh, 620px);
+  }
+  @media (max-width: 1120px) {
+    .spot-map-card { position: sticky; top: 6px; }
+    .spot-map-canvas-wrap { height: clamp(280px, 40vh, 420px); }
+  }
+  #spotMapCanvas { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+  #spotMapCanvas.dragging { cursor: grabbing; }
+  .spot-map-legend {
+    display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted);
+  }
+  .map-legend-row { display: flex; align-items: center; gap: 8px; }
+  .map-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; display: inline-block; }
+  .spot-map-selected-box {
+    background: rgba(0,0,0,.24); border: 1px solid rgba(217,185,128,.28); border-radius: 10px;
+    padding: 9px 12px; font-size: 12.5px; color: #e6f0f2;
+  }
+  .spots-workspace .spots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  }
   .spot-lock-box {
     margin: 10px 0; padding: 16px 14px; border-radius: 12px; text-align: center;
     background: linear-gradient(180deg, rgba(20,27,29,.78), rgba(26,38,43,.88));
@@ -618,6 +669,79 @@
     width: 100%; max-width: 410px; background: var(--panel); border: 1px solid var(--gold);
     border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.6);
   }
+
+/* Quest & Login Character Select */
+.quest-char-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.quest-char-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.quest-char-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #f3c669;
+  background: rgba(243, 198, 105, 0.12);
+  border: 1px solid rgba(243, 198, 105, 0.28);
+}
+select.launcher-select,
+#questCharSelect {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #16222a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+  color: #eef3f7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 8px 36px 8px 13px;
+  min-width: 245px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+select.launcher-select:hover,
+#questCharSelect:hover {
+  background-color: #1c2b35;
+  border-color: rgba(243, 198, 105, 0.45);
+}
+select.launcher-select:focus,
+#questCharSelect:focus {
+  border-color: #f3c669;
+  box-shadow: 0 0 0 3px rgba(243, 198, 105, 0.16);
+}
+select.launcher-select option,
+#questCharSelect option {
+  background-color: #131d24;
+  color: #eef3f7;
+}
+
 </style>
 </head>
 <body>
@@ -640,6 +764,7 @@
       <button class="nav-btn" data-tab="shop">🎁 Punkte-Shop <span class="nav-pill" id="navPointsBadge">0</span></button>
       <button class="nav-btn" data-tab="events" id="navEventsBtn" style="display:none;">🎄 Events &amp; Preise</button>
       <button class="nav-btn" data-tab="control" id="navControlBtn" style="display:none;">🎛️ Spiel-Steuerung</button>
+      <button class="nav-btn" data-tab="char">👤 Charakter</button>
       <button class="nav-btn" data-tab="settings">⚙️ System &amp; Logs</button>
     </nav>
 
@@ -671,6 +796,7 @@
         <button class="btn btn-start" id="btnStart">▶ Server starten</button>
         <button class="btn btn-stop" id="btnStop">■ Stoppen</button>
         <button class="btn btn-play" id="btnPlay">🎣 RF4 starten</button>
+        <button class="btn btn-soft" id="btnOpenCharModal" title="Vorhandene Charaktere ansehen oder neuen Level-1-Charakter anlegen">👤 + Charakter</button>
         <button class="btn btn-soft" id="btnBackup" title="Sicheres Backup von data/rf4server.db erstellen">💾 Backup</button>
       </div>
     </header>
@@ -778,8 +904,42 @@
           </div>
         </div>
 
-        <div class="spots-grid" id="waterSpotsGrid">
-          <div class="panel-card">Lade Gewässer-Spots...</div>
+        <div class="spots-workspace no-map" id="spotsWorkspace">
+          <div class="spot-map-card" id="spotMapCard" style="display:none;">
+            <div class="spot-map-head">
+              <div>
+                <strong style="color:#fff;font-size:14px;">🧭 Schematische Gewässer- &amp; Wurfkarte</strong>
+                <div style="font-size:11px;color:var(--muted);" id="spotMapSub">Aus Server-Tiefenmaske (lizenzfrei) · Ziehen = Verschieben · Mausrad/+/- = Zoom</div>
+              </div>
+              <div class="spot-map-controls">
+                <button class="map-ctrl-btn" id="btnMapZoomOut" title="Herauszoomen">−</button>
+                <button class="map-ctrl-btn" id="btnMapZoomReset" title="Ansicht zurücksetzen">100%</button>
+                <button class="map-ctrl-btn" id="btnMapZoomIn" title="Hineinzoomen">+</button>
+                <button class="map-ctrl-btn" id="btnMapFocusSpot" title="Auf gewählten Spot heranzoomen">🎯 Fokus</button>
+                <button class="copy-btn" id="btnToggleSpotMap">Ausblenden</button>
+              </div>
+            </div>
+            <div class="spot-map-body" id="spotMapBody">
+              <div class="spot-map-canvas-wrap">
+                <canvas id="spotMapCanvas"></canvas>
+              </div>
+              <div class="spot-map-legend">
+                <div class="spot-map-selected-box" id="spotMapSelectedBox">
+                  Klicke oder fahre über eine Spot-Karte rechts, um Standpunkt, Wurfrichtung, Clip und die 12 m-Kernzone auf der Karte zu sehen.
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;">
+                  <div class="map-legend-row"><span class="map-dot" style="background:#34d399;"></span><span>Grün = Standpunkt</span></div>
+                  <div class="map-legend-row"><span class="map-dot" style="background:#f4c668;"></span><span>Gold = 12 m Kern + 25 m Rand</span></div>
+                  <div class="map-legend-row"><span class="map-dot" style="background:#38bdf8;"></span><span>Blau = Aktive Spots (klickbar)</span></div>
+                  <div class="map-legend-row"><span class="map-dot" style="background:#0f4566;"></span><span>Dunkelblau = Tiefere Zone</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spots-grid" id="waterSpotsGrid">
+            <div class="panel-card">Lade Gewässer-Spots...</div>
+          </div>
         </div>
       </section>
 
@@ -922,7 +1082,11 @@
             </div>
             <button class="btn btn-play" id="btnClaimLogin">🎁 Tagesbonus abholen</button>
           </div>
-          <div class="login-cal-grid" id="loginCalGrid">
+          <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+  <div><strong>Charakter f?r Quests &amp; Login-Bonus:</strong> <span id="questActiveCharHint" class="muted">Wird geladen?</span></div>
+  <select class="launcher-select" id="questCharSelect" onchange="state.selectedUid=Number(this.value)||0;loadQuests();"></select>
+</div>
+<div class="login-cal-grid" id="loginCalGrid">
             <div class="login-day">Lade Kalender...</div>
           </div>
         </div>
@@ -1062,6 +1226,20 @@
               </div>
               <label class="switch"><input type="checkbox" id="tSonar" /><span class="slider"></span></label>
             </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title">🎁 Level-Up Starter-Sets &amp; Premium-Gutscheine</div>
+                <div class="toggle-desc">Schenkt gestaffelte Angelsets (Lvl 3–14, Nordmeer Lvl 34) &amp; 3-/7-Tage-Premium-Gutscheine im Rucksack.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="tCommunitySets" /><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <div class="toggle-title">⭐ 2 Skillpunkte pro Level ab Level 1</div>
+                <div class="toggle-desc">Statt 1 Punkt (Lvl 2–19) gibt es direkt 2 Skillpunkte pro Level-Up (+18 Punkte bis Lvl 20).</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="tEarlyDoubleSkills" /><span class="slider"></span></label>
+            </div>
 
             <div class="form-grid" style="margin-top:12px;">
               <div class="form-field">
@@ -1150,6 +1328,36 @@
       </section>
 
       <!-- TAB 6: SYSTEM & LOGS -->
+            <section class="tab-panel" id="tab-char">
+        <div class="section-head">
+          <div>
+            <h3>👤 Charakter-Verwaltung</h3>
+            <div class="section-sub">Währungen, Level, Premium-Laufzeit, Items und Fähigkeiten (0–100 %) direkt bearbeiten.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="charTabPlayer" class="search-input"></select>
+            <button class="btn btn-soft" id="btnCharAll100">⚡ Alle auf 100 %</button>
+            <button class="btn btn-play" id="btnCharSaveSkills">💾 Skills speichern</button>
+          </div>
+        </div>
+        <div class="panel-card" style="margin-bottom:14px;">
+          <div class="form-grid">
+            <div class="form-field"><label>Silber</label><input type="number" class="search-input" id="charSilver" step="0.01" min="0" /></div>
+            <div class="form-field"><label>Gold</label><input type="number" class="search-input" id="charGold" step="0.01" min="0" /></div>
+            <div class="form-field"><label>Level (1–60)</label><input type="number" class="search-input" id="charLevel" min="1" max="60" /></div>
+            <div class="form-field"><label>Premium-Tage (0 = aus)</label><input type="number" class="search-input" id="charPremDays" min="0" /></div>
+            <div class="form-field"><label>Offene Skillpunkte (Bonus)</label><input type="number" class="search-input" id="charSkillBonus" min="0" step="1" /><div class="section-sub" id="charSkillNodeInfo" style="margin-top:4px;">1:1-Anzeige im Spiel (Offset 140 wird im Backend verrechnet · skill_node: 430 Pkt.)</div></div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-play" id="btnCharSaveProfile">💾 Profil speichern</button>
+            <button class="btn btn-start" id="btnCharRestoreCond">❤️ Zustand 100 %</button>
+          </div>
+        </div>
+        <div class="panel-card">
+          <h4>📈 Fähigkeiten (0–100 %)</h4>
+          <div id="charSkillsGrid" class="form-grid"></div>
+        </div>
+      </section>
       <section class="tab-panel" id="tab-settings">
         <div class="settings-grid">
           <div class="panel-card">
@@ -1171,6 +1379,17 @@
             </div>
             <div id="settingsHostsDetail" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
           </div>
+        </div>
+
+        <div class="panel-card" style="margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div>
+              <h4 style="margin:0;">👤 Charaktere &amp; Neuer Level-1-Charakter</h4>
+              <div class="section-sub">Lege jederzeit einen neuen Level-1-Charakter zum Spielen oder Testen an — inkl. Level-Up-Starter-Sets (Lvl 3–14), gestaffelten Premium-Gutscheinen &amp; 2 Skillpunkten pro Level!</div>
+            </div>
+            <button class="btn btn-play" id="btnOpenCharModalSettings">➕ Neuen Charakter erstellen</button>
+          </div>
+          <div id="settingsCharList" style="font-size:12.5px;color:var(--muted);">Lade Charaktere...</div>
         </div>
 
         <div class="panel-card" style="margin-bottom:16px;">
@@ -1203,6 +1422,61 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- Modal: Charaktere & Neuer Level-1-Charakter -->
+<div id="charModalBackdrop" style="display:none;position:fixed;inset:0;background:rgba(6,12,16,.76);backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center;padding:18px;">
+  <div style="background:#17252c;border:1px solid rgba(255,255,255,.14);border-radius:16px;max-width:560px;width:100%;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.55);max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+      <div>
+        <h3 style="margin:0;color:#fff;font-size:18px;">👤 Neuer Level-1-Charakter</h3>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">Sofort im RF4-Client mit Benutzername &amp; Passwort einloggbar</div>
+      </div>
+      <button class="btn btn-soft" id="btnCloseCharModal" style="padding:5px 11px;">✕</button>
+    </div>
+
+    <div style="background:rgba(244,198,104,.09);border:1px solid rgba(244,198,104,.28);border-radius:10px;padding:10px 12px;font-size:12px;color:#f4dfa8;margin-bottom:14px;line-height:1.45;">
+      <strong>🎁 Startvorteile automatisch aktiv:</strong><br/>
+      • <strong>2 Skillpunkte pro Level</strong> direkt ab Level 1 (Lvl 2–19)<br/>
+      • <strong>Level-Up-Sets (Lvl 3–14):</strong> Pose Start/Start+/Pro, Naturköder, Spinning Start/Lite/Pro, Syberia-Kunstköder, Feeder Start/Pro, Baitcast &amp; Belaja-Casting<br/>
+      • <strong>Gestaffelte Premium-Gutscheine</strong> im Rucksack (3T auf Lvl 4 &amp; 7, 7T auf Lvl 10/12/14)
+    </div>
+
+    <form id="createCharForm">
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-field">
+          <label>Login-Benutzername (3–24 Zeichen)</label>
+          <input type="text" class="search-input" id="newCharUser" placeholder="z.B. TestAngler" required minlength="3" maxlength="24" autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label>Passwort (mind. 4 Zeichen)</label>
+          <input type="password" class="search-input" id="newCharPass" placeholder="Mind. 4 Zeichen" required minlength="4" maxlength="64" autocomplete="new-password" />
+        </div>
+        <div class="form-field" style="grid-column:1 / -1;">
+          <label>Spielername im Spiel (optional — sonst gleich Benutzername)</label>
+                    <input type="text" class="search-input" id="newCharNick" placeholder="z.B. TestAngler_Lvl1" maxlength="24" autocomplete="off" />
+        </div>
+        <div class="form-field" style="grid-column:1 / -1;">
+          <label>Angler-Typ (Start-Ausrichtung)</label>
+          <select class="search-input" id="newCharAnglerType">
+            <option value="allrounder">Allrounder (Standard)</option>
+            <option value="float">Posenangler</option>
+            <option value="bottom">Grundangler</option>
+            <option value="spin">Spinnangler</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:16px;">
+        <button type="button" class="btn btn-soft" id="btnCancelCharModal">Abbrechen</button>
+        <button type="submit" class="btn btn-play" id="btnSubmitNewChar">➕ Level-1-Charakter anlegen</button>
+      </div>
+    </form>
+
+    <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;">Vorhandene Charaktere</div>
+      <div id="modalCharList" style="font-size:12.5px;color:var(--muted);">Lade...</div>
+    </div>
+  </div>
+</div>
+
 <script>
 const state = {
   tab: 'home',
@@ -1210,6 +1484,14 @@ const state = {
   waters: [],
   selectedLoc: '白河',
   waterData: null,
+  waterMapCache: {},
+  waterMapData: null,
+  selectedSpotKey: null,
+  mapCollapsed: false,
+  mapZoom: 1.0,
+  mapPanX: 0,
+  mapPanY: 0,
+  mapLastTransform: null,
   methodFilter: 'all',
   logService: 'gameserver',
   lastStatus: null,
@@ -1254,6 +1536,7 @@ function switchTab(tab) {
   if (tab === 'events') loadEvents();
   if (tab === 'control') { loadTuning(); loadPlayers(); loadPoints(); }
   if (tab === 'settings') loadLogs();
+  if (tab === 'char') loadCharTab();
 }
 
 document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
@@ -1294,8 +1577,9 @@ function renderSpotCard(s) {
     : '';
   const dirText = s.direction ? `🧭 ${s.direction}` : `Ziel ${s.target_hud}`;
   const copyText = `${s.water_de} | ${s.fish_de} | Stand ${s.stand_hud} · Richtung ${s.direction || s.target_hud} | ${s.clip_label} | ${s.depth_label}${s.active_time ? ' | Zeit: ' + s.active_time : ''} | Methode: ${s.method} | Köder: ${(s.top_baits||[]).join(', ')}`;
+  const isSel = state.selectedSpotKey && state.selectedSpotKey === s.fish_key && s.loc === state.selectedLoc;
   return `
-    <article class="spot-card" data-method="${esc(s.method_code)}">
+    <article class="spot-card${isSel ? ' selected-map' : ''}" data-method="${esc(s.method_code)}" data-fish="${esc(s.fish_key)}" data-loc="${esc(s.loc)}">
       <div class="spot-top">
         <div>
           <div class="spot-water">${esc(s.water_de)} · Lvl ${s.water_level} · ${esc(s.tier_label)}${freeBadge}</div>
@@ -1495,13 +1779,45 @@ async function refreshStatus() {
 }
 
 // --- WOCHEN-QUESTREIHE & 30-TAGE-LOGIN-BONUS ---
+
+function getQuestUID() {
+  const sel = document.getElementById('questCharSelect');
+  if (sel && sel.value) return parseInt(sel.value, 10) || 0;
+  return Number(state.selectedUid || state.uid || 0) || 0;
+}
+async function syncQuestCharSelect(accounts, activeUid) {
+  const sel = document.getElementById('questCharSelect');
+  if (!sel) return;
+  let list = Array.isArray(accounts) && accounts.length ? accounts : (state.accounts || []);
+  if (!list.length) {
+    try {
+      const accRes = await api('/api/accounts');
+      list = accRes.accounts || [];
+      state.accounts = list;
+    } catch (_) {}
+  }
+  if (list.length) {
+    sel.innerHTML = list.map(a => {
+      const uid = a.uid ?? a.UID;
+      const name = a.nickname || a.username || a.name || a.Name || ('UID ' + uid);
+      const lvl = a.level ?? a.Level ?? '';
+      return `<option value="${uid}">${esc(name)} (UID ${uid}${lvl ? ', Lvl ' + lvl : ''})</option>`;
+    }).join('');
+  }
+  const target = activeUid || getQuestUID();
+  if (target) sel.value = String(target);
+  const hint = document.getElementById('questActiveCharHint');
+  const opt = sel.options[sel.selectedIndex];
+  if (hint && opt) hint.textContent = opt.textContent;
+}
+
 async function loadQuests() {
   try {
-    const data = await api('/api/quests');
+    const qUid = getQuestUID(); const data = await api('/api/quests' + (qUid ? ('?uid=' + encodeURIComponent(qUid)) : ''));
     if (data.points) applyPointsUI(data.points);
     renderLoginBonus(data.login_bonus);
     renderWeeklyQuests(data.quests);
-    updateQuestBadges(data.quests, data.login_bonus);
+    updateQuestBadges(data.quests, data.login_bonus); await syncQuestCharSelect(data.accounts || state.accounts, data.quests?.uid || data.login_bonus?.uid || qUid);
   } catch (e) {
     const g = document.getElementById('questStagesGrid');
     if (g) g.innerHTML = `<div class="panel-card">Fehler beim Laden: ${esc(e.message)}</div>`;
@@ -1563,7 +1879,8 @@ function renderLoginBonus(lb) {
 
 function renderWeeklyQuests(q) {
   if (!q) return;
-  document.getElementById('questWeekLbl').textContent = `· Woche ${q.week_key} · Reihe #${q.series_number || 1}`;
+  const lvlTxt = q.player_level ? ` · Lvl ${q.player_level}` : '';
+  document.getElementById('questWeekLbl').textContent = `· Woche ${q.week_key} · Reihe #${q.series_number || 1}${lvlTxt}`;
   const grid = document.getElementById('questStagesGrid');
   grid.innerHTML = (q.stages || []).map(st => {
     const cardCls = st.claimed ? 'quest-card done' : (st.unlocked ? 'quest-card active' : 'quest-card locked');
@@ -1575,10 +1892,13 @@ function renderWeeklyQuests(q) {
 
     const objsHTML = (st.objectives || []).map(o => {
       const pct = o.target > 0 ? Math.min(100, Math.round((o.current / o.target) * 100)) : 0;
+      const tags = [];
+      if (o.water_de) tags.push(`<span style="display:inline-block;padding:1px 6px;border-radius:999px;background:rgba(56,189,248,.14);color:#7dd3fc;font-size:10.5px;margin-left:4px;">📍 ${esc(o.water_de)}</span>`);
+      if (o.method_de) tags.push(`<span style="display:inline-block;padding:1px 6px;border-radius:999px;background:rgba(217,185,128,.14);color:var(--gold);font-size:10.5px;margin-left:4px;">🎣 ${esc(o.method_de)}</span>`);
       return `
         <div class="quest-obj">
           <div class="quest-obj-head">
-            <span>${o.done ? '✅' : '🎣'} ${esc(o.label_de)}</span>
+            <span>${o.done ? '✅' : '🎣'} ${esc(o.label_de)}${tags.join('')}</span>
             <strong style="color:${o.done ? '#7ef0c4' : '#fff'};">${o.current} / ${o.target}</strong>
           </div>
           <div class="quest-bar"><div class="quest-bar-fill ${o.done ? 'done' : ''}" style="width:${pct}%;"></div></div>
@@ -1592,7 +1912,10 @@ function renderWeeklyQuests(q) {
     } else if (st.unlocked && st.completed) {
       actionHTML = `<button class="btn btn-play claim-quest-btn" data-stage="${st.stage}">🎁 Belohnung abholen</button>`;
     } else if (st.unlocked) {
-      actionHTML = `<button class="btn btn-soft" disabled>⏳ Fänge zählen live mit...</button>`;
+      const rerollBtn = (!st.rerolled || state.adminAuth.unlocked)
+        ? `<button class="btn btn-soft reroll-quest-btn" data-stage="${st.stage}" title="Diese Quest einmal kostenlos neu auswürfeln (bisheriger Fortschritt dieser Stufe wird zurückgesetzt)">🎲 Neu würfeln (1× gratis)</button>`
+        : `<span style="font-size:11px;color:var(--dim);text-align:center;">🎲 Bereits 1× neu gewürfelt</span>`;
+      actionHTML = `<div style="display:flex;flex-direction:column;gap:6px;"><button class="btn btn-soft" disabled>⏳ Fänge zählen live mit...</button>${rerollBtn}</div>`;
     } else {
       actionHTML = `<button class="btn btn-soft" disabled>🔒 Erst Quest ${st.stage - 1} abschließen</button>`;
     }
@@ -1623,9 +1946,24 @@ function renderWeeklyQuests(q) {
         const res = await api('/api/quests/claim_stage', {
           method: 'POST',
           headers: {'Content-Type':'application/json'},
-          body: JSON.stringify({ stage: parseInt(btn.dataset.stage, 10) })
+          body: JSON.stringify({ uid: getQuestUID(), stage: parseInt(btn.dataset.stage, 10) })
         });
         toast(res.message || 'Quest-Belohnung erhalten!');
+        await loadQuests();
+      } catch (err) { toast(err.message, true); btn.disabled = false; }
+    });
+  });
+
+  grid.querySelectorAll('.reroll-quest-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      try {
+        const res = await api('/api/quests/reroll_stage', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ uid: getQuestUID(), stage: parseInt(btn.dataset.stage, 10) })
+        });
+        toast(res.message || 'Quest neu ausgewürfelt!');
         await loadQuests();
       } catch (err) { toast(err.message, true); btn.disabled = false; }
     });
@@ -1659,7 +1997,7 @@ document.getElementById('btnClaimLogin').addEventListener('click', async () => {
   const btn = document.getElementById('btnClaimLogin');
   btn.disabled = true;
   try {
-    const res = await api('/api/login_bonus/claim', { method: 'POST' });
+    const res = await api('/api/login_bonus/claim', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ uid: getQuestUID() }) });
     toast(res.message || 'Tagesbonus abgeholt!');
     await loadQuests();
   } catch (err) { toast(err.message, true); btn.disabled = false; }
@@ -1668,14 +2006,14 @@ document.getElementById('btnClaimQuestBonus').addEventListener('click', async ()
   const btn = document.getElementById('btnClaimQuestBonus');
   btn.disabled = true;
   try {
-    const res = await api('/api/quests/claim_bonus', { method: 'POST' });
+    const res = await api('/api/quests/claim_bonus', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ uid: getQuestUID() }) });
     toast(res.message || 'Wochen-Abschlussbonus erhalten!');
     await loadQuests();
   } catch (err) { toast(err.message, true); btn.disabled = false; }
 });
 document.getElementById('btnNewQuestSeries').addEventListener('click', async () => {
   try {
-    const res = await api('/api/quests/new_series', { method: 'POST' });
+    const res = await api('/api/quests/new_series', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ uid: getQuestUID() }) });
     toast(res.message || 'Neue Questreihe gestartet!');
     await loadQuests();
   } catch (err) { toast(err.message, true); }
@@ -1691,6 +2029,8 @@ async function loadTuning() {
     document.getElementById('tHappyHour').checked = !!t.happy_hour_enabled;
     document.getElementById('tBiteOff').checked = !!t.bite_off_enabled;
     document.getElementById('tSonar').checked = !!t.sonar_echo;
+    document.getElementById('tCommunitySets').checked = t.community_level_sets_enabled !== false;
+    document.getElementById('tEarlyDoubleSkills').checked = t.early_double_skill_points !== false;
     document.getElementById('tHappyMins').value = t.happy_hour_daily_minutes || 60;
     document.getElementById('tSkillMode').value = t.skill_gain_mode || 'native';
     document.getElementById('tBiteScale').value = (t.bite_delay_scale || 0.90).toFixed(2);
@@ -1715,6 +2055,8 @@ document.getElementById('btnSaveTuning').addEventListener('click', async () => {
       bite_off_enabled: document.getElementById('tBiteOff').checked,
       bite_delay_scale: parseFloat(document.getElementById('tBiteScale').value) || 0.90,
       sonar_echo: document.getElementById('tSonar').checked,
+      community_level_sets_enabled: document.getElementById('tCommunitySets').checked,
+      early_double_skill_points: document.getElementById('tEarlyDoubleSkills').checked,
       skill_gain_mode: document.getElementById('tSkillMode').value
     };
     await api('/api/tuning', {
@@ -1895,6 +2237,8 @@ async function loadWaterSpots(loc) {
   try {
     const data = await api('/api/spots/water?loc=' + encodeURIComponent(loc));
     state.waterData = data;
+    state.selectedSpotKey = (data.spots && data.spots.length && !data.spots[0].locked) ? data.spots[0].fish_key : null;
+    loadWaterMap(loc);
     document.getElementById('waterTagline').textContent =
       `${data.water.name_de} (ab Level ${data.water.level}) · ${data.water.tagline} · ${data.spot_count} aktive Ziel-Spots`;
     const banner = document.getElementById('spotPassBanner');
@@ -1933,10 +2277,397 @@ function renderFilteredWaterSpots() {
   });
   if (!list.length) {
     grid.innerHTML = '<div class="panel-card">Keine Spots für diesen Filter gefunden.</div>';
+    drawSpotMap();
     return;
   }
+  if (!state.selectedSpotKey || !list.some(s => s.fish_key === state.selectedSpotKey)) {
+    state.selectedSpotKey = list[0].locked ? null : list[0].fish_key;
+  }
   grid.innerHTML = list.map(renderSpotCard).join('');
+  grid.querySelectorAll('.spot-card[data-fish]').forEach(card => {
+    card.addEventListener('click', ev => {
+      if (ev.target.closest('button')) return;
+      state.selectedSpotKey = card.dataset.fish;
+      grid.querySelectorAll('.spot-card').forEach(el => el.classList.toggle('selected-map', el.dataset.fish === state.selectedSpotKey));
+      drawSpotMap();
+    });
+    card.addEventListener('mouseenter', () => {
+      if (state.selectedSpotKey !== card.dataset.fish) {
+        state.selectedSpotKey = card.dataset.fish;
+        grid.querySelectorAll('.spot-card').forEach(el => el.classList.toggle('selected-map', el.dataset.fish === state.selectedSpotKey));
+        drawSpotMap();
+      }
+    });
+  });
+  drawSpotMap();
 }
+
+function resetSpotMapView() {
+  state.mapZoom = 1.0;
+  state.mapPanX = 0;
+  state.mapPanY = 0;
+  updateMapZoomLabel();
+}
+
+function updateMapZoomLabel() {
+  const lbl = document.getElementById('btnMapZoomReset');
+  if (lbl) lbl.textContent = Math.round(state.mapZoom * 100) + '%';
+}
+
+function syncSpotsWorkspaceLayout() {
+  const ws = document.getElementById('spotsWorkspace');
+  const card = document.getElementById('spotMapCard');
+  if (!ws || !card) return;
+  const visible = card.style.display !== 'none' && !state.mapCollapsed;
+  ws.classList.toggle('no-map', !visible);
+  card.classList.toggle('collapsed', state.mapCollapsed);
+}
+
+async function loadWaterMap(loc) {
+  const card = document.getElementById('spotMapCard');
+  if (!card) return;
+  resetSpotMapView();
+  if (state.waterMapCache[loc]) {
+    state.waterMapData = state.waterMapCache[loc];
+    card.style.display = state.waterMapData.is_marine || !state.waterMapData.cells.length ? 'none' : 'block';
+    syncSpotsWorkspaceLayout();
+    drawSpotMap();
+    return;
+  }
+  try {
+    const m = await api('/api/spots/map?loc=' + encodeURIComponent(loc));
+    state.waterMapCache[loc] = m;
+    if (state.selectedLoc === loc) {
+      state.waterMapData = m;
+      card.style.display = m.is_marine || !m.cells || !m.cells.length ? 'none' : 'block';
+      syncSpotsWorkspaceLayout();
+      drawSpotMap();
+    }
+  } catch (e) {
+    card.style.display = 'none';
+    syncSpotsWorkspaceLayout();
+  }
+}
+
+document.getElementById('btnToggleSpotMap').addEventListener('click', () => {
+  state.mapCollapsed = !state.mapCollapsed;
+  document.getElementById('spotMapBody').style.display = state.mapCollapsed ? 'none' : 'flex';
+  document.getElementById('btnToggleSpotMap').textContent = state.mapCollapsed ? 'Einblenden' : 'Ausblenden';
+  syncSpotsWorkspaceLayout();
+  if (!state.mapCollapsed) drawSpotMap();
+});
+
+function setSpotMapZoom(nextZoom, pivotPxX, pivotPxY) {
+  const clamped = Math.max(1.0, Math.min(6.0, nextZoom));
+  const canvas = document.getElementById('spotMapCanvas');
+  if (canvas && clamped > 1.0 && pivotPxX != null && pivotPxY != null) {
+    const rect = canvas.getBoundingClientRect();
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const ratio = clamped / state.mapZoom;
+    state.mapPanX = (state.mapPanX - (pivotPxX - cx)) * ratio + (pivotPxX - cx);
+    state.mapPanY = (state.mapPanY - (pivotPxY - cy)) * ratio + (pivotPxY - cy);
+  }
+  if (clamped <= 1.001) {
+    state.mapZoom = 1.0;
+    state.mapPanX = 0;
+    state.mapPanY = 0;
+  } else {
+    state.mapZoom = clamped;
+  }
+  updateMapZoomLabel();
+  drawSpotMap();
+}
+
+function focusSelectedSpotOnMap() {
+  const spots = getFilteredSpotsForMap();
+  const sel = spots.find(s => s.fish_key === state.selectedSpotKey);
+  const tr = state.mapLastTransform;
+  if (!sel || !tr) {
+    setSpotMapZoom(2.4);
+    return;
+  }
+  const wx = sel.has_stand ? (sel.stand_x + sel.target_x) / 2 : sel.target_x;
+  const wz = sel.has_stand ? (sel.stand_z + sel.target_z) / 2 : sel.target_z;
+  const targetZoom = 3.0;
+  const baseX = tr.offX + (wx - tr.minX) * tr.baseScale;
+  const baseY = tr.H - tr.offY - (wz - tr.minZ) * tr.baseScale;
+  state.mapZoom = targetZoom;
+  state.mapPanX = (tr.W / 2 - baseX) * targetZoom;
+  state.mapPanY = (tr.H / 2 - baseY) * targetZoom;
+  updateMapZoomLabel();
+  drawSpotMap();
+}
+
+document.getElementById('btnMapZoomIn').addEventListener('click', () => setSpotMapZoom(state.mapZoom * 1.4));
+document.getElementById('btnMapZoomOut').addEventListener('click', () => setSpotMapZoom(state.mapZoom / 1.4));
+document.getElementById('btnMapZoomReset').addEventListener('click', () => { resetSpotMapView(); drawSpotMap(); });
+document.getElementById('btnMapFocusSpot').addEventListener('click', focusSelectedSpotOnMap);
+
+(function initSpotMapInteractions() {
+  const canvas = document.getElementById('spotMapCanvas');
+  if (!canvas) return;
+  let dragging = false, moved = false, startX = 0, startY = 0, origPanX = 0, origPanY = 0;
+
+  canvas.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const factor = ev.deltaY < 0 ? 1.25 : 0.8;
+    setSpotMapZoom(state.mapZoom * factor, ev.clientX - rect.left, ev.clientY - rect.top);
+  }, { passive: false });
+
+  canvas.addEventListener('mousedown', ev => {
+    dragging = true;
+    moved = false;
+    startX = ev.clientX;
+    startY = ev.clientY;
+    origPanX = state.mapPanX;
+    origPanY = state.mapPanY;
+    canvas.classList.add('dragging');
+  });
+
+  window.addEventListener('mousemove', ev => {
+    if (!dragging) return;
+    const dx = ev.clientX - startX;
+    const dy = ev.clientY - startY;
+    if (Math.hypot(dx, dy) > 4) moved = true;
+    if (state.mapZoom > 1.0) {
+      state.mapPanX = origPanX + dx;
+      state.mapPanY = origPanY + dy;
+      drawSpotMap();
+    }
+  });
+
+  window.addEventListener('mouseup', ev => {
+    if (!dragging) return;
+    dragging = false;
+    canvas.classList.remove('dragging');
+    if (moved) return;
+    // Click on canvas: select nearest spot pin within 14px and scroll card into view
+    const tr = state.mapLastTransform;
+    if (!tr || !state.waterData || !state.waterData.spot_finder_unlocked) return;
+    const rect = canvas.getBoundingClientRect();
+    const mx = ev.clientX - rect.left;
+    const my = ev.clientY - rect.top;
+    let best = null, bestD = 16;
+    for (const s of getFilteredSpotsForMap()) {
+      const px = tr.toX(s.target_x), py = tr.toY(s.target_z);
+      const d = Math.hypot(px - mx, py - my);
+      if (d < bestD) { bestD = d; best = s; }
+    }
+    if (best) {
+      state.selectedSpotKey = best.fish_key;
+      const grid = document.getElementById('waterSpotsGrid');
+      grid.querySelectorAll('.spot-card').forEach(el => {
+        const hit = el.dataset.fish === best.fish_key;
+        el.classList.toggle('selected-map', hit);
+        if (hit) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      drawSpotMap();
+    }
+  });
+})();
+
+function getFilteredSpotsForMap() {
+  if (!state.waterData || !state.waterData.spots) return [];
+  const q = document.getElementById('spotSearch').value.trim().toLowerCase();
+  return state.waterData.spots.filter(s => {
+    if (s.locked) return false;
+    if (state.methodFilter !== 'all' && s.method_code !== state.methodFilter) return false;
+    if (!q) return true;
+    const hay = [s.fish_de, s.method, s.tier_label, ...(s.top_baits||[]), ...(s.co_active_fish||[])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+function drawSpotMap() {
+  const canvas = document.getElementById('spotMapCanvas');
+  const box = document.getElementById('spotMapSelectedBox');
+  const m = state.waterMapData;
+  if (!canvas || !m || m.is_marine || !m.cells || !m.cells.length || state.mapCollapsed) return;
+
+  const rect = canvas.parentElement.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const W = Math.max(300, Math.floor(rect.width || 520));
+  const H = Math.max(260, Math.floor(rect.height || 440));
+  if (canvas.width !== Math.floor(W * dpr) || canvas.height !== Math.floor(H * dpr)) {
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // Dark land background
+  ctx.fillStyle = '#121b1f';
+  ctx.fillRect(0, 0, W, H);
+
+  const cellM = m.cell_m || 8;
+  const padM = cellM * 3;
+  const minX = m.min_gx * cellM - padM;
+  const maxX = (m.max_gx + 1) * cellM + padM;
+  const minZ = m.min_gz * cellM - padM;
+  const maxZ = (m.max_gz + 1) * cellM + padM;
+  const spanX = Math.max(16, maxX - minX);
+  const spanZ = Math.max(16, maxZ - minZ);
+  const padPx = 22;
+  const baseScale = Math.min((W - padPx * 2) / spanX, (H - padPx * 2) / spanZ);
+  const offX = (W - spanX * baseScale) / 2;
+  const offY = (H - spanZ * baseScale) / 2;
+  const zoom = state.mapZoom || 1.0;
+  const scale = baseScale * zoom;
+
+  // Clamp pan so map cannot be dragged off screen
+  const maxPanX = W * (zoom - 1) * 0.65;
+  const maxPanY = H * (zoom - 1) * 0.65;
+  state.mapPanX = Math.max(-maxPanX, Math.min(maxPanX, state.mapPanX));
+  state.mapPanY = Math.max(-maxPanY, Math.min(maxPanY, state.mapPanY));
+
+  const toX = wx => (offX + (wx - minX) * baseScale - W / 2) * zoom + W / 2 + state.mapPanX;
+  const toY = wz => (H - offY - (wz - minZ) * baseScale - H / 2) * zoom + H / 2 + state.mapPanY; // +Z = North (top)
+  state.mapLastTransform = { W, H, minX, minZ, offX, offY, baseScale, zoom, toX, toY };
+
+  // Draw water depth cells
+  const maxD = Math.max(2.0, m.max_depth || 6.0);
+  const cw = Math.ceil(cellM * scale) + 0.8;
+  const ch = Math.ceil(cellM * scale) + 0.8;
+  for (let i = 0; i < m.cells.length; i++) {
+    const [gx, gz, dm] = m.cells[i];
+    const px = toX(gx * cellM);
+    const py = toY((gz + 1) * cellM);
+    if (px + cw < 0 || px > W || py + ch < 0 || py > H) continue;
+    const t = Math.min(1, (dm / 10.0) / maxD);
+    const r = Math.round(28 - t * 18);
+    const g = Math.round(108 - t * 56);
+    const b = Math.round(122 - t * 24);
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.fillRect(px, py, cw, ch);
+  }
+
+  // Adaptive HUD coordinate grid (refines smoothly as you zoom in)
+  const visibleHudSpan = (W / scale) / 5;
+  let stepHud = 10;
+  if (visibleHudSpan > 150) stepHud = 20;
+  else if (visibleHudSpan < 45) stepHud = 5;
+  else if (visibleHudSpan < 20) stepHud = 2;
+  const minHudX = Math.floor((minX - m.origin_x) / 5 / stepHud) * stepHud;
+  const maxHudX = Math.ceil((maxX - m.origin_x) / 5 / stepHud) * stepHud;
+  const minHudZ = Math.floor((minZ - m.origin_z) / 5 / stepHud) * stepHud;
+  const maxHudZ = Math.ceil((maxZ - m.origin_z) / 5 / stepHud) * stepHud;
+  ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+  ctx.lineWidth = 1;
+  ctx.font = '10px system-ui, sans-serif';
+  ctx.fillStyle = 'rgba(205,220,224,0.52)';
+  for (let hx = minHudX; hx <= maxHudX; hx += stepHud) {
+    const px = toX(m.origin_x + hx * 5);
+    if (px < 10 || px > W - 10) continue;
+    ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+    ctx.fillText(String(hx), px + 2, H - 5);
+  }
+  for (let hz = minHudZ; hz <= maxHudZ; hz += stepHud) {
+    const py = toY(m.origin_z + hz * 5);
+    if (py < 12 || py > H - 12) continue;
+    ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+    ctx.fillText(String(hz), 4, py - 2);
+  }
+
+  // Compass rose (top-right)
+  ctx.save();
+  ctx.fillStyle = 'rgba(16,25,29,0.82)';
+  ctx.strokeStyle = 'rgba(217,185,128,0.5)';
+  ctx.beginPath(); ctx.arc(W - 28, 28, 17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f4c668';
+  ctx.font = 'bold 10px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('N', W - 28, 20);
+  ctx.fillStyle = 'rgba(205,220,224,0.7)';
+  ctx.font = '9px system-ui, sans-serif';
+  ctx.fillText('S', W - 28, 41);
+  ctx.fillText('W', W - 39, 31);
+  ctx.fillText('O', W - 17, 31);
+  ctx.restore();
+
+  const spots = getFilteredSpotsForMap();
+  if (!state.waterData || !state.waterData.spot_finder_unlocked) {
+    ctx.fillStyle = 'rgba(16,25,29,0.62)';
+    ctx.fillRect(0, H / 2 - 22, W, 44);
+    ctx.fillStyle = '#f4c668';
+    ctx.font = 'bold 12px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('🔒 Spot-Finder Pass (30 Pkt.) schaltet alle Spot-Pins & Wurfpfeile frei', W / 2, H / 2 + 4);
+    if (box) box.innerHTML = 'Gewässer-Tiefenkontur geladen. Mit dem <strong>Spot-Finder Pass</strong> werden alle Standpunkte, Wurfpfeile und 12 m-Kernzonen angezeigt.';
+    return;
+  }
+
+  // Draw all active spot targets
+  let sel = null;
+  for (const s of spots) {
+    if (s.fish_key === state.selectedSpotKey) sel = s;
+    const tx = toX(s.target_x), ty = toY(s.target_z);
+    if (tx < -10 || tx > W + 10 || ty < -10 || ty > H + 10) continue;
+    ctx.beginPath();
+    ctx.arc(tx, ty, zoom > 2 ? 4.5 : 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(56,189,248,0.82)';
+    ctx.fill();
+  }
+
+  // Highlight selected spot: 25m edge ring, 12m core ring, stand dot, cast arrow
+  if (sel) {
+    const tx = toX(sel.target_x), ty = toY(sel.target_z);
+    const r12 = Math.max(6, 12 * scale);
+    const r25 = Math.max(12, 25 * scale);
+
+    ctx.save();
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = 'rgba(244,198,104,0.38)';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.arc(tx, ty, r25, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = 'rgba(244,198,104,0.22)';
+    ctx.strokeStyle = '#f4c668';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(tx, ty, r12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    if (sel.has_stand) {
+      const sx = toX(sel.stand_x), sy = toY(sel.stand_z);
+      ctx.setLineDash([5, 3]);
+      ctx.strokeStyle = '#f4c668';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(tx, ty); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const ang = Math.atan2(ty - sy, tx - sx);
+      const hl = 9;
+      ctx.fillStyle = '#f4c668';
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(tx - hl * Math.cos(ang - 0.45), ty - hl * Math.sin(ang - 0.45));
+      ctx.lineTo(tx - hl * Math.cos(ang + 0.45), ty - hl * Math.sin(ang + 0.45));
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#34d399';
+      ctx.strokeStyle = '#082f22';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sx, sy, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+
+    if (box) {
+      box.innerHTML = `
+        <div style="font-weight:800;color:#fff;margin-bottom:3px;">🎯 ${esc(sel.fish_de)} <span style="color:var(--gold);font-weight:700;">(${esc(sel.method)})</span></div>
+        <div>Stand <strong>${esc(sel.stand_hud)}</strong> → Ziel <strong>${esc(sel.target_hud)}</strong></div>
+        <div>🧭 ${esc(sel.direction || 'Direkt')} · <strong>${esc(sel.clip_label)}</strong> · ${esc(sel.depth_label)}</div>
+      `;
+    }
+  } else if (box) {
+    box.innerHTML = 'Klicke oder fahre über eine Spot-Karte rechts, um Standpunkt, Wurfpfeil und 12 m-Kernzone hervorzuheben.';
+  }
+}
+
+window.addEventListener('resize', () => {
+  if (state.tab === 'spots') drawSpotMap();
+});
 
 document.getElementById('spotSearch').addEventListener('input', renderFilteredWaterSpots);
 document.querySelectorAll('#methodFilters .water-chip').forEach(btn => {
@@ -2456,6 +3187,115 @@ async function runBackup() {
 document.getElementById('btnBackup').addEventListener('click', runBackup);
 document.getElementById('btnBackupSettings').addEventListener('click', runBackup);
 
+// --- CHARAKTERE & NEUER LEVEL-1-CHARAKTER ---
+function renderCharListHTML(accounts) {
+  if (!accounts || !accounts.length) {
+    return '<div style="color:var(--muted);">Noch kein Charakter vorhanden.</div>';
+  }
+  return '<div style="display:flex;flex-direction:column;gap:6px;">' + accounts.map(a => `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:7px 11px;">
+      <div>
+        <strong style="color:#fff;">${esc(a.nickname || a.username)}</strong>
+        <span style="color:var(--muted);font-size:11.5px;margin-left:6px;">Login: <code>${esc(a.username)}</code></span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;font-size:12px;">
+        <span style="color:var(--gold);font-weight:700;">Lvl ${a.level}</span>
+        <span style="color:var(--muted);">${Number(a.silver || 0).toFixed(0)} S</span>
+        <button type="button" class="char-del-btn" data-uid="${Number(a.uid)}" data-label="${esc(a.username)}" style="background:rgba(239,68,68,.18);color:#fca5a5;border:1px solid rgba(239,68,68,.45);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;cursor:pointer;">Löschen</button>
+      </div>
+    </div>
+  `).join('') + '</div>';
+}
+
+async function loadCharacters() {
+  try {
+    const data = await api('/api/accounts');
+    const list = data.accounts || [];
+    const html = renderCharListHTML(list);
+    const mEl = document.getElementById('modalCharList');
+    const sEl = document.getElementById('settingsCharList');
+    if (mEl) mEl.innerHTML = html;
+    if (sEl) sEl.innerHTML = html;
+  } catch (e) {
+    const msg = `<span style="color:#fca5a5;">Fehler: ${esc(e.message)}</span>`;
+    const mEl = document.getElementById('modalCharList');
+    const sEl = document.getElementById('settingsCharList');
+    if (mEl) mEl.innerHTML = msg;
+    if (sEl) sEl.innerHTML = msg;
+  }
+}
+
+function openCharModal() {
+  const bd = document.getElementById('charModalBackdrop');
+  if (!bd) return;
+  bd.style.display = 'flex';
+  loadCharacters();
+  setTimeout(() => { const u = document.getElementById('newCharUser'); if (u) u.focus(); }, 60);
+}
+function closeCharModal() {
+  const bd = document.getElementById('charModalBackdrop');
+  if (bd) bd.style.display = 'none';
+}
+async function deleteCharacter(uid, label) {
+  if (!confirm(`Charakter "${label}" (UID ${uid}) wirklich KOMPLETT aus der Datenbank löschen?\n\nDas kann nicht rückgängig gemacht werden!`)) {
+    return;
+  }
+  try {
+    const data = await api('/api/accounts/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ uid: Number(uid) })
+    });
+    toast(data.message || 'Charakter gelöscht!');
+    await loadCharacters();
+  } catch (e) {
+    toast('Fehler beim Löschen: ' + e.message, true);
+  }
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest && e.target.closest('.char-del-btn');
+  if (btn) deleteCharacter(btn.dataset.uid, btn.dataset.label);
+});
+document.getElementById('btnOpenCharModal').addEventListener('click', openCharModal);
+document.getElementById('btnOpenCharModalSettings').addEventListener('click', openCharModal);
+document.getElementById('btnCloseCharModal').addEventListener('click', closeCharModal);
+document.getElementById('btnCancelCharModal').addEventListener('click', closeCharModal);
+document.getElementById('charModalBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'charModalBackdrop') closeCharModal();
+});
+
+document.getElementById('createCharForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('btnSubmitNewChar');
+  const username = document.getElementById('newCharUser').value.trim();
+  const password = document.getElementById('newCharPass').value;
+  const nickname = document.getElementById('newCharNick').value.trim();
+  btn.disabled = true;
+  try {
+    const res = await api('/api/accounts/create', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ username, password, nickname })
+    });
+    document.getElementById('newCharUser').value = '';
+    document.getElementById('newCharPass').value = '';
+    document.getElementById('newCharNick').value = '';
+    if (res.accounts) {
+      const html = renderCharListHTML(res.accounts);
+      const mEl = document.getElementById('modalCharList');
+      const sEl = document.getElementById('settingsCharList');
+      if (mEl) mEl.innerHTML = html;
+      if (sEl) sEl.innerHTML = html;
+    } else {
+      await loadCharacters();
+    }
+    toast(res.message || 'Neuer Level-1-Charakter erstellt!');
+  } catch (err) {
+    toast(err.message, true);
+  }
+  btn.disabled = false;
+});
+
 async function switchHosts(mode, stopServer) {
   try {
     await api('/api/hosts', {
@@ -2501,11 +3341,84 @@ window.addEventListener('pagehide', () => {
 // Initial load
 (async function init() {
   await loadAdminAuth();
-  await Promise.all([refreshStatus(), loadWaters(), loadFeatured(), loadCatches(), loadQuests(), loadPoints()]);
+  await Promise.all([refreshStatus(), loadWaters(), loadFeatured(), loadCatches(), loadQuests(), loadPoints(), loadCharacters()]);
   setInterval(refreshStatus, 2500);
   setInterval(loadPoints, 12000);
   setInterval(loadQuests, 18000);
 })();
+async function loadCharTab() {
+  const data = await api('/api/players');
+  state.players = data.players || [];
+  const sel = document.getElementById('charTabPlayer');
+  if (!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = state.players.map(p => `<option value="${p.uid}">${esc(p.name)} (UID ${p.uid} · Lvl ${p.level})</option>`).join('');
+  if (prev && state.players.some(p => String(p.uid) === prev)) sel.value = prev;
+  const p = state.players.find(x => String(x.uid) === sel.value) || state.players[0];
+  if (!p) return;
+  document.getElementById('charSilver').value = Number(p.silver || 0).toFixed(2);
+  document.getElementById('charGold').value = Number(p.gold || 0).toFixed(2);
+  document.getElementById('charLevel').value = p.level || 1;
+  document.getElementById('charPremDays').value = p.membership === 2 ? 9999 : (p.membership === 1 ? 30 : 0);
+  const sData = await api('/api/players/skills?uid=' + p.uid);
+  const sb = document.getElementById('charSkillBonus'); if (sb) sb.value = Number(sData.skill_bonus || 0);
+  const grid = document.getElementById('charSkillsGrid');
+  grid.innerHTML = (sData.skills || []).map(s => `
+    <div class="form-field">
+      <label>${esc(s.label)}: <span id="skVal_${s.skill_id}">${Number(s.points || 0).toFixed(1)}</span>%</label>
+      <input type="range" min="0" max="100" step="0.5" value="${Number(s.points || 0)}" data-skill-id="${s.skill_id}" class="char-skill-slider" style="width:100%;accent-color:var(--gold);" />
+    </div>
+  `).join('');
+  grid.querySelectorAll('.char-skill-slider').forEach(sl => {
+    sl.addEventListener('input', () => {
+      const lbl = document.getElementById('skVal_' + sl.dataset.skillId);
+      if (lbl) lbl.textContent = Number(sl.value).toFixed(1);
+    });
+  });
+}
+document.addEventListener('click', async e => {
+  if (e.target.id === 'btnCharAll100') {
+    document.querySelectorAll('.char-skill-slider').forEach(sl => {
+      sl.value = 100;
+      const lbl = document.getElementById('skVal_' + sl.dataset.skillId);
+      if (lbl) lbl.textContent = '100.0';
+    });
+  }
+  if (e.target.id === 'btnCharSaveSkills') {
+    const uid = Number(document.getElementById('charTabPlayer')?.value || 0);
+    const skills = Array.from(document.querySelectorAll('.char-skill-slider')).map(sl => ({
+      skill_id: Number(sl.dataset.skillId),
+      points: Number(sl.value)
+    }));
+    await api('/api/players/skills/save', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ uid, skills, skill_bonus: Number(document.getElementById("charSkillBonus")?.value || 0) }) });
+    toast('Skills gespeichert!');
+  }
+  if (e.target.id === 'btnCharSaveProfile') {
+    const uid = Number(document.getElementById('charTabPlayer')?.value || 0);
+    const premDays = Number(document.getElementById('charPremDays')?.value || 0);
+    const membership = premDays >= 9999 ? 2 : (premDays > 0 ? 1 : 0);
+    await api('/api/players/update', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        uid,
+        level: Number(document.getElementById('charLevel').value),
+        silver: Number(document.getElementById('charSilver').value),
+        gold: Number(document.getElementById('charGold').value),
+        membership,
+        prem_days: membership === 1 ? premDays : 0
+      })
+    });
+    toast('Profil gespeichert!');
+    loadCharTab();
+  }
+  if (e.target.id === 'btnCharRestoreCond') {
+    const uid = Number(document.getElementById('charTabPlayer')?.value || 0);
+    await api('/api/players/restore_condition', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ uid }) });
+    toast('Zustand auf 100 % gesetzt!');
+  }
+});
+document.addEventListener('change', e => { if (e.target.id === 'charTabPlayer') loadCharTab(); });
 </script>
 </body>
 </html>

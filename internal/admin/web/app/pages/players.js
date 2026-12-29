@@ -338,6 +338,7 @@ export default async function players(params, scope) {
       ['UID', String(p.uid)],
       [t('admin.players.t665'), p.name || '—'],
       [t('admin.players.level'), 'Lv.' + p.level],
+      ['Angler-Typ', ({ allrounder: 'Allrounder', float: 'Posenangler', bottom: 'Grundangler', spin: 'Spinnangler' })[String(p.angler_type || 'allrounder').toLowerCase()] || String(p.angler_type || 'allrounder')],
       [t('admin.players.silver'), cents(p.silver) + ' ' + t('admin.shop.t979')],
       [t('admin.players.gold'), cents(p.gold) + ' ' + t('admin.shop.t980')],
       [t('admin.players.t671'), p.membership === 1 ? (p.membership_active === false ? t('admin.players.t672') : t('admin.players.t673')) : p.membership === 2 ? t('admin.players.t674') : t('admin.players.t675')],
