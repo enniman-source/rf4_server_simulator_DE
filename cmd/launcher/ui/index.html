@@ -742,6 +742,43 @@ select.launcher-select option,
   color: #eef3f7;
 }
 
+
+/* P21 Usability & Visual Polish */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.form-field label {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.form-field .search-input,
+.form-field select.search-input,
+.filter-bar .search-input {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.form-field .search-input:hover,
+.filter-bar .search-input:hover {
+  border-color: rgba(217, 185, 128, 0.45);
+}
+.form-field .search-input:focus,
+.filter-bar .search-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(217, 185, 128, 0.16);
+  background: rgba(0, 0, 0, 0.34);
+}
+.nav-btn {
+  padding: 10.5px 13px;
+}
+.nav-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.panel-card h4 {
+  letter-spacing: 0.01em;
+}
+
 </style>
 </head>
 <body>
