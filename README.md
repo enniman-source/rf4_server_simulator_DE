@@ -41,38 +41,44 @@ Nicht an jeder Stelle eines Gewässers beißt jeder Fisch gleich gut. In jedem G
 
 Wer nicht lange suchen möchte, kann im eingebauten **Live Spot-Finder** im Launcher nachsehen, welche Spots auf allen 18 Gewässern aktuell laufen, inklusive Position, Ziel, Clip, Tiefe und passenden Ködern.
 
-![Live Spot-Finder für alle 18 Gewässer](docs/screenshots/02-spot-finder.png)
+![Live Spot-Finder für alle 18 Gewässer](docs/screenshots/02-spot-finder.jpg)
 
-### 3. Realistische Köder, Rigs und Trophäen
-- **Abgestimmte Ködervorlieben:** Die Fische nehmen die zu ihnen passenden Köder und beißen nicht mehr einfach auf unpassende Fehlköder. Auch Tages- und Nachtaktivität sowie das Beißverhalten bei Grund-, Posen- und Spinnmethoden wurden sauber angepasst.
-- **Realistische Trophäenmechanik:** Trophäen und Super-Trophäen sind ausgewogen in die Spielmechanik eingebaut, sodass sie wieder etwas Besonderes bleiben.
-- **Montagen, Rigs und Skillpunkte:** Die verschiedenen Montagen und Rigs (darunter auch Zig-Rig, Maggot-Rig, Chod-Rig, Hinged Stiff, Pop-Up, Snowman, Method sowie klassische Grund- und Posenmontagen) sind direkt in der Spielmechanik umgesetzt und berücksichtigen Tiefe, Untergrund und Zielfisch. Auch investierte Skillpunkte in die aktive Montage sowie Ruten- und Rollenboni fließen sauber in die Berechnung ein.
+### 3. Realistische Köder, Vorfächer, Montagen & Spielmechanik
+- **Abgestimmte Köder & Goldköder:** Alle Natur-, Gold- und Kunstköder wurden gegen reale RF4-Fangdaten abgeglichen. Goldköder (z. B. Nashornkäferlarve, Maikäferlarve) fangen breit die passenden Zielfische und bringen **+18 % höhere Trophy-Chance** statt nur Beifang; schmale Blinker/Spinner sind sauber auf ihre Zielarten abgestimmt.
+- **Vorfachphysik:** Dünne Fluorocarbon-Vorfächer verschaffen bei scheuen Fischen (z. B. Forellen, Äschen, Schleien, Brassen) spürbar schnellere Bisse – zu dicke Stahl- oder Geflechtvorfächer drücken die Bissfrequenz.
+- **Anfüttern mit echter Wirkung & Clip-Genauigkeit:** Futterbällchen halten bis zu **16 Ingame-Stunden** (~40 Real-Minuten bei 10 Kugeln; im Fluss mit Strömungsabzug, den du mit Lehm schützt). Schleuder, Handwurf und Spod-Rute landen exakt auf deinem eingestellten **Ruten-Clip**. Ab Alter Festungssee bringt passendes Zielfisch-Futter **+25–40 % mehr Zielfische** und **+12–20 % größere Fische/Trophäen** (passende Boilie-Aromen verstärken den Effekt zusätzlich); die Startgewässer (Moskitosee, Windenbach, Elk Lake) funktionieren auch komplett ohne Futterzwang.
+- **Skills, Ruten-Boni (+10 % / +1–+3) & Trophäen:** Deine Prozent-Fortschritte (10–100 % bzw. bis 110 %+ mit Rutenbonus), gesetzte Skillpunkte (0–3) und Ruten-Montageboni (+1 bis +3) greifen spürbar in Fischgröße und Trophy-Chance (**+0,25 pp Trophy** pro Rutenbonus-Punkt); Super-Trophäen bleiben durch eigene Skillpunkte etwas Besonderes.
+- **Echtes Posen-Anschlagen & Grundmontagen-Staffelung:** Auf der Pose musst du beim Biss wieder aktiv anschlagen (bei Rotauge, Rotfeder & Döbel nur ~25 % Selbsthaken, bei bodennahen Arten wie Giebel, Gründling & Salmoniden ~72 %). Bei Grundmontagen hakt eine Schlaufen- oder Method-Montage (78–84 %) deutlich sicherer als eine einfache Grundmontage (45 %).
+- **Energie, Schaufel & warme Suppen:** Schaufel/Schöpfkelle und schwere Drills (ab 1 kg bis 20 kg+) kosten spürbar Energie. Warme Suppen (z. B. Borschtsch, Fischsuppe, Weihnachtsgericht) machen dich wieder komplett satt und geben zusätzlich einen kleinen Komfort-Bonus.
 
 ### 4. Windows Desktop-Launcher (`RF4_Launcher.exe`)
-Alles läuft kompakt über eine lokale Desktop-Oberfläche ohne separate Weboberfläche:
-- **Server-Steuerung & Status-Ampel:** Server mit einem Klick starten/stoppen, RF4 auf Deutsch (`-region DE`) starten und per Status-Ampel direkt sehen, ob Lokal-Modus oder Offiziell Online aktiv und der Server spielbereit ist.
-- **Startseite & 18-Gewässer-Spot-Finder:** Kostenlose Basis-Spots direkt auf der Startseite; der komplette Spot-Finder über alle 18 Gewässer lässt sich per Angelpunkte-Pass freischalten.
-- **Quests & 30-Tage-Login-Bonus:** Mehrstufige Wochen-Quests mit automatischer Fang-Auswertung aus der lokalen Datenbank sowie ein täglicher Login-Kalender ohne Reset bei verpassten Tagen.
-- **Punkte-Shop:** Ersammelte Angelpunkte lassen sich gegen In-Game-Belohnungen, Goldköder, Überraschungspakete oder Wunsch-Items einlösen.
-- **Fangbuch & Persönliche Rekorde:** Statistik-Übersicht sowie Tabelle der letzten 30 Fänge inkl. Gewässer, Spot, Köder, Methode, Silber, EP und Punkten.
-- **System & Backups:** Datenbank-Backups per Klick (`data/backups/`), Live-Logs, sauberes Beenden beim Fensterschließen und schneller Hosts-Wechsel zwischen Lokal-Modus und Offiziell Online.
+Alles läuft kompakt über eine moderne Desktop-Oberfläche ohne Browser:
+- **Startseite & Server-Ampel:** Server mit einem Klick starten/stoppen, RF4 direkt auf Deutsch (`-region DE`) starten, zwischen Lokal-Modus und Offiziell Online wechseln und 3 kostenlose Gratis-Farm-Spots auf der Startseite nutzen.
+- **18-Gewässer-Spot-Finder (5h-Pass):** Für **30 Angelpunkte** schaltest du alle 18 Gewässer inkl. interaktiver Tiefenkarte, 16-Wege-Kompass, Clip, Tiefe (auch Pose/Match & Stippe für Salmoniden), passenden Montagen und Ködern frei.
+- **Quests & 30-Tage-Login-Bonus:** Tägliche Quests + mehrstufige **Wochen-Questreihe** (inkl. 1× gratis Neuwürfeln pro Stufe, automatischer Fang-Auswertung und Abschluss-Bonus mit Happy Hour & Geschenkpaketen) sowie ein **30-Tage-Login-Kalender** ohne Reset-Strafe.
+- **Fangbuch & Persönliche Rekorde:** Gesamtstatistik (Fänge, Arten, Trophäen, Super-Trophäen, schwerster/kampfstärkster/riskantester Fisch) sowie die letzten 30 Fänge mit Köder, Methode, Silber, EP und Punkten.
+- **Punkte-Shop:** Verdiente Angelpunkte gegen Goldköder-Packs, Silber, Event-Überraschungspakete, 30-Tage-Premium, Gold oder jedes beliebige Wunsch-Item einlösen.
+- **Charakter-Verwaltung:** Silber, Gold, Level, Premium-Tage, offene Skillpunkte und alle Fähigkeiten (0–100 %) bequem anpassen oder jederzeit neue Level-1-Charaktere mit Starter-Sets erstellen.
+- **System, Backups & Live-Logs:** RF4-Pfad konfigurieren, Windows-`hosts` & Zertifikat umschalten, DB-Backups per Klick anlegen (`data/backups/`) und Live-Logs von Gameserver, Gateway und API verfolgen.
 
-| Fangbuch & Statistiken (letzte 30 Fänge) | Wochen-Questreihe & 30-Tage-Login-Bonus |
+| Fangbuch & Persönliche Rekorde | Quests, Wochen-Bonus & 30-Tage-Login |
 | --- | --- |
 | ![Fangbuch](docs/screenshots/03-fangbuch.jpg) | ![Quests & Login-Bonus](docs/screenshots/04-quests-und-login.jpg) |
 
-| Punkte-Shop mit Goldködern & Belohnungen | System, Pfad, Hosts-Wechsel & Live-Logs |
+| Punkte-Shop mit Goldködern & Wunsch-Items | Charakter-Verwaltung & Skills (0–100 %) |
 | --- | --- |
-| ![Punkte-Shop](docs/screenshots/05-punkte-shop.jpg) | ![System & Logs](docs/screenshots/06-system-und-logs.png) |
+| ![Punkte-Shop](docs/screenshots/05-punkte-shop.jpg) | ![Charakter](docs/screenshots/07-charakter.png) |
 
-### 5. Neu in Version 1.1.2
-- **Charakter-Verwaltung im Launcher:** Über **„👤 + Charakter“** legst du jederzeit neue Level-1-Charaktere an oder löschst Charaktere samt Account wieder komplett. Der Benutzername wird danach sofort wieder frei. Vor jedem Löschen erstellt der Launcher automatisch ein Datenbank-Backup.
-- **Level-Up-Belohnungen:** Beim Aufstieg gibt es Startsets (Posen-, Feeder-, Spinn- und Baitcast-Sets, Naturköder und Kunstköder) sowie kurze Premium-Gutscheine zum selbst Einlösen. So kommst du ohne teuren Silber-Start direkt ins Angeln.
-- **Mehr Skillpunkte am Anfang:** In den ersten Leveln gibt es 2 statt 1 Skillpunkt pro Level-Up.
-- **Echte Premium-Vorteile:** Mit aktivem Premium sind Geschäfte und Werkstatt günstiger, und Fischverkauf sowie Café-Aufträge bringen mehr Silber.
-- **Begehbare Spots & genauerer Kompass:** Alle Spots wurden gegen die Karten geprüft. Jeder Standpunkt ist zu Fuß oder per Boot erreichbar, die Wurflinien führen über Wasser, und der Spot-Finder nutzt einen 16-Wege-Kompass. Dazu kommt eine zoombare Gewässerkarte, die ohne Spiel-Assets auskommt.
-- **Wochen-Quests mit Neuwürfeln:** Die Quests passen sich deinem Level an, und pro Stufe darfst du einmal gratis neu würfeln.
-- **Behobene Fehler:** Login-Absturz bei aktivem Ingame-Wettbewerb, Maggot-Rig mit Karpfenhaken, Zig-Rig-Tiefe, Happy-Hour-Fehler beim Abholen von Quest-Belohnungen und seltene Fische wie die Goldschleie, die jetzt wirklich selten bleiben.
+| System, Pfad, Backups & Live-Logs |
+| --- |
+| ![System & Logs](docs/screenshots/06-system-und-logs.jpg) |
+
+### 5. Aktuelle Highlights (Stand AP16 / Release-Update)
+- **Alle 18 Gewässer komplett abgeglichen:** Alle fehlenden Spotfische nachgezogen, Grundrauschen an aktiven Spots gesenkt (~40–50 % Zielfisch) und Salmoniden-Spots (z. B. Belaja) für **Pose / Match & Stippe** mit Insektenködern freigeschaltet.
+- **Anfütter- & Clip-Fix:** Handwurf, Schleuder und Spod-Rute treffen jetzt unabhängig von der Rutenlänge exakt den eingestellten Ruten-Clip und wirken bis zu 16 Ingame-Stunden.
+- **Vorfach-, Rutenbonus- & Skill-Überarbeitung:** Vorfach-Bissverzögerung, Prozent-Skalierung (10–100 %+) und spürbare Rutenboni (+1/+2/+3 bzw. +10 %) aktiv.
+- **Posen-Anschlag, Grundmontagen & Energie-Balance:** Realistisches Selbsthaken nach Montageart, gewichtsabhängiger Drill-Energieverbrauch, realistisches Schaufel-Limit sowie volle Sättigung durch warme Suppen.
+- **Café, Quests & deutsche Geschenke:** 10 faire Café-Aufträge je Gewässer, automatische Level-Prüfung bei Quests (keine unerreichbaren Zielfische mehr) und komplett deutsche Item-Namen bei Level-Up-Geschenken im Chat.
 
 ---
 
