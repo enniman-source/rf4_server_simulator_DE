@@ -1,0 +1,19 @@
+﻿Gewässer;LevelKey;Loc;MinLevel;Boot;Meer;Fischarten_Katalog;Aktive_SpotKarten;Eindeutige_Spots;Unterstützte_Methoden;Stippe_Spots;Posen_Spots;Grund_Spots;Spinn_Spots;Tiefe_Löcher;Fangbarkeitsquote
+Moskitosee;level_001_lake;克马羚诺也湖;1;false;false;20;26;26;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, wacky, whip, zig;17;24;23;5;3;100%
+Elk Lake;level_019_american_pond;埃尔克湖;1;false;false;19;21;21;bottom, coarse, deep_hole, float, jig, loop, predator, sbirolino, spin, texas, wacky, whip;4;12;15;7;3;100%
+Windenbach;level_002_kirzah_river;惟有诺克河;1;false;false;29;39;38;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, wacky, whip, zig;15;34;32;9;6;100%
+Alter Festungssee;level_004_torfyanoe_ozero;旧奥斯特罗格湖;12;false;false;21;23;23;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, wacky, whip, zig;9;20;20;4;3;100%
+Belaja;level_010_belaya;白河;12;false;false;29;26;25;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, wacky, whip, zig;7;22;19;9;8;100%
+Kuori;level_003_viiveri_lake;廓里湖;16;true;false;24;25;25;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, trolling, wacky, whip, zig;2;18;15;10;19;100%
+Bärensee;level_007_grass_lake;梅德韦杰湖;18;false;false;26;21;21;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, wacky, whip, zig;3;20;19;4;10;100%
+Wolchow;level_005_volhov;沃尔霍夫河;20;true;false;32;30;30;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, trolling, wacky, whip, zig;6;23;21;8;20;100%
+Donez;level_013_sev_don;北顿涅茨河;22;false;false;41;46;45;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, wacky, whip, zig;14;36;36;8;13;100%
+Sura;level_008_sura_river;苏拉河;24;false;false;37;34;34;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, wacky, whip, zig;8;29;25;8;13;100%
+Ladogasee;level_006_ladoga;拉多加湖;26;true;false;45;38;38;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, trolling, wacky, whip, zig;7;29;28;9;25;100%
+Bernsteinsee;level_014_carp_lake;琥珀湖;26;false;false;37;35;35;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, wacky, whip, zig;7;30;33;5;10;100%
+Ladoga-Archipel;level_011_ladoga_02;拉多加湖群岛;27;true;false;43;40;40;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, trolling, wacky, zig;0;29;31;12;34;100%
+Achtuba;level_009_ahtuba;阿赫图巴河;28;true;false;54;51;51;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, predator, sbirolino, spin, texas, trolling, wacky, whip, zig;9;38;40;9;32;100%
+Kupfersee;level_018_moskitnoe;铜湖;29;false;false;30;35;34;bottom, carp, coarse, deep_hole, float, hair, jig, loop, maggot, method, popup, sbirolino, spin, texas, wacky, whip, zig;20;35;33;3;3;100%
+Untere Tunguska;level_015_tunguska;下通古斯卡河;30;true;false;41;36;35;bottom, coarse, deep_hole, float, jig, loop, maggot, method, predator, sbirolino, spin, texas, trolling, wacky, whip;6;29;28;11;23;100%
+Jama;level_016_yama;亚马河;32;false;false;28;26;26;bottom, coarse, deep_hole, float, jig, loop, predator, sbirolino, spin, texas, wacky, whip;4;13;13;16;7;100%
+Europäisches Nordmeer;level_012_north_sea;挪威海;34;true;true;43;43;43;marine, trolling;0;0;0;0;0;100%

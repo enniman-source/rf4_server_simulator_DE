@@ -1,0 +1,45 @@
+﻿Spieler;UID;Datum;Level;Typ;Freischaltung
+Lukas_Pose;11000;2026-01-01;1;Gewaesser;Elk Lake
+Lukas_Pose;11000;2026-01-02;9;Gewaesser;Windenbach
+Lukas_Pose;11000;2026-01-03;10;Gewaesser;Moskitosee
+Lukas_Pose;11000;2026-01-08;14;Gewaesser;Alter Festungssee
+Lukas_Pose;11000;2026-01-09;14;Gewaesser;Belaja
+Lukas_Pose;11000;2026-01-17;16;Gewaesser;Kuori
+Lukas_Pose;11000;2026-02-23;20;Gewaesser;Bärensee
+Lukas_Pose;11000;2026-03-12;20;Gewaesser;Wolchow
+Lukas_Pose;11000;2026-04-26;22;Gewaesser;Donez
+Lukas_Pose;11000;2026-08-07;24;Gewaesser;Sura
+Lukas_Pose;11000;2026-11-30;26;Gewaesser;Ladogasee
+Lukas_Pose;11000;2026-12-13;26;Gewaesser;Bernsteinsee
+Markus_Grund;11100;2026-01-01;1;Gewaesser;Windenbach
+Markus_Grund;11100;2026-01-02;8;Gewaesser;Moskitosee
+Markus_Grund;11100;2026-01-03;12;Gewaesser;Belaja
+Markus_Grund;11100;2026-01-05;14;Gewaesser;Elk Lake
+Markus_Grund;11100;2026-01-16;16;Gewaesser;Kuori
+Markus_Grund;11100;2026-01-26;18;Gewaesser;Bärensee
+Markus_Grund;11100;2026-01-30;18;Gewaesser;Alter Festungssee
+Markus_Grund;11100;2026-02-15;20;Gewaesser;Wolchow
+Markus_Grund;11100;2026-04-16;22;Gewaesser;Donez
+Markus_Grund;11100;2026-07-17;24;Gewaesser;Sura
+Markus_Grund;11100;2026-10-24;26;Gewaesser;Ladogasee
+Markus_Grund;11100;2026-10-25;26;Gewaesser;Bernsteinsee
+Markus_Grund;11100;2026-12-28;27;Gewaesser;Ladoga-Archipel
+Jonas_Spin;11200;2026-01-01;1;Gewaesser;Moskitosee
+Jonas_Spin;11200;2026-01-02;1;Gewaesser;Elk Lake
+Jonas_Spin;11200;2026-01-03;1;Gewaesser;Windenbach
+Jonas_Spin;11200;2026-05-01;12;Gewaesser;Alter Festungssee
+Jonas_Spin;11200;2026-05-02;12;Gewaesser;Belaja
+Jonas_Spin;11200;2026-06-08;17;Gewaesser;Kuori
+Jonas_Spin;11200;2026-06-14;18;Gewaesser;Bärensee
+Jonas_Spin;11200;2026-07-16;20;Gewaesser;Wolchow
+Jonas_Spin;11200;2026-10-30;22;Gewaesser;Donez
+Tim_Allround;11300;2026-01-01;1;Gewaesser;Elk Lake
+Tim_Allround;11300;2026-01-02;8;Gewaesser;Windenbach
+Tim_Allround;11300;2026-01-03;10;Gewaesser;Moskitosee
+Tim_Allround;11300;2026-01-10;13;Gewaesser;Alter Festungssee
+Tim_Allround;11300;2026-01-11;13;Gewaesser;Belaja
+Tim_Allround;11300;2026-01-26;16;Gewaesser;Kuori
+Tim_Allround;11300;2026-02-14;18;Gewaesser;Bärensee
+Tim_Allround;11300;2026-03-01;20;Gewaesser;Wolchow
+Tim_Allround;11300;2026-05-29;22;Gewaesser;Donez
+Tim_Allround;11300;2026-10-23;24;Gewaesser;Sura

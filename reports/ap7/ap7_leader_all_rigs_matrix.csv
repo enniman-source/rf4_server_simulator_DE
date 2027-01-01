@@ -1,0 +1,133 @@
+﻿Rig_ID;Montage;Test_Zielfisch;Vorfachmaterial;Durchmesser_mm;Präsentations_Faktor;Zig_Wassertiefe_Schicht
+1;Pose (Einfach);c.roach;Nylon/Monofil;0.18;1.04;-
+1;Pose (Einfach);c.roach;Fluorocarbon;0.22;1.06;-
+1;Pose (Einfach);c.roach;Geflecht (Braid);0.20;0.72;-
+1;Pose (Einfach);c.roach;Stahl/Ummantelt;0.45;0.72;-
+2;Bolognese;e.chub;Nylon/Monofil;0.18;1.04;-
+2;Bolognese;e.chub;Fluorocarbon;0.22;1.06;-
+2;Bolognese;e.chub;Geflecht (Braid);0.20;0.72;-
+2;Bolognese;e.chub;Stahl/Ummantelt;0.45;0.72;-
+3;Laufpose;tench;Nylon/Monofil;0.18;1.04;-
+3;Laufpose;tench;Fluorocarbon;0.22;1.06;-
+3;Laufpose;tench;Geflecht (Braid);0.20;0.72;-
+3;Laufpose;tench;Stahl/Ummantelt;0.45;0.72;-
+4;Köderfisch-Pose;n.pike;Nylon/Monofil;0.18;1.04;-
+4;Köderfisch-Pose;n.pike;Fluorocarbon;0.22;1.00;-
+4;Köderfisch-Pose;n.pike;Geflecht (Braid);0.20;0.88;-
+4;Köderfisch-Pose;n.pike;Stahl/Ummantelt;0.45;0.88;-
+21;Waggler;bream;Nylon/Monofil;0.18;1.04;-
+21;Waggler;bream;Fluorocarbon;0.22;1.06;-
+21;Waggler;bream;Geflecht (Braid);0.20;0.72;-
+21;Waggler;bream;Stahl/Ummantelt;0.45;0.72;-
+30;Pose Karpfen-Haar;carp;Nylon/Monofil;0.18;1.00;-
+30;Pose Karpfen-Haar;carp;Fluorocarbon;0.22;1.03;-
+30;Pose Karpfen-Haar;carp;Geflecht (Braid);0.20;1.00;-
+30;Pose Karpfen-Haar;carp;Stahl/Ummantelt;0.45;0.90;-
+31;Pose Karpfen-PopUp;carp;Nylon/Monofil;0.18;1.05;-
+31;Pose Karpfen-PopUp;carp;Fluorocarbon;0.22;1.05;-
+31;Pose Karpfen-PopUp;carp;Geflecht (Braid);0.20;0.78;-
+31;Pose Karpfen-PopUp;carp;Stahl/Ummantelt;0.45;1.05;-
+12;Einfache Grundmontage;bream;Nylon/Monofil;0.18;1.00;-
+12;Einfache Grundmontage;bream;Fluorocarbon;0.22;1.11;-
+12;Einfache Grundmontage;bream;Geflecht (Braid);0.20;0.82;-
+12;Einfache Grundmontage;bream;Stahl/Ummantelt;0.45;0.82;-
+13;Paternoster;bream;Nylon/Monofil;0.18;1.00;-
+13;Paternoster;bream;Fluorocarbon;0.22;1.11;-
+13;Paternoster;bream;Geflecht (Braid);0.20;0.82;-
+13;Paternoster;bream;Stahl/Ummantelt;0.45;0.82;-
+14;Inline;bream;Nylon/Monofil;0.18;1.00;-
+14;Inline;bream;Fluorocarbon;0.22;1.11;-
+14;Inline;bream;Geflecht (Braid);0.20;0.82;-
+14;Inline;bream;Stahl/Ummantelt;0.45;0.82;-
+15;Schlaufenmontage;bream;Nylon/Monofil;0.18;1.00;-
+15;Schlaufenmontage;bream;Fluorocarbon;0.22;1.11;-
+15;Schlaufenmontage;bream;Geflecht (Braid);0.20;0.82;-
+15;Schlaufenmontage;bream;Stahl/Ummantelt;0.45;0.82;-
+16;Method-Feeder;carp;Nylon/Monofil;0.18;1.00;-
+16;Method-Feeder;carp;Fluorocarbon;0.22;1.05;-
+16;Method-Feeder;carp;Geflecht (Braid);0.20;1.00;-
+16;Method-Feeder;carp;Stahl/Ummantelt;0.45;1.00;-
+24;Haarmontage;carp;Nylon/Monofil;0.18;1.00;-
+24;Haarmontage;carp;Fluorocarbon;0.22;1.03;-
+24;Haarmontage;carp;Geflecht (Braid);0.20;1.00;-
+24;Haarmontage;carp;Stahl/Ummantelt;0.45;1.00;-
+25;Snowman;carp;Nylon/Monofil;0.18;1.00;-
+25;Snowman;carp;Fluorocarbon;0.22;1.03;-
+25;Snowman;carp;Geflecht (Braid);0.20;1.00;-
+25;Snowman;carp;Stahl/Ummantelt;0.45;1.00;-
+26;Pop-Up;carp;Nylon/Monofil;0.18;1.05;-
+26;Pop-Up;carp;Fluorocarbon;0.22;1.05;-
+26;Pop-Up;carp;Geflecht (Braid);0.20;0.78;-
+26;Pop-Up;carp;Stahl/Ummantelt;0.45;1.05;-
+27;Hinged Stiff;carp;Nylon/Monofil;0.18;1.05;-
+27;Hinged Stiff;carp;Fluorocarbon;0.22;1.05;-
+27;Hinged Stiff;carp;Geflecht (Braid);0.20;0.78;-
+27;Hinged Stiff;carp;Stahl/Ummantelt;0.45;1.05;-
+28;Chod Rig;carp;Nylon/Monofil;0.18;1.05;-
+28;Chod Rig;carp;Fluorocarbon;0.22;1.05;-
+28;Chod Rig;carp;Geflecht (Braid);0.20;0.78;-
+28;Chod Rig;carp;Stahl/Ummantelt;0.45;1.05;-
+29;Maggot-Rig;tench;Nylon/Monofil;0.18;1.00;-
+29;Maggot-Rig;tench;Fluorocarbon;0.22;1.09;-
+29;Maggot-Rig;tench;Geflecht (Braid);0.20;0.82;-
+29;Maggot-Rig;tench;Stahl/Ummantelt;0.45;0.82;-
+32;Method Pop-Up;carp;Nylon/Monofil;0.18;1.05;-
+32;Method Pop-Up;carp;Fluorocarbon;0.22;1.05;-
+32;Method Pop-Up;carp;Geflecht (Braid);0.20;0.78;-
+32;Method Pop-Up;carp;Stahl/Ummantelt;0.45;1.05;-
+34;Fixed Zig-Rig;carp;Nylon/Monofil;0.18;1.05;0.50
+34;Fixed Zig-Rig;carp;Fluorocarbon;0.22;0.84;0.64
+34;Fixed Zig-Rig;carp;Geflecht (Braid);0.20;0.72;0.72
+34;Fixed Zig-Rig;carp;Stahl/Ummantelt;0.45;0.65;0.78
+5;Spinn-Montage;perch;Nylon/Monofil;0.18;1.00;-
+5;Spinn-Montage;perch;Fluorocarbon;0.22;1.04;-
+5;Spinn-Montage;perch;Geflecht (Braid);0.20;1.00;-
+5;Spinn-Montage;perch;Stahl/Ummantelt;0.45;0.94;-
+6;Jig-Montage;e.pikeperch;Nylon/Monofil;0.18;1.00;-
+6;Jig-Montage;e.pikeperch;Fluorocarbon;0.22;1.04;-
+6;Jig-Montage;e.pikeperch;Geflecht (Braid);0.20;1.00;-
+6;Jig-Montage;e.pikeperch;Stahl/Ummantelt;0.45;0.94;-
+7;Texas Rig;perch;Nylon/Monofil;0.18;1.00;-
+7;Texas Rig;perch;Fluorocarbon;0.22;1.04;-
+7;Texas Rig;perch;Geflecht (Braid);0.20;1.00;-
+7;Texas Rig;perch;Stahl/Ummantelt;0.45;0.94;-
+8;Drop-Shot;perch;Nylon/Monofil;0.18;1.00;-
+8;Drop-Shot;perch;Fluorocarbon;0.22;1.04;-
+8;Drop-Shot;perch;Geflecht (Braid);0.20;1.00;-
+8;Drop-Shot;perch;Stahl/Ummantelt;0.45;0.79;-
+9;Carolina Rig;perch;Nylon/Monofil;0.18;1.00;-
+9;Carolina Rig;perch;Fluorocarbon;0.22;1.04;-
+9;Carolina Rig;perch;Geflecht (Braid);0.20;1.00;-
+9;Carolina Rig;perch;Stahl/Ummantelt;0.45;0.94;-
+10;Three-Way Rig;e.pikeperch;Nylon/Monofil;0.18;1.00;-
+10;Three-Way Rig;e.pikeperch;Fluorocarbon;0.22;1.04;-
+10;Three-Way Rig;e.pikeperch;Geflecht (Braid);0.20;1.00;-
+10;Three-Way Rig;e.pikeperch;Stahl/Ummantelt;0.45;0.94;-
+11;Wacky Rig;e.chub;Nylon/Monofil;0.18;1.00;-
+11;Wacky Rig;e.chub;Fluorocarbon;0.22;1.10;-
+11;Wacky Rig;e.chub;Geflecht (Braid);0.20;0.82;-
+11;Wacky Rig;e.chub;Stahl/Ummantelt;0.45;0.65;-
+19;Sbirolino (Hardbait);riv_brown_trout;Nylon/Monofil;0.18;1.00;-
+19;Sbirolino (Hardbait);riv_brown_trout;Fluorocarbon;0.22;1.10;-
+19;Sbirolino (Hardbait);riv_brown_trout;Geflecht (Braid);0.20;0.82;-
+19;Sbirolino (Hardbait);riv_brown_trout;Stahl/Ummantelt;0.45;0.65;-
+20;Sbirolino (Softbait);riv_brown_trout;Nylon/Monofil;0.18;1.00;-
+20;Sbirolino (Softbait);riv_brown_trout;Fluorocarbon;0.22;1.10;-
+20;Sbirolino (Softbait);riv_brown_trout;Geflecht (Braid);0.20;0.82;-
+20;Sbirolino (Softbait);riv_brown_trout;Stahl/Ummantelt;0.45;0.65;-
+22;Jerkbait;n.pike;Nylon/Monofil;0.18;1.00;-
+22;Jerkbait;n.pike;Fluorocarbon;0.22;1.04;-
+22;Jerkbait;n.pike;Geflecht (Braid);0.20;1.00;-
+22;Jerkbait;n.pike;Stahl/Ummantelt;0.45;1.00;-
+50;Marine Pilker;atl_cod;Nylon/Monofil;0.55;1.04;-
+50;Marine Pilker;atl_cod;Fluorocarbon;0.55;1.04;-
+50;Marine Pilker;atl_cod;Geflecht (Braid);0.20;0.88;-
+50;Marine Pilker;atl_cod;Stahl/Ummantelt;0.55;1.00;-
+55;Marine Doppel-Rig;halibut_w;Nylon/Monofil;0.55;1.04;-
+55;Marine Doppel-Rig;halibut_w;Fluorocarbon;0.55;1.04;-
+55;Marine Doppel-Rig;halibut_w;Geflecht (Braid);0.20;0.79;-
+55;Marine Doppel-Rig;halibut_w;Stahl/Ummantelt;0.55;1.00;-
+57;Marine Paternoster 3x;red_fish;Nylon/Monofil;0.55;1.04;-
+57;Marine Paternoster 3x;red_fish;Fluorocarbon;0.55;1.04;-
+57;Marine Paternoster 3x;red_fish;Geflecht (Braid);0.20;0.79;-
+57;Marine Paternoster 3x;red_fish;Stahl/Ummantelt;0.55;1.00;-

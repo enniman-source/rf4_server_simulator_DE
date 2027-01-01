@@ -61,7 +61,7 @@ const (
 	spotRotationPeriodSec = 5 * 3600 // 5 real hours, staggered per (loc, fish_key)
 	spotCoreMinRadiusM    = 12.0     // core zone 0..12 m for real pools (radius >= 5 m)
 	spotEdgeOuterRadiusM  = 25.0     // edge/mixed zone up to 25 m
-	spotCoreMaxBoost      = 3.30     // gently favors active hotspot species while keeping a lively colorful mix
+	spotCoreMaxBoost      = 4.50     // clearly favors active hotspot species while keeping a lively colorful mix
 	spotRareCoreMaxBoost  = 1.55     // keeps rare/purple species (e.g. g_tench) special instead of flooding the spot
 )
 

@@ -1152,6 +1152,14 @@ func (s *LoginServer) passwordCredentialsValid(ctx context.Context, login, passw
 		return subtle.ConstantTimeCompare(
 			[]byte(strings.ToLower(password)), []byte(account.PasswordSHA1)) == 1
 	}
+	// Wenn bereits gw_account-Einträge existieren (Launcher-Mehrcharakter-Modus),
+	// darf ein gelöschter oder unbekannter Login nicht still auf LoginAccount/IP zurückfallen.
+	if st, ok := s.store.(*SQLiteStore); ok && st != nil && st.DB != nil {
+		var accCount int
+		if err := st.DB.SQL.QueryRowContext(ctx, `SELECT COUNT(*) FROM gw_account`).Scan(&accCount); err == nil && accCount > 0 {
+			return false
+		}
+	}
 	if s.cfg.LoginAccount == "" || s.cfg.LoginPassword == "" {
 		return false
 	}

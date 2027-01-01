@@ -1,0 +1,86 @@
+﻿Rekord_Nr;FishKey;Fisch_DE;Gewicht_kg;Grade;Bank;Tiefe;Methode;Montage;Köder_ID;Köder_Name
+1;thynnus_t;Blauflossen-Thunfisch;218.21;2;80 m Bank;80 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165
+2;halibut_w;Heilbutt;203.94;3;160 m Bank;160 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285
+3;halibut_w;Heilbutt;204.73;3;215 m Bank;215 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453
+4;cetorhinus_m;Riesenhai;601.99;2;170 m Bank;170 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+5;thynnus_t;Blauflossen-Thunfisch;204.43;2;75 m Bank;75 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+6;somniosus_m;Grönlandhai;430.93;2;76 m Bank;76 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_21176;pilkerlures_21176
+7;cetorhinus_m;Riesenhai;438.77;2;76 m Bank;76 m;Rasselblei;Rasselblei-Montage (53);monojig_2453;monojig_2453
+8;cetorhinus_m;Riesenhai;1197.41;2;190 m Bank;190 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165
+9;halibut_w;Heilbutt;207.77;3;160 m Bank;160 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453
+10;halibut_w;Heilbutt;201.32;3;215 m Bank;215 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165
+11;x_gladius;Schwertfisch;322.76;3;76 m Bank;76 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453
+12;somniosus_m;Grönlandhai;677.97;3;76 m Bank;76 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+13;cetorhinus_m;Riesenhai;981.52;2;170 m Bank;170 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+14;halibut_w;Heilbutt;246.55;4;76 m Bank;76 m;Pilken;Einfache Pilker-Montage (50);fb_nereis;fb_nereis
+15;cetorhinus_m;Riesenhai;1079.25;2;43 m Bank;43 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);monojig_2453;monojig_2453
+16;x_gladius;Schwertfisch;458.46;4;43 m Bank;43 m;Paternoster;Marine-Paternoster 3-Haken (57);monojig_2453;monojig_2453
+17;somniosus_m;Grönlandhai;246.95;2;160 m Bank;160 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165
+18;thynnus_t;Blauflossen-Thunfisch;253.83;3;215 m Bank;215 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+19;lampris_g;Gotteslachs;214.02;4;215 m Bank;215 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3
+20;thynnus_t;Blauflossen-Thunfisch;294.59;3;76 m Bank;76 m;Gummifisch;Schwere Gummifisch-Montage (52);pilkerlures_2691;pilkerlures_2691
+21;cetorhinus_m;Riesenhai;606.76;2;170 m Bank;170 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+22;thynnus_t;Blauflossen-Thunfisch;223.03;2;133 m Bank;133 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+23;somniosus_m;Grönlandhai;586.27;2;76 m Bank;76 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+24;halibut_w;Heilbutt;205.07;3;62 m Bank;62 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+25;cetorhinus_m;Riesenhai;398.29;2;200 m Bank;200 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453
+26;somniosus_m;Grönlandhai;752.09;3;180 m Bank;180 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165
+27;thynnus_t;Blauflossen-Thunfisch;275.43;3;76 m Bank;76 m;Rasselblei;Rasselblei-Montage (53);pilkerlures_2691;pilkerlures_2691
+28;thynnus_t;Blauflossen-Thunfisch;289.27;3;80 m Bank;80 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+29;halibut_w;Heilbutt;203.98;3;62 m Bank;62 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453
+30;cetorhinus_m;Riesenhai;891.36;2;133 m Bank;133 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165
+31;somniosus_m;Grönlandhai;583.13;2;76 m Bank;76 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_2691;pilkerlures_2691
+32;x_gladius;Schwertfisch;421.54;3;76 m Bank;76 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+33;cetorhinus_m;Riesenhai;334.38;2;76 m Bank;76 m;Pilken;Pilker mit Beifänger (51);pilkerlures_2691;pilkerlures_2691
+34;thynnus_t;Blauflossen-Thunfisch;398.58;3;80 m Bank;80 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285
+35;cetorhinus_m;Riesenhai;432.71;2;200 m Bank;200 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453
+36;thynnus_t;Blauflossen-Thunfisch;234.49;2;76 m Bank;76 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);pilkerlures_2691;pilkerlures_2691
+37;cetorhinus_m;Riesenhai;624.36;2;170 m Bank;170 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165
+38;halibut_w;Heilbutt;205.67;3;180 m Bank;180 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke
+39;cetorhinus_m;Riesenhai;570.89;2;62 m Bank;62 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+40;cetorhinus_m;Riesenhai;326.39;2;76 m Bank;76 m;Paternoster;Marine-Paternoster 3-Haken (57);pilkerlures_2691;pilkerlures_2691
+41;somniosus_m;Grönlandhai;442.11;2;160 m Bank;160 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+42;halibut_w;Heilbutt;201.69;3;170 m Bank;170 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke
+43;cetorhinus_m;Riesenhai;899.16;2;76 m Bank;76 m;Pilken;Pilker mit Beifänger (51);pilkerlures_2691;pilkerlures_2691
+44;halibut_w;Heilbutt;207.87;3;215 m Bank;215 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke
+45;cetorhinus_m;Riesenhai;1291.70;2;133 m Bank;133 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+46;x_gladius;Schwertfisch;355.19;3;76 m Bank;76 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+47;somniosus_m;Grönlandhai;297.77;2;76 m Bank;76 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_2691;pilkerlures_2691
+48;thynnus_t;Blauflossen-Thunfisch;386.50;3;80 m Bank;80 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165
+49;x_gladius;Schwertfisch;273.64;2;170 m Bank;170 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285
+50;x_gladius;Schwertfisch;277.79;2;160 m Bank;160 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+51;cetorhinus_m;Riesenhai;231.15;2;76 m Bank;76 m;Pilken;Pilker mit Beifänger (51);pilkerlures_2691;pilkerlures_2691
+52;somniosus_m;Grönlandhai;250.33;2;76 m Bank;76 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);pilkerlures_2691;pilkerlures_2691
+53;cetorhinus_m;Riesenhai;966.86;2;76 m Bank;76 m;Rasselblei;Rasselblei-Montage (53);pilkerlures_2691;pilkerlures_2691
+54;somniosus_m;Grönlandhai;812.50;3;76 m Bank;76 m;Rasselblei;Rasselblei-Montage (53);pilkerlures_2691;pilkerlures_2691
+55;halibut_w;Heilbutt;211.34;3;80 m Bank;80 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453
+56;cetorhinus_m;Riesenhai;261.21;2;76 m Bank;76 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+57;x_gladius;Schwertfisch;295.02;2;62 m Bank;62 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+58;somniosus_m;Grönlandhai;257.73;2;76 m Bank;76 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_2691;pilkerlures_2691
+59;cetorhinus_m;Riesenhai;309.59;2;76 m Bank;76 m;Gummifisch;Schwere Gummifisch-Montage (52);pilkerlures_2691;pilkerlures_2691
+60;halibut_w;Heilbutt;211.96;3;160 m Bank;160 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+61;somniosus_m;Grönlandhai;619.37;3;76 m Bank;76 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);pilkerlures_2691;pilkerlures_2691
+62;cetorhinus_m;Riesenhai;244.75;2;76 m Bank;76 m;Rasselblei;Rasselblei-Montage (53);pilkerlures_2691;pilkerlures_2691
+63;somniosus_m;Grönlandhai;757.21;3;76 m Bank;76 m;Pilken;Pilker mit Beifänger (51);pilkerlures_2691;pilkerlures_2691
+64;somniosus_m;Grönlandhai;871.06;3;200 m Bank;200 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285
+65;cetorhinus_m;Riesenhai;523.41;2;76 m Bank;76 m;Gummifisch;Schwere Gummifisch-Montage (52);pilkerlures_2691;pilkerlures_2691
+66;somniosus_m;Grönlandhai;359.32;2;76 m Bank;76 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_2691;pilkerlures_2691
+67;cetorhinus_m;Riesenhai;968.15;2;76 m Bank;76 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+68;somniosus_m;Grönlandhai;377.06;2;160 m Bank;160 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165
+69;cetorhinus_m;Riesenhai;714.67;2;76 m Bank;76 m;Paternoster;Marine-Paternoster 3-Haken (57);pilkerlures_2691;pilkerlures_2691
+70;x_gladius;Schwertfisch;353.11;3;76 m Bank;76 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);pilkerlures_2691;pilkerlures_2691
+71;somniosus_m;Grönlandhai;368.74;2;76 m Bank;76 m;Rasselblei;Rasselblei-Montage (53);pilkerlures_2691;pilkerlures_2691
+72;somniosus_m;Grönlandhai;851.18;3;62 m Bank;62 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+73;thynnus_t;Blauflossen-Thunfisch;405.79;4;120 m Bank;120 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+74;thynnus_t;Blauflossen-Thunfisch;421.10;4;170 m Bank;170 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+75;cetorhinus_m;Riesenhai;253.02;2;76 m Bank;76 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);pilkerlures_2691;pilkerlures_2691
+76;cetorhinus_m;Riesenhai;1094.07;2;76 m Bank;76 m;Gummifisch;Schwere Gummifisch-Montage (52);pilkerlures_2691;pilkerlures_2691
+77;somniosus_m;Grönlandhai;226.36;2;180 m Bank;180 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+78;x_gladius;Schwertfisch;203.98;2;76 m Bank;76 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_2691;pilkerlures_2691
+79;halibut_w;Heilbutt;201.03;3;180 m Bank;180 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+80;x_gladius;Schwertfisch;399.53;3;76 m Bank;76 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691
+81;x_gladius;Schwertfisch;440.45;3;76 m Bank;76 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);pilkerlures_2691;pilkerlures_2691
+82;cetorhinus_m;Riesenhai;509.99;2;160 m Bank;160 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691
+83;cetorhinus_m;Riesenhai;1120.37;2;76 m Bank;76 m;Paternoster;Marine-Paternoster 3-Haken (57);pilkerlures_2691;pilkerlures_2691
+84;halibut_w;Heilbutt;217.52;3;76 m Bank;76 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);pilkerlures_2691;pilkerlures_2691
+85;cetorhinus_m;Riesenhai;1557.03;3;76 m Bank;76 m;Gummifisch;Schwere Gummifisch-Montage (52);pilkerlures_2691;pilkerlures_2691

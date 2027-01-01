@@ -247,19 +247,44 @@ func skillPointsTotalForAdmin(level int64) int64 {
 	return sum
 }
 
+// SkillPointsTotalWithEarlyDouble berechnet die kumulierten Skillpunkte bei aktiviertem
+// early_double_skill_points:
+//   - L2..18: 2 Punkte pro Level
+//   - L19..20: 1 Punkt/Level, L21..30: 2, L31..40: 3, L41..50: 4, L51..60: 5, L61+: (l-1)/10
+//   - Meilenstein-Bonus: +5 Punkte alle 5 Level ab Level 20 (20, 25, 30, 35, ...)
+func SkillPointsTotalWithEarlyDouble(level int64) int64 {
+	var sum int64
+	for l := int64(2); l <= level; l++ {
+		if l <= 18 {
+			sum += 2
+		} else {
+			reg := int64(1)
+			if l > 20 {
+				reg = (l - 1) / 10
+			}
+			sum += reg
+		}
+		if l >= 20 && l%5 == 0 {
+			sum += 5
+		}
+	}
+	return sum
+}
+
 // SkillPointsAvailable 返回等级累计点数、已投入点数、管理员偏移与未分配点数。
 func (d *DB) SkillPointsAvailable(ctx context.Context, uid int64) (total, spent, bonus, avail int64) {
 	p, err := d.EnsureProfile(ctx, uid)
 	if err == nil && p != nil {
-		total = skillPointsTotalForAdmin(p.Level)
+		earlyDouble := false
 		if tv, tok, terr := d.TunableGet(ctx, "early_double_skill_points"); terr == nil && tok {
-			if f, ferr := strconv.ParseFloat(strings.TrimSpace(tv), 64); ferr == nil && f > 0 && p.Level >= 2 {
-				early := p.Level - 1
-				if early > 18 {
-					early = 18
-				}
-				total += early
+			if f, ferr := strconv.ParseFloat(strings.TrimSpace(tv), 64); ferr == nil && f > 0 {
+				earlyDouble = true
 			}
+		}
+		if earlyDouble {
+			total = SkillPointsTotalWithEarlyDouble(p.Level)
+		} else {
+			total = skillPointsTotalForAdmin(p.Level)
 		}
 	}
 	spent, _ = d.SkillNodeLevelSum(ctx, uid)

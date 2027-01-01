@@ -70,10 +70,10 @@ const (
 // 饱食衰减 0.24/h 来自抓包（~0.0019/30s）；精力自然恢复封顶 0.85 来自抓包；
 // 其余为占位标定，各值就近写明来源与取舍。
 const (
-	defHungerDecayPerHour = 0.24
+	defHungerDecayPerHour = 0.14
 	// 满饱食度时约 30 秒回满一管（0.85 / 100 * 3600 ≈ 30.6s）：
 	// 挖掘/搏鱼的消耗靠“吃饱→快速回精力→再消耗”的循环，不再等几十分钟。
-	defEnergyRegenPerHour = 100.0
+	defEnergyRegenPerHour = 18.0
 	// 垂钓中自然恢复乘数：0 表示竿在水中时恢复完全停摆。
 	// 官服一小时会话的精力是净下降的（0.85 → 0.83）；而本仓单次抛投/拉拽
 	// 只扣 0.01/0.005，若垂钓时仍按 100/h 恢复，0.36 秒就把一次抛投的消耗
@@ -112,7 +112,7 @@ const (
 	defGearEnergyRegenCap = 0.5
 	defGearEnergyMaxCap   = 0.15
 	// 恢复精力要消耗饱食度：每恢复 1 点精力扣这么多饱食度（0 关闭）。
-	defEnergyRegenFoodCost = 0.5
+	defEnergyRegenFoodCost = 0.18
 
 	// 健康（f4）动态。全部为自设计标定值：官服没有任何"健康下降/恢复"
 	// 样本，取值只保证"饿到快见底、冻到很不舒服才开始掉，且掉得比恢复慢"。

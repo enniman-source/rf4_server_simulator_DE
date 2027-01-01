@@ -1,0 +1,17 @@
+charakter;spezialisierung;typ;level;premium;tage_bis_l12;wuerfe_bis_l12;karriere_silber_s;ziel_wuerfe;ziel_bisse;fehlbisse;fehlbiss_pct;ausschlitzer;schnurbrueche;gelandet;arten;trophies;supertrophies;fischmarkt_s;cafe_s;ausgaben_s;reingewinn_s;xp_pro_tag
+CareerL12_Pose_NoPrem;Posenangler;Karriere;12;false;22;262;2698.59;400;382;18;4.5;18;5;359;16;28;0;3358.12;66.48;1470.46;1954.14;1515.4
+CareerL12_Pose_Prem;Posenangler;Karriere;12;true;10;120;2554.62;400;382;18;4.5;21;7;354;15;37;4;5357.99;350.90;1324.33;4384.56;1849.5
+CareerL12_Grund_NoPrem;Grundangler;Karriere;12;false;28;332;2238.94;400;385;15;3.8;25;10;350;15;24;2;4049.89;86.08;1887.30;2248.67;1337.4
+CareerL12_Grund_Prem;Grundangler;Karriere;12;true;16;190;1793.75;400;382;18;4.5;19;4;359;15;31;3;6029.28;146.14;1702.51;4472.91;3035.2
+CareerL12_Spin_NoPrem;Spinnangler;Karriere;12;false;5;49;1031.49;400;383;17;4.2;24;12;347;6;29;2;7758.89;250.67;897.58;7111.98;2264.6
+CareerL12_Spin_Prem;Spinnangler;Karriere;12;true;2;22;410.71;400;384;16;4.0;35;22;327;6;31;2;9444.10;288.27;803.50;8928.87;3442.4
+CareerL12_Allround_NoPrem;Allrounder;Karriere;12;false;10;113;585.65;400;391;9;2.2;27;7;357;18;35;2;6146.13;367.54;2414.23;4099.44;1862.4
+CareerL12_Allround_Prem;Allrounder;Karriere;12;true;4;44;27.77;400;380;20;5.0;29;8;343;18;32;1;6808.77;336.52;2171.10;4974.19;3047.9
+L30_Pose_NoPrem;Posenangler;L30;30;false;0;0;0.00;400;381;19;4.8;6;1;374;18;32;3;4220.13;84.66;2370.98;1933.81;1456.6
+L30_Pose_Prem;Posenangler;L30;30;true;0;0;0.00;400;375;25;6.2;6;1;368;18;29;2;4575.13;304.63;2134.15;2745.61;2623.3
+L30_Grund_NoPrem;Grundangler;L30;30;false;0;0;0.00;400;379;21;5.2;6;0;373;14;35;1;4728.00;129.92;6161.06;-1303.14;2169.1
+L30_Grund_Prem;Grundangler;L30;30;true;0;0;0.00;400;380;20;5.0;6;0;374;16;40;5;6318.54;63.31;5547.24;834.61;3163.2
+L30_Spin_NoPrem;Spinnangler;L30;30;false;0;0;0.00;400;385;15;3.8;20;5;360;6;32;3;9515.53;83.41;4170.30;5428.64;2977.8
+L30_Spin_Prem;Spinnangler;L30;30;true;0;0;0.00;400;382;18;4.5;18;10;354;6;36;3;10544.00;288.27;3751.54;7080.73;4394.2
+L30_Allround_NoPrem;Allrounder;L30;30;false;0;0;0.00;400;388;12;3.0;13;4;371;19;32;5;5968.46;176.39;12329.32;-6184.47;2376.0
+L30_Allround_Prem;Allrounder;L30;30;true;0;0;0.00;400;385;15;3.8;8;1;376;18;36;1;7723.24;264.88;11099.07;-3110.95;3790.3

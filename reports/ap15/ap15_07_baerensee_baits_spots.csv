@@ -1,0 +1,82 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Maiskörner (corn);Pose;888;825;92.9;4.2;2.9;77;17892.28 S.
+Koeder;Käsewürfel (cheese_cube);Pose;888;802;90.3;3.7;6.0;67;11111.54 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;883;798;90.4;4.4;5.2;65;18451.20 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;534;470;88.0;4.5;7.5;48;12049.42 S.
+Koeder;Wurm (worm_01);Pose;483;441;91.3;4.8;3.9;42;6151.56 S.
+Koeder;shad_2571 (shad_2571);Spinning;463;424;91.6;3.2;5.2;42;14134.01 S.
+Koeder;boils_cb_bg20 (boils_cb_bg20);Pose;408;374;91.7;5.1;3.2;39;18041.99 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;347;320;92.2;2.6;5.2;24;7414.39 S.
+Koeder;boils_cb_bg16 (boils_cb_bg16);Grund;266;234;88.0;7.1;4.9;27;10677.73 S.
+Koeder;boils_cb_bg_pu16 (boils_cb_bg_pu16);Grund;213;200;93.9;5.2;0.9;16;7907.92 S.
+Koeder;Graupenbrei (porridge_pearl_barley);Pose;211;192;91.0;3.8;5.2;16;2145.89 S.
+Koeder;Nasses Brot (bread);Pose;212;189;89.2;5.7;5.2;11;1076.91 S.
+Koeder;Erbsenbrei (porridge_pea);Pose;196;181;92.3;4.1;3.6;16;1732.23 S.
+Koeder;pb_d_choc (pb_d_choc);Pose;408;0;0.0;100.0;0.0;0;0.00 S.
+Spot;188:236;Lederkarpfen;96;77;6.5;0.0;0.0;2;Beifang 72
+Spot;202:244;Laube;96;80;1.2;0.0;0.0;8;Beifang 79
+Spot;204:244;Schuppenkarpfen;96;79;5.1;0.0;0.0;4;Beifang 75
+Spot;208:263;Schleie;96;81;0.0;0.0;0.0;5;Beifang 81
+Spot;209:312;Laube;96;85;0.0;0.0;0.0;7;Beifang 85
+Spot;210:231;Spiegelkarpfen;96;82;4.9;0.0;0.0;5;Beifang 78
+Spot;210:232;Güster;96;78;9.0;0.0;0.0;5;Beifang 71
+Spot;212:292;Schleie;96;88;0.0;0.0;0.0;10;Beifang 88
+Spot;220:228;Schuppenkarpfen;95;85;12.9;0.0;0.0;3;Beifang 74
+Spot;220:236;Schleie;94;80;0.0;0.0;0.0;6;Beifang 80
+Spot;228:212;Schuppenkarpfen;94;77;13.0;0.0;0.0;9;Beifang 67
+Spot;228:76;Spiegelkarpfen;94;81;7.4;0.0;0.0;9;Beifang 75
+Spot;236:90;Lederkarpfen;94;81;8.6;0.0;0.0;7;Beifang 74
+Spot;238:87;Güster;94;78;6.4;0.0;0.0;11;Beifang 73
+Spot;244:308;Laube;94;72;0.0;0.0;0.0;5;Beifang 72
+Spot;246:78;Giebel;94;80;6.2;0.0;0.0;8;Beifang 75
+Spot;248:140;Güster;94;77;3.9;0.0;0.0;7;Beifang 74
+Spot;251:142;Güster;94;80;7.5;0.0;0.0;7;Beifang 74
+Spot;252:156;Schleie;94;83;0.0;0.0;0.0;5;Beifang 83
+Spot;252:212;Schuppenkarpfen;94;77;3.9;0.0;0.0;4;Beifang 74
+Spot;253:139;Laube;94;84;0.0;0.0;0.0;7;Beifang 84
+Spot;259:97;Schleie;94;81;0.0;0.0;0.0;6;Beifang 81
+Spot;260:124;Spiegelkarpfen;94;83;9.6;0.0;0.0;11;Beifang 75
+Spot;260:140;Spiegelkarpfen;94;85;8.2;0.0;0.0;4;Beifang 78
+Spot;260:316;Schuppenkarpfen;95;77;5.2;0.0;0.0;13;Beifang 73
+Spot;260:332;Giebel;96;83;8.4;0.0;0.0;10;Beifang 76
+Spot;260:335;Güster;96;85;9.4;0.0;0.0;5;Beifang 77
+Spot;262:162;Schuppenkarpfen;96;82;8.5;0.0;0.0;7;Beifang 75
+Spot;268:180;Schuppenkarpfen;96;75;13.3;0.0;0.0;5;Beifang 65
+Spot;268:332;Schleie;96;74;0.0;0.0;0.0;11;Beifang 74
+Spot;271:338;Lederkarpfen;96;76;2.6;0.0;0.0;5;Beifang 74
+Spot;272:333;Laube;96;76;0.0;0.0;0.0;7;Beifang 76
+Spot;272:337;Schuppenkarpfen;96;81;7.4;0.0;0.0;6;Beifang 75
+Spot;275:169;Giebel;96;78;2.6;0.0;0.0;8;Beifang 76
+Spot;276:172;Spiegelkarpfen;96;83;8.4;0.0;0.0;6;Beifang 76
+Spot;278:181;Laube;96;86;0.0;0.0;0.0;9;Beifang 86
+Spot;284:316;Laube;96;84;0.0;0.0;0.0;6;Beifang 84
+Spot;290:325;Schuppenkarpfen;96;83;2.4;0.0;0.0;9;Beifang 81
+Spot;300:324;Laube;96;82;0.0;0.0;0.0;8;Beifang 82
+Spot;324:308;Giebel;96;86;8.1;0.0;0.0;9;Beifang 79
+Spot;348:310;Giebel;96;82;7.3;0.0;0.0;5;Beifang 76
+Spot;36:52;Schwarzer Amur;96;81;0.0;0.0;0.0;9;Beifang 81
+Spot;374:390;Güster;96;84;2.4;0.0;0.0;7;Beifang 82
+Spot;380:380;Güster;96;81;3.7;0.0;0.0;4;Beifang 78
+Spot;388:372;Laube;96;82;0.0;0.0;0.0;9;Beifang 82
+Spot;38:44;Schwarzer Amur;96;84;1.2;0.0;0.0;9;Beifang 83
+Spot;41:60;Schwarzer Amur;96;84;0.0;0.0;0.0;4;Beifang 84
+Spot;43:32;Albino-Barbe;96;75;0.0;0.0;0.0;9;Beifang 75
+Spot;44:50;Schwarzer Amur;96;76;0.0;0.0;0.0;5;Beifang 76
+Spot;46:54;Albino-Barbe;96;78;0.0;0.0;0.0;8;Beifang 78
+Spot;47:70;Karausche;96;82;4.9;0.0;0.0;10;Beifang 78
+Spot;48:58;Schwarzer Amur;96;83;0.0;0.0;0.0;4;Beifang 83
+Spot;49:38;Schwarzer Amur;96;88;0.0;0.0;0.0;8;Beifang 88
+Spot;50:66;Albino-Barbe;96;89;0.0;0.0;0.0;9;Beifang 89
+Spot;52:46;Schwarzer Amur;96;85;0.0;0.0;0.0;8;Beifang 85
+Spot;53:40;Albino-Barbe;96;81;0.0;0.0;0.0;9;Beifang 81
+Spot;55:31;Albino-Barbe;96;85;0.0;0.0;0.0;4;Beifang 85
+Spot;55:63;Albino-Barbe;96;85;0.0;0.0;0.0;5;Beifang 85
+Spot;57:44;Schwarzer Amur;96;82;0.0;0.0;0.0;9;Beifang 82
+Spot;58:62;Schwarzer Amur;96;88;0.0;0.0;0.0;16;Beifang 88
+Spot;59:28;Schwarzer Amur;96;84;0.0;0.0;0.0;5;Beifang 84
+Spot;61:48;Albino-Barbe;96;85;0.0;0.0;0.0;8;Beifang 85
+Spot;62:54;Schwarzer Amur;96;79;0.0;0.0;0.0;12;Beifang 79
+Spot;64:42;Albino-Barbe;96;83;0.0;0.0;0.0;12;Beifang 83
+Spot;66:36;Schwarzer Amur;96;80;0.0;0.0;0.0;8;Beifang 80
+Spot;Loch_5m_Mitte_55_33;Schuppenkarpfen;96;79;5.1;0.0;0.0;8;Beifang 75
+Spot;Grundrauschen_48_40;;96;80;0.0;0.0;0.0;7;Beifang 0

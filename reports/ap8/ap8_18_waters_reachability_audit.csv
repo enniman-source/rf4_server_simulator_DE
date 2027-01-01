@@ -1,0 +1,19 @@
+﻿Gewässer;Arten;Spots_Gesamt;Gültige_Ufer_Spots;Ohne_Standpunkt;Ziel_im_Trockenen;Stand_im_Wasser;Stippe_4_8m_Erreichbar;WaterMask_Zellen;Info
+Moskitosee;20;253;35;0;0;218;2;432;Boot=false
+Elk Lake;19;366;36;0;0;330;4;988;Boot=false
+Windenbach;29;341;44;0;0;297;15;548;Boot=false
+Alter Festungssee;21;294;55;0;0;239;18;613;Boot=false
+Belaja;29;265;21;0;0;244;9;1056;Boot=false
+Kuori;24;248;32;59;0;157;0;902;Boot=true
+Bärensee;26;166;11;0;0;155;0;847;Boot=false
+Wolchow;32;245;47;56;0;142;0;6916;Boot=true
+Donez;41;412;86;18;0;308;13;1637;Boot=false
+Sura;37;333;68;49;0;216;4;3604;Boot=false
+Ladogasee;45;329;12;102;0;215;0;1836;Boot=true
+Bernsteinsee;37;270;11;0;0;259;3;4493;Boot=false
+Ladoga-Archipel;43;299;48;229;0;22;0;132414;Boot=true
+Achtuba;54;527;111;81;0;335;13;9301;Boot=true
+Kupfersee;30;276;36;0;0;240;15;460;Boot=false
+Untere Tunguska;41;466;50;76;0;340;2;6595;Boot=true
+Jama;28;323;25;0;0;298;7;6671;Boot=false
+Europäisches Nordmeer;57;359;359;0;0;0;0;0;Marine (Boot/Echolot)

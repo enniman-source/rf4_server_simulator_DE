@@ -504,8 +504,8 @@ func TestInstantNoodlesUseAndReplay(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if math.Abs(row.Secondary-0.55) > 1e-9 {
-			t.Errorf("方便面应按食品默认值恢复饱食度 0.30+0.25，实得 %v", row.Secondary)
+		if math.Abs(row.Secondary-0.80) > 1e-9 {
+			t.Errorf("方便面应按食品恢复饱食度 0.30+0.50，实得 %v", row.Secondary)
 		}
 		drinkUseTestQty(t, s, noodles.GUID, 2, 0)
 	}

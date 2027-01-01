@@ -188,23 +188,27 @@ func CafeDefaultTemplates(ctx context.Context, db *store.DB, level string, now i
 		timeScale = 1
 	}
 	out := make([]store.CafeOrderTemplate, 0, 10)
+	seenSpeciesCount := make(map[string]int, 16)
 	for slot := 0; slot < 10; slot++ {
 		clock := cafeRandom(fmt.Sprintf("cafe-clock/%s/%d", level, slot))
-		minutes := 60 + clock.Intn(301)
-		if slot == 8 {
+		var minutes int
+		switch {
+		case slot < 4: // Slots 1-4: Beginner / everyday (1-4h)
+			minutes = 60 + clock.Intn(181)
+		case slot < 7: // Slots 5-7: Standard / solid (3-6h)
+			minutes = 180 + clock.Intn(181)
+		case slot == 7: // Slot 8: Challenging (6-12h)
 			minutes = 360 + clock.Intn(361)
-		}
-		if slot == 9 {
-			minutes = 720 + clock.Intn(2161)
+		case slot == 8: // Slot 9: Heavy / near-Trophy (8-16h)
+			minutes = 480 + clock.Intn(481)
+		default: // Slot 10: Top / Trophy / Rare (12-36h)
+			minutes = 720 + clock.Intn(1441)
 		}
 		period := int64(math.Round(float64(minutes*60) * timeScale))
 		phase := clock.Int63n(period)
 		version := cafeRewards.Version
 		seed := fmt.Sprintf("cafe-demand/v%d/%s/%d", cafeRewards.Version, level, slot)
 		if anchor > 0 {
-			// 相位钉到锚点，当前这一轮从点击时刻重新计时；版本走独立区间，
-			// 锚点与序号一起混进随机种子：同秒连点（锚点相同）也换题，
-			// 不同轮次（序号不同）更不会复用上一轮的题目。
 			phase = anchor % period
 			seq := refreshSeq
 			if seq < 1 {
@@ -224,8 +228,38 @@ func CafeDefaultTemplates(ctx context.Context, db *store.DB, level string, now i
 		} else if slot == 9 {
 			pool = buckets[8]
 		}
+		// Pick a candidate preferring unused species (count == 0) across all 18 waters;
+		// only fall back to count == 1 if fewer than 10 species are available in the pool.
 		row := pool[r.Intn(len(pool))]
+		if seenSpeciesCount[row.Species] > 0 {
+			picked := false
+			for _, cand := range pool {
+				if seenSpeciesCount[cand.Species] == 0 {
+					row = cand
+					picked = true
+					break
+				}
+			}
+			if !picked {
+				for _, cand := range ordinary {
+					if seenSpeciesCount[cand.Species] == 0 {
+						row = cand
+						picked = true
+						break
+					}
+				}
+			}
+			if !picked && seenSpeciesCount[row.Species] >= 2 {
+				for _, cand := range ordinary {
+					if seenSpeciesCount[cand.Species] < 2 {
+						row = cand
+						break
+					}
+				}
+			}
+		}
 		weight, qty, reward := row.MinWeightG, row.Quantity, cafeReward(r, row)
+		isRareSlot9 := false
 		if slot == 9 && r.Intn(4) == 0 {
 			rarePool := variants
 			if len(rarePool) == 0 {
@@ -241,10 +275,67 @@ func CafeDefaultTemplates(ctx context.Context, db *store.DB, level string, now i
 				if err != nil {
 					return nil, err
 				}
+				isRareSlot9 = true
 			}
 		}
 		lines := getGradeLines(row.Species)
-		out = append(out, store.CafeOrderTemplate{Species: row.Species, MinWeightG: weight, Quantity: qty, RewardCents: reward, OfferSize: gradeFromLines(lines.val, lines.trophy, lines.blue, weight), PeriodSeconds: period, PhaseSeconds: phase, PricingVersion: version})
+		seenSpeciesCount[row.Species]++
+		// AP16-5: 10-slot weight & reward calibration across all 18 waters.
+		if lines.trophy != nil && *lines.trophy > 0 {
+			t := float64(*lines.trophy)
+			switch {
+			case slot < 4:
+				if maxW := int64(t * 0.40); maxW > 0 && weight > maxW {
+					weight = maxW
+				}
+				if qty < 2 {
+					qty = 2
+				}
+			case slot < 7:
+				if maxW := int64(t * 0.65); maxW > 0 && weight > maxW {
+					weight = maxW
+				}
+			case slot == 7:
+				if maxW := int64(t * 0.85); maxW > 0 && weight > maxW {
+					weight = maxW
+				}
+			case slot == 8:
+				if maxW := int64(t); maxW > 0 && weight > maxW {
+					weight = maxW
+				}
+			default: // Slot 10: cap non-rare rolls at 115% Trophy
+				if !isRareSlot9 {
+					if maxW := int64(t * 1.15); maxW > 0 && weight > maxW {
+						weight = maxW
+					}
+				}
+			}
+		}
+		if gradeFromLines(lines.val, lines.trophy, lines.blue, weight) >= 3 {
+			qty = 1
+		}
+		if level == "level_012_north_sea" && lines.trophy != nil && *lines.trophy > 0 && weight > int64(float64(*lines.trophy)*0.85) {
+			weight = int64(float64(*lines.trophy) * 0.65)
+		}
+		grade := gradeFromLines(lines.val, lines.trophy, lines.blue, weight)
+		minMktMult := 1.25
+		switch {
+		case slot >= 4 && slot < 7:
+			minMktMult = 1.35
+		case slot == 7:
+			minMktMult = 1.50
+		case slot == 8:
+			minMktMult = 1.65
+		case slot == 9:
+			minMktMult = 1.90
+		}
+		mktUnit := marketPriceCentsForMap(&store.KeepnetEntry{Species: row.Species, WeightG: weight, Cat: grade, TS: float64(now)}, float64(now), level)
+		if mktTotal := mktUnit * int64(qty); mktTotal > 0 {
+			if minReward := int64(math.Ceil(float64(mktTotal) * minMktMult)); reward < minReward {
+				reward = minReward
+			}
+		}
+		out = append(out, store.CafeOrderTemplate{Species: row.Species, MinWeightG: weight, Quantity: qty, RewardCents: reward, OfferSize: grade, PeriodSeconds: period, PhaseSeconds: phase, PricingVersion: version})
 	}
 	return out, nil
 }

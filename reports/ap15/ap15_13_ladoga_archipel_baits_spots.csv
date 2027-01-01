@@ -1,0 +1,36 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Wurm (worm_01);Pose;798;721;90.4;4.4;5.3;64;6837.75 S.
+Koeder;Blutwurm (bloodworm);Pose;775;708;91.4;3.7;4.9;74;9055.00 S.
+Koeder;spoon_2400 (spoon_2400);Spinning;716;641;89.5;4.2;5.0;60;15630.69 S.
+Koeder;Fischstücke (fish_pieces);Grund;778;571;73.4;4.1;3.2;4;13563.35 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;612;552;90.2;3.4;4.2;41;12391.89 S.
+Koeder;muckworm (muckworm);Grund;532;499;93.8;2.4;3.8;47;4521.69 S.
+Koeder;Eintagsfliege (mayfly);Pose;512;469;91.6;4.9;3.5;51;9474.57 S.
+Koeder;shad_2556 (shad_2556);Spinning;321;269;83.8;7.2;7.8;23;3666.62 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;289;260;90.0;4.2;3.8;20;6113.33 S.
+Koeder;Blutegel (black_leech);Grund;266;250;94.0;4.9;1.1;15;2035.05 S.
+Koeder;Fliegen (fly);Pose;266;239;89.8;3.0;7.1;23;3130.11 S.
+Koeder;shad_2571 (shad_2571);Spinning;289;231;79.9;3.8;4.5;20;10411.26 S.
+Koeder;Köcherfliegenlarve (caddisfly);Pose;246;230;93.5;3.3;3.3;19;2818.58 S.
+Spot;238:270;Ripus-Maräne;292;251;0.0;0.0;0.0;29;Beifang 251
+Spot;246:278;Baikal-Maräne;292;258;0.4;0.0;0.0;16;Beifang 257
+Spot;252:284;Ripus-Maräne;292;261;0.4;0.0;0.0;28;Beifang 260
+Spot;258:290;Wolchow-Renke;292;256;0.0;0.0;0.0;16;Beifang 256
+Spot;266:295;Vuoksi-Renke;291;251;0.0;0.0;0.0;22;Beifang 251
+Spot;270:299;Baikal-Maräne;290;247;0.0;0.0;0.0;20;Beifang 247
+Spot;29:68;Zährte;289;259;0.0;0.0;0.0;18;Beifang 259
+Spot;34:62;Flussbarsch;288;248;23.4;0.0;0.0;23;Beifang 190
+Spot;40:56;Flussbarsch;288;250;20.0;0.0;0.0;21;Beifang 200
+Spot;48:50;Brachse;288;263;0.0;0.0;0.0;17;Beifang 263
+Spot;56:46;Brachse;289;262;0.0;0.0;0.0;19;Beifang 262
+Spot;62:34;Quappe;290;257;1.6;0.0;0.0;25;Beifang 253
+Spot;66:58;Atlantischer Lachs;291;256;0.0;0.0;0.0;17;Beifang 256
+Spot;74:28;Quappe;292;262;0.8;0.0;0.0;26;Beifang 260
+Spot;76:42;Atlantischer Lachs;292;256;0.0;0.0;0.0;23;Beifang 256
+Spot;82:54;Atlantischer Lachs;292;263;0.0;0.0;0.0;17;Beifang 263
+Spot;86:36;Atlantischer Lachs;292;249;0.0;0.0;0.0;16;Beifang 249
+Spot;90:26;Quappe;292;253;1.6;0.0;0.0;24;Beifang 249
+Spot;94:48;Atlantischer Lachs;292;259;0.0;0.0;0.0;17;Beifang 259
+Spot;98:22;Quappe;292;257;0.4;0.0;0.0;24;Beifang 256
+Spot;Loch_25m_Archipel_200_200;char_l;292;264;0.0;0.0;0.0;24;Beifang 264
+Spot;Grundrauschen_150_150;;292;258;0.0;0.0;0.0;19;Beifang 0

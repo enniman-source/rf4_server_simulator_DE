@@ -14,12 +14,12 @@ import (
 // grants meaningful, client-visible benefits across the core economy:
 //   - Shops:      -10% Silver prices (shown directly in 22/1 & billed in 22/2)
 //   - Workshop:   -10% Silver repair quotes & billing (21/2, 21/3, 21/4)
-//   - FishMarket: +10% Silver fish sale quotes & payouts (20/1, 20/2)
+//   - FishMarket: +20% Silver fish sale quotes & payouts (20/1, 20/2)
 //   - Café:       +15% Silver order rewards & payouts (20/3, 20/4)
 const (
 	premiumShopDiscountPct     int64 = 10
 	premiumWorkshopDiscountPct int64 = 10
-	premiumFishMarketBonusPct  int64 = 10
+	premiumFishMarketBonusPct  int64 = 20
 	premiumCafeBonusPct        int64 = 15
 )
 

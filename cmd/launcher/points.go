@@ -56,10 +56,14 @@ type ShopBundle struct {
 }
 
 type ShopItemOption struct {
-	ItemID     string `json:"item_id"`
-	NameDE     string `json:"name_de"`
-	Kind       string `json:"kind"`
-	CostPoints int    `json:"cost_points"`
+	ItemID        string `json:"item_id"`
+	NameDE        string `json:"name_de"`
+	Kind          string `json:"kind"`
+	CategoryTag   string `json:"category_tag,omitempty"`
+	EventTag      string `json:"event_tag,omitempty"`
+	CostPoints    int    `json:"cost_points"`
+	RequiredLevel int    `json:"required_level,omitempty"`
+	MaxQty        int    `json:"max_qty,omitempty"`
 }
 
 func defaultShopBundles() []ShopBundle {
@@ -274,6 +278,13 @@ func ensurePointsSchema(db *sql.DB) error {
 			updated_ts REAL    NOT NULL DEFAULT 0,
 			PRIMARY KEY(uid, week_key)
 		);
+		CREATE TABLE IF NOT EXISTS launcher_daily_quests (
+			uid        INTEGER NOT NULL,
+			day_key    TEXT    NOT NULL,
+			state_json TEXT    NOT NULL,
+			updated_ts REAL    NOT NULL DEFAULT 0,
+			PRIMARY KEY(uid, day_key)
+		);
 		CREATE TABLE IF NOT EXISTS launcher_login_bonus (
 			uid            INTEGER PRIMARY KEY,
 			day_count      INTEGER NOT NULL DEFAULT 0,
@@ -342,18 +353,19 @@ func (m *Manager) LogoutEvents() AdminAuthStatus {
 	return m.GetAdminAuthStatus()
 }
 
-func resolvePrimaryUID(db *sql.DB, requestedUID int64) (int64, string) {
-	if requestedUID > 0 {
-		var name string
-		_ = db.QueryRow(`SELECT COALESCE(name,'') FROM profile WHERE uid = ?`, requestedUID).Scan(&name)
-		return requestedUID, name
+func resolveStrictProfileUID(db *sql.DB, requestedUID int64) (int64, string, error) {
+	if requestedUID <= 0 {
+		return 0, "", errors.New("Kein aktiver Charakter ausgewählt (UID fehlt oder ungültig)")
 	}
-	var uid int64
 	var name string
-	if err := db.QueryRow(`SELECT uid, COALESCE(name,'') FROM profile ORDER BY uid ASC LIMIT 1`).Scan(&uid, &name); err == nil && uid > 0 {
-		return uid, name
+	err := db.QueryRow(`SELECT COALESCE(NULLIF(TRIM(name), ''), printf('uid_%d', uid)) FROM profile WHERE uid = ?`, requestedUID).Scan(&name)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return 0, "", fmt.Errorf("Charakter mit UID %d existiert nicht in profile", requestedUID)
+		}
+		return 0, "", err
 	}
-	return 1001001, "Angler"
+	return requestedUID, name, nil
 }
 
 // SyncAndGetPoints credits any newly caught fish from catch_log and returns the player's current PointsState.
@@ -376,7 +388,10 @@ func (m *Manager) SyncAndGetPoints(requestedUID int64) (PointsState, error) {
 		return out, err
 	}
 
-	uid, pname := resolvePrimaryUID(db, requestedUID)
+	uid, pname, err := resolveStrictProfileUID(db, requestedUID)
+	if err != nil {
+		return out, err
+	}
 	out.UID = uid
 	out.PlayerName = pname
 	nowTs := float64(time.Now().Unix())
@@ -415,7 +430,7 @@ func (m *Manager) SyncAndGetPoints(requestedUID int64) (PointsState, error) {
 	rows, err := tx.Query(`
 		SELECT id, COALESCE(fish_key,''), COALESCE(grade,1), COALESCE(weight_g,0)
 		FROM catch_log
-		WHERE id > ? AND (uid = ? OR uid = 0)
+		WHERE id > ? AND uid = ?
 		ORDER BY id ASC
 	`, lastID, uid)
 	if err != nil {
@@ -523,33 +538,48 @@ func formatPassRemaining(now time.Time) string {
 	return fmt.Sprintf("noch %d Min.", remMin)
 }
 
-// HasSpotFinderPass checks whether the player has unlocked the full 18-water Spot-Finder
-// for the current 5-hour rotation (or has admin mode active).
+// HasSpotFinderPass checks whether the player has an active 5-hour Spot-Finder pass
+// from purchase time (or has admin mode active).
 func (m *Manager) HasSpotFinderPass(requestedUID int64, now time.Time) (bool, string) {
 	if now.IsZero() {
 		now = time.Now()
 	}
-	remTxt := formatPassRemaining(now)
 	if m.IsAdminUnlocked() {
 		return true, "Admin-Modus (immer offen)"
 	}
 	if !fileExists(m.dbPath) {
-		return false, remTxt
+		return false, "5h ab Freischaltung"
 	}
 	db, err := openReadOnlyDB(m.dbPath)
 	if err != nil {
-		return false, remTxt
+		return false, "5h ab Freischaltung"
 	}
 	defer db.Close()
 
-	uid, _ := resolvePrimaryUID(db, requestedUID)
-	period := now.Unix() / spotRotationPeriodSec
-	var cnt int
-	_ = db.QueryRow(`SELECT COUNT(*) FROM launcher_spot_pass WHERE uid = ? AND period = ?`, uid, period).Scan(&cnt)
-	return cnt > 0, remTxt
+	uid, _, err := resolveStrictProfileUID(db, requestedUID)
+	if err != nil {
+		return false, ""
+	}
+	var unlockedTS sql.NullFloat64
+	_ = db.QueryRow(`SELECT MAX(unlocked_ts) FROM launcher_spot_pass WHERE uid = ?`, uid).Scan(&unlockedTS)
+	if unlockedTS.Valid && unlockedTS.Float64 > 0 {
+		remSec := int64(unlockedTS.Float64) + spotRotationPeriodSec - now.Unix()
+		if remSec > 0 {
+			h := remSec / 3600
+			mins := (remSec % 3600) / 60
+			if h > 0 {
+				return true, fmt.Sprintf("noch %dh %02dm", h, mins)
+			}
+			if mins < 1 {
+				mins = 1
+			}
+			return true, fmt.Sprintf("noch %dm", mins)
+		}
+	}
+	return false, "5h ab Freischaltung"
 }
 
-// UnlockSpotFinderPass unlocks all 18 waters in the Spot-Finder for the current 5-hour rotation (30 points).
+// UnlockSpotFinderPass unlocks all 18 waters in the Spot-Finder for 5 full hours from purchase time (30 points).
 func (m *Manager) UnlockSpotFinderPass(requestedUID int64, now time.Time) (PointsState, error) {
 	if now.IsZero() {
 		now = time.Now()
@@ -561,24 +591,35 @@ func (m *Manager) UnlockSpotFinderPass(requestedUID int64, now time.Time) (Point
 	if m.IsAdminUnlocked() {
 		return st, nil
 	}
+	if active, _ := m.HasSpotFinderPass(st.UID, now); active {
+		return st, nil
+	}
 	db, err := openReadWriteDB(m.dbPath)
 	if err != nil {
 		return st, err
 	}
 	defer db.Close()
 
-	period := now.Unix() / spotRotationPeriodSec
-	var already int
-	_ = db.QueryRow(`SELECT COUNT(*) FROM launcher_spot_pass WHERE uid = ? AND period = ?`, st.UID, period).Scan(&already)
-	if already > 0 {
-		return st, nil
-	}
-
 	tx, err := db.Begin()
 	if err != nil {
 		return st, err
 	}
 	defer tx.Rollback()
+
+	nowUnix := now.Unix()
+	nowTs := float64(nowUnix)
+	// Check inside tx so concurrent clicks cannot double-charge.
+	var existingTS sql.NullFloat64
+	_ = tx.QueryRow(`SELECT MAX(unlocked_ts) FROM launcher_spot_pass WHERE uid = ?`, st.UID).Scan(&existingTS)
+	if existingTS.Valid && existingTS.Float64 > 0 && nowUnix < int64(existingTS.Float64)+spotRotationPeriodSec {
+		return st, nil
+	}
+	if _, err := tx.Exec(`
+		INSERT OR REPLACE INTO launcher_spot_pass(uid, period, unlocked_ts)
+		VALUES (?, ?, ?)
+	`, st.UID, nowUnix, nowTs); err != nil {
+		return st, err
+	}
 
 	var bal int
 	if err := tx.QueryRow(`SELECT balance FROM launcher_points WHERE uid = ?`, st.UID).Scan(&bal); err != nil {
@@ -587,15 +628,8 @@ func (m *Manager) UnlockSpotFinderPass(requestedUID int64, now time.Time) (Point
 	if bal < spotFinderPassCost {
 		return st, fmt.Errorf("Nicht genug Angelpunkte (%d Pkt. vorhanden, benötigt: %d Pkt.). Geh erst ein paar Fische fangen!", bal, spotFinderPassCost)
 	}
-	nowTs := float64(now.Unix())
 	if _, err := tx.Exec(`UPDATE launcher_points SET balance = balance - ?, updated_ts = ? WHERE uid = ?`,
 		spotFinderPassCost, nowTs, st.UID); err != nil {
-		return st, err
-	}
-	if _, err := tx.Exec(`
-		INSERT OR IGNORE INTO launcher_spot_pass(uid, period, unlocked_ts)
-		VALUES (?, ?, ?)
-	`, st.UID, period, nowTs); err != nil {
 		return st, err
 	}
 	reason := "Spot-Finder Pass: Alle 18 Gewässer freigeschaltet (5h aktiv)"
@@ -657,75 +691,264 @@ func (m *Manager) AdminAdjustPoints(requestedUID int64, delta int, reason string
 	return m.SyncAndGetPoints(st.UID)
 }
 
-func (m *Manager) loadItemPointPrices() map[string]int {
-	prices := map[string]int{}
-	staticPath := filepath.Join(m.root, "server_data", "static.sqlite3")
-	if !fileExists(staticPath) {
-		return prices
-	}
-	db, err := openReadOnlyDB(staticPath)
-	if err != nil {
-		return prices
-	}
-	defer db.Close()
+type itemBundleComponent struct {
+	ItemID string `json:"cemjmlpafmc"`
+	Qty    int    `json:"ljnnpokapig"`
+}
 
-	rows, err := db.Query(`SELECT item_id, COALESCE(silver, 0), COALESCE(gold, 0) FROM item_price`)
-	if err != nil {
-		return prices
+type itemDefMeta struct {
+	Category      int
+	Kind          string
+	RequiredLevel int
+	Components    []itemBundleComponent
+}
+
+func parseItemAttrs(attrsJSON string) (int, []itemBundleComponent) {
+	reqLevel := 1
+	var components []itemBundleComponent
+	if strings.TrimSpace(attrsJSON) == "" {
+		return reqLevel, nil
 	}
-	defer rows.Close()
-	for rows.Next() {
-		var id string
-		var silver, gold float64
-		if err := rows.Scan(&id, &silver, &gold); err == nil {
-			prices[id] = computeItemPointCost(silver, gold)
+	var raw map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(attrsJSON), &raw); err != nil {
+		return reqLevel, nil
+	}
+	if lvlRaw, ok := raw["dlmaaeecbci"]; ok {
+		var lvlFloat float64
+		if json.Unmarshal(lvlRaw, &lvlFloat) == nil && int(lvlFloat) > 1 {
+			reqLevel = int(lvlFloat)
 		}
 	}
+	if compRaw, ok := raw["nbkhfhenbag"]; ok && string(compRaw) != "null" {
+		_ = json.Unmarshal(compRaw, &components)
+	}
+	return reqLevel, components
+}
+
+func isBlockedShopItem(itemID string, category int) bool {
+	low := strings.ToLower(strings.TrimSpace(itemID))
+	if low == "" || strings.HasPrefix(low, "wallet_") {
+		return true
+	}
+	switch category {
+	case 43, // wallet_*
+		74, // coupon_*
+		75, // internal premium_3d / premium_7d
+		76, // level_*_house
+		46, // internal groundbait state (feed_amur, feedcompleted)
+		48, 49, 50, 51, 53, 54, 81, // internal reel/gear placeholders
+		36, 4, 5, 7, 8, 9, 34, 52: // internal workshop parts (blanks, handles, guides, bearings, spools, brakes, knobs, gear mechs)
+		return true
+	}
+	return false
+}
+
+func shopItemMaxQty(category int, unitCost int) int {
+	switch category {
+	case 3, 6, 62, 63, 77, 79: // rods, reels, boats, motors, echo sounders, rod pods
+		return 1
+	}
+	if unitCost >= 1000 {
+		return 1
+	}
+	return 20
+}
+
+func (m *Manager) loadItemMetaMap(db *sql.DB) map[string]itemDefMeta {
+	metas := map[string]itemDefMeta{}
+	loadFrom := func(d *sql.DB) {
+		if d == nil {
+			return
+		}
+		rows, err := d.Query(`SELECT item_id, COALESCE(category, 0), COALESCE(kind, ''), COALESCE(attrs_json, '{}') FROM item_def`)
+		if err != nil {
+			return
+		}
+		defer rows.Close()
+		for rows.Next() {
+			var id, kind, attrs string
+			var cat int
+			if err := rows.Scan(&id, &cat, &kind, &attrs); err == nil {
+				reqLvl, comps := parseItemAttrs(attrs)
+				metas[id] = itemDefMeta{
+					Category:      cat,
+					Kind:          kind,
+					RequiredLevel: reqLvl,
+					Components:    comps,
+				}
+			}
+		}
+	}
+	staticPath := filepath.Join(m.root, "server_data", "static.sqlite3")
+	if fileExists(staticPath) {
+		if sdb, err := openReadOnlyDB(staticPath); err == nil {
+			loadFrom(sdb)
+			_ = sdb.Close()
+		}
+	}
+	loadFrom(db)
+	return metas
+}
+
+func (m *Manager) loadItemPointPrices() map[string]int {
+	return m.loadItemPointPricesWithDB(nil)
+}
+
+func (m *Manager) loadItemPointPricesWithDB(userDB *sql.DB) map[string]int {
+	prices := map[string]int{}
+	rawCosts := map[string][2]float64{} // [0]=silverCents, [1]=goldCents
+
+	collectFromDB := func(d *sql.DB) {
+		if d == nil {
+			return
+		}
+		// 1. Primary source: shop_item (official shelf prices; preserves silver where item_price may have silver=0).
+		if rows, err := d.Query(`SELECT item_id, COALESCE(MIN(NULLIF(silver, 0)), 0), COALESCE(MIN(NULLIF(gold, 0)), 0) FROM shop_item GROUP BY item_id`); err == nil {
+			for rows.Next() {
+				var id string
+				var silver, gold float64
+				if err := rows.Scan(&id, &silver, &gold); err == nil && (silver > 0 || gold > 0) {
+					rawCosts[id] = [2]float64{silver, gold}
+				}
+			}
+			rows.Close()
+		}
+		// 2. Fallback source: item_price ONLY if shop_item had neither silver nor gold.
+		if rows, err := d.Query(`SELECT item_id, COALESCE(silver, 0), COALESCE(gold, 0) FROM item_price`); err == nil {
+			for rows.Next() {
+				var id string
+				var silver, gold float64
+				if err := rows.Scan(&id, &silver, &gold); err == nil && (silver > 0 || gold > 0) {
+					if cur, ok := rawCosts[id]; !ok || (cur[0] == 0 && cur[1] == 0) {
+						rawCosts[id] = [2]float64{silver, gold}
+					}
+				}
+			}
+			rows.Close()
+		}
+	}
+
+	staticPath := filepath.Join(m.root, "server_data", "static.sqlite3")
+	if fileExists(staticPath) {
+		if sdb, err := openReadOnlyDB(staticPath); err == nil {
+			collectFromDB(sdb)
+			_ = sdb.Close()
+		}
+	}
+	collectFromDB(userDB)
+
+	for id, sg := range rawCosts {
+		if c := computeItemPointCost(sg[0], sg[1]); c > 0 {
+			prices[id] = c
+		}
+	}
+
+	metas := m.loadItemMetaMap(userDB)
+
+	// 3. Resolve set/box component sums so sets/boxes are priced fairly and never cheaper than their components.
+	var resolvePrice func(id string, depth int) int
+	resolvePrice = func(id string, depth int) int {
+		if depth > 6 {
+			return prices[id]
+		}
+		direct := prices[id]
+		meta, ok := metas[id]
+		if !ok || len(meta.Components) == 0 {
+			return direct
+		}
+		compSum := 0
+		for _, comp := range meta.Components {
+			if comp.ItemID == "" || comp.Qty <= 0 {
+				continue
+			}
+			unit := resolvePrice(comp.ItemID, depth+1)
+			if unit <= 0 {
+				unit = 50
+			}
+			compSum += unit * comp.Qty
+		}
+		if compSum > direct {
+			return compSum
+		}
+		return direct
+	}
+	for id, meta := range metas {
+		if len(meta.Components) > 0 {
+			if resolved := resolvePrice(id, 0); resolved > 0 {
+				prices[id] = resolved
+			}
+		}
+	}
+
+	// 4. Category medians for unpriced event/catalog items.
+	catVals := map[int][]int{}
+	for id, meta := range metas {
+		if p := prices[id]; p > 0 {
+			catVals[meta.Category] = append(catVals[meta.Category], p)
+		}
+	}
+	catMedian := map[int]int{}
+	for cat, vals := range catVals {
+		sort.Ints(vals)
+		med := vals[len(vals)/2]
+		if med < 50 {
+			med = 50
+		}
+		catMedian[cat] = med
+	}
+	for id, meta := range metas {
+		if prices[id] > 0 || isBlockedShopItem(id, meta.Category) {
+			continue
+		}
+		if med := catMedian[meta.Category]; med > 0 {
+			prices[id] = med
+			continue
+		}
+		switch meta.Category {
+		case 73: // gift bags / event boxes
+			prices[id] = 250
+		case 72, 82: // event cups / card decks
+			prices[id] = 150
+		case 3, 6, 62, 63, 77, 79: // equipment
+			prices[id] = 500
+		default:
+			prices[id] = 50
+		}
+	}
+
 	return prices
 }
 
 func computeItemPointCost(silverCents, goldCents float64) int {
-	// static.sqlite3 item_price stores silver/gold in cents (100 = 1.00).
-	s := silverCents / 100.0
-	g := goldCents / 100.0
-	if s > 0 {
-		switch {
-		case s < 50:
-			return 10
-		case s < 200:
-			return 18
-		case s < 800:
-			return 35
-		case s < 3000:
-			return 70
-		case s < 10000:
-			return 120
-		case s < 25000:
-			return 200
-		default:
-			return 300
+	// static.sqlite3 stores silver/gold in cents (100 = 1.00).
+	// Binding conversion rates: 1 Silver = 1 Point (1000 Silver = 1000 Pts), 1 Gold = 50 Points (100 Gold = 5000 Pts).
+	silverPts := 0
+	if silverCents > 0 {
+		silverPts = int(math.Round(silverCents / 100.0))
+		if silverPts < 1 {
+			silverPts = 1
 		}
 	}
-	if g > 0 {
-		pts := int(math.Round(g * 8))
-		if pts < 15 {
-			pts = 15
+	goldPts := 0
+	if goldCents > 0 {
+		goldPts = int(math.Round((goldCents / 100.0) * 50.0))
+		if goldPts < 1 {
+			goldPts = 1
 		}
-		if pts > 350 {
-			pts = 350
-		}
-		return pts
 	}
-	return 45
+	if silverPts > goldPts {
+		return silverPts
+	}
+	return goldPts
 }
 
 func (m *Manager) SearchPointShopItems(query string, limit int) ([]ShopItemOption, error) {
-	q := strings.ToLower(strings.TrimSpace(query))
-	if len(q) < 2 {
+	queries := expandSearchQueries(query)
+	if len(queries) == 0 || len(queries[0]) < 2 {
 		return []ShopItemOption{}, nil
 	}
-	if limit <= 0 || limit > 30 {
-		limit = 20
+	if limit <= 0 || limit > 200 {
+		limit = 150
 	}
 	if !fileExists(m.dbPath) {
 		return []ShopItemOption{}, nil
@@ -738,54 +961,64 @@ func (m *Manager) SearchPointShopItems(query string, limit int) ([]ShopItemOptio
 
 	deNames := i18n.ItemNames("de")
 	enNames := i18n.ItemNames("en")
-	priceMap := m.loadItemPointPrices()
+	priceMap := m.loadItemPointPricesWithDB(db)
 
-	rows, err := db.Query(`SELECT item_id, COALESCE(kind, '') FROM item_def ORDER BY item_id ASC`)
+	rows, err := db.Query(`SELECT item_id, COALESCE(category, 0), COALESCE(kind, ''), COALESCE(brand, ''), COALESCE(attrs_json, '{}') FROM item_def ORDER BY item_id ASC`)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 
-	matches := []ShopItemOption{}
+	type scoredShop struct {
+		opt   ShopItemOption
+		score int
+	}
+	matches := []scoredShop{}
 	for rows.Next() {
-		var id, kind string
-		if err := rows.Scan(&id, &kind); err != nil {
+		var id, kind, brand, attrs string
+		var cat int
+		if err := rows.Scan(&id, &cat, &kind, &brand, &attrs); err != nil {
 			continue
 		}
-		name := rewardItemLabelDE(id)
-		if name == id {
-			if n := strings.TrimSpace(deNames[id]); n != "" && !containsCJK(n) {
-				name = n
-			} else if n := strings.TrimSpace(enNames[id]); n != "" && !containsCJK(n) {
-				name = n
-			}
+		if isBlockedShopItem(id, cat) {
+			continue
 		}
-		hay := strings.ToLower(id + " " + name + " " + enNames[id] + " " + kind)
-		if strings.Contains(hay, q) {
+		name, catTag, evTag, hay := resolveLauncherItemMeta(id, cat, kind, brand, attrs, deNames, enNames)
+		if matchesAnySearchQuery(hay, queries) {
 			cost := priceMap[id]
 			if cost <= 0 {
-				cost = 60
+				cost = 50
 			}
-			matches = append(matches, ShopItemOption{
-				ItemID:     id,
-				NameDE:     name,
-				Kind:       kind,
-				CostPoints: cost,
+			reqLvl, _ := parseItemAttrs(attrs)
+			matches = append(matches, scoredShop{
+				opt: ShopItemOption{
+					ItemID:        id,
+					NameDE:        name,
+					Kind:          kind,
+					CategoryTag:   catTag,
+					EventTag:      evTag,
+					CostPoints:    cost,
+					RequiredLevel: reqLvl,
+					MaxQty:        shopItemMaxQty(cat, cost),
+				},
+				score: itemSearchPriority(name, id, cat, queries),
 			})
 		}
 	}
 	sort.Slice(matches, func(i, j int) bool {
-		pi := strings.HasPrefix(strings.ToLower(matches[i].NameDE), q) || strings.HasPrefix(strings.ToLower(matches[i].ItemID), q)
-		pj := strings.HasPrefix(strings.ToLower(matches[j].NameDE), q) || strings.HasPrefix(strings.ToLower(matches[j].ItemID), q)
-		if pi != pj {
-			return pi
+		if matches[i].score != matches[j].score {
+			return matches[i].score > matches[j].score
 		}
-		return matches[i].NameDE < matches[j].NameDE
+		return matches[i].opt.NameDE < matches[j].opt.NameDE
 	})
 	if len(matches) > limit {
 		matches = matches[:limit]
 	}
-	return matches, nil
+	out := make([]ShopItemOption, len(matches))
+	for i := range matches {
+		out[i] = matches[i].opt
+	}
+	return out, nil
 }
 
 func (m *Manager) RedeemShopBundle(requestedUID int64, bundleID string) (PointsState, string, error) {
@@ -916,21 +1149,9 @@ func (m *Manager) RedeemShopItem(requestedUID int64, itemID string, qty int64) (
 	if qty < 1 {
 		qty = 1
 	}
-	if qty > 20 {
-		qty = 20
-	}
 	st, err := m.SyncAndGetPoints(requestedUID)
 	if err != nil {
 		return st, "", err
-	}
-	priceMap := m.loadItemPointPrices()
-	unitCost := priceMap[itemID]
-	if unitCost <= 0 {
-		unitCost = 60
-	}
-	totalCost := unitCost * int(qty)
-	if st.Balance < totalCost {
-		return st, "", fmt.Errorf("Nicht genug Angelpunkte (%d vorhanden, benötigt: %d Pkt.)", st.Balance, totalCost)
 	}
 
 	db, err := openReadWriteDB(m.dbPath)
@@ -939,9 +1160,36 @@ func (m *Manager) RedeemShopItem(requestedUID int64, itemID string, qty int64) (
 	}
 	defer db.Close()
 
-	var exists int
-	if err := db.QueryRow(`SELECT COUNT(*) FROM item_def WHERE item_id = ?`, itemID).Scan(&exists); err != nil || exists == 0 {
+	var cat int
+	var kind, attrsJSON string
+	if err := db.QueryRow(`SELECT COALESCE(category, 0), COALESCE(kind, ''), COALESCE(attrs_json, '{}') FROM item_def WHERE item_id = ?`, itemID).
+		Scan(&cat, &kind, &attrsJSON); err != nil {
 		return st, "", fmt.Errorf("Item '%s' existiert nicht im Katalog", itemID)
+	}
+	if isBlockedShopItem(itemID, cat) {
+		return st, "", fmt.Errorf("Item '%s' ist ein internes System-Item und nicht im Shop kaufbar", itemID)
+	}
+
+	reqLevel, _ := parseItemAttrs(attrsJSON)
+	playerLevel := 1
+	_ = db.QueryRow(`SELECT COALESCE(level, 1) FROM profile WHERE uid = ?`, st.UID).Scan(&playerLevel)
+	if playerLevel < reqLevel {
+		return st, "", fmt.Errorf("Level %d erforderlich (dein Charakter hat Level %d)", reqLevel, playerLevel)
+	}
+
+	priceMap := m.loadItemPointPricesWithDB(db)
+	unitCost := priceMap[itemID]
+	if unitCost <= 0 {
+		unitCost = 50
+	}
+	maxQty := shopItemMaxQty(cat, unitCost)
+	if qty > int64(maxQty) {
+		return st, "", fmt.Errorf("Für '%s' sind maximal %d Stück pro Kauf zulässig", rewardItemLabelDE(itemID), maxQty)
+	}
+
+	totalCost := unitCost * int(qty)
+	if st.Balance < totalCost {
+		return st, "", fmt.Errorf("Nicht genug Angelpunkte (%d vorhanden, benötigt: %d Pkt.)", st.Balance, totalCost)
 	}
 
 	nowTs := float64(time.Now().Unix())

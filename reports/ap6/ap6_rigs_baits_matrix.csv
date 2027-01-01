@@ -1,0 +1,1401 @@
+﻿FishKey;Fisch_DE;Methode;Rig;Verifizierte_Top_Köder;Regel_Einschränkungen
+c.carp;Karausche;coarse;;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+c.carp;Karausche;float;Waggler / Bolognese / Match;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+c.carp;Karausche;bottom;Einfache Grundmontage / Paternoster;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+c.carp;Karausche;loop;Schlaufenmontage;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+c.carp;Karausche;maggot;Maggot-Rig;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+c.carp;Karausche;method;Method-Feeder;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+c.roach;Rotauge;coarse;;Graupenbrei, Borkenkäferlarve, Käsewürfel;Keine Kunstköder
+c.roach;Rotauge;float;Waggler / Bolognese / Match;Graupenbrei, Borkenkäferlarve, Käsewürfel;Keine Kunstköder
+c.roach;Rotauge;whip;Stippe (fest);Graupenbrei, Borkenkäferlarve, Käsewürfel;Keine Kunstköder
+c.roach;Rotauge;bottom;Einfache Grundmontage / Paternoster;Graupenbrei, Borkenkäferlarve, Käsewürfel;Keine Kunstköder
+c.roach;Rotauge;loop;Schlaufenmontage;Graupenbrei, Borkenkäferlarve, Käsewürfel;Keine Kunstköder
+crucian;Giebel;coarse;;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+crucian;Giebel;float;Waggler / Bolognese / Match;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+crucian;Giebel;whip;Stippe (fest);Graupenbrei, Wurm, muckworm;Keine Kunstköder
+crucian;Giebel;bottom;Einfache Grundmontage / Paternoster;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+crucian;Giebel;loop;Schlaufenmontage;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+crucian;Giebel;maggot;Maggot-Rig;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+crucian;Giebel;method;Method-Feeder;Graupenbrei, Wurm, muckworm;Keine Kunstköder
+perch;Flussbarsch;coarse;;Wurm, muckworm, Tiny Fish 4-006;Standard
+perch;Flussbarsch;float;Waggler / Bolognese / Match;Wurm, muckworm, Tiny Fish 4-006;Standard
+perch;Flussbarsch;whip;Stippe (fest);Wurm, muckworm, Tiny Fish 4-006;Standard
+perch;Flussbarsch;bottom;Einfache Grundmontage / Paternoster;Wurm, muckworm, Tiny Fish 4-006;Standard
+perch;Flussbarsch;loop;Schlaufenmontage;Wurm, muckworm, Tiny Fish 4-006;Standard
+perch;Flussbarsch;spin;Klassisch / Spinner / Wobbler;Wurm, muckworm, Tiny Fish 4-006;Standard
+perch;Flussbarsch;sbirolino;Sbirolino (schwimmend/sinkend);Wurm, muckworm, Tiny Fish 4-006;Standard
+perch;Flussbarsch;wacky;Wacky-Rig;Wurm, muckworm, Tiny Fish 4-006;Standard
+perch;Flussbarsch;jig;Jig-Montage;Wurm, muckworm, Tiny Fish 4-006;Standard
+perch;Flussbarsch;texas;Texas-Rig;Wurm, muckworm, Tiny Fish 4-006;Standard
+ruffe;Kaulbarsch;coarse;;muckworm, Wurm, Blutwurm;Standard
+ruffe;Kaulbarsch;float;Waggler / Bolognese / Match;muckworm, Wurm, Blutwurm;Standard
+ruffe;Kaulbarsch;bottom;Einfache Grundmontage / Paternoster;muckworm, Wurm, Blutwurm;Standard
+ruffe;Kaulbarsch;loop;Schlaufenmontage;muckworm, Wurm, Blutwurm;Standard
+ruffe;Kaulbarsch;maggot;Maggot-Rig;muckworm, Wurm, Blutwurm;Standard
+ruffe;Kaulbarsch;method;Method-Feeder;muckworm, Wurm, Blutwurm;Standard
+c_bleak;Laube;float;Waggler / Bolognese / Match;Fliegen, muckworm, Zauberer;Keine Kunstköder
+s.bream;Güster;coarse;;muckworm, Wurm, Käsewürfel;Keine Kunstköder
+s.bream;Güster;float;Waggler / Bolognese / Match;muckworm, Wurm, Käsewürfel;Keine Kunstköder
+s.bream;Güster;bottom;Einfache Grundmontage / Paternoster;muckworm, Wurm, Käsewürfel;Keine Kunstköder
+s.bream;Güster;loop;Schlaufenmontage;muckworm, Wurm, Käsewürfel;Keine Kunstköder
+s.bream;Güster;maggot;Maggot-Rig;muckworm, Wurm, Käsewürfel;Keine Kunstköder
+s.bream;Güster;method;Method-Feeder;muckworm, Wurm, Käsewürfel;Keine Kunstköder
+bream;Brachse;coarse;;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;float;Waggler / Bolognese / Match;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;bottom;Einfache Grundmontage / Paternoster;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;loop;Schlaufenmontage;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;maggot;Maggot-Rig;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;method;Method-Feeder;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+e.chub;Döbel;coarse;;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;float;Waggler / Bolognese / Match;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;bottom;Einfache Grundmontage / Paternoster;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;loop;Schlaufenmontage;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;spin;Klassisch / Spinner / Wobbler;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;sbirolino;Sbirolino (schwimmend/sinkend);muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;wacky;Wacky-Rig;muckworm, Wurm, Spiker #2 018;Standard
+a.sleeper;Schläfergrundel;coarse;;Fischstücke, Wurm, muckworm;Standard
+a.sleeper;Schläfergrundel;float;Waggler / Bolognese / Match;Fischstücke, Wurm, muckworm;Standard
+a.sleeper;Schläfergrundel;whip;Stippe (fest);Fischstücke, Wurm, muckworm;Standard
+a.sleeper;Schläfergrundel;bottom;Einfache Grundmontage / Paternoster;Fischstücke, Wurm, muckworm;Standard
+a.sleeper;Schläfergrundel;loop;Schlaufenmontage;Fischstücke, Wurm, muckworm;Standard
+s.orfe;Aland;coarse;;Orig Popper 4-F006, Cricket, muckworm;Standard
+s.orfe;Aland;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Cricket, muckworm;Standard
+s.orfe;Aland;whip;Stippe (fest);Orig Popper 4-F006, Cricket, muckworm;Standard
+s.orfe;Aland;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Cricket, muckworm;Standard
+s.orfe;Aland;loop;Schlaufenmontage;Orig Popper 4-F006, Cricket, muckworm;Standard
+tench;Schleie;float;Waggler / Bolognese / Match;Wurm, muckworm, Blutwurm;Keine Kunstköder
+tench;Schleie;whip;Stippe (fest);Wurm, muckworm, Blutwurm;Keine Kunstköder
+tench;Schleie;maggot;Maggot-Rig;Wurm, muckworm, Blutwurm;Keine Kunstköder
+tench;Schleie;method;Method-Feeder;Wurm, muckworm, Blutwurm;Keine Kunstköder
+tench;Schleie;spin;Klassisch / Spinner / Wobbler;Wurm, muckworm, Blutwurm;Keine Kunstköder
+tench;Schleie;sbirolino;Sbirolino (schwimmend/sinkend);Wurm, muckworm, Blutwurm;Keine Kunstköder
+tench;Schleie;wacky;Wacky-Rig;Wurm, muckworm, Blutwurm;Keine Kunstköder
+tench;Schleie;jig;Jig-Montage;Wurm, muckworm, Blutwurm;Keine Kunstköder
+tench;Schleie;texas;Texas-Rig;Wurm, muckworm, Blutwurm;Keine Kunstköder
+tench;Schleie;deep_hole;;Wurm, muckworm, Blutwurm;Keine Kunstköder
+vjun;Schlammpeitzger;coarse;;Blutwurm, Wurm, muckworm;Standard
+vjun;Schlammpeitzger;float;Waggler / Bolognese / Match;Blutwurm, Wurm, muckworm;Standard
+vjun;Schlammpeitzger;bottom;Einfache Grundmontage / Paternoster;Blutwurm, Wurm, muckworm;Standard
+vjun;Schlammpeitzger;loop;Schlaufenmontage;Blutwurm, Wurm, muckworm;Standard
+m_carp;Spiegelkarpfen;carp;;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+m_carp;Spiegelkarpfen;bottom;Einfache Grundmontage / Paternoster;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+m_carp;Spiegelkarpfen;loop;Schlaufenmontage;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+m_carp;Spiegelkarpfen;hair;Haarmontage;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+m_carp;Spiegelkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+m_carp;Spiegelkarpfen;method;Method-Feeder;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+m_carp;Spiegelkarpfen;maggot;Maggot-Rig;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+m_carp;Spiegelkarpfen;zig;Zig-Rig;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+m_carp;Spiegelkarpfen;deep_hole;;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+frog;Grasfrosch;float;Waggler / Bolognese / Match;Fliegen, Blutwurm, Graupenbrei;Keine Kunstköder
+frog;Grasfrosch;whip;Stippe (fest);Fliegen, Blutwurm, Graupenbrei;Keine Kunstköder
+g_tench;Goldschleie;float;Waggler / Bolognese / Match;muckworm, Wurm, Blutwurm;Keine Kunstköder
+g_tench;Goldschleie;whip;Stippe (fest);muckworm, Wurm, Blutwurm;Keine Kunstköder
+g_tench;Goldschleie;maggot;Maggot-Rig;muckworm, Wurm, Blutwurm;Keine Kunstköder
+g_tench;Goldschleie;method;Method-Feeder;muckworm, Wurm, Blutwurm;Keine Kunstköder
+carp;Schuppenkarpfen;carp;;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;float;Waggler / Bolognese / Match;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;whip;Stippe (fest);Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;bottom;Einfache Grundmontage / Paternoster;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;loop;Schlaufenmontage;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;hair;Haarmontage;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;method;Method-Feeder;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;maggot;Maggot-Rig;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;zig;Zig-Rig;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+midori_g;Midori goi;carp;;Wurm, muckworm, Süßer Teig;Keine Kunstköder
+midori_g;Midori goi;float;Waggler / Bolognese / Match;Wurm, muckworm, Süßer Teig;Keine Kunstköder
+midori_g;Midori goi;whip;Stippe (fest);Wurm, muckworm, Süßer Teig;Keine Kunstköder
+midori_g;Midori goi;bottom;Einfache Grundmontage / Paternoster;Wurm, muckworm, Süßer Teig;Keine Kunstköder
+midori_g;Midori goi;loop;Schlaufenmontage;Wurm, muckworm, Süßer Teig;Keine Kunstköder
+midori_g;Midori goi;hair;Haarmontage;Wurm, muckworm, Süßer Teig;Keine Kunstköder
+midori_g;Midori goi;popup;Pop-Up / Chod / Hinged Stiff;Wurm, muckworm, Süßer Teig;Keine Kunstköder
+midori_g;Midori goi;method;Method-Feeder;Wurm, muckworm, Süßer Teig;Keine Kunstköder
+midori_g;Midori goi;maggot;Maggot-Rig;Wurm, muckworm, Süßer Teig;Keine Kunstköder
+midori_g;Midori goi;zig;Zig-Rig;Wurm, muckworm, Süßer Teig;Keine Kunstköder
+n.pike;Hecht;float;Waggler / Bolognese / Match;Wurm, muckworm, Blutwurm;Standard
+n.pike;Hecht;whip;Stippe (fest);Wurm, muckworm, Blutwurm;Standard
+n.pike;Hecht;maggot;Maggot-Rig;Wurm, muckworm, Blutwurm;Standard
+n.pike;Hecht;method;Method-Feeder;Wurm, muckworm, Blutwurm;Standard
+n.pike;Hecht;spin;Klassisch / Spinner / Wobbler;Wurm, muckworm, Blutwurm;Standard
+n.pike;Hecht;sbirolino;Sbirolino (schwimmend/sinkend);Wurm, muckworm, Blutwurm;Standard
+n.pike;Hecht;wacky;Wacky-Rig;Wurm, muckworm, Blutwurm;Standard
+n.pike;Hecht;jig;Jig-Montage;Wurm, muckworm, Blutwurm;Standard
+n.pike;Hecht;texas;Texas-Rig;Wurm, muckworm, Blutwurm;Standard
+n.pike;Hecht;deep_hole;;Wurm, muckworm, Blutwurm;Standard
+w_catfish;Wels;predator;;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Standard
+w_catfish;Wels;bottom;Einfache Grundmontage / Paternoster;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Standard
+w_catfish;Wels;loop;Schlaufenmontage;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Standard
+w_catfish;Wels;jig;Jig-Montage;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Standard
+w_catfish;Wels;texas;Texas-Rig;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Standard
+w_catfish;Wels;deep_hole;;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Standard
+lm_b_bass;Forellenbarsch;spin;Klassisch / Spinner / Wobbler;Perfect Craw 3.5 006, Fat-Back F7-004, Finesse Micro Jig 1/8 oz 002;Standard
+lm_b_bass;Forellenbarsch;sbirolino;Sbirolino (schwimmend/sinkend);Perfect Craw 3.5 006, Fat-Back F7-004, Finesse Micro Jig 1/8 oz 002;Standard
+lm_b_bass;Forellenbarsch;wacky;Wacky-Rig;Perfect Craw 3.5 006, Fat-Back F7-004, Finesse Micro Jig 1/8 oz 002;Standard
+lm_b_bass;Forellenbarsch;jig;Jig-Montage;Perfect Craw 3.5 006, Fat-Back F7-004, Finesse Micro Jig 1/8 oz 002;Standard
+lm_b_bass;Forellenbarsch;texas;Texas-Rig;Perfect Craw 3.5 006, Fat-Back F7-004, Finesse Micro Jig 1/8 oz 002;Standard
+sm_bass;Schwarzbarsch;spin;Klassisch / Spinner / Wobbler;Brilliance Colorado 1/4 oz 001, Wurm, Finesse Micro Jig 1/8 oz 002;Standard
+sm_bass;Schwarzbarsch;sbirolino;Sbirolino (schwimmend/sinkend);Brilliance Colorado 1/4 oz 001, Wurm, Finesse Micro Jig 1/8 oz 002;Standard
+sm_bass;Schwarzbarsch;wacky;Wacky-Rig;Brilliance Colorado 1/4 oz 001, Wurm, Finesse Micro Jig 1/8 oz 002;Standard
+sm_bass;Schwarzbarsch;jig;Jig-Montage;Brilliance Colorado 1/4 oz 001, Wurm, Finesse Micro Jig 1/8 oz 002;Standard
+sm_bass;Schwarzbarsch;texas;Texas-Rig;Brilliance Colorado 1/4 oz 001, Wurm, Finesse Micro Jig 1/8 oz 002;Standard
+resfish;Rotohr-Sonnenbarsch;coarse;;Finesse Micro Jig 1/8 oz 002, Wurm, muckworm;Standard
+resfish;Rotohr-Sonnenbarsch;float;Waggler / Bolognese / Match;Finesse Micro Jig 1/8 oz 002, Wurm, muckworm;Standard
+resfish;Rotohr-Sonnenbarsch;bottom;Einfache Grundmontage / Paternoster;Finesse Micro Jig 1/8 oz 002, Wurm, muckworm;Standard
+resfish;Rotohr-Sonnenbarsch;loop;Schlaufenmontage;Finesse Micro Jig 1/8 oz 002, Wurm, muckworm;Standard
+resfish;Rotohr-Sonnenbarsch;deep_hole;;Finesse Micro Jig 1/8 oz 002, Wurm, muckworm;Standard
+white_crappie;Weißer Crappie;coarse;;Wurm, Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001;Standard
+white_crappie;Weißer Crappie;float;Waggler / Bolognese / Match;Wurm, Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001;Standard
+white_crappie;Weißer Crappie;bottom;Einfache Grundmontage / Paternoster;Wurm, Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001;Standard
+white_crappie;Weißer Crappie;loop;Schlaufenmontage;Wurm, Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001;Standard
+b_gill;Blauer Sonnenbarsch;coarse;;Wurm, Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001;Standard
+b_gill;Blauer Sonnenbarsch;float;Waggler / Bolognese / Match;Wurm, Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001;Standard
+b_gill;Blauer Sonnenbarsch;bottom;Einfache Grundmontage / Paternoster;Wurm, Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001;Standard
+b_gill;Blauer Sonnenbarsch;loop;Schlaufenmontage;Wurm, Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001;Standard
+sp_bass;Gepunkteter Barsch;spin;Klassisch / Spinner / Wobbler;Brilliance Colorado 1/4 oz 001, Finesse Micro Jig 1/8 oz 002, X-Walker F100-07;Standard
+sp_bass;Gepunkteter Barsch;sbirolino;Sbirolino (schwimmend/sinkend);Brilliance Colorado 1/4 oz 001, Finesse Micro Jig 1/8 oz 002, X-Walker F100-07;Standard
+sp_bass;Gepunkteter Barsch;wacky;Wacky-Rig;Brilliance Colorado 1/4 oz 001, Finesse Micro Jig 1/8 oz 002, X-Walker F100-07;Standard
+sp_bass;Gepunkteter Barsch;jig;Jig-Montage;Brilliance Colorado 1/4 oz 001, Finesse Micro Jig 1/8 oz 002, X-Walker F100-07;Standard
+sp_bass;Gepunkteter Barsch;texas;Texas-Rig;Brilliance Colorado 1/4 oz 001, Finesse Micro Jig 1/8 oz 002, X-Walker F100-07;Standard
+warm;Warmouth;coarse;;Finesse Micro Jig 1/8 oz 002, Wurm, muckworm;Standard
+warm;Warmouth;float;Waggler / Bolognese / Match;Finesse Micro Jig 1/8 oz 002, Wurm, muckworm;Standard
+warm;Warmouth;bottom;Einfache Grundmontage / Paternoster;Finesse Micro Jig 1/8 oz 002, Wurm, muckworm;Standard
+warm;Warmouth;loop;Schlaufenmontage;Finesse Micro Jig 1/8 oz 002, Wurm, muckworm;Standard
+black_crappie;Schwarzer Crappie;spin;Klassisch / Spinner / Wobbler;Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+black_crappie;Schwarzer Crappie;sbirolino;Sbirolino (schwimmend/sinkend);Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+black_crappie;Schwarzer Crappie;wacky;Wacky-Rig;Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+black_crappie;Schwarzer Crappie;jig;Jig-Montage;Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+black_crappie;Schwarzer Crappie;texas;Texas-Rig;Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+bp_bass;Augenfleckenkammbarsch;spin;Klassisch / Spinner / Wobbler;Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+bp_bass;Augenfleckenkammbarsch;sbirolino;Sbirolino (schwimmend/sinkend);Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+bp_bass;Augenfleckenkammbarsch;wacky;Wacky-Rig;Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+bp_bass;Augenfleckenkammbarsch;jig;Jig-Montage;Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+bp_bass;Augenfleckenkammbarsch;texas;Texas-Rig;Fat-Back F7-004, Perfect Craw 3.5 006, Finesse Micro Jig 1/8 oz 002;Standard
+g_shad;Amerikanischer Maifisch;coarse;;Wurm, muckworm, Spiker #2 018;Standard
+g_shad;Amerikanischer Maifisch;float;Waggler / Bolognese / Match;Wurm, muckworm, Spiker #2 018;Standard
+g_shad;Amerikanischer Maifisch;whip;Stippe (fest);Wurm, muckworm, Spiker #2 018;Standard
+g_shad;Amerikanischer Maifisch;bottom;Einfache Grundmontage / Paternoster;Wurm, muckworm, Spiker #2 018;Standard
+g_shad;Amerikanischer Maifisch;loop;Schlaufenmontage;Wurm, muckworm, Spiker #2 018;Standard
+hs_bass;Streifenbarsch;coarse;;X-Crank F60-03, Fat-Back F7-004, Brilliance Colorado 1/4 oz 001;Standard
+hs_bass;Streifenbarsch;float;Waggler / Bolognese / Match;X-Crank F60-03, Fat-Back F7-004, Brilliance Colorado 1/4 oz 001;Standard
+hs_bass;Streifenbarsch;bottom;Einfache Grundmontage / Paternoster;X-Crank F60-03, Fat-Back F7-004, Brilliance Colorado 1/4 oz 001;Standard
+hs_bass;Streifenbarsch;loop;Schlaufenmontage;X-Crank F60-03, Fat-Back F7-004, Brilliance Colorado 1/4 oz 001;Standard
+fwdrum;Süßwassertrommler;coarse;;Finesse Micro Jig 1/8 oz 002, Perfect Craw 3.5 006, Wurm;Standard
+fwdrum;Süßwassertrommler;float;Waggler / Bolognese / Match;Finesse Micro Jig 1/8 oz 002, Perfect Craw 3.5 006, Wurm;Standard
+fwdrum;Süßwassertrommler;bottom;Einfache Grundmontage / Paternoster;Finesse Micro Jig 1/8 oz 002, Perfect Craw 3.5 006, Wurm;Standard
+fwdrum;Süßwassertrommler;loop;Schlaufenmontage;Finesse Micro Jig 1/8 oz 002, Perfect Craw 3.5 006, Wurm;Standard
+s_bass;Felsenbarsch;coarse;;Perfect Craw 3.5 006, Fat-Back F7-004, X-Crank F60-03;Standard
+s_bass;Felsenbarsch;float;Waggler / Bolognese / Match;Perfect Craw 3.5 006, Fat-Back F7-004, X-Crank F60-03;Standard
+s_bass;Felsenbarsch;bottom;Einfache Grundmontage / Paternoster;Perfect Craw 3.5 006, Fat-Back F7-004, X-Crank F60-03;Standard
+s_bass;Felsenbarsch;loop;Schlaufenmontage;Perfect Craw 3.5 006, Fat-Back F7-004, X-Crank F60-03;Standard
+s_bass;Felsenbarsch;deep_hole;;Perfect Craw 3.5 006, Fat-Back F7-004, X-Crank F60-03;Standard
+walleye;Walleye;predator;;Finesse Micro Jig 1/8 oz 002, Fischstücke, Perfect Craw 3.5 006;Standard
+walleye;Walleye;bottom;Einfache Grundmontage / Paternoster;Finesse Micro Jig 1/8 oz 002, Fischstücke, Perfect Craw 3.5 006;Standard
+walleye;Walleye;loop;Schlaufenmontage;Finesse Micro Jig 1/8 oz 002, Fischstücke, Perfect Craw 3.5 006;Standard
+walleye;Walleye;spin;Klassisch / Spinner / Wobbler;Finesse Micro Jig 1/8 oz 002, Fischstücke, Perfect Craw 3.5 006;Standard
+walleye;Walleye;sbirolino;Sbirolino (schwimmend/sinkend);Finesse Micro Jig 1/8 oz 002, Fischstücke, Perfect Craw 3.5 006;Standard
+walleye;Walleye;wacky;Wacky-Rig;Finesse Micro Jig 1/8 oz 002, Fischstücke, Perfect Craw 3.5 006;Standard
+walleye;Walleye;jig;Jig-Montage;Finesse Micro Jig 1/8 oz 002, Fischstücke, Perfect Craw 3.5 006;Standard
+walleye;Walleye;texas;Texas-Rig;Finesse Micro Jig 1/8 oz 002, Fischstücke, Perfect Craw 3.5 006;Standard
+ch_catfish;Getüpfelter Gabelwels;predator;;Fischstücke, Wurm, Finesse Micro Jig 1/8 oz 002;Standard
+ch_catfish;Getüpfelter Gabelwels;bottom;Einfache Grundmontage / Paternoster;Fischstücke, Wurm, Finesse Micro Jig 1/8 oz 002;Standard
+ch_catfish;Getüpfelter Gabelwels;loop;Schlaufenmontage;Fischstücke, Wurm, Finesse Micro Jig 1/8 oz 002;Standard
+ch_catfish;Getüpfelter Gabelwels;deep_hole;;Fischstücke, Wurm, Finesse Micro Jig 1/8 oz 002;Standard
+wh_bass;Weißbarsch;coarse;;Finesse Micro Jig 1/8 oz 002, Wurm, Brilliance Colorado 1/4 oz 001;Standard
+wh_bass;Weißbarsch;float;Waggler / Bolognese / Match;Finesse Micro Jig 1/8 oz 002, Wurm, Brilliance Colorado 1/4 oz 001;Standard
+wh_bass;Weißbarsch;bottom;Einfache Grundmontage / Paternoster;Finesse Micro Jig 1/8 oz 002, Wurm, Brilliance Colorado 1/4 oz 001;Standard
+wh_bass;Weißbarsch;loop;Schlaufenmontage;Finesse Micro Jig 1/8 oz 002, Wurm, Brilliance Colorado 1/4 oz 001;Standard
+fhcatfish;Flachkopfwels;predator;;Fischstücke, Finesse Micro Jig 1/8 oz 002, Wurm;Standard
+fhcatfish;Flachkopfwels;bottom;Einfache Grundmontage / Paternoster;Fischstücke, Finesse Micro Jig 1/8 oz 002, Wurm;Standard
+fhcatfish;Flachkopfwels;loop;Schlaufenmontage;Fischstücke, Finesse Micro Jig 1/8 oz 002, Wurm;Standard
+agar;Alligatorhecht;spin;Klassisch / Spinner / Wobbler;Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001, Perfect Craw 3.5 006;Standard
+agar;Alligatorhecht;sbirolino;Sbirolino (schwimmend/sinkend);Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001, Perfect Craw 3.5 006;Standard
+agar;Alligatorhecht;wacky;Wacky-Rig;Finesse Micro Jig 1/8 oz 002, Brilliance Colorado 1/4 oz 001, Perfect Craw 3.5 006;Standard
+sgar;Gefleckter Knochenhecht;spin;Klassisch / Spinner / Wobbler;Finesse Micro Jig 1/8 oz 002, Fat-Back F7-004, Brilliance Colorado 1/4 oz 001;Standard
+sgar;Gefleckter Knochenhecht;sbirolino;Sbirolino (schwimmend/sinkend);Finesse Micro Jig 1/8 oz 002, Fat-Back F7-004, Brilliance Colorado 1/4 oz 001;Standard
+sgar;Gefleckter Knochenhecht;wacky;Wacky-Rig;Finesse Micro Jig 1/8 oz 002, Fat-Back F7-004, Brilliance Colorado 1/4 oz 001;Standard
+dace;Hasel;float;Waggler / Bolognese / Match;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+gudgeon;Gründling;coarse;;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;float;Waggler / Bolognese / Match;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;bottom;Einfache Grundmontage / Paternoster;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;loop;Schlaufenmontage;muckworm, Wurm, Fliegen;Keine Kunstköder
+ruffe;Kaulbarsch;predator;;muckworm, Wurm, Blutwurm;Standard
+s.bream;Güster;whip;Stippe (fest);muckworm, Wurm, Käsewürfel;Keine Kunstköder
+c_nase;Nase;coarse;;muckworm, Algen, Graupenbrei;Keine Kunstköder
+c_nase;Nase;float;Waggler / Bolognese / Match;muckworm, Algen, Graupenbrei;Keine Kunstköder
+c_nase;Nase;bottom;Einfache Grundmontage / Paternoster;muckworm, Algen, Graupenbrei;Keine Kunstköder
+c_nase;Nase;loop;Schlaufenmontage;muckworm, Algen, Graupenbrei;Keine Kunstköder
+s.orfe;Aland;deep_hole;;Orig Popper 4-F006, Cricket, muckworm;Standard
+burbot;Quappe;predator;;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Keine Blinker
+burbot;Quappe;bottom;Einfache Grundmontage / Paternoster;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Keine Blinker
+burbot;Quappe;loop;Schlaufenmontage;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Keine Blinker
+burbot;Quappe;jig;Jig-Montage;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Keine Blinker
+burbot;Quappe;texas;Texas-Rig;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Keine Blinker
+burbot;Quappe;deep_hole;;Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Keine Blinker
+c.carp;Karausche;whip;Stippe (fest);Graupenbrei, Wurm, muckworm;Keine Kunstköder
+ruffe_n;Don-Kaulbarsch;coarse;;muckworm, Wurm, Wolchow-Mistwurm;Standard
+ruffe_n;Don-Kaulbarsch;float;Waggler / Bolognese / Match;muckworm, Wurm, Wolchow-Mistwurm;Standard
+ruffe_n;Don-Kaulbarsch;bottom;Einfache Grundmontage / Paternoster;muckworm, Wurm, Wolchow-Mistwurm;Standard
+ruffe_n;Don-Kaulbarsch;loop;Schlaufenmontage;muckworm, Wurm, Wolchow-Mistwurm;Standard
+asp;Rapfen;spin;Klassisch / Spinner / Wobbler;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+asp;Rapfen;sbirolino;Sbirolino (schwimmend/sinkend);Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+asp;Rapfen;wacky;Wacky-Rig;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+asp;Rapfen;deep_hole;;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+b_bream;Zope;coarse;;Käsewürfel, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+b_bream;Zope;float;Waggler / Bolognese / Match;Käsewürfel, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+b_bream;Zope;whip;Stippe (fest);Käsewürfel, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+b_bream;Zope;bottom;Einfache Grundmontage / Paternoster;Käsewürfel, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+b_bream;Zope;loop;Schlaufenmontage;Käsewürfel, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+e.pikeperch;Zander;predator;;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;spin;Klassisch / Spinner / Wobbler;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;sbirolino;Sbirolino (schwimmend/sinkend);Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;wacky;Wacky-Rig;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;jig;Jig-Montage;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;texas;Texas-Rig;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;deep_hole;;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+barsch;Steinschill;predator;;Finesse Micro Jig 1/8 oz 002, muckworm, Tiny Fish 4-008;Standard
+barsch;Steinschill;bottom;Einfache Grundmontage / Paternoster;Finesse Micro Jig 1/8 oz 002, muckworm, Tiny Fish 4-008;Standard
+barsch;Steinschill;loop;Schlaufenmontage;Finesse Micro Jig 1/8 oz 002, muckworm, Tiny Fish 4-008;Standard
+barsch;Steinschill;spin;Klassisch / Spinner / Wobbler;Finesse Micro Jig 1/8 oz 002, muckworm, Tiny Fish 4-008;Standard
+barsch;Steinschill;sbirolino;Sbirolino (schwimmend/sinkend);Finesse Micro Jig 1/8 oz 002, muckworm, Tiny Fish 4-008;Standard
+barsch;Steinschill;wacky;Wacky-Rig;Finesse Micro Jig 1/8 oz 002, muckworm, Tiny Fish 4-008;Standard
+barsch;Steinschill;jig;Jig-Montage;Finesse Micro Jig 1/8 oz 002, muckworm, Tiny Fish 4-008;Standard
+barsch;Steinschill;texas;Texas-Rig;Finesse Micro Jig 1/8 oz 002, muckworm, Tiny Fish 4-008;Standard
+wa_bream;Zobel;coarse;;muckworm, Borkenkäferlarve, Köcherfliegenlarve;Keine Kunstköder
+wa_bream;Zobel;float;Waggler / Bolognese / Match;muckworm, Borkenkäferlarve, Köcherfliegenlarve;Keine Kunstköder
+wa_bream;Zobel;bottom;Einfache Grundmontage / Paternoster;muckworm, Borkenkäferlarve, Köcherfliegenlarve;Keine Kunstköder
+wa_bream;Zobel;loop;Schlaufenmontage;muckworm, Borkenkäferlarve, Köcherfliegenlarve;Keine Kunstköder
+carp;Schuppenkarpfen;deep_hole;;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+crawfish;Flusskrebs;coarse;;muckworm, Wolchow-Mistwurm, Wurm;Keine Kunstköder
+crawfish;Flusskrebs;float;Waggler / Bolognese / Match;muckworm, Wolchow-Mistwurm, Wurm;Keine Kunstköder
+crawfish;Flusskrebs;bottom;Einfache Grundmontage / Paternoster;muckworm, Wolchow-Mistwurm, Wurm;Keine Kunstköder
+crawfish;Flusskrebs;loop;Schlaufenmontage;muckworm, Wolchow-Mistwurm, Wurm;Keine Kunstköder
+dreissena;Fluss-Wandermuschel;coarse;;Algen, muckworm, Wurm;Keine Kunstköder
+dreissena;Fluss-Wandermuschel;float;Waggler / Bolognese / Match;Algen, muckworm, Wurm;Keine Kunstköder
+dreissena;Fluss-Wandermuschel;bottom;Einfache Grundmontage / Paternoster;Algen, muckworm, Wurm;Keine Kunstköder
+dreissena;Fluss-Wandermuschel;loop;Schlaufenmontage;Algen, muckworm, Wurm;Keine Kunstköder
+freshwater_mussel;Flussmuschel;coarse;;muckworm, Algen, Wurm;Keine Kunstköder
+freshwater_mussel;Flussmuschel;float;Waggler / Bolognese / Match;muckworm, Algen, Wurm;Keine Kunstköder
+freshwater_mussel;Flussmuschel;whip;Stippe (fest);muckworm, Algen, Wurm;Keine Kunstköder
+freshwater_mussel;Flussmuschel;bottom;Einfache Grundmontage / Paternoster;muckworm, Algen, Wurm;Keine Kunstköder
+freshwater_mussel;Flussmuschel;loop;Schlaufenmontage;muckworm, Algen, Wurm;Keine Kunstköder
+bream;Brachse;whip;Stippe (fest);Graupenbrei, muckworm, Wurm;Keine Kunstköder
+carp;Schuppenkarpfen;predator;;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;jig;Jig-Montage;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+carp;Schuppenkarpfen;texas;Texas-Rig;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+g_carp;Weißer Amur;carp;;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+g_carp;Weißer Amur;float;Waggler / Bolognese / Match;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+g_carp;Weißer Amur;bottom;Einfache Grundmontage / Paternoster;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+g_carp;Weißer Amur;loop;Schlaufenmontage;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+g_carp;Weißer Amur;hair;Haarmontage;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+g_carp;Weißer Amur;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+g_carp;Weißer Amur;method;Method-Feeder;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+g_carp;Weißer Amur;maggot;Maggot-Rig;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+g_carp;Weißer Amur;zig;Zig-Rig;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+c_bleak;Laube;coarse;;Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;bottom;Einfache Grundmontage / Paternoster;Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;loop;Schlaufenmontage;Fliegen, muckworm, Zauberer;Keine Kunstköder
+burbot;Quappe;carp;;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Blinker
+burbot;Quappe;float;Waggler / Bolognese / Match;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Blinker
+burbot;Quappe;hair;Haarmontage;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Blinker
+burbot;Quappe;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Blinker
+burbot;Quappe;method;Method-Feeder;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Blinker
+burbot;Quappe;maggot;Maggot-Rig;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Blinker
+burbot;Quappe;zig;Zig-Rig;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Blinker
+sig_ostr;Ostrog Felchen;coarse;;Wurm, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sig_ostr;Ostrog Felchen;float;Waggler / Bolognese / Match;Wurm, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sig_ostr;Ostrog Felchen;bottom;Einfache Grundmontage / Paternoster;Wurm, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sig_ostr;Ostrog Felchen;loop;Schlaufenmontage;Wurm, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sig_ostr;Ostrog Felchen;deep_hole;;Wurm, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+b_carp;Schwarzer Amur;carp;;Kartoffelwürfel, Kohlblatt, Nashornkäferlarve;Keine Kunstköder
+b_carp;Schwarzer Amur;float;Waggler / Bolognese / Match;Kartoffelwürfel, Kohlblatt, Nashornkäferlarve;Keine Kunstköder
+b_carp;Schwarzer Amur;bottom;Einfache Grundmontage / Paternoster;Kartoffelwürfel, Kohlblatt, Nashornkäferlarve;Keine Kunstköder
+b_carp;Schwarzer Amur;loop;Schlaufenmontage;Kartoffelwürfel, Kohlblatt, Nashornkäferlarve;Keine Kunstköder
+b_carp;Schwarzer Amur;hair;Haarmontage;Kartoffelwürfel, Kohlblatt, Nashornkäferlarve;Keine Kunstköder
+b_carp;Schwarzer Amur;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Kohlblatt, Nashornkäferlarve;Keine Kunstköder
+b_carp;Schwarzer Amur;method;Method-Feeder;Kartoffelwürfel, Kohlblatt, Nashornkäferlarve;Keine Kunstköder
+b_carp;Schwarzer Amur;maggot;Maggot-Rig;Kartoffelwürfel, Kohlblatt, Nashornkäferlarve;Keine Kunstköder
+b_carp;Schwarzer Amur;zig;Zig-Rig;Kartoffelwürfel, Kohlblatt, Nashornkäferlarve;Keine Kunstköder
+eel;Aal;predator;;Fischstücke, Quicker 3-001, Nachtkriecher;Standard
+eel;Aal;bottom;Einfache Grundmontage / Paternoster;Fischstücke, Quicker 3-001, Nachtkriecher;Standard
+eel;Aal;loop;Schlaufenmontage;Fischstücke, Quicker 3-001, Nachtkriecher;Standard
+a_grayling;Europäische Äsche;spin;Klassisch / Spinner / Wobbler;Spiker #2 016, Spiker #2 018, Hornet #1 001;Standard
+a_grayling;Europäische Äsche;float;Waggler / Bolognese / Match;Spiker #2 016, Spiker #2 018, Hornet #1 001;Standard
+a_grayling;Europäische Äsche;sbirolino;Sbirolino (schwimmend/sinkend);Spiker #2 016, Spiker #2 018, Hornet #1 001;Standard
+a_grayling;Europäische Äsche;wacky;Wacky-Rig;Spiker #2 016, Spiker #2 018, Hornet #1 001;Standard
+riv_brown_trout;Bachforelle;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+riv_brown_trout;Bachforelle;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+riv_brown_trout;Bachforelle;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+riv_brown_trout;Bachforelle;wacky;Wacky-Rig;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+asp;Rapfen;coarse;;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+asp;Rapfen;float;Waggler / Bolognese / Match;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+asp;Rapfen;whip;Stippe (fest);Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+asp;Rapfen;bottom;Einfache Grundmontage / Paternoster;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+asp;Rapfen;loop;Schlaufenmontage;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+sig_p;Kleine Bodenrenke;coarse;;Spiker #2 018, Spiker #2 016, Hornet #1 001;Standard
+sig_p;Kleine Bodenrenke;float;Waggler / Bolognese / Match;Spiker #2 018, Spiker #2 016, Hornet #1 001;Standard
+sig_p;Kleine Bodenrenke;bottom;Einfache Grundmontage / Paternoster;Spiker #2 018, Spiker #2 016, Hornet #1 001;Standard
+sig_p;Kleine Bodenrenke;loop;Schlaufenmontage;Spiker #2 018, Spiker #2 016, Hornet #1 001;Standard
+gudgeon;Gründling;maggot;Maggot-Rig;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;method;Method-Feeder;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;deep_hole;;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;carp;;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;hair;Haarmontage;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;popup;Pop-Up / Chod / Hinged Stiff;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;zig;Zig-Rig;muckworm, Wurm, Fliegen;Keine Kunstköder
+ruffe;Kaulbarsch;deep_hole;;muckworm, Wurm, Blutwurm;Standard
+taimen;Taimen;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+taimen;Taimen;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+taimen;Taimen;wacky;Wacky-Rig;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+taimen;Taimen;predator;;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+taimen;Taimen;jig;Jig-Montage;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+taimen;Taimen;texas;Texas-Rig;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+taimen;Taimen;deep_hole;;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+taimen;Taimen;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+taimen;Taimen;loop;Schlaufenmontage;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+e.chub;Döbel;deep_hole;;muckworm, Wurm, Spiker #2 018;Standard
+crawfish;Flusskrebs;spin;Klassisch / Spinner / Wobbler;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Keine Kunstköder
+crawfish;Flusskrebs;sbirolino;Sbirolino (schwimmend/sinkend);Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Keine Kunstköder
+crawfish;Flusskrebs;wacky;Wacky-Rig;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Keine Kunstköder
+crawfish;Flusskrebs;deep_hole;;Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Keine Kunstköder
+crawfish;Flusskrebs;whip;Stippe (fest);Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Keine Kunstköder
+e.pikeperch;Zander;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+e.pikeperch;Zander;loop;Schlaufenmontage;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+sterlet;Sterlet;predator;;Wurm, Nashornkäferlarve, Maulwurfsgrille;Standard
+sterlet;Sterlet;bottom;Einfache Grundmontage / Paternoster;Wurm, Nashornkäferlarve, Maulwurfsgrille;Standard
+sterlet;Sterlet;loop;Schlaufenmontage;Wurm, Nashornkäferlarve, Maulwurfsgrille;Standard
+zs_grayling;Arktische Äsche;predator;;Fischstücke, Wurm, Nasty Worm 4.5-001;Standard
+zs_grayling;Arktische Äsche;bottom;Einfache Grundmontage / Paternoster;Fischstücke, Wurm, Nasty Worm 4.5-001;Standard
+zs_grayling;Arktische Äsche;loop;Schlaufenmontage;Fischstücke, Wurm, Nasty Worm 4.5-001;Standard
+zs_grayling;Arktische Äsche;jig;Jig-Montage;Fischstücke, Wurm, Nasty Worm 4.5-001;Standard
+zs_grayling;Arktische Äsche;texas;Texas-Rig;Fischstücke, Wurm, Nasty Worm 4.5-001;Standard
+zs_grayling;Arktische Äsche;deep_hole;;Fischstücke, Wurm, Nasty Worm 4.5-001;Standard
+c.carp;Karausche;deep_hole;;muckworm, Wurm, Fliegen;Keine Kunstköder
+c.carp;Karausche;carp;;muckworm, Wurm, Fliegen;Keine Kunstköder
+c.carp;Karausche;hair;Haarmontage;muckworm, Wurm, Fliegen;Keine Kunstköder
+c.carp;Karausche;popup;Pop-Up / Chod / Hinged Stiff;muckworm, Wurm, Fliegen;Keine Kunstköder
+c.carp;Karausche;zig;Zig-Rig;muckworm, Wurm, Fliegen;Keine Kunstköder
+carp;Schuppenkarpfen;coarse;;muckworm, Wurm, Fliegen;Keine Kunstköder
+crucian;Giebel;deep_hole;;muckworm, Wurm, Blutwurm;Keine Kunstköder
+frog;Grasfrosch;coarse;;muckworm, Wurm, Fliegen;Keine Kunstköder
+frog;Grasfrosch;bottom;Einfache Grundmontage / Paternoster;muckworm, Wurm, Fliegen;Keine Kunstköder
+frog;Grasfrosch;loop;Schlaufenmontage;muckworm, Wurm, Fliegen;Keine Kunstköder
+frog;Grasfrosch;maggot;Maggot-Rig;muckworm, Wurm, Fliegen;Keine Kunstköder
+frog;Grasfrosch;method;Method-Feeder;muckworm, Wurm, Fliegen;Keine Kunstköder
+frog;Grasfrosch;deep_hole;;muckworm, Wurm, Fliegen;Keine Kunstköder
+frog;Grasfrosch;carp;;muckworm, Wurm, Fliegen;Keine Kunstköder
+frog;Grasfrosch;hair;Haarmontage;muckworm, Wurm, Fliegen;Keine Kunstköder
+frog;Grasfrosch;popup;Pop-Up / Chod / Hinged Stiff;muckworm, Wurm, Fliegen;Keine Kunstköder
+frog;Grasfrosch;zig;Zig-Rig;muckworm, Wurm, Fliegen;Keine Kunstköder
+w_catfish;Wels;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+w_catfish;Wels;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+w_catfish;Wels;wacky;Wacky-Rig;Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+gc_smelt;Seeforelle;coarse;;Orig Popper 4-F006, Balsa Minnow 75F-006, Nasty Worm 4.5-001;Standard
+gc_smelt;Seeforelle;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Balsa Minnow 75F-006, Nasty Worm 4.5-001;Standard
+gc_smelt;Seeforelle;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Balsa Minnow 75F-006, Nasty Worm 4.5-001;Standard
+gc_smelt;Seeforelle;loop;Schlaufenmontage;Orig Popper 4-F006, Balsa Minnow 75F-006, Nasty Worm 4.5-001;Standard
+gc_smelt;Seeforelle;deep_hole;;Orig Popper 4-F006, Balsa Minnow 75F-006, Nasty Worm 4.5-001;Standard
+riv_brown_trout;Bachforelle;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+riv_brown_trout;Bachforelle;deep_hole;;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+riv_rb_trout;Regenbogenforelle;spin;Klassisch / Spinner / Wobbler;AngryWalker S8-006, Salmon T1 Shad 12 004, Agressor 35-005;Standard
+riv_rb_trout;Regenbogenforelle;float;Waggler / Bolognese / Match;AngryWalker S8-006, Salmon T1 Shad 12 004, Agressor 35-005;Standard
+riv_rb_trout;Regenbogenforelle;sbirolino;Sbirolino (schwimmend/sinkend);AngryWalker S8-006, Salmon T1 Shad 12 004, Agressor 35-005;Standard
+riv_rb_trout;Regenbogenforelle;wacky;Wacky-Rig;AngryWalker S8-006, Salmon T1 Shad 12 004, Agressor 35-005;Standard
+riv_rb_trout;Regenbogenforelle;trolling;Schlepp-Montage (Boot);AngryWalker S8-006, Salmon T1 Shad 12 004, Agressor 35-005;Standard
+riv_rb_trout;Regenbogenforelle;deep_hole;;AngryWalker S8-006, Salmon T1 Shad 12 004, Agressor 35-005;Standard
+salvel_l;Bachsaibling;spin;Klassisch / Spinner / Wobbler;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+salvel_l;Bachsaibling;sbirolino;Sbirolino (schwimmend/sinkend);Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+salvel_l;Bachsaibling;wacky;Wacky-Rig;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+salvel_l;Bachsaibling;trolling;Schlepp-Montage (Boot);Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+salvel_l;Bachsaibling;deep_hole;;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+a_char;Seesaibling;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Veikko 25g-004, Sibirisches Neunauge (lebender Köder);Standard
+a_char;Seesaibling;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Veikko 25g-004, Sibirisches Neunauge (lebender Köder);Standard
+a_char;Seesaibling;wacky;Wacky-Rig;Orig Popper 4-F006, Veikko 25g-004, Sibirisches Neunauge (lebender Köder);Standard
+a_char;Seesaibling;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Veikko 25g-004, Sibirisches Neunauge (lebender Köder);Standard
+a_char;Seesaibling;deep_hole;;Orig Popper 4-F006, Veikko 25g-004, Sibirisches Neunauge (lebender Köder);Standard
+sig_kuor;Kuori Felchen;coarse;;Eintagsfliegenlarve, Köcherfliegenlarve, Steinfliegennymphe;Standard
+sig_kuor;Kuori Felchen;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Köcherfliegenlarve, Steinfliegennymphe;Standard
+sig_kuor;Kuori Felchen;bottom;Einfache Grundmontage / Paternoster;Eintagsfliegenlarve, Köcherfliegenlarve, Steinfliegennymphe;Standard
+sig_kuor;Kuori Felchen;loop;Schlaufenmontage;Eintagsfliegenlarve, Köcherfliegenlarve, Steinfliegennymphe;Standard
+sig_kuor;Kuori Felchen;deep_hole;;Eintagsfliegenlarve, Köcherfliegenlarve, Steinfliegennymphe;Standard
+a_grayling;Europäische Äsche;trolling;Schlepp-Montage (Boot);Spiker #2 016, Spiker #2 018, Hornet #1 001;Standard
+sevan_trout;Sewan-Forelle;spin;Klassisch / Spinner / Wobbler;Salmon T1 Shad 12 004, Orig Popper 4-F006, Tiny Fish 4-006;Standard
+sevan_trout;Sewan-Forelle;sbirolino;Sbirolino (schwimmend/sinkend);Salmon T1 Shad 12 004, Orig Popper 4-F006, Tiny Fish 4-006;Standard
+sevan_trout;Sewan-Forelle;wacky;Wacky-Rig;Salmon T1 Shad 12 004, Orig Popper 4-F006, Tiny Fish 4-006;Standard
+sevan_trout;Sewan-Forelle;trolling;Schlepp-Montage (Boot);Salmon T1 Shad 12 004, Orig Popper 4-F006, Tiny Fish 4-006;Standard
+sevan_trout;Sewan-Forelle;deep_hole;;Salmon T1 Shad 12 004, Orig Popper 4-F006, Tiny Fish 4-006;Standard
+c.roach;Rotauge;deep_hole;;Graupenbrei, Borkenkäferlarve, Käsewürfel;Keine Kunstköder
+chartus_kuoriius;Seesaibling Kuorsky;spin;Klassisch / Spinner / Wobbler;X-Shad F95-08, Balsa Minnow 75F-006, Salmon T1 Shad 12 004;Standard
+chartus_kuoriius;Seesaibling Kuorsky;sbirolino;Sbirolino (schwimmend/sinkend);X-Shad F95-08, Balsa Minnow 75F-006, Salmon T1 Shad 12 004;Standard
+chartus_kuoriius;Seesaibling Kuorsky;wacky;Wacky-Rig;X-Shad F95-08, Balsa Minnow 75F-006, Salmon T1 Shad 12 004;Standard
+chartus_kuoriius;Seesaibling Kuorsky;trolling;Schlepp-Montage (Boot);X-Shad F95-08, Balsa Minnow 75F-006, Salmon T1 Shad 12 004;Standard
+chartus_kuoriius;Seesaibling Kuorsky;deep_hole;;X-Shad F95-08, Balsa Minnow 75F-006, Salmon T1 Shad 12 004;Standard
+peled;Peledmaräne;coarse;;Köcherfliegenlarve, Eintagsfliegenlarve, Steinfliegennymphe;Keine Kunstköder
+peled;Peledmaräne;float;Waggler / Bolognese / Match;Köcherfliegenlarve, Eintagsfliegenlarve, Steinfliegennymphe;Keine Kunstköder
+peled;Peledmaräne;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, Eintagsfliegenlarve, Steinfliegennymphe;Keine Kunstköder
+peled;Peledmaräne;loop;Schlaufenmontage;Köcherfliegenlarve, Eintagsfliegenlarve, Steinfliegennymphe;Keine Kunstköder
+vendace;Zwergmaräne;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Köcherfliegenlarve, Steinfliegennymphe;Standard
+s.bream;Güster;deep_hole;;muckworm, Wurm, Käsewürfel;Keine Kunstköder
+golyan;Sumpfelritze;coarse;;Köcherfliegenlarve, Eintagsfliegenlarve, muckworm;Keine Kunstköder
+golyan;Sumpfelritze;float;Waggler / Bolognese / Match;Köcherfliegenlarve, Eintagsfliegenlarve, muckworm;Keine Kunstköder
+golyan;Sumpfelritze;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, Eintagsfliegenlarve, muckworm;Keine Kunstköder
+golyan;Sumpfelritze;loop;Schlaufenmontage;Köcherfliegenlarve, Eintagsfliegenlarve, muckworm;Keine Kunstköder
+golyan;Sumpfelritze;deep_hole;;Köcherfliegenlarve, Eintagsfliegenlarve, muckworm;Keine Kunstköder
+perch;Flussbarsch;deep_hole;;Wurm, muckworm, Tiny Fish 4-006;Standard
+n.pike;Hecht;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, X-Shad F95-08, Orig Crank 9-003;Standard
+m_carp;Spiegelkarpfen;float;Waggler / Bolognese / Match;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+g_carp;Weißer Amur;coarse;;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+c_barbel;Barbe;carp;;Maikäferlarve, Maulwurfsgrille, Nachtkriecher;Standard
+c_barbel;Barbe;float;Waggler / Bolognese / Match;Maikäferlarve, Maulwurfsgrille, Nachtkriecher;Standard
+c_barbel;Barbe;bottom;Einfache Grundmontage / Paternoster;Maikäferlarve, Maulwurfsgrille, Nachtkriecher;Standard
+c_barbel;Barbe;loop;Schlaufenmontage;Maikäferlarve, Maulwurfsgrille, Nachtkriecher;Standard
+c_barbel;Barbe;hair;Haarmontage;Maikäferlarve, Maulwurfsgrille, Nachtkriecher;Standard
+c_barbel;Barbe;popup;Pop-Up / Chod / Hinged Stiff;Maikäferlarve, Maulwurfsgrille, Nachtkriecher;Standard
+c_barbel;Barbe;method;Method-Feeder;Maikäferlarve, Maulwurfsgrille, Nachtkriecher;Standard
+c_barbel;Barbe;maggot;Maggot-Rig;Maikäferlarve, Maulwurfsgrille, Nachtkriecher;Standard
+c_barbel;Barbe;zig;Zig-Rig;Maikäferlarve, Maulwurfsgrille, Nachtkriecher;Standard
+bream;Brachse;carp;;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+bream;Brachse;hair;Haarmontage;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+bream;Brachse;popup;Pop-Up / Chod / Hinged Stiff;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+bream;Brachse;zig;Zig-Rig;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+bream;Brachse;deep_hole;;Nashornkäferlarve, Maulwurfsgrille, Maikäferlarve;Keine Kunstköder
+n_carp;Lederkarpfen;carp;;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;float;Waggler / Bolognese / Match;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;bottom;Einfache Grundmontage / Paternoster;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;loop;Schlaufenmontage;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;hair;Haarmontage;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;method;Method-Feeder;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;maggot;Maggot-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;zig;Zig-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;deep_hole;;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;coarse;;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;spin;Klassisch / Spinner / Wobbler;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;sbirolino;Sbirolino (schwimmend/sinkend);Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;wacky;Wacky-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;jig;Jig-Montage;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+n_carp;Lederkarpfen;texas;Texas-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+perch;Flussbarsch;carp;;Maiskörner, Große Tüte Maismehl, Erbsen;Standard
+perch;Flussbarsch;hair;Haarmontage;Maiskörner, Große Tüte Maismehl, Erbsen;Standard
+perch;Flussbarsch;popup;Pop-Up / Chod / Hinged Stiff;Maiskörner, Große Tüte Maismehl, Erbsen;Standard
+perch;Flussbarsch;method;Method-Feeder;Maiskörner, Große Tüte Maismehl, Erbsen;Standard
+perch;Flussbarsch;maggot;Maggot-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Standard
+perch;Flussbarsch;zig;Zig-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Standard
+dace;Hasel;spin;Klassisch / Spinner / Wobbler;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;sbirolino;Sbirolino (schwimmend/sinkend);Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;wacky;Wacky-Rig;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;jig;Jig-Montage;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;texas;Texas-Rig;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;deep_hole;;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;carp;;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;bottom;Einfache Grundmontage / Paternoster;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;loop;Schlaufenmontage;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;hair;Haarmontage;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;popup;Pop-Up / Chod / Hinged Stiff;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;method;Method-Feeder;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;maggot;Maggot-Rig;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+dace;Hasel;zig;Zig-Rig;Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+e.chub;Döbel;carp;;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;hair;Haarmontage;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;popup;Pop-Up / Chod / Hinged Stiff;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;method;Method-Feeder;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;maggot;Maggot-Rig;muckworm, Wurm, Spiker #2 018;Standard
+e.chub;Döbel;zig;Zig-Rig;muckworm, Wurm, Spiker #2 018;Standard
+ruffe;Kaulbarsch;whip;Stippe (fest);muckworm, Wurm, Blutwurm;Standard
+n.pike;Hecht;carp;;Fliegen, Zauberer, muckworm;Standard
+n.pike;Hecht;bottom;Einfache Grundmontage / Paternoster;Fliegen, Zauberer, muckworm;Standard
+n.pike;Hecht;loop;Schlaufenmontage;Fliegen, Zauberer, muckworm;Standard
+n.pike;Hecht;hair;Haarmontage;Fliegen, Zauberer, muckworm;Standard
+n.pike;Hecht;popup;Pop-Up / Chod / Hinged Stiff;Fliegen, Zauberer, muckworm;Standard
+n.pike;Hecht;zig;Zig-Rig;Fliegen, Zauberer, muckworm;Standard
+b_carp;Schwarzer Amur;coarse;;muckworm, Wurm, Spiker #2 018;Keine Kunstköder
+b_carp;Schwarzer Amur;spin;Klassisch / Spinner / Wobbler;muckworm, Wurm, Spiker #2 018;Keine Kunstköder
+b_carp;Schwarzer Amur;sbirolino;Sbirolino (schwimmend/sinkend);muckworm, Wurm, Spiker #2 018;Keine Kunstköder
+b_carp;Schwarzer Amur;wacky;Wacky-Rig;muckworm, Wurm, Spiker #2 018;Keine Kunstköder
+b_carp;Schwarzer Amur;deep_hole;;muckworm, Wurm, Spiker #2 018;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;carp;;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;float;Waggler / Bolognese / Match;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;bottom;Einfache Grundmontage / Paternoster;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;loop;Schlaufenmontage;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;hair;Haarmontage;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;method;Method-Feeder;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;maggot;Maggot-Rig;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;zig;Zig-Rig;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;deep_hole;;Kartoffelwürfel, Algen, Zig Balls Brown 18;Keine Kunstköder
+alb_barbel;Albino-Barbe;float;Waggler / Bolognese / Match;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;spin;Klassisch / Spinner / Wobbler;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;sbirolino;Sbirolino (schwimmend/sinkend);Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;wacky;Wacky-Rig;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;jig;Jig-Montage;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;texas;Texas-Rig;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;deep_hole;;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;carp;;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;bottom;Einfache Grundmontage / Paternoster;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;loop;Schlaufenmontage;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;hair;Haarmontage;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;popup;Pop-Up / Chod / Hinged Stiff;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;method;Method-Feeder;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;maggot;Maggot-Rig;Fliegen, Zauberer, muckworm;Standard
+alb_barbel;Albino-Barbe;zig;Zig-Rig;Fliegen, Zauberer, muckworm;Standard
+c_bleak;Laube;spin;Klassisch / Spinner / Wobbler;Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;sbirolino;Sbirolino (schwimmend/sinkend);Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;wacky;Wacky-Rig;Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;trolling;Schlepp-Montage (Boot);Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;deep_hole;;Fliegen, muckworm, Zauberer;Keine Kunstköder
+v_bream;Zährte;coarse;;Wolchow-Mistwurm, Käsewürfel, Eintagsfliegenlarve;Keine Kunstköder
+v_bream;Zährte;float;Waggler / Bolognese / Match;Wolchow-Mistwurm, Käsewürfel, Eintagsfliegenlarve;Keine Kunstköder
+v_bream;Zährte;bottom;Einfache Grundmontage / Paternoster;Wolchow-Mistwurm, Käsewürfel, Eintagsfliegenlarve;Keine Kunstköder
+v_bream;Zährte;loop;Schlaufenmontage;Wolchow-Mistwurm, Käsewürfel, Eintagsfliegenlarve;Keine Kunstköder
+v_bream;Zährte;deep_hole;;Wolchow-Mistwurm, Käsewürfel, Eintagsfliegenlarve;Keine Kunstköder
+v_bream;Zährte;maggot;Maggot-Rig;Wolchow-Mistwurm, Käsewürfel, Eintagsfliegenlarve;Keine Kunstköder
+v_bream;Zährte;method;Method-Feeder;Wolchow-Mistwurm, Käsewürfel, Eintagsfliegenlarve;Keine Kunstköder
+a_salmon;Atlantischer Lachs;spin;Klassisch / Spinner / Wobbler;Orig Crank 9-006, Hijacker slim 7SP-003, Orig Crank 9-003;Standard
+a_salmon;Atlantischer Lachs;sbirolino;Sbirolino (schwimmend/sinkend);Orig Crank 9-006, Hijacker slim 7SP-003, Orig Crank 9-003;Standard
+a_salmon;Atlantischer Lachs;wacky;Wacky-Rig;Orig Crank 9-006, Hijacker slim 7SP-003, Orig Crank 9-003;Standard
+a_salmon;Atlantischer Lachs;trolling;Schlepp-Montage (Boot);Orig Crank 9-006, Hijacker slim 7SP-003, Orig Crank 9-003;Standard
+e.pikeperch;Zander;trolling;Schlepp-Montage (Boot);Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+c_nase;Nase;deep_hole;;muckworm, Algen, Graupenbrei;Keine Kunstköder
+l_salmon;Ladoga Lachs;spin;Klassisch / Spinner / Wobbler;Orig Crank 9-003, Orig Crank 9-006, Hijacker slim 7SP-003;Standard
+l_salmon;Ladoga Lachs;sbirolino;Sbirolino (schwimmend/sinkend);Orig Crank 9-003, Orig Crank 9-006, Hijacker slim 7SP-003;Standard
+l_salmon;Ladoga Lachs;wacky;Wacky-Rig;Orig Crank 9-003, Orig Crank 9-006, Hijacker slim 7SP-003;Standard
+l_salmon;Ladoga Lachs;trolling;Schlepp-Montage (Boot);Orig Crank 9-003, Orig Crank 9-006, Hijacker slim 7SP-003;Standard
+l_salmon;Ladoga Lachs;deep_hole;;Orig Crank 9-003, Orig Crank 9-006, Hijacker slim 7SP-003;Standard
+perch;Flussbarsch;trolling;Schlepp-Montage (Boot);Wurm, muckworm, Tiny Fish 4-006;Standard
+vendace;Zwergmaräne;deep_hole;;Eintagsfliegenlarve, Köcherfliegenlarve, Steinfliegennymphe;Standard
+crucian;Giebel;trolling;Schlepp-Montage (Boot);Graupenbrei, Wurm, muckworm;Keine Kunstköder
+n.pike;Hecht;coarse;;Graupenbrei, muckworm, Wurm;Standard
+a.sleeper;Schläfergrundel;deep_hole;;Fischstücke, Wurm, muckworm;Standard
+wa_bream;Zobel;whip;Stippe (fest);muckworm, Borkenkäferlarve, Köcherfliegenlarve;Keine Kunstköder
+dreissena;Fluss-Wandermuschel;whip;Stippe (fest);Algen, muckworm, Wurm;Keine Kunstköder
+dreissena;Fluss-Wandermuschel;deep_hole;;Algen, muckworm, Wurm;Keine Kunstköder
+freshwater_mussel;Flussmuschel;deep_hole;;muckworm, Algen, Graupenbrei;Keine Kunstköder
+perch;Flussbarsch;predator;;Wurm, muckworm, Tiny Fish 4-006;Standard
+rudd;Rotfeder;float;Waggler / Bolognese / Match;Graupenbrei, Borkenkäferlarve, Wolchow-Mistwurm;Keine Kunstköder
+common_carp;Wildkarpfen;carp;;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+common_carp;Wildkarpfen;bottom;Einfache Grundmontage / Paternoster;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+common_carp;Wildkarpfen;loop;Schlaufenmontage;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+common_carp;Wildkarpfen;hair;Haarmontage;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+common_carp;Wildkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+common_carp;Wildkarpfen;method;Method-Feeder;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+common_carp;Wildkarpfen;maggot;Maggot-Rig;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+common_carp;Wildkarpfen;zig;Zig-Rig;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+common_carp;Wildkarpfen;deep_hole;;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+taran;Taran;coarse;;Graupenbrei, Borkenkäferlarve, Zauberer;Keine Kunstköder
+taran;Taran;float;Waggler / Bolognese / Match;Graupenbrei, Borkenkäferlarve, Zauberer;Keine Kunstköder
+taran;Taran;bottom;Einfache Grundmontage / Paternoster;Graupenbrei, Borkenkäferlarve, Zauberer;Keine Kunstköder
+taran;Taran;loop;Schlaufenmontage;Graupenbrei, Borkenkäferlarve, Zauberer;Keine Kunstköder
+c_nase;Nase;whip;Stippe (fest);muckworm, Algen, Graupenbrei;Keine Kunstköder
+e.chub;Döbel;whip;Stippe (fest);muckworm, Wurm, Spiker #2 018;Standard
+tiulka;Tyulka-Sardine;coarse;;Borkenkäferlarve, Blutwurm, Made;Standard
+tiulka;Tyulka-Sardine;float;Waggler / Bolognese / Match;Borkenkäferlarve, Blutwurm, Made;Standard
+tiulka;Tyulka-Sardine;bottom;Einfache Grundmontage / Paternoster;Borkenkäferlarve, Blutwurm, Made;Standard
+tiulka;Tyulka-Sardine;loop;Schlaufenmontage;Borkenkäferlarve, Blutwurm, Made;Standard
+cha_herring;Donauhering;float;Waggler / Bolognese / Match;Borkenkäferlarve, Eintagsfliege, Maikäferlarve;Nur Pose/Stippe
+cha_herring;Donauhering;whip;Stippe (fest);Borkenkäferlarve, Eintagsfliege, Maikäferlarve;Nur Pose/Stippe
+pumps_sunfish;Kürbiskernbarsch;coarse;;Borkenkäferlarve, Blutegel, Wolchow-Mistwurm;Standard
+pumps_sunfish;Kürbiskernbarsch;float;Waggler / Bolognese / Match;Borkenkäferlarve, Blutegel, Wolchow-Mistwurm;Standard
+pumps_sunfish;Kürbiskernbarsch;bottom;Einfache Grundmontage / Paternoster;Borkenkäferlarve, Blutegel, Wolchow-Mistwurm;Standard
+pumps_sunfish;Kürbiskernbarsch;loop;Schlaufenmontage;Borkenkäferlarve, Blutegel, Wolchow-Mistwurm;Standard
+e.pikeperch;Zander;float;Waggler / Bolognese / Match;Borkenkäferlarve, Eintagsfliege, muckworm;Standard
+sabrefish;Sichling;float;Waggler / Bolognese / Match;Borkenkäferlarve, Eintagsfliege, muckworm;Standard
+sabrefish;Sichling;deep_hole;;Borkenkäferlarve, Eintagsfliege, muckworm;Standard
+shemaya_cha;Schwarzmeer-Seelaube;float;Waggler / Bolognese / Match;Borkenkäferlarve, Eintagsfliege, muckworm;Standard
+shemaya_cha;Schwarzmeer-Seelaube;deep_hole;;Borkenkäferlarve, Eintagsfliege, muckworm;Standard
+r_sturgeon;Russischer Stör;predator;;Nashornkäferlarve, Maikäferlarve, Maulwurfsgrille;Standard
+r_sturgeon;Russischer Stör;bottom;Einfache Grundmontage / Paternoster;Nashornkäferlarve, Maikäferlarve, Maulwurfsgrille;Standard
+r_sturgeon;Russischer Stör;loop;Schlaufenmontage;Nashornkäferlarve, Maikäferlarve, Maulwurfsgrille;Standard
+bs_salmon;Schwarzmeerforelle;spin;Klassisch / Spinner / Wobbler;Spiker #2 / Spinner, Blinker (Aikkila / Veikko), Wobbler / Crank;Standard
+bs_salmon;Schwarzmeerforelle;sbirolino;Sbirolino (schwimmend/sinkend);Spiker #2 / Spinner, Blinker (Aikkila / Veikko), Wobbler / Crank;Standard
+bs_salmon;Schwarzmeerforelle;wacky;Wacky-Rig;Spiker #2 / Spinner, Blinker (Aikkila / Veikko), Wobbler / Crank;Standard
+bs_salmon;Schwarzmeerforelle;deep_hole;;Spiker #2 / Spinner, Blinker (Aikkila / Veikko), Wobbler / Crank;Standard
+vyrezub;Schwarzmeer-Kutum;coarse;;Maikäferlarve, Flussmuschelfleisch, Nashornkäferlarve;Keine Kunstköder
+vyrezub;Schwarzmeer-Kutum;float;Waggler / Bolognese / Match;Maikäferlarve, Flussmuschelfleisch, Nashornkäferlarve;Keine Kunstköder
+vyrezub;Schwarzmeer-Kutum;bottom;Einfache Grundmontage / Paternoster;Maikäferlarve, Flussmuschelfleisch, Nashornkäferlarve;Keine Kunstköder
+vyrezub;Schwarzmeer-Kutum;loop;Schlaufenmontage;Maikäferlarve, Flussmuschelfleisch, Nashornkäferlarve;Keine Kunstköder
+vyrezub;Schwarzmeer-Kutum;deep_hole;;Maikäferlarve, Flussmuschelfleisch, Nashornkäferlarve;Keine Kunstköder
+ch_beluga;Schwarzmeer-Beluga;predator;;Barsch (lebender Köder), Flussmuschelfleisch, Zebramuschelfleisch;Standard
+ch_beluga;Schwarzmeer-Beluga;bottom;Einfache Grundmontage / Paternoster;Barsch (lebender Köder), Flussmuschelfleisch, Zebramuschelfleisch;Standard
+ch_beluga;Schwarzmeer-Beluga;loop;Schlaufenmontage;Barsch (lebender Köder), Flussmuschelfleisch, Zebramuschelfleisch;Standard
+ch_beluga;Schwarzmeer-Beluga;deep_hole;;Barsch (lebender Köder), Flussmuschelfleisch, Zebramuschelfleisch;Standard
+u_lamprey;Ukrainisches Bachneunauge;coarse;;Algen, Maggot 4-006, Maggot 4-005;Standard
+u_lamprey;Ukrainisches Bachneunauge;float;Waggler / Bolognese / Match;Algen, Maggot 4-006, Maggot 4-005;Standard
+u_lamprey;Ukrainisches Bachneunauge;whip;Stippe (fest);Algen, Maggot 4-006, Maggot 4-005;Standard
+u_lamprey;Ukrainisches Bachneunauge;bottom;Einfache Grundmontage / Paternoster;Algen, Maggot 4-006, Maggot 4-005;Standard
+u_lamprey;Ukrainisches Bachneunauge;loop;Schlaufenmontage;Algen, Maggot 4-006, Maggot 4-005;Standard
+bream;Brachse;predator;;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;spin;Klassisch / Spinner / Wobbler;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;sbirolino;Sbirolino (schwimmend/sinkend);Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;wacky;Wacky-Rig;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;jig;Jig-Montage;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+bream;Brachse;texas;Texas-Rig;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+c.roach;Rotauge;maggot;Maggot-Rig;Graupenbrei, Borkenkäferlarve, Käsewürfel;Keine Kunstköder
+c.roach;Rotauge;method;Method-Feeder;Graupenbrei, Borkenkäferlarve, Käsewürfel;Keine Kunstköder
+gudgeon;Gründling;whip;Stippe (fest);muckworm, Wurm, Fliegen;Keine Kunstköder
+common_carp;Wildkarpfen;float;Waggler / Bolognese / Match;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+bh_carp;Marmorkarpfen;carp;;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+bh_carp;Marmorkarpfen;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+bh_carp;Marmorkarpfen;bottom;Einfache Grundmontage / Paternoster;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+bh_carp;Marmorkarpfen;loop;Schlaufenmontage;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+bh_carp;Marmorkarpfen;hair;Haarmontage;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+bh_carp;Marmorkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+bh_carp;Marmorkarpfen;method;Method-Feeder;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+bh_carp;Marmorkarpfen;maggot;Maggot-Rig;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+bh_carp;Marmorkarpfen;zig;Zig-Rig;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+bh_carp;Marmorkarpfen;deep_hole;;Eintagsfliegenlarve, Steinfliegennymphe, Tauchkäfer;Keine Kunstköder
+s_carp;Silberkarpfen;carp;;Zig Bait Lime 18, Zig Bait Yellow 18, Algen;Keine Kunstköder
+s_carp;Silberkarpfen;float;Waggler / Bolognese / Match;Zig Bait Lime 18, Zig Bait Yellow 18, Algen;Keine Kunstköder
+s_carp;Silberkarpfen;bottom;Einfache Grundmontage / Paternoster;Zig Bait Lime 18, Zig Bait Yellow 18, Algen;Keine Kunstköder
+s_carp;Silberkarpfen;loop;Schlaufenmontage;Zig Bait Lime 18, Zig Bait Yellow 18, Algen;Keine Kunstköder
+s_carp;Silberkarpfen;hair;Haarmontage;Zig Bait Lime 18, Zig Bait Yellow 18, Algen;Keine Kunstköder
+s_carp;Silberkarpfen;method;Method-Feeder;Zig Bait Lime 18, Zig Bait Yellow 18, Algen;Keine Kunstköder
+s_carp;Silberkarpfen;maggot;Maggot-Rig;Zig Bait Lime 18, Zig Bait Yellow 18, Algen;Keine Kunstköder
+s_carp;Silberkarpfen;deep_hole;;Zig Bait Lime 18, Zig Bait Yellow 18, Algen;Keine Kunstköder
+sterlet;Sterlet;coarse;;muckworm, Algen, Graupenbrei;Standard
+sterlet;Sterlet;float;Waggler / Bolognese / Match;muckworm, Algen, Graupenbrei;Standard
+sterlet;Sterlet;deep_hole;;muckworm, Algen, Graupenbrei;Standard
+barsch;Steinschill;coarse;;Graupenbrei, muckworm, Wurm;Standard
+barsch;Steinschill;float;Waggler / Bolognese / Match;Graupenbrei, muckworm, Wurm;Standard
+barsch;Steinschill;maggot;Maggot-Rig;Graupenbrei, muckworm, Wurm;Standard
+barsch;Steinschill;method;Method-Feeder;Graupenbrei, muckworm, Wurm;Standard
+barsch;Steinschill;deep_hole;;Graupenbrei, muckworm, Wurm;Standard
+b_bream;Zope;deep_hole;;Käsewürfel, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+r_sturgeon;Russischer Stör;jig;Jig-Montage;Fischstücke, Wurm, Nasty Worm 4.5-001;Standard
+r_sturgeon;Russischer Stör;texas;Texas-Rig;Fischstücke, Wurm, Nasty Worm 4.5-001;Standard
+r_sturgeon;Russischer Stör;deep_hole;;Fischstücke, Wurm, Nasty Worm 4.5-001;Standard
+crawfish;Flusskrebs;predator;;muckworm, Wolchow-Mistwurm, Wurm;Keine Kunstköder
+eel;Aal;coarse;;Fischstücke, Wurm, muckworm;Standard
+eel;Aal;float;Waggler / Bolognese / Match;Fischstücke, Wurm, muckworm;Standard
+eel;Aal;whip;Stippe (fest);Fischstücke, Wurm, muckworm;Standard
+e_smelt;Stint;coarse;;Köcherfliegenlarve, Nasty Worm 4.5-002, Orig Crank 9-006;Standard
+e_smelt;Stint;float;Waggler / Bolognese / Match;Köcherfliegenlarve, Nasty Worm 4.5-002, Orig Crank 9-006;Standard
+e_smelt;Stint;whip;Stippe (fest);Köcherfliegenlarve, Nasty Worm 4.5-002, Orig Crank 9-006;Standard
+e_smelt;Stint;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, Nasty Worm 4.5-002, Orig Crank 9-006;Standard
+e_smelt;Stint;loop;Schlaufenmontage;Köcherfliegenlarve, Nasty Worm 4.5-002, Orig Crank 9-006;Standard
+salvel_l;Bachsaibling;predator;;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+salvel_l;Bachsaibling;bottom;Einfache Grundmontage / Paternoster;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+salvel_l;Bachsaibling;loop;Schlaufenmontage;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+salvel_l;Bachsaibling;jig;Jig-Montage;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+salvel_l;Bachsaibling;texas;Texas-Rig;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Standard
+palia_lud;Ludoga-Saibling;spin;Klassisch / Spinner / Wobbler;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;wacky;Wacky-Rig;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;trolling;Schlepp-Montage (Boot);Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;deep_hole;;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;sbirolino;Sbirolino (schwimmend/sinkend);Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;predator;;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;jig;Jig-Montage;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;texas;Texas-Rig;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+sig_o_l;Ladogasee Felchen;coarse;;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Blutegel;Standard
+sig_o_l;Ladogasee Felchen;float;Waggler / Bolognese / Match;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Blutegel;Standard
+sig_o_l;Ladogasee Felchen;bottom;Einfache Grundmontage / Paternoster;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Blutegel;Standard
+sig_o_l;Ladogasee Felchen;loop;Schlaufenmontage;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Blutegel;Standard
+sig_o_l;Ladogasee Felchen;deep_hole;;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Blutegel;Standard
+a_salmon;Atlantischer Lachs;deep_hole;;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+a_salmon;Atlantischer Lachs;predator;;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+a_salmon;Atlantischer Lachs;jig;Jig-Montage;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+a_salmon;Atlantischer Lachs;texas;Texas-Rig;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+sig_black;Schwarzes Felchen;coarse;;Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+sig_black;Schwarzes Felchen;float;Waggler / Bolognese / Match;Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+sig_black;Schwarzes Felchen;bottom;Einfache Grundmontage / Paternoster;Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+sig_black;Schwarzes Felchen;loop;Schlaufenmontage;Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+sig_black;Schwarzes Felchen;deep_hole;;Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+sig_black;Schwarzes Felchen;trolling;Schlepp-Montage (Boot);Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+golyan;Sumpfelritze;whip;Stippe (fest);Köcherfliegenlarve, Eintagsfliegenlarve, muckworm;Keine Kunstköder
+ripus;Ripus-Maräne;coarse;;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+ripus;Ripus-Maräne;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+ripus;Ripus-Maräne;bottom;Einfache Grundmontage / Paternoster;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+ripus;Ripus-Maräne;loop;Schlaufenmontage;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+ripus;Ripus-Maräne;deep_hole;;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+sig_ludoga;Ludoga-Renke;coarse;;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_ludoga;Ludoga-Renke;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_ludoga;Ludoga-Renke;bottom;Einfache Grundmontage / Paternoster;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_ludoga;Ludoga-Renke;loop;Schlaufenmontage;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_ludoga;Ludoga-Renke;deep_hole;;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_valaam;Valaam-Buckelmaräne;coarse;;Nasty Worm 4.5-002, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sig_valaam;Valaam-Buckelmaräne;float;Waggler / Bolognese / Match;Nasty Worm 4.5-002, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sig_valaam;Valaam-Buckelmaräne;bottom;Einfache Grundmontage / Paternoster;Nasty Worm 4.5-002, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sig_valaam;Valaam-Buckelmaräne;loop;Schlaufenmontage;Nasty Worm 4.5-002, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sig_valaam;Valaam-Buckelmaräne;deep_hole;;Nasty Worm 4.5-002, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+v_bream;Zährte;whip;Stippe (fest);muckworm, Wurm, Käsewürfel;Keine Kunstköder
+burbot;Quappe;spin;Klassisch / Spinner / Wobbler;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Keine Blinker
+burbot;Quappe;sbirolino;Sbirolino (schwimmend/sinkend);Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Keine Blinker
+burbot;Quappe;wacky;Wacky-Rig;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Keine Blinker
+burbot;Quappe;trolling;Schlepp-Montage (Boot);Nasty Worm 4.5-002, Nasty Worm 4.5-001, Tiny Fish 4-006;Keine Blinker
+sig_vouksa;Vuoksi-Renke;coarse;;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_vouksa;Vuoksi-Renke;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_vouksa;Vuoksi-Renke;bottom;Einfache Grundmontage / Paternoster;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_vouksa;Vuoksi-Renke;loop;Schlaufenmontage;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_vouksa;Vuoksi-Renke;deep_hole;;Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+gudgeon;Gründling;predator;;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;jig;Jig-Montage;muckworm, Wurm, Fliegen;Keine Kunstköder
+gudgeon;Gründling;texas;Texas-Rig;muckworm, Wurm, Fliegen;Keine Kunstköder
+sig;Wolchow-Renke;coarse;;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+sig;Wolchow-Renke;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+sig;Wolchow-Renke;bottom;Einfache Grundmontage / Paternoster;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+sig;Wolchow-Renke;loop;Schlaufenmontage;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+sig;Wolchow-Renke;deep_hole;;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Standard
+stickleback_ss;Südlicher Neunstachliger Stichling;coarse;;muckworm, Wurm, Fliegen;Standard
+stickleback_ss;Südlicher Neunstachliger Stichling;float;Waggler / Bolognese / Match;muckworm, Wurm, Fliegen;Standard
+stickleback_ss;Südlicher Neunstachliger Stichling;bottom;Einfache Grundmontage / Paternoster;muckworm, Wurm, Fliegen;Standard
+stickleback_ss;Südlicher Neunstachliger Stichling;loop;Schlaufenmontage;muckworm, Wurm, Fliegen;Standard
+stickleback_ss;Südlicher Neunstachliger Stichling;deep_hole;;muckworm, Wurm, Fliegen;Standard
+stickleback_ss;Südlicher Neunstachliger Stichling;predator;;muckworm, Wurm, Fliegen;Standard
+stickleback_ss;Südlicher Neunstachliger Stichling;jig;Jig-Montage;muckworm, Wurm, Fliegen;Standard
+stickleback_ss;Südlicher Neunstachliger Stichling;texas;Texas-Rig;muckworm, Wurm, Fliegen;Standard
+stickleback_threesp;Dreistachliger Stichling;coarse;;Köcherfliegenlarve, Blutwurm, Eintagsfliegenlarve;Standard
+stickleback_threesp;Dreistachliger Stichling;float;Waggler / Bolognese / Match;Köcherfliegenlarve, Blutwurm, Eintagsfliegenlarve;Standard
+stickleback_threesp;Dreistachliger Stichling;whip;Stippe (fest);Köcherfliegenlarve, Blutwurm, Eintagsfliegenlarve;Standard
+stickleback_threesp;Dreistachliger Stichling;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, Blutwurm, Eintagsfliegenlarve;Standard
+stickleback_threesp;Dreistachliger Stichling;loop;Schlaufenmontage;Köcherfliegenlarve, Blutwurm, Eintagsfliegenlarve;Standard
+b_omul;Baikal-Maräne;coarse;;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+b_omul;Baikal-Maräne;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+b_omul;Baikal-Maräne;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+b_omul;Baikal-Maräne;loop;Schlaufenmontage;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+b_omul;Baikal-Maräne;deep_hole;;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+b_bream;Zope;spin;Klassisch / Spinner / Wobbler;Wurm, muckworm, Tiny Fish 4-006;Keine Kunstköder
+b_bream;Zope;sbirolino;Sbirolino (schwimmend/sinkend);Wurm, muckworm, Tiny Fish 4-006;Keine Kunstköder
+b_bream;Zope;wacky;Wacky-Rig;Wurm, muckworm, Tiny Fish 4-006;Keine Kunstköder
+b_bream;Zope;jig;Jig-Montage;Wurm, muckworm, Tiny Fish 4-006;Keine Kunstköder
+b_bream;Zope;texas;Texas-Rig;Wurm, muckworm, Tiny Fish 4-006;Keine Kunstköder
+w_catfish;Wels;coarse;;muckworm, Wurm, Fliegen;Standard
+w_catfish;Wels;float;Waggler / Bolognese / Match;muckworm, Wurm, Fliegen;Standard
+sv_sig;Svir Felchen;coarse;;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sv_sig;Svir Felchen;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sv_sig;Svir Felchen;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sv_sig;Svir Felchen;loop;Schlaufenmontage;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+sv_sig;Svir Felchen;deep_hole;;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+osetr_balt;Baltischer Stör;predator;;Orig Crank 9-003, Balsa Minnow 140F-003, DeepRunner Minnow 15-S001;Standard
+osetr_balt;Baltischer Stör;bottom;Einfache Grundmontage / Paternoster;Orig Crank 9-003, Balsa Minnow 140F-003, DeepRunner Minnow 15-S001;Standard
+osetr_balt;Baltischer Stör;loop;Schlaufenmontage;Orig Crank 9-003, Balsa Minnow 140F-003, DeepRunner Minnow 15-S001;Standard
+osetr_balt;Baltischer Stör;trolling;Schlepp-Montage (Boot);Orig Crank 9-003, Balsa Minnow 140F-003, DeepRunner Minnow 15-S001;Standard
+palia_kr;Klotzsaibling;spin;Klassisch / Spinner / Wobbler;Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+palia_kr;Klotzsaibling;wacky;Wacky-Rig;Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+palia_kr;Klotzsaibling;trolling;Schlepp-Montage (Boot);Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+palia_kr;Klotzsaibling;deep_hole;;Nasty Worm 4.5-001, Nasty Worm 4.5-002, Nasty Worm 4.5-005;Standard
+eel;Aal;deep_hole;;Fischstücke, Quicker 3-001, Nachtkriecher;Standard
+l_sturgeon;Ladoga-Stör;predator;;Orig Crank 9-006, Orig Crank 9-003, Nasty Worm 4.5-002;Standard
+l_sturgeon;Ladoga-Stör;bottom;Einfache Grundmontage / Paternoster;Orig Crank 9-006, Orig Crank 9-003, Nasty Worm 4.5-002;Standard
+l_sturgeon;Ladoga-Stör;loop;Schlaufenmontage;Orig Crank 9-006, Orig Crank 9-003, Nasty Worm 4.5-002;Standard
+l_sturgeon;Ladoga-Stör;deep_hole;;Orig Crank 9-006, Orig Crank 9-003, Nasty Worm 4.5-002;Standard
+r_carp;Gerahmter Spiegelkarpfen;carp;;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+r_carp;Gerahmter Spiegelkarpfen;float;Waggler / Bolognese / Match;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+r_carp;Gerahmter Spiegelkarpfen;whip;Stippe (fest);Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+r_carp;Gerahmter Spiegelkarpfen;bottom;Einfache Grundmontage / Paternoster;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+r_carp;Gerahmter Spiegelkarpfen;loop;Schlaufenmontage;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+r_carp;Gerahmter Spiegelkarpfen;hair;Haarmontage;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+r_carp;Gerahmter Spiegelkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+r_carp;Gerahmter Spiegelkarpfen;method;Method-Feeder;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+r_carp;Gerahmter Spiegelkarpfen;maggot;Maggot-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+r_carp;Gerahmter Spiegelkarpfen;zig;Zig-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+g_carp;Weißer Amur;deep_hole;;Kartoffelwürfel, Graupenbrei, Kohlblatt;Keine Kunstköder
+l_carp;Zeilkarpfen;carp;;Nashornkäferlarve, Maisbrei, Maiskörner;Keine Kunstköder
+l_carp;Zeilkarpfen;float;Waggler / Bolognese / Match;Nashornkäferlarve, Maisbrei, Maiskörner;Keine Kunstköder
+l_carp;Zeilkarpfen;bottom;Einfache Grundmontage / Paternoster;Nashornkäferlarve, Maisbrei, Maiskörner;Keine Kunstköder
+l_carp;Zeilkarpfen;loop;Schlaufenmontage;Nashornkäferlarve, Maisbrei, Maiskörner;Keine Kunstköder
+l_carp;Zeilkarpfen;hair;Haarmontage;Nashornkäferlarve, Maisbrei, Maiskörner;Keine Kunstköder
+l_carp;Zeilkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Nashornkäferlarve, Maisbrei, Maiskörner;Keine Kunstköder
+l_carp;Zeilkarpfen;method;Method-Feeder;Nashornkäferlarve, Maisbrei, Maiskörner;Keine Kunstköder
+l_carp;Zeilkarpfen;maggot;Maggot-Rig;Nashornkäferlarve, Maisbrei, Maiskörner;Keine Kunstköder
+l_carp;Zeilkarpfen;zig;Zig-Rig;Nashornkäferlarve, Maisbrei, Maiskörner;Keine Kunstköder
+c_bleak;Laube;maggot;Maggot-Rig;Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;method;Method-Feeder;Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;carp;;Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;hair;Haarmontage;Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;popup;Pop-Up / Chod / Hinged Stiff;Fliegen, muckworm, Zauberer;Keine Kunstköder
+c_bleak;Laube;zig;Zig-Rig;Fliegen, muckworm, Zauberer;Keine Kunstköder
+carp_ghost;Geister-Schuppenkarpfen;carp;;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Black/Yellow 20;Keine Kunstköder
+carp_ghost;Geister-Schuppenkarpfen;float;Waggler / Bolognese / Match;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Black/Yellow 20;Keine Kunstköder
+carp_ghost;Geister-Schuppenkarpfen;bottom;Einfache Grundmontage / Paternoster;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Black/Yellow 20;Keine Kunstköder
+carp_ghost;Geister-Schuppenkarpfen;loop;Schlaufenmontage;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Black/Yellow 20;Keine Kunstköder
+carp_ghost;Geister-Schuppenkarpfen;hair;Haarmontage;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Black/Yellow 20;Keine Kunstköder
+carp_ghost;Geister-Schuppenkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Black/Yellow 20;Keine Kunstköder
+carp_ghost;Geister-Schuppenkarpfen;method;Method-Feeder;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Black/Yellow 20;Keine Kunstköder
+carp_ghost;Geister-Schuppenkarpfen;maggot;Maggot-Rig;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Black/Yellow 20;Keine Kunstköder
+carp_ghost;Geister-Schuppenkarpfen;zig;Zig-Rig;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Black/Yellow 20;Keine Kunstköder
+m_carp_ghost;Geister-Spiegelkarpfen;carp;;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+m_carp_ghost;Geister-Spiegelkarpfen;float;Waggler / Bolognese / Match;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+m_carp_ghost;Geister-Spiegelkarpfen;bottom;Einfache Grundmontage / Paternoster;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+m_carp_ghost;Geister-Spiegelkarpfen;loop;Schlaufenmontage;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+m_carp_ghost;Geister-Spiegelkarpfen;hair;Haarmontage;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+m_carp_ghost;Geister-Spiegelkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+m_carp_ghost;Geister-Spiegelkarpfen;method;Method-Feeder;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+m_carp_ghost;Geister-Spiegelkarpfen;maggot;Maggot-Rig;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+m_carp_ghost;Geister-Spiegelkarpfen;zig;Zig-Rig;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_red;Goldkarpfen;carp;;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+carp_red;Goldkarpfen;float;Waggler / Bolognese / Match;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+carp_red;Goldkarpfen;whip;Stippe (fest);Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+carp_red;Goldkarpfen;bottom;Einfache Grundmontage / Paternoster;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+carp_red;Goldkarpfen;loop;Schlaufenmontage;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+carp_red;Goldkarpfen;hair;Haarmontage;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+carp_red;Goldkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+carp_red;Goldkarpfen;method;Method-Feeder;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+carp_red;Goldkarpfen;maggot;Maggot-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+carp_red;Goldkarpfen;zig;Zig-Rig;Maiskörner, Große Tüte Maismehl, Erbsen;Keine Kunstköder
+g_carp_albino;Albino-Graskarpfen;coarse;;Fliegen, muckworm, Zauberer;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;carp;;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;float;Waggler / Bolognese / Match;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;bottom;Einfache Grundmontage / Paternoster;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;loop;Schlaufenmontage;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;hair;Haarmontage;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;method;Method-Feeder;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;maggot;Maggot-Rig;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;zig;Zig-Rig;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+l_carp_ghost;Geister-Zeilkarpfen;deep_hole;;Nasses Brot, Kartoffelwürfel, Zig Sticks Red 20;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;coarse;;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;float;Waggler / Bolognese / Match;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;bottom;Einfache Grundmontage / Paternoster;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;loop;Schlaufenmontage;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;maggot;Maggot-Rig;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;method;Method-Feeder;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;carp;;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;hair;Haarmontage;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+m_carp_albino;Albino-Spiegelkarpfen;zig;Zig-Rig;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;carp;;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;float;Waggler / Bolognese / Match;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;bottom;Einfache Grundmontage / Paternoster;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;loop;Schlaufenmontage;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;hair;Haarmontage;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;method;Method-Feeder;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;maggot;Maggot-Rig;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;zig;Zig-Rig;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;carp;;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;float;Waggler / Bolognese / Match;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;whip;Stippe (fest);Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;bottom;Einfache Grundmontage / Paternoster;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;loop;Schlaufenmontage;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;hair;Haarmontage;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;method;Method-Feeder;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;maggot;Maggot-Rig;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+carp_albino;Albino-Schuppenkarpfen;zig;Zig-Rig;Kartoffelwürfel, Zig Sticks Black 15, Zig Sticks Fluor 15;Keine Kunstköder
+l_carp_albino;Albino-Zeilkarpfen;carp;;Zig Sticks Black/Green 26, Zig Sticks Red 20, Halibut 20;Keine Kunstköder
+l_carp_albino;Albino-Zeilkarpfen;float;Waggler / Bolognese / Match;Zig Sticks Black/Green 26, Zig Sticks Red 20, Halibut 20;Keine Kunstköder
+l_carp_albino;Albino-Zeilkarpfen;bottom;Einfache Grundmontage / Paternoster;Zig Sticks Black/Green 26, Zig Sticks Red 20, Halibut 20;Keine Kunstköder
+l_carp_albino;Albino-Zeilkarpfen;loop;Schlaufenmontage;Zig Sticks Black/Green 26, Zig Sticks Red 20, Halibut 20;Keine Kunstköder
+l_carp_albino;Albino-Zeilkarpfen;hair;Haarmontage;Zig Sticks Black/Green 26, Zig Sticks Red 20, Halibut 20;Keine Kunstköder
+l_carp_albino;Albino-Zeilkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Zig Sticks Black/Green 26, Zig Sticks Red 20, Halibut 20;Keine Kunstköder
+l_carp_albino;Albino-Zeilkarpfen;method;Method-Feeder;Zig Sticks Black/Green 26, Zig Sticks Red 20, Halibut 20;Keine Kunstköder
+l_carp_albino;Albino-Zeilkarpfen;maggot;Maggot-Rig;Zig Sticks Black/Green 26, Zig Sticks Red 20, Halibut 20;Keine Kunstköder
+l_carp_albino;Albino-Zeilkarpfen;zig;Zig-Rig;Zig Sticks Black/Green 26, Zig Sticks Red 20, Halibut 20;Keine Kunstköder
+r_carp_albino;Albino Gerahmter Spiegelkarpfen;carp;;Kartoffelwürfel;Keine Kunstköder
+r_carp_albino;Albino Gerahmter Spiegelkarpfen;float;Waggler / Bolognese / Match;Kartoffelwürfel;Keine Kunstköder
+r_carp_albino;Albino Gerahmter Spiegelkarpfen;hair;Haarmontage;Kartoffelwürfel;Keine Kunstköder
+r_carp_albino;Albino Gerahmter Spiegelkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel;Keine Kunstköder
+r_carp_albino;Albino Gerahmter Spiegelkarpfen;method;Method-Feeder;Kartoffelwürfel;Keine Kunstköder
+r_carp_albino;Albino Gerahmter Spiegelkarpfen;maggot;Maggot-Rig;Kartoffelwürfel;Keine Kunstköder
+r_carp_albino;Albino Gerahmter Spiegelkarpfen;zig;Zig-Rig;Kartoffelwürfel;Keine Kunstköder
+m_carp_red;Goldener Spiegelkarpfen;carp;;Kartoffelwürfel, Nasses Brot, Zig Balls Rose 18;Keine Kunstköder
+m_carp_red;Goldener Spiegelkarpfen;float;Waggler / Bolognese / Match;Kartoffelwürfel, Nasses Brot, Zig Balls Rose 18;Keine Kunstköder
+m_carp_red;Goldener Spiegelkarpfen;bottom;Einfache Grundmontage / Paternoster;Kartoffelwürfel, Nasses Brot, Zig Balls Rose 18;Keine Kunstköder
+m_carp_red;Goldener Spiegelkarpfen;loop;Schlaufenmontage;Kartoffelwürfel, Nasses Brot, Zig Balls Rose 18;Keine Kunstköder
+m_carp_red;Goldener Spiegelkarpfen;hair;Haarmontage;Kartoffelwürfel, Nasses Brot, Zig Balls Rose 18;Keine Kunstköder
+m_carp_red;Goldener Spiegelkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Nasses Brot, Zig Balls Rose 18;Keine Kunstköder
+m_carp_red;Goldener Spiegelkarpfen;method;Method-Feeder;Kartoffelwürfel, Nasses Brot, Zig Balls Rose 18;Keine Kunstköder
+m_carp_red;Goldener Spiegelkarpfen;maggot;Maggot-Rig;Kartoffelwürfel, Nasses Brot, Zig Balls Rose 18;Keine Kunstköder
+m_carp_red;Goldener Spiegelkarpfen;zig;Zig-Rig;Kartoffelwürfel, Nasses Brot, Zig Balls Rose 18;Keine Kunstköder
+n_carp_albino;Albino-Lederkarpfen;carp;;Pop-Up Boilies 16–20, Pellets + Mais, Tigernuss / Kartoffel;Keine Kunstköder
+n_carp_albino;Albino-Lederkarpfen;float;Waggler / Bolognese / Match;Pop-Up Boilies 16–20, Pellets + Mais, Tigernuss / Kartoffel;Keine Kunstköder
+n_carp_albino;Albino-Lederkarpfen;hair;Haarmontage;Pop-Up Boilies 16–20, Pellets + Mais, Tigernuss / Kartoffel;Keine Kunstköder
+n_carp_albino;Albino-Lederkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Pop-Up Boilies 16–20, Pellets + Mais, Tigernuss / Kartoffel;Keine Kunstköder
+n_carp_albino;Albino-Lederkarpfen;method;Method-Feeder;Pop-Up Boilies 16–20, Pellets + Mais, Tigernuss / Kartoffel;Keine Kunstköder
+n_carp_albino;Albino-Lederkarpfen;maggot;Maggot-Rig;Pop-Up Boilies 16–20, Pellets + Mais, Tigernuss / Kartoffel;Keine Kunstköder
+n_carp_albino;Albino-Lederkarpfen;zig;Zig-Rig;Pop-Up Boilies 16–20, Pellets + Mais, Tigernuss / Kartoffel;Keine Kunstköder
+n_carp_ghost;Geister-Lederkarpfen;carp;;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Red 15;Keine Kunstköder
+n_carp_ghost;Geister-Lederkarpfen;float;Waggler / Bolognese / Match;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Red 15;Keine Kunstköder
+n_carp_ghost;Geister-Lederkarpfen;bottom;Einfache Grundmontage / Paternoster;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Red 15;Keine Kunstköder
+n_carp_ghost;Geister-Lederkarpfen;loop;Schlaufenmontage;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Red 15;Keine Kunstköder
+n_carp_ghost;Geister-Lederkarpfen;hair;Haarmontage;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Red 15;Keine Kunstköder
+n_carp_ghost;Geister-Lederkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Red 15;Keine Kunstköder
+n_carp_ghost;Geister-Lederkarpfen;method;Method-Feeder;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Red 15;Keine Kunstköder
+n_carp_ghost;Geister-Lederkarpfen;maggot;Maggot-Rig;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Red 15;Keine Kunstköder
+n_carp_ghost;Geister-Lederkarpfen;zig;Zig-Rig;Zig Sticks Black 15, Zig Sticks Fluor 15, Zig Sticks Red 15;Keine Kunstköder
+e_smelt;Stint;deep_hole;;Köcherfliegenlarve, Nasty Worm 4.5-002, Orig Crank 9-006;Standard
+e_smelt;Stint;trolling;Schlepp-Montage (Boot);Köcherfliegenlarve, Nasty Worm 4.5-002, Orig Crank 9-006;Standard
+riv_brown_trout;Bachforelle;coarse;;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+riv_brown_trout;Bachforelle;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+riv_brown_trout;Bachforelle;loop;Schlaufenmontage;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+c.carp;Karausche;trolling;Schlepp-Montage (Boot);Graupenbrei, Wurm, muckworm;Keine Kunstköder
+palia_lud;Ludoga-Saibling;coarse;;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;float;Waggler / Bolognese / Match;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;bottom;Einfache Grundmontage / Paternoster;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+palia_lud;Ludoga-Saibling;loop;Schlaufenmontage;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+l_salmon;Ladoga Lachs;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+l_salmon;Ladoga Lachs;coarse;;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+l_salmon;Ladoga Lachs;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+l_salmon;Ladoga Lachs;loop;Schlaufenmontage;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+carp;Schuppenkarpfen;trolling;Schlepp-Montage (Boot);Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+v_bream;Zährte;trolling;Schlepp-Montage (Boot);Wolchow-Mistwurm, Käsewürfel, Eintagsfliegenlarve;Keine Kunstköder
+dace;Hasel;trolling;Schlepp-Montage (Boot);Fliegen, Zauberer, muckworm;Keine Kunstköder, Nur Pose/Stippe
+golyan;Sumpfelritze;trolling;Schlepp-Montage (Boot);Köcherfliegenlarve, Eintagsfliegenlarve, muckworm;Keine Kunstköder
+ripus;Ripus-Maräne;spin;Klassisch / Spinner / Wobbler;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+ripus;Ripus-Maräne;wacky;Wacky-Rig;Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+ripus;Ripus-Maräne;trolling;Schlepp-Montage (Boot);Nasty Worm 4.5-002, Nasty Worm 4.5-001, Nasty Worm 4.5-005;Standard
+s.orfe;Aland;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Cricket, muckworm;Standard
+sig_ludoga;Ludoga-Renke;trolling;Schlepp-Montage (Boot);Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+sig_valaam;Valaam-Buckelmaräne;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+sig_valaam;Valaam-Buckelmaräne;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+sig_valaam;Valaam-Buckelmaräne;wacky;Wacky-Rig;Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+sig_valaam;Valaam-Buckelmaräne;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Spiker #2 016, Mistkäfer;Standard
+a_grayling;Europäische Äsche;deep_hole;;Spiker #2 016, Spiker #2 018, Hornet #1 001;Standard
+sig;Wolchow-Renke;trolling;Schlepp-Montage (Boot);Eintagsfliegenlarve, Steinfliegennymphe, Nasty Worm 4.5-002;Standard
+stickleback_threesp;Dreistachliger Stichling;deep_hole;;Köcherfliegenlarve, Blutwurm, Eintagsfliegenlarve;Standard
+stickleback_threesp;Dreistachliger Stichling;trolling;Schlepp-Montage (Boot);Köcherfliegenlarve, Blutwurm, Eintagsfliegenlarve;Standard
+b_omul;Baikal-Maräne;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+b_bream;Zope;trolling;Schlepp-Montage (Boot);Käsewürfel, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+w_catfish;Wels;trolling;Schlepp-Montage (Boot);Lynns Huge Minnow 120-005, Finesse Micro Jig 1/8 oz 002, Fischstücke;Standard
+wa_bream;Zobel;trolling;Schlepp-Montage (Boot);muckworm, Borkenkäferlarve, Köcherfliegenlarve;Keine Kunstköder
+osetr_balt;Baltischer Stör;deep_hole;;Orig Crank 9-003, Balsa Minnow 140F-003, DeepRunner Minnow 15-S001;Standard
+eel;Aal;trolling;Schlepp-Montage (Boot);Fischstücke, Quicker 3-001, Nachtkriecher;Standard
+common_carp;Wildkarpfen;coarse;;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+e_bream;Ostbrasse;coarse;;Wurm, Algen, Maikäferlarve;Keine Kunstköder
+e_bream;Ostbrasse;float;Waggler / Bolognese / Match;Wurm, Algen, Maikäferlarve;Keine Kunstköder
+e_bream;Ostbrasse;bottom;Einfache Grundmontage / Paternoster;Wurm, Algen, Maikäferlarve;Keine Kunstköder
+e_bream;Ostbrasse;loop;Schlaufenmontage;Wurm, Algen, Maikäferlarve;Keine Kunstköder
+e_bream;Ostbrasse;maggot;Maggot-Rig;Wurm, Algen, Maikäferlarve;Keine Kunstköder
+e_bream;Ostbrasse;method;Method-Feeder;Wurm, Algen, Maikäferlarve;Keine Kunstköder
+vobla;Wobla;coarse;;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+vobla;Wobla;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+vobla;Wobla;bottom;Einfache Grundmontage / Paternoster;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+vobla;Wobla;loop;Schlaufenmontage;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+c_nase;Nase;carp;;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+c_nase;Nase;hair;Haarmontage;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+c_nase;Nase;popup;Pop-Up / Chod / Hinged Stiff;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+c_nase;Nase;method;Method-Feeder;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+c_nase;Nase;maggot;Maggot-Rig;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+c_nase;Nase;zig;Zig-Rig;Wurm, Nashornkäferlarve, Maulwurfsgrille;Keine Kunstköder
+c_herring;Kaspi-Maifisch;float;Waggler / Bolognese / Match;Borkenkäferlarve, Eintagsfliege, Eintagsfliegenlarve;Keine Kunstköder, Nur Pose/Stippe
+c_herring;Kaspi-Maifisch;deep_hole;;Borkenkäferlarve, Eintagsfliege, Eintagsfliegenlarve;Keine Kunstköder, Nur Pose/Stippe
+k_herring;Kaspischer Schwarzrücken-Hering;float;Waggler / Bolognese / Match;Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;spin;Klassisch / Spinner / Wobbler;Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;sbirolino;Sbirolino (schwimmend/sinkend);Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;wacky;Wacky-Rig;Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;trolling;Schlepp-Montage (Boot);Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;jig;Jig-Montage;Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;texas;Texas-Rig;Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;deep_hole;;Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;coarse;;Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;bottom;Einfache Grundmontage / Paternoster;Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+k_herring;Kaspischer Schwarzrücken-Hering;loop;Schlaufenmontage;Type 1 4g 007, Type 1 4g 005, Balsa Crank 70F-003;Standard
+tench;Schleie;carp;;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+tench;Schleie;bottom;Einfache Grundmontage / Paternoster;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+tench;Schleie;loop;Schlaufenmontage;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+tench;Schleie;hair;Haarmontage;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+tench;Schleie;popup;Pop-Up / Chod / Hinged Stiff;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+tench;Schleie;zig;Zig-Rig;Kartoffelwürfel, Graupenbrei, Nashornkäferlarve;Keine Kunstköder
+buffalo;Großmäuliger Büffelfisch;carp;;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+buffalo;Großmäuliger Büffelfisch;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+buffalo;Großmäuliger Büffelfisch;bottom;Einfache Grundmontage / Paternoster;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+buffalo;Großmäuliger Büffelfisch;loop;Schlaufenmontage;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+buffalo;Großmäuliger Büffelfisch;hair;Haarmontage;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+buffalo;Großmäuliger Büffelfisch;popup;Pop-Up / Chod / Hinged Stiff;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+buffalo;Großmäuliger Büffelfisch;method;Method-Feeder;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+buffalo;Großmäuliger Büffelfisch;maggot;Maggot-Rig;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+buffalo;Großmäuliger Büffelfisch;zig;Zig-Rig;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+e.pikeperch;Zander;carp;;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;hair;Haarmontage;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;popup;Pop-Up / Chod / Hinged Stiff;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;method;Method-Feeder;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;maggot;Maggot-Rig;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+e.pikeperch;Zander;zig;Zig-Rig;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+shemaya;Seelaube;float;Waggler / Bolognese / Match;Borkenkäferlarve, Eintagsfliege, Eintagsfliegenlarve;Standard
+shemaya;Seelaube;deep_hole;;Borkenkäferlarve, Eintagsfliege, Eintagsfliegenlarve;Standard
+asp;Rapfen;trolling;Schlepp-Montage (Boot);Hopper 9F-005, Orig Popper 4-F006, Spiker #2 016;Standard
+vjun;Schlammpeitzger;whip;Stippe (fest);Blutwurm, Wurm, muckworm;Standard
+sh_barbel;Aral-Barbe;predator;;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;spin;Klassisch / Spinner / Wobbler;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;sbirolino;Sbirolino (schwimmend/sinkend);Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;wacky;Wacky-Rig;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;trolling;Schlepp-Montage (Boot);Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;jig;Jig-Montage;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;texas;Texas-Rig;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;deep_hole;;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;carp;;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;bottom;Einfache Grundmontage / Paternoster;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;loop;Schlaufenmontage;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;hair;Haarmontage;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;popup;Pop-Up / Chod / Hinged Stiff;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;method;Method-Feeder;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;maggot;Maggot-Rig;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+sh_barbel;Aral-Barbe;zig;Zig-Rig;Orig Crank 9-003, Nasty Worm 4.5-001, Tiny Fish 4-008;Standard
+st_sturgeon;Scherg;float;Waggler / Bolognese / Match;Borkenkäferlarve, Eintagsfliege, Eintagsfliegenlarve;Standard
+st_sturgeon;Scherg;deep_hole;;Borkenkäferlarve, Eintagsfliege, Eintagsfliegenlarve;Standard
+wfish;Weißlachs;coarse;;Type 1 4g 007, Type 1 4g 003, Type 1 4g 005;Standard
+wfish;Weißlachs;float;Waggler / Bolognese / Match;Type 1 4g 007, Type 1 4g 003, Type 1 4g 005;Standard
+wfish;Weißlachs;deep_hole;;Type 1 4g 007, Type 1 4g 003, Type 1 4g 005;Standard
+k_salmon;Kaspische Forelle;spin;Klassisch / Spinner / Wobbler;Balsa Crank 70F-003, Type 1 4g 007, X-Shad F95-08;Standard
+k_salmon;Kaspische Forelle;sbirolino;Sbirolino (schwimmend/sinkend);Balsa Crank 70F-003, Type 1 4g 007, X-Shad F95-08;Standard
+k_salmon;Kaspische Forelle;wacky;Wacky-Rig;Balsa Crank 70F-003, Type 1 4g 007, X-Shad F95-08;Standard
+k_salmon;Kaspische Forelle;trolling;Schlepp-Montage (Boot);Balsa Crank 70F-003, Type 1 4g 007, X-Shad F95-08;Standard
+k_salmon;Kaspische Forelle;deep_hole;;Balsa Crank 70F-003, Type 1 4g 007, X-Shad F95-08;Standard
+wa_bream;Zobel;maggot;Maggot-Rig;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+wa_bream;Zobel;method;Method-Feeder;Graupenbrei, muckworm, Wurm;Keine Kunstköder
+b_herring;Braschnikow-Hering;float;Waggler / Bolognese / Match;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+b_herring;Braschnikow-Hering;deep_hole;;Eintagsfliegenlarve, Steinfliegennymphe, Borkenkäferlarve;Keine Kunstköder
+bl_buffalo;Schwarzer Büffelfisch;carp;;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Keine Kunstköder
+bl_buffalo;Schwarzer Büffelfisch;bottom;Einfache Grundmontage / Paternoster;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Keine Kunstköder
+bl_buffalo;Schwarzer Büffelfisch;loop;Schlaufenmontage;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Keine Kunstköder
+bl_buffalo;Schwarzer Büffelfisch;hair;Haarmontage;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Keine Kunstköder
+bl_buffalo;Schwarzer Büffelfisch;popup;Pop-Up / Chod / Hinged Stiff;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Keine Kunstköder
+bl_buffalo;Schwarzer Büffelfisch;method;Method-Feeder;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Keine Kunstköder
+bl_buffalo;Schwarzer Büffelfisch;maggot;Maggot-Rig;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Keine Kunstköder
+bl_buffalo;Schwarzer Büffelfisch;zig;Zig-Rig;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Keine Kunstköder
+bl_buffalo;Schwarzer Büffelfisch;deep_hole;;Eintagsfliegenlarve, Steinfliegennymphe, Köcherfliegenlarve;Keine Kunstköder
+c_lamprey;Kaspineunauge;coarse;;Lynns Huge Minnow 120-005, X-Shad F95-05, Type 1 4g 007;Standard
+c_lamprey;Kaspineunauge;float;Waggler / Bolognese / Match;Lynns Huge Minnow 120-005, X-Shad F95-05, Type 1 4g 007;Standard
+c_lamprey;Kaspineunauge;bottom;Einfache Grundmontage / Paternoster;Lynns Huge Minnow 120-005, X-Shad F95-05, Type 1 4g 007;Standard
+c_lamprey;Kaspineunauge;loop;Schlaufenmontage;Lynns Huge Minnow 120-005, X-Shad F95-05, Type 1 4g 007;Standard
+c_lamprey;Kaspineunauge;deep_hole;;Lynns Huge Minnow 120-005, X-Shad F95-05, Type 1 4g 007;Standard
+kutum;Kutum;coarse;;Maikäferlarve, Flussmuschelfleisch, Eintagsfliegenlarve;Keine Kunstköder
+kutum;Kutum;float;Waggler / Bolognese / Match;Maikäferlarve, Flussmuschelfleisch, Eintagsfliegenlarve;Keine Kunstköder
+kutum;Kutum;bottom;Einfache Grundmontage / Paternoster;Maikäferlarve, Flussmuschelfleisch, Eintagsfliegenlarve;Keine Kunstköder
+kutum;Kutum;loop;Schlaufenmontage;Maikäferlarve, Flussmuschelfleisch, Eintagsfliegenlarve;Keine Kunstköder
+kutum;Kutum;deep_hole;;Maikäferlarve, Flussmuschelfleisch, Eintagsfliegenlarve;Keine Kunstköder
+osetr_ship;Glatt-Stör;coarse;;muckworm, Wurm, Spiker #2 018;Standard
+osetr_ship;Glatt-Stör;float;Waggler / Bolognese / Match;muckworm, Wurm, Spiker #2 018;Standard
+osetr_ship;Glatt-Stör;bottom;Einfache Grundmontage / Paternoster;muckworm, Wurm, Spiker #2 018;Standard
+osetr_ship;Glatt-Stör;loop;Schlaufenmontage;muckworm, Wurm, Spiker #2 018;Standard
+osetr_ship;Glatt-Stör;spin;Klassisch / Spinner / Wobbler;muckworm, Wurm, Spiker #2 018;Standard
+osetr_ship;Glatt-Stör;sbirolino;Sbirolino (schwimmend/sinkend);muckworm, Wurm, Spiker #2 018;Standard
+osetr_ship;Glatt-Stör;wacky;Wacky-Rig;muckworm, Wurm, Spiker #2 018;Standard
+p_sturgeon;Persischer Stör;predator;;Nashornkäferlarve, Flussmuschelfleisch, Maikäferlarve;Standard
+p_sturgeon;Persischer Stör;bottom;Einfache Grundmontage / Paternoster;Nashornkäferlarve, Flussmuschelfleisch, Maikäferlarve;Standard
+p_sturgeon;Persischer Stör;loop;Schlaufenmontage;Nashornkäferlarve, Flussmuschelfleisch, Maikäferlarve;Standard
+p_sturgeon;Persischer Stör;deep_hole;;Nashornkäferlarve, Flussmuschelfleisch, Maikäferlarve;Standard
+w_catfish_a;Albino-Wels;predator;;Barsch (lebender Köder), Lynns Huge Minnow 120-005, Nashornkäferlarve;Standard
+w_catfish_a;Albino-Wels;bottom;Einfache Grundmontage / Paternoster;Barsch (lebender Köder), Lynns Huge Minnow 120-005, Nashornkäferlarve;Standard
+w_catfish_a;Albino-Wels;loop;Schlaufenmontage;Barsch (lebender Köder), Lynns Huge Minnow 120-005, Nashornkäferlarve;Standard
+w_catfish_a;Albino-Wels;jig;Jig-Montage;Barsch (lebender Köder), Lynns Huge Minnow 120-005, Nashornkäferlarve;Standard
+w_catfish_a;Albino-Wels;texas;Texas-Rig;Barsch (lebender Köder), Lynns Huge Minnow 120-005, Nashornkäferlarve;Standard
+w_catfish_a;Albino-Wels;deep_hole;;Barsch (lebender Köder), Lynns Huge Minnow 120-005, Nashornkäferlarve;Standard
+beluga;Beluga-Stör;predator;;Barsch (lebender Köder), Flussmuschelfleisch, Nashornkäferlarve;Standard
+beluga;Beluga-Stör;bottom;Einfache Grundmontage / Paternoster;Barsch (lebender Köder), Flussmuschelfleisch, Nashornkäferlarve;Standard
+beluga;Beluga-Stör;loop;Schlaufenmontage;Barsch (lebender Köder), Flussmuschelfleisch, Nashornkäferlarve;Standard
+beluga;Beluga-Stör;deep_hole;;Barsch (lebender Köder), Flussmuschelfleisch, Nashornkäferlarve;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;carp;;Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;float;Waggler / Bolognese / Match;Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;whip;Stippe (fest);Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;bottom;Einfache Grundmontage / Paternoster;Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;loop;Schlaufenmontage;Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;hair;Haarmontage;Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;method;Method-Feeder;Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;maggot;Maggot-Rig;Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+din_m_carp;Dinkelsbühler Spiegelkarpfen;zig;Zig-Rig;Zig Sticks Rose 15, Kartoffelwürfel, Süßer Teig;Standard
+karasekarp;F1 Karpfen;carp;;muckworm, Blutegel, Wolchow-Mistwurm;Keine Kunstköder
+karasekarp;F1 Karpfen;float;Waggler / Bolognese / Match;muckworm, Blutegel, Wolchow-Mistwurm;Keine Kunstköder
+karasekarp;F1 Karpfen;whip;Stippe (fest);muckworm, Blutegel, Wolchow-Mistwurm;Keine Kunstköder
+karasekarp;F1 Karpfen;bottom;Einfache Grundmontage / Paternoster;muckworm, Blutegel, Wolchow-Mistwurm;Keine Kunstköder
+karasekarp;F1 Karpfen;loop;Schlaufenmontage;muckworm, Blutegel, Wolchow-Mistwurm;Keine Kunstköder
+karasekarp;F1 Karpfen;hair;Haarmontage;muckworm, Blutegel, Wolchow-Mistwurm;Keine Kunstköder
+karasekarp;F1 Karpfen;popup;Pop-Up / Chod / Hinged Stiff;muckworm, Blutegel, Wolchow-Mistwurm;Keine Kunstköder
+karasekarp;F1 Karpfen;method;Method-Feeder;muckworm, Blutegel, Wolchow-Mistwurm;Keine Kunstköder
+karasekarp;F1 Karpfen;maggot;Maggot-Rig;muckworm, Blutegel, Wolchow-Mistwurm;Keine Kunstköder
+kw_tench;Kvolsdorfsky-Schleie;float;Waggler / Bolognese / Match;Blutegel, muckworm, Wurm;Keine Kunstköder
+kw_tench;Kvolsdorfsky-Schleie;whip;Stippe (fest);Blutegel, muckworm, Wurm;Keine Kunstköder
+kw_tench;Kvolsdorfsky-Schleie;maggot;Maggot-Rig;Blutegel, muckworm, Wurm;Keine Kunstköder
+kw_tench;Kvolsdorfsky-Schleie;method;Method-Feeder;Blutegel, muckworm, Wurm;Keine Kunstköder
+din_l_carp;Dinkelsbühler Zeilenkarpfen;carp;;Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+din_l_carp;Dinkelsbühler Zeilenkarpfen;float;Waggler / Bolognese / Match;Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+din_l_carp;Dinkelsbühler Zeilenkarpfen;whip;Stippe (fest);Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+din_l_carp;Dinkelsbühler Zeilenkarpfen;bottom;Einfache Grundmontage / Paternoster;Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+din_l_carp;Dinkelsbühler Zeilenkarpfen;loop;Schlaufenmontage;Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+din_l_carp;Dinkelsbühler Zeilenkarpfen;hair;Haarmontage;Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+din_l_carp;Dinkelsbühler Zeilenkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+din_l_carp;Dinkelsbühler Zeilenkarpfen;method;Method-Feeder;Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+din_l_carp;Dinkelsbühler Zeilenkarpfen;maggot;Maggot-Rig;Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+din_l_carp;Dinkelsbühler Zeilenkarpfen;coarse;;Zig Sticks Rose 15, Zig Balls Black/Fluor 13, Zig Sticks Black 15;Standard
+s.orfe;Aland;carp;;Orig Popper 4-F006, Cricket, muckworm;Standard
+s.orfe;Aland;hair;Haarmontage;Orig Popper 4-F006, Cricket, muckworm;Standard
+s.orfe;Aland;popup;Pop-Up / Chod / Hinged Stiff;Orig Popper 4-F006, Cricket, muckworm;Standard
+s.orfe;Aland;method;Method-Feeder;Orig Popper 4-F006, Cricket, muckworm;Standard
+s.orfe;Aland;maggot;Maggot-Rig;Orig Popper 4-F006, Cricket, muckworm;Standard
+s.orfe;Aland;zig;Zig-Rig;Orig Popper 4-F006, Cricket, muckworm;Standard
+o_ogon;Orenji Ogon;carp;;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Fliegen;Keine Kunstköder
+o_ogon;Orenji Ogon;float;Waggler / Bolognese / Match;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Fliegen;Keine Kunstköder
+o_ogon;Orenji Ogon;bottom;Einfache Grundmontage / Paternoster;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Fliegen;Keine Kunstköder
+o_ogon;Orenji Ogon;loop;Schlaufenmontage;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Fliegen;Keine Kunstköder
+o_ogon;Orenji Ogon;hair;Haarmontage;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Fliegen;Keine Kunstköder
+o_ogon;Orenji Ogon;popup;Pop-Up / Chod / Hinged Stiff;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Fliegen;Keine Kunstköder
+o_ogon;Orenji Ogon;method;Method-Feeder;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Fliegen;Keine Kunstköder
+o_ogon;Orenji Ogon;maggot;Maggot-Rig;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Fliegen;Keine Kunstköder
+o_ogon;Orenji Ogon;zig;Zig-Rig;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Fliegen;Keine Kunstköder
+s_freaks;C2 SuperFreak;carp;;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+s_freaks;C2 SuperFreak;float;Waggler / Bolognese / Match;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+s_freaks;C2 SuperFreak;whip;Stippe (fest);Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+s_freaks;C2 SuperFreak;bottom;Einfache Grundmontage / Paternoster;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+s_freaks;C2 SuperFreak;loop;Schlaufenmontage;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+s_freaks;C2 SuperFreak;hair;Haarmontage;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+s_freaks;C2 SuperFreak;popup;Pop-Up / Chod / Hinged Stiff;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+s_freaks;C2 SuperFreak;method;Method-Feeder;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+s_freaks;C2 SuperFreak;maggot;Maggot-Rig;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+s_freaks;C2 SuperFreak;zig;Zig-Rig;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Blutegel;Keine Kunstköder
+kohaku;Kohaku;carp;;Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+kohaku;Kohaku;float;Waggler / Bolognese / Match;Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+kohaku;Kohaku;whip;Stippe (fest);Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+kohaku;Kohaku;bottom;Einfache Grundmontage / Paternoster;Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+kohaku;Kohaku;loop;Schlaufenmontage;Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+kohaku;Kohaku;hair;Haarmontage;Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+kohaku;Kohaku;popup;Pop-Up / Chod / Hinged Stiff;Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+kohaku;Kohaku;method;Method-Feeder;Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+kohaku;Kohaku;maggot;Maggot-Rig;Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+kohaku;Kohaku;zig;Zig-Rig;Zig Sticks Red 15, Zig Sticks Yellow 15, Käsewürfel;Keine Kunstköder
+a.sleeper;Schläfergrundel;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, X-Shad F95-08, Orig Crank 9-003;Standard
+a.sleeper;Schläfergrundel;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, X-Shad F95-08, Orig Crank 9-003;Standard
+a.sleeper;Schläfergrundel;wacky;Wacky-Rig;Orig Popper 4-F006, X-Shad F95-08, Orig Crank 9-003;Standard
+a.sleeper;Schläfergrundel;jig;Jig-Montage;Orig Popper 4-F006, X-Shad F95-08, Orig Crank 9-003;Standard
+a.sleeper;Schläfergrundel;texas;Texas-Rig;Orig Popper 4-F006, X-Shad F95-08, Orig Crank 9-003;Standard
+yotsushiro;Yotsushiro;carp;;Zig Sticks Red 20, Zig Sticks Red 15, Zig Bait Yellow 18;Keine Kunstköder
+yotsushiro;Yotsushiro;float;Waggler / Bolognese / Match;Zig Sticks Red 20, Zig Sticks Red 15, Zig Bait Yellow 18;Keine Kunstköder
+yotsushiro;Yotsushiro;bottom;Einfache Grundmontage / Paternoster;Zig Sticks Red 20, Zig Sticks Red 15, Zig Bait Yellow 18;Keine Kunstköder
+yotsushiro;Yotsushiro;loop;Schlaufenmontage;Zig Sticks Red 20, Zig Sticks Red 15, Zig Bait Yellow 18;Keine Kunstköder
+yotsushiro;Yotsushiro;hair;Haarmontage;Zig Sticks Red 20, Zig Sticks Red 15, Zig Bait Yellow 18;Keine Kunstköder
+yotsushiro;Yotsushiro;popup;Pop-Up / Chod / Hinged Stiff;Zig Sticks Red 20, Zig Sticks Red 15, Zig Bait Yellow 18;Keine Kunstköder
+yotsushiro;Yotsushiro;method;Method-Feeder;Zig Sticks Red 20, Zig Sticks Red 15, Zig Bait Yellow 18;Keine Kunstköder
+yotsushiro;Yotsushiro;maggot;Maggot-Rig;Zig Sticks Red 20, Zig Sticks Red 15, Zig Bait Yellow 18;Keine Kunstköder
+yotsushiro;Yotsushiro;zig;Zig-Rig;Zig Sticks Red 20, Zig Sticks Red 15, Zig Bait Yellow 18;Keine Kunstköder
+hi_utsri;Hi Utsuri;carp;;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Zig Bait Green 18;Keine Kunstköder
+hi_utsri;Hi Utsuri;float;Waggler / Bolognese / Match;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Zig Bait Green 18;Keine Kunstköder
+hi_utsri;Hi Utsuri;bottom;Einfache Grundmontage / Paternoster;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Zig Bait Green 18;Keine Kunstköder
+hi_utsri;Hi Utsuri;loop;Schlaufenmontage;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Zig Bait Green 18;Keine Kunstköder
+hi_utsri;Hi Utsuri;hair;Haarmontage;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Zig Bait Green 18;Keine Kunstköder
+hi_utsri;Hi Utsuri;popup;Pop-Up / Chod / Hinged Stiff;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Zig Bait Green 18;Keine Kunstköder
+hi_utsri;Hi Utsuri;method;Method-Feeder;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Zig Bait Green 18;Keine Kunstköder
+hi_utsri;Hi Utsuri;maggot;Maggot-Rig;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Zig Bait Green 18;Keine Kunstköder
+n_asagi;Narumi Asagi;carp;;Maikäferlarve, Zig Balls Green 13, muckworm;Keine Kunstköder
+n_asagi;Narumi Asagi;float;Waggler / Bolognese / Match;Maikäferlarve, Zig Balls Green 13, muckworm;Keine Kunstköder
+n_asagi;Narumi Asagi;bottom;Einfache Grundmontage / Paternoster;Maikäferlarve, Zig Balls Green 13, muckworm;Keine Kunstköder
+n_asagi;Narumi Asagi;loop;Schlaufenmontage;Maikäferlarve, Zig Balls Green 13, muckworm;Keine Kunstköder
+n_asagi;Narumi Asagi;hair;Haarmontage;Maikäferlarve, Zig Balls Green 13, muckworm;Keine Kunstköder
+n_asagi;Narumi Asagi;popup;Pop-Up / Chod / Hinged Stiff;Maikäferlarve, Zig Balls Green 13, muckworm;Keine Kunstköder
+n_asagi;Narumi Asagi;method;Method-Feeder;Maikäferlarve, Zig Balls Green 13, muckworm;Keine Kunstköder
+n_asagi;Narumi Asagi;maggot;Maggot-Rig;Maikäferlarve, Zig Balls Green 13, muckworm;Keine Kunstköder
+n_asagi;Narumi Asagi;zig;Zig-Rig;Maikäferlarve, Zig Balls Green 13, muckworm;Keine Kunstköder
+din_n_carp;Dinkelsbühler Lederkarpfen;carp;;Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+din_n_carp;Dinkelsbühler Lederkarpfen;float;Waggler / Bolognese / Match;Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+din_n_carp;Dinkelsbühler Lederkarpfen;whip;Stippe (fest);Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+din_n_carp;Dinkelsbühler Lederkarpfen;bottom;Einfache Grundmontage / Paternoster;Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+din_n_carp;Dinkelsbühler Lederkarpfen;loop;Schlaufenmontage;Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+din_n_carp;Dinkelsbühler Lederkarpfen;hair;Haarmontage;Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+din_n_carp;Dinkelsbühler Lederkarpfen;popup;Pop-Up / Chod / Hinged Stiff;Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+din_n_carp;Dinkelsbühler Lederkarpfen;method;Method-Feeder;Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+din_n_carp;Dinkelsbühler Lederkarpfen;maggot;Maggot-Rig;Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+din_n_carp;Dinkelsbühler Lederkarpfen;zig;Zig-Rig;Zig Sticks Rose 15, Kartoffelwürfel, Zig Sticks Black 20;Standard
+m_goshiki;Mameshibori Goshiki;carp;;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Maikäferlarve;Keine Kunstköder
+m_goshiki;Mameshibori Goshiki;float;Waggler / Bolognese / Match;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Maikäferlarve;Keine Kunstköder
+m_goshiki;Mameshibori Goshiki;bottom;Einfache Grundmontage / Paternoster;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Maikäferlarve;Keine Kunstköder
+m_goshiki;Mameshibori Goshiki;loop;Schlaufenmontage;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Maikäferlarve;Keine Kunstköder
+m_goshiki;Mameshibori Goshiki;hair;Haarmontage;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Maikäferlarve;Keine Kunstköder
+m_goshiki;Mameshibori Goshiki;popup;Pop-Up / Chod / Hinged Stiff;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Maikäferlarve;Keine Kunstköder
+m_goshiki;Mameshibori Goshiki;method;Method-Feeder;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Maikäferlarve;Keine Kunstköder
+m_goshiki;Mameshibori Goshiki;maggot;Maggot-Rig;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Maikäferlarve;Keine Kunstköder
+m_goshiki;Mameshibori Goshiki;zig;Zig-Rig;Zig Bait Yellow/Black 14, Zig Sticks Rose 15, Maikäferlarve;Keine Kunstköder
+os_grayling;Ostsibirische Äsche;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, UL Popper-005, Spiker #2 016;Standard
+os_grayling;Ostsibirische Äsche;float;Waggler / Bolognese / Match;Orig Popper 4-F006, UL Popper-005, Spiker #2 016;Standard
+os_grayling;Ostsibirische Äsche;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, UL Popper-005, Spiker #2 016;Standard
+os_grayling;Ostsibirische Äsche;wacky;Wacky-Rig;Orig Popper 4-F006, UL Popper-005, Spiker #2 016;Standard
+os_grayling;Ostsibirische Äsche;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, UL Popper-005, Spiker #2 016;Standard
+syb_roach;Tunguska Rotauge;coarse;;Köcherfliegenlarve, Blutwurm, Fliegen;Keine Kunstköder
+syb_roach;Tunguska Rotauge;float;Waggler / Bolognese / Match;Köcherfliegenlarve, Blutwurm, Fliegen;Keine Kunstköder
+syb_roach;Tunguska Rotauge;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, Blutwurm, Fliegen;Keine Kunstköder
+syb_roach;Tunguska Rotauge;loop;Schlaufenmontage;Köcherfliegenlarve, Blutwurm, Fliegen;Keine Kunstköder
+a_smelt;Regenbogenstint;coarse;;Köcherfliegenlarve, Orig Popper 4-F006, Eintagsfliegenlarve;Standard
+a_smelt;Regenbogenstint;float;Waggler / Bolognese / Match;Köcherfliegenlarve, Orig Popper 4-F006, Eintagsfliegenlarve;Standard
+a_smelt;Regenbogenstint;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, Orig Popper 4-F006, Eintagsfliegenlarve;Standard
+a_smelt;Regenbogenstint;loop;Schlaufenmontage;Köcherfliegenlarve, Orig Popper 4-F006, Eintagsfliegenlarve;Standard
+a_smelt;Regenbogenstint;deep_hole;;Köcherfliegenlarve, Orig Popper 4-F006, Eintagsfliegenlarve;Standard
+syb_elets;Sibirischer Hasel;float;Waggler / Bolognese / Match;Fliegen, Köcherfliegenlarve, muckworm;Keine Kunstköder
+syb_elets;Sibirischer Hasel;whip;Stippe (fest);Fliegen, Köcherfliegenlarve, muckworm;Keine Kunstköder
+syb_elets;Sibirischer Hasel;coarse;;Fliegen, Köcherfliegenlarve, muckworm;Keine Kunstköder
+syb_elets;Sibirischer Hasel;bottom;Einfache Grundmontage / Paternoster;Fliegen, Köcherfliegenlarve, muckworm;Keine Kunstköder
+syb_elets;Sibirischer Hasel;loop;Schlaufenmontage;Fliegen, Köcherfliegenlarve, muckworm;Keine Kunstköder
+syb_elets;Sibirischer Hasel;deep_hole;;Fliegen, Köcherfliegenlarve, muckworm;Keine Kunstköder
+syb_gudgeon;Sibirischer Gründling;coarse;;Köcherfliegenlarve, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+syb_gudgeon;Sibirischer Gründling;float;Waggler / Bolognese / Match;Köcherfliegenlarve, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+syb_gudgeon;Sibirischer Gründling;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+syb_gudgeon;Sibirischer Gründling;loop;Schlaufenmontage;Köcherfliegenlarve, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+syb_gudgeon;Sibirischer Gründling;deep_hole;;Köcherfliegenlarve, muckworm, Wolchow-Mistwurm;Keine Kunstköder
+zs_grayling;Arktische Äsche;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Standard
+zs_grayling;Arktische Äsche;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Standard
+zs_grayling;Arktische Äsche;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Standard
+zs_grayling;Arktische Äsche;wacky;Wacky-Rig;Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Standard
+zs_grayling;Arktische Äsche;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Standard
+zs_grayling;Arktische Äsche;coarse;;Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Standard
+zs_grayling;Arktische Äsche;maggot;Maggot-Rig;Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Standard
+zs_grayling;Arktische Äsche;method;Method-Feeder;Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Standard
+c.carp;Karausche;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Keine Kunstköder
+c.carp;Karausche;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Keine Kunstköder
+c.carp;Karausche;wacky;Wacky-Rig;Orig Popper 4-F006, Spiker #2 016, UL Popper-005;Keine Kunstköder
+gorbusha;Buckellachs;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Sibirisches Neunauge (lebender Köder), UL Popper-005;Standard
+gorbusha;Buckellachs;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Sibirisches Neunauge (lebender Köder), UL Popper-005;Standard
+gorbusha;Buckellachs;wacky;Wacky-Rig;Orig Popper 4-F006, Sibirisches Neunauge (lebender Köder), UL Popper-005;Standard
+gorbusha;Buckellachs;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Sibirisches Neunauge (lebender Köder), UL Popper-005;Standard
+gorbusha;Buckellachs;jig;Jig-Montage;Orig Popper 4-F006, Sibirisches Neunauge (lebender Köder), UL Popper-005;Standard
+gorbusha;Buckellachs;texas;Texas-Rig;Orig Popper 4-F006, Sibirisches Neunauge (lebender Köder), UL Popper-005;Standard
+gorbusha;Buckellachs;deep_hole;;Orig Popper 4-F006, Sibirisches Neunauge (lebender Köder), UL Popper-005;Standard
+lenok_o;Lenok;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+lenok_o;Lenok;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+lenok_o;Lenok;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+lenok_o;Lenok;wacky;Wacky-Rig;Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+lenok_o;Lenok;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+lenok_o;Lenok;deep_hole;;Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+a_omul;Arktische Maräne;coarse;;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+a_omul;Arktische Maräne;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+a_omul;Arktische Maräne;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+a_omul;Arktische Maräne;loop;Schlaufenmontage;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+a_omul;Arktische Maräne;deep_hole;;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+chir;Große Bodenrenke;coarse;;Köcherfliegenlarve, King Stick 2.5-02, Eintagsfliegenlarve;Standard
+chir;Große Bodenrenke;float;Waggler / Bolognese / Match;Köcherfliegenlarve, King Stick 2.5-02, Eintagsfliegenlarve;Standard
+chir;Große Bodenrenke;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, King Stick 2.5-02, Eintagsfliegenlarve;Standard
+chir;Große Bodenrenke;loop;Schlaufenmontage;Köcherfliegenlarve, King Stick 2.5-02, Eintagsfliegenlarve;Standard
+chir;Große Bodenrenke;deep_hole;;Köcherfliegenlarve, King Stick 2.5-02, Eintagsfliegenlarve;Standard
+l_minnow;See-Elritze;coarse;;Fliegen, Köcherfliegenlarve, Orig Popper 4-F006;Standard
+l_minnow;See-Elritze;float;Waggler / Bolognese / Match;Fliegen, Köcherfliegenlarve, Orig Popper 4-F006;Standard
+l_minnow;See-Elritze;whip;Stippe (fest);Fliegen, Köcherfliegenlarve, Orig Popper 4-F006;Standard
+l_minnow;See-Elritze;bottom;Einfache Grundmontage / Paternoster;Fliegen, Köcherfliegenlarve, Orig Popper 4-F006;Standard
+l_minnow;See-Elritze;loop;Schlaufenmontage;Fliegen, Köcherfliegenlarve, Orig Popper 4-F006;Standard
+sig_p;Kleine Bodenrenke;deep_hole;;Spiker #2 018, Spiker #2 016, Hornet #1 001;Standard
+syb_vendace;Kleine Sibirische Maräne;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+syb_vendace;Kleine Sibirische Maräne;deep_hole;;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+muksun;Muksun;coarse;;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+muksun;Muksun;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+muksun;Muksun;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+muksun;Muksun;loop;Schlaufenmontage;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+muksun;Muksun;deep_hole;;Orig Popper 4-F006, Eintagsfliegenlarve, Steinfliegennymphe;Standard
+nelma;Nelma;spin;Klassisch / Spinner / Wobbler;Spiker #2 016, Spiker #2 018, Orig Popper 4-F006;Standard
+nelma;Nelma;sbirolino;Sbirolino (schwimmend/sinkend);Spiker #2 016, Spiker #2 018, Orig Popper 4-F006;Standard
+nelma;Nelma;wacky;Wacky-Rig;Spiker #2 016, Spiker #2 018, Orig Popper 4-F006;Standard
+nelma;Nelma;trolling;Schlepp-Montage (Boot);Spiker #2 016, Spiker #2 018, Orig Popper 4-F006;Standard
+tugun;Tugun;float;Waggler / Bolognese / Match;Fliegen, Köcherfliegenlarve, Blutwurm;Keine Kunstköder
+tugun;Tugun;deep_hole;;Fliegen, Köcherfliegenlarve, Blutwurm;Keine Kunstköder
+tugun;Tugun;predator;;Fliegen, Köcherfliegenlarve, Blutwurm;Keine Kunstköder
+tugun;Tugun;bottom;Einfache Grundmontage / Paternoster;Fliegen, Köcherfliegenlarve, Blutwurm;Keine Kunstköder
+tugun;Tugun;loop;Schlaufenmontage;Fliegen, Köcherfliegenlarve, Blutwurm;Keine Kunstköder
+tugun;Tugun;jig;Jig-Montage;Fliegen, Köcherfliegenlarve, Blutwurm;Keine Kunstköder
+tugun;Tugun;texas;Texas-Rig;Fliegen, Köcherfliegenlarve, Blutwurm;Keine Kunstköder
+valyok;Prosopium;coarse;;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+valyok;Prosopium;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+valyok;Prosopium;bottom;Einfache Grundmontage / Paternoster;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+valyok;Prosopium;loop;Schlaufenmontage;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+valyok;Prosopium;deep_hole;;Orig Popper 4-F006, Spiker #2 016, Eintagsfliegenlarve;Standard
+dr_char;Dryagin-Saibling;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+dr_char;Dryagin-Saibling;float;Waggler / Bolognese / Match;Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+dr_char;Dryagin-Saibling;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+dr_char;Dryagin-Saibling;wacky;Wacky-Rig;Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+dr_char;Dryagin-Saibling;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+dr_char;Dryagin-Saibling;deep_hole;;Orig Popper 4-F006, Spiker #2 016, Sibirisches Neunauge (lebender Köder);Standard
+taimen;Taimen;trolling;Schlepp-Montage (Boot);Orig Popper 4-F006, Mouse Black-Gray 50, Spiker #2 016;Standard
+burbot;Quappe;coarse;;Köcherfliegenlarve, Eintagsfliegenlarve, Steinfliegennymphe;Keine Blinker
+barb_toni;Bachschmerle;coarse;;Köcherfliegenlarve, Orig Popper 4-F006, Algen;Standard
+barb_toni;Bachschmerle;float;Waggler / Bolognese / Match;Köcherfliegenlarve, Orig Popper 4-F006, Algen;Standard
+barb_toni;Bachschmerle;whip;Stippe (fest);Köcherfliegenlarve, Orig Popper 4-F006, Algen;Standard
+barb_toni;Bachschmerle;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, Orig Popper 4-F006, Algen;Standard
+barb_toni;Bachschmerle;loop;Schlaufenmontage;Köcherfliegenlarve, Orig Popper 4-F006, Algen;Standard
+bullhead_syb;Sibirische Groppe;coarse;;Köcherfliegenlarve, Eintagsfliegenlarve, Blutwurm;Standard
+bullhead_syb;Sibirische Groppe;float;Waggler / Bolognese / Match;Köcherfliegenlarve, Eintagsfliegenlarve, Blutwurm;Standard
+bullhead_syb;Sibirische Groppe;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, Eintagsfliegenlarve, Blutwurm;Standard
+bullhead_syb;Sibirische Groppe;loop;Schlaufenmontage;Köcherfliegenlarve, Eintagsfliegenlarve, Blutwurm;Standard
+a_catfish;Amurwels;predator;;Maikäferlarve, Quicker 4.5-003, Wurm;Standard
+a_catfish;Amurwels;bottom;Einfache Grundmontage / Paternoster;Maikäferlarve, Quicker 4.5-003, Wurm;Standard
+a_catfish;Amurwels;loop;Schlaufenmontage;Maikäferlarve, Quicker 4.5-003, Wurm;Standard
+a_catfish;Amurwels;jig;Jig-Montage;Maikäferlarve, Quicker 4.5-003, Wurm;Standard
+a_catfish;Amurwels;texas;Texas-Rig;Maikäferlarve, Quicker 4.5-003, Wurm;Standard
+a_catfish;Amurwels;deep_hole;;Maikäferlarve, Quicker 4.5-003, Wurm;Standard
+zs_sturgeon;Sibirischer Stör;predator;;Maikäferlarve, Nashornkäferlarve, Wurm;Standard
+zs_sturgeon;Sibirischer Stör;bottom;Einfache Grundmontage / Paternoster;Maikäferlarve, Nashornkäferlarve, Wurm;Standard
+zs_sturgeon;Sibirischer Stör;loop;Schlaufenmontage;Maikäferlarve, Nashornkäferlarve, Wurm;Standard
+zs_sturgeon;Sibirischer Stör;deep_hole;;Maikäferlarve, Nashornkäferlarve, Wurm;Standard
+syb_sterlet;Sibirischer Sterlet;predator;;Maikäferlarve, Nashornkäferlarve, Maulwurfsgrille;Standard
+syb_sterlet;Sibirischer Sterlet;bottom;Einfache Grundmontage / Paternoster;Maikäferlarve, Nashornkäferlarve, Maulwurfsgrille;Standard
+syb_sterlet;Sibirischer Sterlet;loop;Schlaufenmontage;Maikäferlarve, Nashornkäferlarve, Maulwurfsgrille;Standard
+syb_sterlet;Sibirischer Sterlet;deep_hole;;Maikäferlarve, Nashornkäferlarve, Maulwurfsgrille;Standard
+s_lamprey;Sibirisches Bachneunauge;float;Waggler / Bolognese / Match;Fliegen, Köcherfliegenlarve, muckworm;Standard
+s_lamprey;Sibirisches Bachneunauge;whip;Stippe (fest);Fliegen, Köcherfliegenlarve, muckworm;Standard
+s_lamprey;Sibirisches Bachneunauge;coarse;;Fliegen, Köcherfliegenlarve, muckworm;Standard
+s_lamprey;Sibirisches Bachneunauge;bottom;Einfache Grundmontage / Paternoster;Fliegen, Köcherfliegenlarve, muckworm;Standard
+s_lamprey;Sibirisches Bachneunauge;loop;Schlaufenmontage;Fliegen, Köcherfliegenlarve, muckworm;Standard
+s_lamprey;Sibirisches Bachneunauge;deep_hole;;Fliegen, Köcherfliegenlarve, muckworm;Standard
+kijuch;Silberlachs;spin;Klassisch / Spinner / Wobbler;Sibirisches Neunauge (lebender Köder), Spiker #2 016, Veikko 25g-006;Standard
+kijuch;Silberlachs;sbirolino;Sbirolino (schwimmend/sinkend);Sibirisches Neunauge (lebender Köder), Spiker #2 016, Veikko 25g-006;Standard
+kijuch;Silberlachs;wacky;Wacky-Rig;Sibirisches Neunauge (lebender Köder), Spiker #2 016, Veikko 25g-006;Standard
+keta;Keta-Lachs;spin;Klassisch / Spinner / Wobbler;Veikko 25g-006, Sibirisches Neunauge (lebender Köder), Spiker #2 016;Standard
+keta;Keta-Lachs;sbirolino;Sbirolino (schwimmend/sinkend);Veikko 25g-006, Sibirisches Neunauge (lebender Köder), Spiker #2 016;Standard
+keta;Keta-Lachs;wacky;Wacky-Rig;Veikko 25g-006, Sibirisches Neunauge (lebender Köder), Spiker #2 016;Standard
+kunja;Japanischer Saibling;spin;Klassisch / Spinner / Wobbler;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+kunja;Japanischer Saibling;sbirolino;Sbirolino (schwimmend/sinkend);Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+kunja;Japanischer Saibling;wacky;Wacky-Rig;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+malma;Dolly-Varden-Forelle;spin;Klassisch / Spinner / Wobbler;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+malma;Dolly-Varden-Forelle;float;Waggler / Bolognese / Match;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+malma;Dolly-Varden-Forelle;whip;Stippe (fest);Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+malma;Dolly-Varden-Forelle;sbirolino;Sbirolino (schwimmend/sinkend);Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+malma;Dolly-Varden-Forelle;wacky;Wacky-Rig;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+mikija;Kamtschatka-Regenbogenforelle;spin;Klassisch / Spinner / Wobbler;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+mikija;Kamtschatka-Regenbogenforelle;sbirolino;Sbirolino (schwimmend/sinkend);Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+mikija;Kamtschatka-Regenbogenforelle;wacky;Wacky-Rig;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+nerka;Rotlachs;spin;Klassisch / Spinner / Wobbler;Sibirisches Neunauge (lebender Köder), Spiker #2 016, Spiker #2 018;Standard
+nerka;Rotlachs;sbirolino;Sbirolino (schwimmend/sinkend);Sibirisches Neunauge (lebender Köder), Spiker #2 016, Spiker #2 018;Standard
+nerka;Rotlachs;wacky;Wacky-Rig;Sibirisches Neunauge (lebender Köder), Spiker #2 016, Spiker #2 018;Standard
+os_grayling;Ostsibirische Äsche;whip;Stippe (fest);Orig Popper 4-F006, UL Popper-005, Spiker #2 016;Standard
+chan_m;Mongolische Rotfeder;coarse;;Tauchkäfer, King Stick 2.5-02, Active W-Stick 2.5-04;Standard
+chan_m;Mongolische Rotfeder;float;Waggler / Bolognese / Match;Tauchkäfer, King Stick 2.5-02, Active W-Stick 2.5-04;Standard
+chan_m;Mongolische Rotfeder;bottom;Einfache Grundmontage / Paternoster;Tauchkäfer, King Stick 2.5-02, Active W-Stick 2.5-04;Standard
+chan_m;Mongolische Rotfeder;loop;Schlaufenmontage;Tauchkäfer, King Stick 2.5-02, Active W-Stick 2.5-04;Standard
+chan_m;Mongolische Rotfeder;deep_hole;;Tauchkäfer, King Stick 2.5-02, Active W-Stick 2.5-04;Standard
+chukuchan;Langnasen-Saugdöbel;coarse;;King Stick 2.5-02, Active W-Stick 2.5-04, Sibirisches Neunauge (lebender Köder);Standard
+chukuchan;Langnasen-Saugdöbel;float;Waggler / Bolognese / Match;King Stick 2.5-02, Active W-Stick 2.5-04, Sibirisches Neunauge (lebender Köder);Standard
+chukuchan;Langnasen-Saugdöbel;whip;Stippe (fest);King Stick 2.5-02, Active W-Stick 2.5-04, Sibirisches Neunauge (lebender Köder);Standard
+chukuchan;Langnasen-Saugdöbel;bottom;Einfache Grundmontage / Paternoster;King Stick 2.5-02, Active W-Stick 2.5-04, Sibirisches Neunauge (lebender Köder);Standard
+chukuchan;Langnasen-Saugdöbel;loop;Schlaufenmontage;King Stick 2.5-02, Active W-Stick 2.5-04, Sibirisches Neunauge (lebender Köder);Standard
+chukuchan;Langnasen-Saugdöbel;spin;Klassisch / Spinner / Wobbler;King Stick 2.5-02, Active W-Stick 2.5-04, Sibirisches Neunauge (lebender Köder);Standard
+chukuchan;Langnasen-Saugdöbel;sbirolino;Sbirolino (schwimmend/sinkend);King Stick 2.5-02, Active W-Stick 2.5-04, Sibirisches Neunauge (lebender Köder);Standard
+chukuchan;Langnasen-Saugdöbel;wacky;Wacky-Rig;King Stick 2.5-02, Active W-Stick 2.5-04, Sibirisches Neunauge (lebender Köder);Standard
+golets_lev;Chereshnev Saibling;spin;Klassisch / Spinner / Wobbler;Sibirisches Neunauge (lebender Köder), Veikko 25g-006, Spiker #2 016;Standard
+golets_lev;Chereshnev Saibling;sbirolino;Sbirolino (schwimmend/sinkend);Sibirisches Neunauge (lebender Köder), Veikko 25g-006, Spiker #2 016;Standard
+golets_lev;Chereshnev Saibling;wacky;Wacky-Rig;Sibirisches Neunauge (lebender Köder), Veikko 25g-006, Spiker #2 016;Standard
+golets_lev;Chereshnev Saibling;deep_hole;;Sibirisches Neunauge (lebender Köder), Veikko 25g-006, Spiker #2 016;Standard
+lenok_o;Lenok;whip;Stippe (fest);Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+lenok_t;Brachymystax;spin;Klassisch / Spinner / Wobbler;Mistkäfer, Heuschrecke, Maikäfer;Standard
+lenok_t;Brachymystax;float;Waggler / Bolognese / Match;Mistkäfer, Heuschrecke, Maikäfer;Standard
+lenok_t;Brachymystax;sbirolino;Sbirolino (schwimmend/sinkend);Mistkäfer, Heuschrecke, Maikäfer;Standard
+lenok_t;Brachymystax;wacky;Wacky-Rig;Mistkäfer, Heuschrecke, Maikäfer;Standard
+lenok_t;Brachymystax;coarse;;Mistkäfer, Heuschrecke, Maikäfer;Standard
+lenok_t;Brachymystax;bottom;Einfache Grundmontage / Paternoster;Mistkäfer, Heuschrecke, Maikäfer;Standard
+lenok_t;Brachymystax;loop;Schlaufenmontage;Mistkäfer, Heuschrecke, Maikäfer;Standard
+trib_h;Ugui;coarse;;Active W-Stick 2.5-04, King Stick 2.5-04, Köcherfliegenlarve;Standard
+trib_h;Ugui;float;Waggler / Bolognese / Match;Active W-Stick 2.5-04, King Stick 2.5-04, Köcherfliegenlarve;Standard
+trib_h;Ugui;bottom;Einfache Grundmontage / Paternoster;Active W-Stick 2.5-04, King Stick 2.5-04, Köcherfliegenlarve;Standard
+trib_h;Ugui;loop;Schlaufenmontage;Active W-Stick 2.5-04, King Stick 2.5-04, Köcherfliegenlarve;Standard
+chavycha;Königslachs;spin;Klassisch / Spinner / Wobbler;Veikko 25g-006, Sibirisches Neunauge (lebender Köder), Soturi 22g-003;Standard
+chavycha;Königslachs;sbirolino;Sbirolino (schwimmend/sinkend);Veikko 25g-006, Sibirisches Neunauge (lebender Köder), Soturi 22g-003;Standard
+chavycha;Königslachs;wacky;Wacky-Rig;Veikko 25g-006, Sibirisches Neunauge (lebender Köder), Soturi 22g-003;Standard
+onkor_m;Masu-Lachs;spin;Klassisch / Spinner / Wobbler;Orig Popper 4-F006, Veikko 25g-004, Sibirisches Neunauge (lebender Köder);Standard
+onkor_m;Masu-Lachs;sbirolino;Sbirolino (schwimmend/sinkend);Orig Popper 4-F006, Veikko 25g-004, Sibirisches Neunauge (lebender Köder);Standard
+onkor_m;Masu-Lachs;wacky;Wacky-Rig;Orig Popper 4-F006, Veikko 25g-004, Sibirisches Neunauge (lebender Köder);Standard
+onkor_m;Masu-Lachs;deep_hole;;Orig Popper 4-F006, Veikko 25g-004, Sibirisches Neunauge (lebender Köder);Standard
+onkor_mg;Masu-Lachs (Sesshaft);spin;Klassisch / Spinner / Wobbler;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+onkor_mg;Masu-Lachs (Sesshaft);sbirolino;Sbirolino (schwimmend/sinkend);Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+onkor_mg;Masu-Lachs (Sesshaft);wacky;Wacky-Rig;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+a_smelt;Regenbogenstint;spin;Klassisch / Spinner / Wobbler;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+a_smelt;Regenbogenstint;sbirolino;Sbirolino (schwimmend/sinkend);Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+a_smelt;Regenbogenstint;wacky;Wacky-Rig;Sibirisches Neunauge (lebender Köder), Mistkäfer, Heuschrecke;Standard
+stickleback_ninesp;Neunstachliger Stichling;coarse;;Köcherfliegenlarve, Algen, King Stick 2.5-02;Standard
+stickleback_ninesp;Neunstachliger Stichling;float;Waggler / Bolognese / Match;Köcherfliegenlarve, Algen, King Stick 2.5-02;Standard
+stickleback_ninesp;Neunstachliger Stichling;bottom;Einfache Grundmontage / Paternoster;Köcherfliegenlarve, Algen, King Stick 2.5-02;Standard
+stickleback_ninesp;Neunstachliger Stichling;loop;Schlaufenmontage;Köcherfliegenlarve, Algen, King Stick 2.5-02;Standard
+stickleback_ninesp;Neunstachliger Stichling;deep_hole;;Köcherfliegenlarve, Algen, King Stick 2.5-02;Standard
+neiva;Neiva;spin;Klassisch / Spinner / Wobbler;Sibirisches Neunauge (lebender Köder), King Stick 2.5-02, Veikko 25g-006;Standard
+neiva;Neiva;sbirolino;Sbirolino (schwimmend/sinkend);Sibirisches Neunauge (lebender Köder), King Stick 2.5-02, Veikko 25g-006;Standard
+neiva;Neiva;wacky;Wacky-Rig;Sibirisches Neunauge (lebender Köder), King Stick 2.5-02, Veikko 25g-006;Standard
+kaluga;Kaluga-Hausen;predator;;Sibirisches Neunauge (lebender Köder), Maikäferlarve, Nashornkäferlarve;Standard
+kaluga;Kaluga-Hausen;bottom;Einfache Grundmontage / Paternoster;Sibirisches Neunauge (lebender Köder), Maikäferlarve, Nashornkäferlarve;Standard
+kaluga;Kaluga-Hausen;loop;Schlaufenmontage;Sibirisches Neunauge (lebender Köder), Maikäferlarve, Nashornkäferlarve;Standard
+kaluga;Kaluga-Hausen;deep_hole;;Sibirisches Neunauge (lebender Köder), Maikäferlarve, Nashornkäferlarve;Standard
+trid_lamprey;Pazifisches Neunauge;coarse;;Algen, Veikko 25g-006, Veikko 25g-007;Standard
+trid_lamprey;Pazifisches Neunauge;float;Waggler / Bolognese / Match;Algen, Veikko 25g-006, Veikko 25g-007;Standard
+trid_lamprey;Pazifisches Neunauge;bottom;Einfache Grundmontage / Paternoster;Algen, Veikko 25g-006, Veikko 25g-007;Standard
+trid_lamprey;Pazifisches Neunauge;loop;Schlaufenmontage;Algen, Veikko 25g-006, Veikko 25g-007;Standard
+fe_lamprey;Fernöstliches Neunauge;coarse;;Algen, Veikko 25g-006, Veikko 25g-010;Standard
+fe_lamprey;Fernöstliches Neunauge;float;Waggler / Bolognese / Match;Algen, Veikko 25g-006, Veikko 25g-010;Standard
+fe_lamprey;Fernöstliches Neunauge;bottom;Einfache Grundmontage / Paternoster;Algen, Veikko 25g-006, Veikko 25g-010;Standard
+fe_lamprey;Fernöstliches Neunauge;loop;Schlaufenmontage;Algen, Veikko 25g-006, Veikko 25g-010;Standard

@@ -1,0 +1,28 @@
+art_id;name_de;ehrenfischer_pflicht;in_loc_fish;gelandet_karriere;gelandet_l30;trophies_gesamt;supertrophies;audit_1000_landed;audit_1000_trophy_pct;status;top_koeder;top_spot
+palia_lud;Ludoga-Saibling;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+a_salmon;Atlantischer Lachs;true;true;3;5;1;0;0;0.00;Machbar (Karriere Trophy);shad_2571 (4);238:270 (5)
+l_salmon;Ladoga Lachs;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+palia_kr;Klotzsaibling;true;true;0;1;0;0;2;0.00;Selten / 0 Trophies;spoon_2400 (1);246:278 (1)
+sig_valaam;Valaam-Buckelmaräne;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+sig_vouksa;Vuoksi-Renke;true;true;0;3;0;0;0;0.00;Selten / 0 Trophies;Blutegel (3);29:68 (1)
+burbot;Quappe;true;true;0;50;4;1;39;2.56;Machbar (L30 Trophy);softplastic_m_1953 (50);29:68 (5)
+salvel_l;Bachsaibling;true;true;5;14;5;0;0;0.00;Machbar (L30 Trophy);Fischstücke (7);Loch_25m_Archipel_200_200 (7)
+osetr_balt;Baltischer Stör;true;true;4;43;0;0;19;10.53;Selten / 0 Trophies;shad_2571 (43);94:48 (6)
+sig_black;Schwarzes Felchen;true;true;8;11;2;0;0;0.00;Machbar (Karriere Trophy);spoon_2400 (12);266:295 (3)
+sig_o_l;Ladogasee Felchen;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+l_sturgeon;Ladoga-Stör;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+sv_sig;Svir Felchen;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+e.pikeperch;Zander;true;true;9;18;2;0;0;0.00;Machbar (L30 Trophy);shad_2571 (11);246:278 (14)
+sig_ludoga;Ludoga-Renke;true;true;24;19;1;0;5;0.00;Machbar (L30 Trophy);spoon_2400 (21);48:50 (6)
+gc_smelt;Seeforelle;true;true;74;117;12;0;9;11.11;Machbar (L30 Trophy);shad_2571 (77);48:50 (15)
+ripus;Ripus-Maräne;true;true;0;3;0;0;0;0.00;Selten / 0 Trophies;Blutegel (3);252:284 (1)
+bream;Brachse;false;true;10;19;1;0;53;16.98;Machbar (L30 Trophy);Blutegel (13);Grundrauschen_150_150 (10)
+perch;Flussbarsch;true;true;552;636;115;7;142;6.34;Machbar (L30 Trophy);spoon_2400 (232);82:54 (69)
+sig;Wolchow-Renke;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+b_omul;Baikal-Maräne;false;true;5;5;1;0;1;0.00;Machbar (Karriere Trophy);spinnerbaits_2228 (10);62:34 (1)
+e_smelt;Stint;true;true;5;4;0;0;0;0.00;Selten / 0 Trophies;Blutegel (3);94:48 (3)
+v_bream;Zährte;false;true;3;0;0;0;1;0.00;Selten / 0 Trophies;muckworm (2);82:54 (2)
+vendace;Zwergmaräne;true;false;24;17;3;0;3;33.33;Machbar (L30 Trophy);spoon_2400 (20);270:299 (6)
+n.pike;Hecht;true;false;0;0;0;0;0;0.00;Blockiert (0%);-;-
+ruffe;Kaulbarsch;true;false;108;225;35;1;21;28.57;Machbar (L30 Trophy);Blutegel (125);252:284 (23)
+a_grayling;Europäische Äsche;true;false;2;2;0;0;0;0.00;Selten / 0 Trophies;shad_2556 (2);Loch_25m_Archipel_200_200 (3)

@@ -1,0 +1,7 @@
+﻿Koeder_ID;Kategorie;Klasse;lureAction;Gewaesser;Faenge_40_Bisse;Fischarten
+spinnerbaits_2240;17;Spinner;straight;Moskitosee;48;map[e.chub:3 n.pike:1 perch:16 s.orfe:28]
+spinnerbaits_2238;17;Spinner;straight;Belaja;48;map[a_grayling:4 asp:1 e.chub:5 perch:12 riv_brown_trout:2 s.orfe:20 taimen:2 w_catfish:2]
+spoon_lures_2058;17;Blinker (Spoon);straight;Kuori;48;map[a_char:4 gc_smelt:3 n.pike:5 perch:8 s.orfe:7 salvel_l:21]
+spoon_lures_2058;17;Blinker (Spoon);straight;Wolchow;48;map[e.pikeperch:26 l_salmon:1 perch:2 s.orfe:11 vendace:6 w_catfish:2]
+crank_s_1911;17;Wobbler (Crank);twitch;Kuori;48;map[a_char:1 burbot:18 gc_smelt:1 n.pike:6 perch:19 s.orfe:1 salvel_l:2]
+crank_s_1911;17;Wobbler (Crank);stop_and_go;Wolchow;48;map[a_salmon:5 n.pike:4 perch:37 s.orfe:2]

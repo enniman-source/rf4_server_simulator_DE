@@ -1,0 +1,2001 @@
+﻿Spieler;UID;Datum;Level;Gewaesser;Spot;Montage;Koeder;FischKey;Gewicht_g;Grade;XP;Silber
+Lukas_Pose;11000;2026-01-01;1;Elk Lake;114:103;Stippe;worm_01;bp_bass;1521;2;380;20.86
+Lukas_Pose;11000;2026-01-01;2;Elk Lake;114:103;Stippe;worm_01;hs_bass;591;1;147;3.90
+Lukas_Pose;11000;2026-01-01;2;Elk Lake;114:103;Stippe;worm_01;hs_bass;5838;2;1459;38.52
+Lukas_Pose;11000;2026-01-01;4;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;2534;2;633;20.36
+Lukas_Pose;11000;2026-01-01;5;Elk Lake;114:103;Stippe;worm_01;fwdrum;1929;2;482;5.51
+Lukas_Pose;11000;2026-01-01;6;Elk Lake;114:103;Stippe;worm_01;g_shad;622;2;155;2.54
+Lukas_Pose;11000;2026-01-01;6;Elk Lake;114:103;Stippe;worm_01;hs_bass;1070;2;267;7.06
+Lukas_Pose;11000;2026-01-01;6;Elk Lake;114:103;Stippe;worm_01;black_crappie;1930;3;482;45.02
+Lukas_Pose;11000;2026-01-01;6;Elk Lake;114:103;Stippe;worm_01;black_crappie;828;2;207;6.03
+Lukas_Pose;11000;2026-01-01;6;Elk Lake;114:103;Stippe;worm_01;black_crappie;527;2;131;3.84
+Lukas_Pose;11000;2026-01-01;6;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;5665;2;1416;45.51
+Lukas_Pose;11000;2026-01-01;7;Elk Lake;114:103;Stippe;worm_01;wh_bass;258;2;64;1.44
+Lukas_Pose;11000;2026-01-01;7;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;3101;2;775;24.91
+Lukas_Pose;11000;2026-01-01;7;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;1008;2;252;8.10
+Lukas_Pose;11000;2026-01-01;7;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;7144;3;1786;57.39
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;3111;2;777;24.99
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;2734;2;683;21.96
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;b_gill;922;2;230;4.13
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;b_gill;709;2;177;3.18
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;810;2;202;6.51
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;black_crappie;418;2;104;3.05
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;black_crappie;298;2;74;2.17
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;black_crappie;420;2;105;3.06
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;5156;2;1289;41.42
+Lukas_Pose;11000;2026-01-01;8;Elk Lake;114:103;Stippe;worm_01;lm_b_bass;1429;2;357;11.48
+Lukas_Pose;11000;2026-01-01;9;Elk Lake;114:103;Stippe;worm_01;white_crappie;359;2;89;1.47
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;s.bream;755;2;188;6.67
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;5825;3;1456;50.65
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;3957;2;989;10.96
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;c_nase;422;2;105;8.44
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;1073;2;268;2.97
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;crucian;905;2;226;1.96
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;1790;2;447;4.96
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;3301;2;825;9.14
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;1661;2;415;4.60
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;810;2;202;2.24
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;dreissena;42;2;25;5.29
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;c.carp;387;2;96;0.95
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;2529;2;632;7.01
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;2120;2;530;5.87
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;c.roach;619;2;154;2.21
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;2219;2;554;6.15
+Lukas_Pose;11000;2026-01-02;9;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;3950;2;987;10.94
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;2797;2;699;7.75
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;751;2;187;2.08
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;c.roach;637;2;159;2.27
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;3215;2;803;8.91
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;2347;2;586;6.50
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;2669;2;667;7.39
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;1847;2;461;5.12
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;2044;2;511;5.66
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;760;2;190;2.11
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;s.bream;223;2;55;1.97
+Lukas_Pose;11000;2026-01-02;10;Windenbach;99:112;Feststellpose;porridge_pearl_barley;bream;1645;2;411;4.56
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;1419;2;354;3.85
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;865;2;216;2.35
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;c.roach;234;2;58;0.85
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;1901;2;475;5.16
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;s.bream;436;2;109;4.12
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;821;2;205;2.23
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;2899;2;724;7.87
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;1249;2;312;3.39
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;1514;2;378;4.11
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;c.carp;697;2;174;1.72
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;c.roach;315;2;78;1.14
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;3228;2;807;8.77
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;3309;2;827;8.99
+Lukas_Pose;11000;2026-01-03;10;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;3833;2;958;10.41
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;2429;2;607;6.60
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;1690;2;422;4.59
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;1180;2;295;3.20
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;e.chub;3077;2;769;15.54
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;1482;2;370;4.02
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;e.chub;865;2;216;4.37
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;2224;2;556;6.04
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;crucian;840;2;210;1.85
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;s.bream;1100;3;275;37.74
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;206;1;51;0.56
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;s.bream;434;2;108;4.10
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;crucian;389;2;97;0.86
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;2739;2;684;7.44
+Lukas_Pose;11000;2026-01-03;11;Moskitosee;89:86;Feststellpose;porridge_pearl_barley;bream;2635;2;658;7.16
+Lukas_Pose;11000;2026-01-04;11;Elk Lake;125:87;Laufpose;worm_01;fwdrum;5229;2;1307;15.92
+Lukas_Pose;11000;2026-01-04;11;Elk Lake;125:87;Laufpose;worm_01;fwdrum;8303;2;2075;25.27
+Lukas_Pose;11000;2026-01-04;11;Elk Lake;125:87;Laufpose;worm_01;fwdrum;14548;3;3637;44.28
+Lukas_Pose;11000;2026-01-04;11;Elk Lake;125:87;Laufpose;worm_01;fwdrum;10852;2;2713;33.03
+Lukas_Pose;11000;2026-01-04;11;Elk Lake;125:87;Laufpose;worm_01;fwdrum;1523;2;380;4.64
+Lukas_Pose;11000;2026-01-04;11;Elk Lake;125:87;Laufpose;worm_01;fwdrum;2835;2;708;8.63
+Lukas_Pose;11000;2026-01-04;11;Elk Lake;125:87;Laufpose;worm_01;fwdrum;16375;3;4093;49.84
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;2296;2;574;6.99
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;resfish;265;2;66;2.36
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;1122;2;280;3.42
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;resfish;1100;2;275;9.81
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;5443;2;1360;16.57
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;3520;2;880;10.71
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;1696;2;424;5.16
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;6097;2;1524;18.56
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;16372;3;4093;49.84
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;warm;288;2;72;2.45
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;11493;2;2873;34.98
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;4239;2;1059;12.90
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;3350;2;837;10.20
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;7422;2;1855;22.59
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;4268;2;1067;12.99
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;1597;2;399;4.86
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;1338;2;334;4.07
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;11728;2;2932;35.70
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;3029;2;757;9.22
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;8829;2;2207;26.87
+Lukas_Pose;11000;2026-01-04;12;Elk Lake;125:87;Laufpose;worm_01;fwdrum;3818;2;954;11.62
+Lukas_Pose;11000;2026-01-05;12;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;crucian;603;2;150;1.32
+Lukas_Pose;11000;2026-01-05;12;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;5188;2;1297;5.74
+Lukas_Pose;11000;2026-01-05;12;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;5257;2;1314;5.81
+Lukas_Pose;11000;2026-01-05;12;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;21258;2;5314;23.50
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;4211;2;1052;4.66
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;crucian;1520;2;380;3.32
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;crucian;255;1;63;0.56
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;crucian;662;2;165;1.45
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;carp;13976;2;3494;19.98
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;crucian;331;2;82;0.72
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;10545;2;2636;11.66
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;9348;2;2337;10.34
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;5338;2;1334;5.90
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;8296;2;2074;9.17
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;24433;2;6108;27.01
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;8917;2;2229;9.86
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;carp;4663;2;1165;6.67
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;3156;2;789;3.49
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;crucian;1590;2;397;3.47
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;c.carp;301;2;75;0.76
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;24730;2;6182;27.34
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;6369;2;1592;7.04
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;23284;2;5821;25.74
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;6543;2;1635;7.23
+Lukas_Pose;11000;2026-01-05;13;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;14895;2;3723;16.47
+Lukas_Pose;11000;2026-01-05;14;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;m_carp;9007;2;2251;9.96
+Lukas_Pose;11000;2026-01-05;14;Moskitosee;89:58;Laufpose;boils_mm_bc_pu14;carp;1935;2;483;2.77
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;1370;2;342;4.04
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.roach;1597;3;399;38.11
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.carp;953;2;238;2.61
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;3438;2;859;10.13
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.roach;1097;2;274;4.36
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;2002;2;500;5.90
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;948;2;237;2.79
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;s.bream;299;2;74;2.88
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;3273;2;818;9.64
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;1576;2;394;4.64
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.roach;1469;3;367;35.06
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;s.bream;451;2;112;4.35
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.roach;541;2;135;2.15
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.roach;415;2;103;1.65
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;crucian;1387;2;346;3.38
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;2794;2;698;8.23
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;1054;2;263;3.11
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;g_carp;10084;2;2521;16.83
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;crucian;1021;2;255;2.49
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.carp;749;2;187;2.06
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;crucian;876;2;219;2.14
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;crucian;429;2;107;1.05
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.roach;262;2;65;1.04
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;1072;2;268;3.16
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.carp;332;2;83;0.91
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;1016;2;254;2.99
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;bream;2650;2;662;7.81
+Lukas_Pose;11000;2026-01-08;14;Alter Festungssee;39:60;Match/Waggler;porridge_pearl_barley;c.carp;433;2;108;1.19
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;336;2;84;1.16
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;480;2;120;1.66
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;351;2;87;1.21
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;882;2;220;3.05
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;n.pike;789;2;197;3.18
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;2084;3;521;48.34
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;s.orfe;3690;2;922;30.93
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;s.orfe;158;1;39;1.32
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;w_catfish;19757;2;4939;30.51
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;1308;2;327;4.52
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;2225;3;556;51.61
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;632;2;158;2.19
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;430;2;107;1.49
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;573;2;143;1.98
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;s.orfe;605;2;151;5.07
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;w_catfish;9067;2;2266;14.00
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;929;2;232;3.21
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;n.pike;3266;2;816;13.16
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;1456;2;364;5.04
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;902;2;225;3.12
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;n.pike;2485;2;621;10.01
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;asp;3592;2;898;28.58
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;w_catfish;4468;2;1117;6.90
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;w_catfish;9503;2;2375;14.68
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;w_catfish;12033;2;3008;18.58
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;295;2;73;1.02
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;2027;3;506;47.02
+Lukas_Pose;11000;2026-01-09;14;Belaja;71:63;Match/Waggler;perch_lf;perch;781;2;195;2.70
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;bream;4241;2;1060;11.28
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;s.bream;707;2;176;6.44
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;carp;21956;3;5489;139.24
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;bream;1000;2;250;2.66
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;c.carp;417;2;104;1.00
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;carp;18839;2;4709;28.45
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;bream;1845;2;461;4.91
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;c.carp;1680;2;420;4.02
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;s.bream;633;2;158;5.76
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;carp;1135;2;283;1.71
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;s.orfe;908;2;227;6.38
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;carp;5905;2;1476;8.92
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;e.chub;997;2;249;5.46
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;s.orfe;2748;2;687;19.32
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;s.bream;191;2;47;1.74
+Lukas_Pose;11000;2026-01-10;14;Moskitosee;59:79;Stippe;porridge_pearl_barley;carp;19273;2;4818;29.11
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;carp;2419;2;604;3.65
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;c.carp;1684;2;421;4.03
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;c_bleak;86;2;25;4.99
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;e.chub;3403;2;850;18.62
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;e.chub;1536;2;384;8.41
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;c.roach;578;2;144;1.96
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;carp;13698;2;3424;20.69
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;s.orfe;3590;2;897;25.23
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;s.orfe;336;1;84;2.36
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;e.chub;2033;2;508;11.12
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;crucian;693;2;173;1.65
+Lukas_Pose;11000;2026-01-10;15;Moskitosee;59:79;Stippe;porridge_pearl_barley;e.chub;888;2;222;4.86
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;black_crappie;701;2;175;5.29
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;b_gill;287;2;71;1.24
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;lm_b_bass;2265;2;566;19.36
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;b_gill;1024;2;256;4.44
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;b_gill;255;2;63;1.11
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;white_crappie;778;2;194;3.14
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;bp_bass;3013;2;753;42.18
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;black_crappie;275;2;68;2.07
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;b_gill;1077;2;269;4.67
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;b_gill;272;2;68;1.18
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;black_crappie;1048;2;262;7.90
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;black_crappie;331;2;82;2.50
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;sm_bass;735;2;183;5.03
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;b_gill;380;2;95;1.65
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;g_shad;1088;2;272;4.48
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;wh_bass;467;2;116;2.45
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;s_bass;12085;2;3021;33.44
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;black_crappie;463;2;115;3.49
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;black_crappie;1621;3;405;39.14
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;lm_b_bass;1947;2;486;16.64
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;s_bass;4872;2;1218;13.48
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;g_shad;480;2;120;1.97
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;black_crappie;1035;2;258;7.80
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;lm_b_bass;127;1;31;1.09
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;b_gill;1119;2;279;4.85
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;s_bass;2090;2;522;5.78
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;black_crappie;1280;2;320;9.65
+Lukas_Pose;11000;2026-01-11;15;Elk Lake;125:87;Stippe;worm_01;lm_b_bass;2395;2;598;20.47
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;bream;4685;3;1171;40.30
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;bream;1642;2;410;4.50
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;gudgeon;45;2;25;2.54
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;gudgeon;60;2;25;3.39
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;150;2;37;7.45
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;70;2;25;3.48
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;bream;3503;2;875;9.60
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;162;2;40;8.04
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;171;2;42;8.49
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;bream;2398;2;599;6.57
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;51;2;25;2.53
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;gudgeon;113;3;28;27.96
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;gudgeon;76;2;25;4.29
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;51;2;25;2.53
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;bream;4236;2;1059;11.61
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;96;2;25;4.77
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;51;2;25;2.53
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;wa_bream;172;2;43;3.32
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;b_bream;162;2;40;9.74
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;wa_bream;249;2;62;4.81
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;wa_bream;134;2;33;2.59
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;wa_bream;260;2;65;5.02
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;dreissena;70;2;25;8.44
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;121;2;30;6.01
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;bream;2378;2;594;6.52
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;gudgeon;32;2;25;1.81
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;freshwater_mussel;121;2;30;6.01
+Lukas_Pose;11000;2026-01-12;15;Windenbach;104:123;Feststellpose;porridge_pearl_barley;c.roach;685;2;171;2.34
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;17383;2;4345;19.96
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;23820;2;5955;27.36
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;20560;2;5140;23.61
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;3821;2;955;4.39
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;18624;2;4656;21.39
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;9006;2;2251;10.34
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;5278;2;1319;6.06
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;16141;2;4035;18.54
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;20023;2;5005;23.00
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;10326;2;2581;11.86
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4655;2;1163;5.35
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;15987;2;3996;18.36
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;5572;2;1393;6.40
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;11664;2;2916;13.40
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;10402;2;2600;11.95
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;3117;2;779;3.58
+Lukas_Pose;11000;2026-01-15;15;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;15574;2;3893;17.89
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;10224;2;2556;11.74
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;carp;10502;2;2625;16.09
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;20892;2;5223;23.99
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;7399;2;1849;8.50
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;10264;2;2566;11.79
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;15816;2;3954;18.16
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4253;2;1063;4.88
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;9201;2;2300;10.57
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;15978;2;3994;18.35
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;21361;2;5340;24.53
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;15094;2;3773;17.34
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;953;2;238;2.66
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;s.bream;783;2;195;8.25
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;1317;2;329;3.68
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;456;2;114;1.27
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;1034;2;258;2.89
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;crucian;406;2;101;1.05
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;330;2;82;0.92
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.roach;481;2;120;1.91
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;bream;529;1;132;1.68
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;337;2;84;0.94
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;gudgeon;79;2;25;5.02
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;467;2;116;1.30
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;crucian;451;2;112;1.17
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;crucian;591;2;147;1.53
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;bream;3354;2;838;10.63
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;crucian;395;2;98;1.03
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;381;2;95;1.06
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;bream;1752;2;438;5.55
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;25;1;25;0.20
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.roach;68;1;25;0.27
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;1907;3;476;17.07
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;s.bream;329;2;82;3.46
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;1214;2;303;3.39
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;crucian;1173;2;293;3.05
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;s.bream;322;2;80;3.39
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;513;2;128;1.43
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;c.carp;1430;2;357;3.99
+Lukas_Pose;11000;2026-01-16;16;Belaja;66:50;Bolognese;porridge_pearl_barley;crucian;803;2;200;2.08
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;burbot;1631;2;407;8.91
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;burbot;189;1;47;1.03
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;sevan_trout;9925;3;2481;97.65
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;c.carp;371;2;92;1.02
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;salvel_l;1234;2;308;15.80
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;sig_kuor;2751;2;687;64.77
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;burbot;1537;2;384;8.39
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;189;3;47;46.13
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;salvel_l;1292;2;323;16.55
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;31;1;25;1.72
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;42;2;25;2.33
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;43;2;25;2.38
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;92;2;25;5.10
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;104;2;26;5.76
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;73;2;25;4.05
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;94;2;25;5.21
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;61;2;25;3.38
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;sig_kuor;4770;3;1192;112.30
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;sig_kuor;1589;2;397;37.41
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;c.carp;336;2;84;0.93
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;56;2;25;3.10
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;47;2;25;2.60
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;29;1;25;1.61
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;88;2;25;4.88
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;106;2;26;5.87
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;95;2;25;5.27
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;60;2;25;3.33
+Lukas_Pose;11000;2026-01-17;16;Kuori;118:108;Bolognese;naiad;ruffe;117;2;29;6.48
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;11662;2;2915;13.54
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;11673;2;2918;13.56
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;16985;2;4246;19.73
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;6448;2;1612;7.49
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;3671;2;917;4.26
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;4845;2;1211;5.63
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;c.carp;374;2;93;0.93
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;7636;2;1909;8.87
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;7294;2;1823;8.47
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;20891;2;5222;24.26
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;18657;2;4664;21.67
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;12053;2;3013;14.00
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;13671;2;3417;15.88
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;crucian;1114;2;278;2.43
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;4801;2;1200;5.58
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;3302;2;825;3.84
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;crucian;1496;2;374;3.27
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;4352;2;1088;5.05
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;8625;2;2156;10.02
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;3100;2;775;3.60
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;3847;2;961;4.47
+Lukas_Pose;11000;2026-01-18;16;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;9465;2;2366;10.99
+Lukas_Pose;11000;2026-01-18;17;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;m_carp;8047;2;2011;9.35
+Lukas_Pose;11000;2026-01-18;17;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;tench;2165;2;541;9.82
+Lukas_Pose;11000;2026-01-18;17;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;crucian;3352;4;838;46.83
+Lukas_Pose;11000;2026-01-18;17;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;crucian;361;2;90;0.79
+Lukas_Pose;11000;2026-01-18;17;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;crucian;440;2;110;0.96
+Lukas_Pose;11000;2026-01-18;17;Moskitosee;89:58;Match/Waggler;boils_mm_bc_pu14;crucian;1112;2;278;2.43
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fhcatfish;8585;2;2146;16.10
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;6427;2;1606;17.77
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;7936;2;1984;21.94
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;1486;2;371;4.11
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;1125;2;281;3.11
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;1632;2;408;4.51
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fhcatfish;9436;2;2359;17.70
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fhcatfish;6116;2;1529;11.47
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fhcatfish;6317;2;1579;11.85
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fhcatfish;5052;2;1263;9.48
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;3335;2;833;9.22
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;20427;4;5106;112.95
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;1415;2;353;3.91
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;1192;2;298;3.30
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;3700;2;925;10.23
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;2236;2;559;6.18
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;2263;2;565;6.26
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;2109;2;527;5.83
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;7172;2;1793;19.83
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;6777;2;1694;18.74
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;2968;2;742;8.21
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;14498;3;3624;40.08
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fhcatfish;5621;2;1405;10.54
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;3347;2;836;9.25
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fhcatfish;3544;2;886;6.65
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;12877;2;3219;35.60
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fwdrum;6749;2;1687;18.66
+Lukas_Pose;11000;2026-01-19;17;Elk Lake;68:82;Match/Waggler;worm_01;fhcatfish;4457;2;1114;8.36
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;1485;2;371;4.97
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;w_catfish;22842;2;5710;34.81
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;681;2;170;2.28
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;681;2;170;2.28
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;859;2;214;2.87
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;325;2;81;1.09
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;874;2;218;2.92
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;n.pike;10655;2;2663;44.04
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;w_catfish;9452;2;2363;14.40
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;414;2;103;1.39
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;204;1;51;0.68
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;679;2;169;2.27
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;655;2;163;2.19
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;907;2;226;3.03
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;w_catfish;4530;2;1132;6.90
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;e.chub;5854;3;1463;145.53
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;w_catfish;3015;2;753;4.59
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;e.chub;736;2;184;4.30
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;718;2;179;2.40
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;e.chub;828;2;207;4.83
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;e.chub;652;2;163;3.81
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;879;2;219;2.94
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;690;2;172;2.31
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;w_catfish;635;1;158;0.97
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;295;2;73;0.99
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;w_catfish;1773;2;443;2.70
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;1497;2;374;5.01
+Lukas_Pose;11000;2026-01-22;17;Belaja;65:28;Feststellpose;perch_lf;perch;2131;3;532;47.81
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;783;2;195;2.93
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;1090;2;272;4.07
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;1103;2;275;4.12
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;954;2;238;3.56
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;717;2;179;2.68
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;237;2;59;0.89
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;250;2;62;0.93
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;974;2;243;3.64
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;1864;3;466;41.85
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;639;2;159;2.39
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.carp;336;2;84;0.92
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.carp;803;2;200;2.21
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;454;2;113;1.70
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;847;2;211;3.16
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;ruffe;136;2;34;6.99
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.carp;1522;2;380;4.18
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.carp;455;2;113;1.25
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;ruffe;143;3;35;32.39
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;257;2;64;0.96
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.carp;307;2;76;0.84
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;ruffe;41;2;25;2.11
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;s.bream;713;2;178;7.06
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;ruffe;139;2;34;7.15
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;ruffe;62;2;25;3.19
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.carp;968;2;242;2.66
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.carp;353;2;88;0.97
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.roach;1797;3;449;40.35
+Lukas_Pose;11000;2026-01-23;17;Kuori;99:107;Feststellpose;naiad;c.carp;1829;3;457;16.10
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;tench;1348;2;337;5.84
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4923;2;1230;5.93
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;3960;2;990;4.77
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;16509;2;4127;19.87
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;11146;2;2786;13.42
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;5463;2;1365;6.58
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;22452;2;5613;27.03
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;13498;2;3374;16.25
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4772;2;1193;5.74
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;3898;2;974;4.69
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;c.carp;529;2;132;1.33
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4934;2;1233;5.94
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;13294;2;3323;16.00
+Lukas_Pose;11000;2026-01-24;17;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;17495;2;4373;21.06
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4223;2;1055;5.08
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;3244;2;811;3.91
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;9344;2;2336;11.25
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;8264;2;2066;9.95
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;17609;2;4402;21.20
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;3262;2;815;3.93
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;c.carp;1200;2;300;3.03
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;8806;2;2201;10.60
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;11582;2;2895;13.94
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;18128;2;4532;21.82
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4370;2;1092;5.26
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;7754;2;1938;9.33
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4076;2;1019;4.91
+Lukas_Pose;11000;2026-01-24;18;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;8773;2;2193;10.56
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;sterlet;2186;2;546;23.99
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;w_catfish;1114;2;278;1.61
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;w_catfish;8408;2;2102;12.13
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;909;2;227;2.91
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;sterlet;2651;2;662;29.09
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;e.chub;879;2;219;5.19
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;w_catfish;1886;2;471;2.72
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;sterlet;4157;2;1039;45.61
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;w_catfish;1522;2;380;2.20
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;w_catfish;1427;2;356;2.06
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;w_catfish;3056;2;764;4.41
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;1353;2;338;4.33
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;n.pike;21574;4;5393;569.09
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;553;2;138;1.77
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;1128;2;282;3.61
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;sterlet;2123;2;530;23.29
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;1318;2;329;4.22
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;301;2;75;0.96
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;811;2;202;2.60
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;1585;2;396;5.08
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;1435;2;358;4.59
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;473;2;118;1.51
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;631;2;157;2.02
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;w_catfish;14712;2;3678;21.23
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;w_catfish;5341;2;1335;7.71
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;978;2;244;3.13
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;568;2;142;1.82
+Lukas_Pose;11000;2026-01-25;18;Belaja;78:47;Laufpose;perch_lf;perch;1174;2;293;3.76
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;s.bream;573;2;143;5.92
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;ruffe;42;2;25;2.12
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;610;2;152;1.68
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;463;2;115;1.28
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;ruffe;131;2;32;6.62
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;597;2;149;1.65
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;ruffe;69;2;25;3.49
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;1339;3;334;29.62
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;s.bream;392;2;98;4.05
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;695;2;173;1.92
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;1522;3;380;33.67
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;crucian;1042;2;260;2.59
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;465;2;116;1.71
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;399;2;99;1.10
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;245;2;61;0.90
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;265;2;66;0.98
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;1460;2;365;4.03
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;1173;2;293;3.24
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;317;2;79;0.88
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;235;2;58;0.87
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;1113;2;278;4.10
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;852;2;213;2.35
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;450;2;112;1.66
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;723;2;180;2.00
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;763;2;190;2.81
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.roach;1927;3;481;42.63
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;657;2;164;1.81
+Lukas_Pose;11000;2026-01-26;18;Kuori;99:107;Bolognese;naiad;c.carp;539;2;134;1.49
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;1850;2;462;5.55
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;13481;2;3370;40.46
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;1149;2;287;3.45
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;3757;2;939;11.28
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;1234;2;308;3.70
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;5318;2;1329;15.96
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;2442;2;610;7.33
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;ch_catfish;11367;2;2841;25.24
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;13974;3;3493;41.94
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;3531;2;882;10.60
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;black_crappie;1542;2;385;11.99
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;1853;2;463;5.56
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;3740;2;935;11.22
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;warm;188;2;47;1.62
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;5594;2;1398;16.79
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;black_crappie;775;2;193;6.02
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;17014;3;4253;51.06
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;ch_catfish;1501;2;375;3.33
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;11544;2;2886;34.65
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;2694;2;673;8.09
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;warm;375;2;93;3.23
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;3876;2;969;11.63
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;2799;2;699;8.40
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;12461;2;3115;37.40
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fhcatfish;3188;2;797;5.99
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;resfish;361;2;90;3.26
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;fwdrum;4343;2;1085;13.03
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;98:87;Match/Waggler;worm_01;warm;166;2;41;1.43
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;b_bream;337;2;84;18.77
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;1401;2;350;9.78
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;c_bleak;46;2;25;2.74
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;6345;3;1586;140.64
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;118;1;29;0.61
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;dace;65;2;25;3.47
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;1494;2;373;10.43
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;2866;2;716;20.00
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;bream;1113;2;278;2.97
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;5170;3;1292;147.38
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;dace;271;3;67;19.84
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;792;2;198;4.12
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;c.roach;1005;2;251;3.61
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;2919;2;729;15.20
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;c.roach;985;2;246;3.54
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;805;2;201;5.62
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;1085;2;271;7.57
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;503;2;125;3.51
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;2194;2;548;11.42
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;957;2;239;4.98
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;3214;2;803;22.43
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;3664;2;916;19.07
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;2812;2;703;19.62
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;s.orfe;196;1;49;1.37
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;c.roach;591;2;147;2.12
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;1480;2;370;7.70
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;2743;2;685;14.28
+Lukas_Pose;11000;2026-01-30;18;Windenbach;120:122;Stippe;porridge_pearl_barley;e.chub;147;1;36;0.77
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;bream;2065;2;516;6.36
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;bream;2456;2;614;7.56
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.carp;594;2;148;1.52
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.carp;820;2;205;2.10
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;e.chub;557;2;139;3.18
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.carp;644;2;161;1.65
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;bream;6204;3;1551;59.95
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;bream;3992;2;998;12.29
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.roach;886;2;221;3.40
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;bream;1859;2;464;5.72
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;crucian;1641;2;410;4.08
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.carp;797;2;199;2.04
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c_bleak;107;2;26;6.42
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.roach;480;2;120;1.84
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.carp;711;2;177;1.82
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.roach;1134;2;283;4.36
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;bream;1064;2;266;3.28
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;s.orfe;3827;2;956;32.15
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;crucian;2867;3;716;22.81
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;g_carp;3094;2;773;5.56
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c_bleak;58;2;25;3.48
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.carp;641;2;160;1.64
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.carp;827;2;206;2.12
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c.carp;545;2;136;1.39
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;bream;826;2;206;2.54
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;crucian;879;2;219;2.19
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;c_bleak;39;2;25;2.34
+Lukas_Pose;11000;2026-01-31;18;Alter Festungssee;53:41;Stippe;porridge_pearl_barley;e.chub;3288;2;822;18.75
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;s.orfe;1351;2;337;11.29
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;a_grayling;658;2;164;7.02
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;1536;2;384;8.66
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;asp;2906;2;726;21.48
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;asp;7171;2;1792;52.99
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;asp;2067;2;516;15.28
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;2272;2;568;12.80
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;a_grayling;1940;2;485;20.69
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;4973;3;1243;119.32
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;s.orfe;2535;2;633;21.19
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;3076;2;769;17.33
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;769;2;192;4.33
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;asp;2322;2;580;17.16
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;1765;2;441;9.95
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;a_grayling;2202;2;550;23.48
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;a_grayling;676;2;169;7.21
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;a_grayling;1429;2;357;15.24
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;505;2;126;2.85
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;770;2;192;4.34
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;1753;2;438;9.88
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;6471;3;1617;155.26
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;zs_grayling;545;2;136;14.00
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;a_grayling;451;2;112;4.81
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;zs_grayling;1888;2;472;48.51
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;a_grayling;708;2;177;7.55
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;853;2;213;4.81
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;e.chub;1460;2;365;8.23
+Lukas_Pose;11000;2026-02-01;18;Belaja;76:47;Feststellpose;grasshopper;a_grayling;2703;2;675;28.83
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;vendace;132;2;33;2.25
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;645;2;161;16.11
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;c.carp;907;2;226;2.34
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;c.carp;1130;2;282;2.92
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;2845;2;711;71.08
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;1832;2;458;45.77
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;1911;2;477;47.74
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;c.carp;288;2;72;0.74
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;1383;2;345;34.55
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;374;2;93;9.34
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;3372;2;843;84.24
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;3146;2;786;78.60
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;1975;2;493;49.34
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;3929;3;982;98.16
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;c.carp;1637;2;409;4.23
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;vendace;510;3;127;30.26
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;2192;2;548;54.76
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;2610;2;652;65.21
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;c.roach;872;2;218;3.27
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;4227;3;1056;105.60
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;c.roach;368;2;92;1.38
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;2367;2;591;59.13
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;877;2;219;21.91
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;2311;2;577;57.74
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;121;1;30;3.02
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;922;2;230;23.03
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;3298;2;824;82.39
+Lukas_Pose;11000;2026-02-02;18;Kuori;124:109;Feststellpose;naiad;sig_kuor;408;2;102;10.19
+Lukas_Pose;11000;2026-02-05;18;Elk Lake;98:87;Bolognese;worm_01;fwdrum;13305;2;3326;38.44
+Lukas_Pose;11000;2026-02-05;18;Elk Lake;98:87;Bolognese;worm_01;fwdrum;13534;3;3383;39.10
+Lukas_Pose;11000;2026-02-05;18;Elk Lake;98:87;Bolognese;worm_01;fwdrum;6560;2;1640;18.95
+Lukas_Pose;11000;2026-02-05;18;Elk Lake;98:87;Bolognese;worm_01;fwdrum;266;1;66;0.77
+Lukas_Pose;11000;2026-02-05;18;Elk Lake;98:87;Bolognese;worm_01;ch_catfish;1715;2;428;3.98
+Lukas_Pose;11000;2026-02-05;18;Elk Lake;98:87;Bolognese;worm_01;fwdrum;9748;2;2437;28.16
+Lukas_Pose;11000;2026-02-05;18;Elk Lake;98:87;Bolognese;worm_01;fwdrum;8031;2;2007;23.20
+Lukas_Pose;11000;2026-02-05;18;Elk Lake;98:87;Bolognese;worm_01;fhcatfish;1545;2;386;2.89
+Lukas_Pose;11000;2026-02-05;18;Elk Lake;98:87;Bolognese;worm_01;fhcatfish;11564;2;2891;21.64
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;warm;155;2;38;1.30
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;fwdrum;1727;2;431;4.99
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;resfish;561;2;140;5.09
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;black_crappie;865;2;216;6.42
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;fwdrum;1534;2;383;4.43
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;resfish;763;2;190;6.92
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;black_crappie;923;2;230;6.85
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;fhcatfish;6203;2;1550;11.61
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;fwdrum;16193;3;4048;46.78
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;s_bass;19968;2;4992;55.46
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;warm;383;2;95;3.22
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;black_crappie;543;2;135;4.03
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;fwdrum;8177;2;2044;23.62
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;white_crappie;2182;4;545;74.89
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;fwdrum;9227;2;2306;26.66
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;resfish;1388;2;347;12.59
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;fwdrum;2572;2;643;7.43
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;warm;448;2;112;3.76
+Lukas_Pose;11000;2026-02-05;19;Elk Lake;98:87;Bolognese;worm_01;fhcatfish;13211;2;3302;24.72
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;2282;2;570;6.38
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;1468;2;367;4.11
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;369;2;92;0.86
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;1262;2;315;3.53
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;freshwater_mussel;78;2;25;3.63
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;1637;2;409;4.58
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;2468;2;617;6.90
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;164;1;41;0.46
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;carp;12194;2;3048;18.70
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;1589;2;397;4.44
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;dreissena;156;3;39;22.90
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;323;2;80;0.75
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;3891;2;972;10.88
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;gudgeon;40;2;25;2.37
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;2670;2;667;7.47
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;3968;2;992;11.10
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;3242;2;810;9.07
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;458;2;114;1.06
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;854;2;213;1.98
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;921;2;230;2.14
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;1543;2;385;3.58
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;1448;2;362;4.05
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;565;2;141;1.31
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;1731;2;432;4.02
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;bream;885;2;221;2.48
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;2471;3;617;18.39
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;456;2;114;1.06
+Lukas_Pose;11000;2026-02-06;19;Windenbach;124:120;Bolognese;porridge_pearl_barley;c.carp;356;2;89;0.83
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;956;2;239;2.98
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;962;2;240;3.00
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;c.roach;426;2;106;1.59
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;c.roach;253;2;63;0.94
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;c.roach;369;2;92;1.37
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;115;1;28;0.36
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;crucian;354;2;88;0.86
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;902;2;225;2.81
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;5829;3;1457;57.02
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;1903;2;475;5.93
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;c.carp;352;2;88;0.90
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;crucian;2873;3;718;22.40
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;crucian;2064;3;516;16.09
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;c.roach;243;2;60;0.91
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;3894;2;973;12.14
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;s.bream;177;2;44;1.72
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;1673;2;418;5.21
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;c.carp;2223;3;555;18.25
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;3311;2;827;10.32
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;g_carp;539;1;134;0.98
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;c.carp;2227;3;556;18.29
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;908;2;227;2.83
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;carp;9161;2;2290;15.27
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;1465;2;366;4.57
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;c.roach;578;2;144;2.15
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;2759;2;689;8.60
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;bream;856;2;214;2.67
+Lukas_Pose;11000;2026-02-07;19;Alter Festungssee;50:33;Match/Waggler;porridge_pearl_barley;c.carp;751;2;187;1.92
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;3485;2;871;21.27
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;2543;2;635;19.59
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;2735;2;683;16.70
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;514;2;128;3.96
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;asp;1401;2;350;10.53
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;1898;2;474;11.59
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;578;2;144;3.53
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;asp;1827;2;456;13.74
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;asp;8545;3;2136;260.40
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;4271;3;1067;134.39
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;2805;2;701;17.12
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;1131;2;282;6.90
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;5942;3;1485;154.45
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;585;2;146;3.57
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;1454;2;363;11.20
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;dace;64;2;25;3.56
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;1013;2;253;6.18
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;3879;2;969;23.68
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;1134;2;283;8.73
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;4245;3;1061;110.34
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;4741;3;1185;123.23
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;3226;2;806;24.85
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;2861;2;715;22.04
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;3271;2;817;25.20
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;511;2;127;3.94
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;s.orfe;1287;2;321;9.91
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;849;2;212;5.18
+Lukas_Pose;11000;2026-02-08;19;Belaja;76:47;Match/Waggler;grasshopper;e.chub;1108;2;277;6.76
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;478;2;119;1.90
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;382;2;95;1.52
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;1833;3;458;43.80
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;613;2;153;2.44
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;s.orfe;2010;2;502;16.20
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;229;2;57;0.91
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;576;2;144;2.29
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;372;2;93;1.48
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.carp;346;2;86;0.89
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;1569;3;392;37.49
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;288;2;72;1.15
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;274;2;68;1.09
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;444;2;111;1.77
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;gc_smelt;13628;3;3407;130.09
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;s.orfe;831;2;207;6.70
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.carp;1044;2;261;2.69
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;793;2;198;3.15
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;s.orfe;685;2;171;5.52
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;918;2;229;3.65
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;gc_smelt;2712;2;678;6.75
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;224;2;56;0.89
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;s.orfe;865;2;216;6.97
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;s.orfe;1268;2;317;10.22
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.carp;434;2;108;1.12
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.roach;910;2;227;3.62
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;c.carp;2679;3;669;22.12
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;gc_smelt;5347;2;1336;13.30
+Lukas_Pose;11000;2026-02-09;19;Kuori;96:101;Stippe;naiad;s.orfe;1242;2;310;10.01
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;3527;2;881;10.65
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;2262;2;565;6.83
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;3773;2;943;11.39
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;1745;2;436;5.27
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;5032;2;1258;15.19
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;188;1;47;0.57
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;2117;2;529;6.39
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fhcatfish;2038;2;509;3.70
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;1087;2;271;3.28
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;14863;3;3715;44.87
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;3004;2;751;9.07
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;12374;2;3093;37.36
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;12917;2;3229;39.00
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;2493;2;623;7.53
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;4013;2;1003;12.11
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;5502;2;1375;16.61
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;1239;2;309;3.74
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;3450;2;862;10.42
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;2790;2;697;8.42
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;2689;2;672;8.12
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;2711;2;677;8.18
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;15753;3;3938;47.56
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fhcatfish;8730;2;2182;15.87
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;resfish;635;2;158;6.06
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;1048;2;262;3.16
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;3704;2;926;11.18
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;fwdrum;1074;2;268;3.24
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;145:109;Feststellpose;worm_01;resfish;1056;2;264;10.07
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;2423;2;605;6.79
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;tench;2475;2;618;10.79
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;4159;2;1039;11.65
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;2045;2;511;5.73
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;1754;2;438;4.91
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;7910;4;1977;139.14
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;3176;2;794;8.90
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;1024;2;256;2.87
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;3703;2;925;10.38
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;920;2;230;2.58
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;c.roach;250;2;62;0.91
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;freshwater_mussel;96;2;25;4.38
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;gudgeon;60;2;25;3.29
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;freshwater_mussel;259;3;64;22.50
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;s.bream;195;2;48;1.85
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;s.bream;562;2;140;5.32
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;carp;1142;2;285;1.66
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;crucian;804;2;201;1.79
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;gudgeon;95;2;25;5.21
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;e.chub;1392;2;348;7.33
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;c.roach;231;2;57;0.84
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;freshwater_mussel;149;2;37;6.80
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;2609;2;652;7.31
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;bream;2432;2;608;6.81
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;carp;1674;2;418;2.43
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;carp;13467;2;3366;19.54
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;dreissena;130;2;32;16.38
+Lukas_Pose;11000;2026-02-13;19;Windenbach;114:128;Laufpose;porridge_pearl_barley;c.roach;235;2;58;0.85
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;919;2;229;3.70
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;bream;824;2;206;2.53
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;236;2;59;0.95
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;bream;3029;2;757;9.30
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;612;2;153;2.46
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;bream;1661;2;415;5.10
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;bream;903;2;225;2.77
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;745;2;186;3.00
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;444;2;111;1.79
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;463;2;115;1.86
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;1589;3;397;38.46
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;724;2;181;2.92
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;442;2;110;1.78
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.carp;313;2;78;0.82
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;229;2;57;0.92
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;bream;2663;2;665;8.18
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;1147;2;286;4.62
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;839;2;209;3.38
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;311;2;77;1.25
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;1693;3;423;40.98
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;620;2;155;2.50
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;294;2;73;1.18
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;960;2;240;3.87
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.carp;1147;2;286;3.00
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;927;2;231;3.73
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;1149;2;287;4.63
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;368;2;92;1.48
+Lukas_Pose;11000;2026-02-14;19;Alter Festungssee;28:28;Laufpose;porridge_pearl_barley;c.roach;695;2;173;2.80
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;299;2;74;1.01
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;693;2;173;2.35
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;836;2;209;2.83
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;n.pike;7445;2;1861;28.78
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;1584;2;396;5.37
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;280;2;70;0.95
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;2429;3;607;55.23
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;1916;3;479;43.56
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;550;2;137;1.86
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;w_catfish;6992;2;1748;10.57
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;1112;2;278;3.77
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;363;2;90;1.23
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;1721;3;430;39.13
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;493;2;123;1.67
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;877;2;219;2.97
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;w_catfish;1323;2;330;2.00
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;sterlet;2362;2;590;24.27
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;620;2;155;2.10
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;1022;2;255;3.47
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;503;2;125;1.71
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;344;2;86;1.17
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;n.pike;1402;2;350;5.42
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;1029;2;257;3.49
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;w_catfish;7953;2;1988;12.02
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;w_catfish;2205;2;551;3.33
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;465;2;116;1.58
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;371;2;92;1.26
+Lukas_Pose;11000;2026-02-15;19;Belaja;73:33;Bolognese;perch_lf;perch;1798;3;449;40.88
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;565;2;141;1.58
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;s.orfe;632;2;158;5.11
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;s.bream;272;2;68;2.80
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.roach;384;2;96;1.50
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;1001;2;250;2.80
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;2416;3;604;21.65
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;ruffe;130;2;32;7.03
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;s.bream;328;2;82;3.38
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;ruffe;89;2;25;4.81
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;521;2;130;1.46
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;649;2;162;1.81
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.roach;339;2;84;1.32
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.roach;423;2;105;1.65
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;1368;2;342;3.82
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;1644;2;411;4.60
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.roach;468;2;117;1.82
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.roach;719;2;179;2.80
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;1522;2;380;4.26
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.roach;423;2;105;1.65
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;455;2;113;1.27
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;1077;2;269;3.01
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;954;2;238;2.67
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;s.bream;633;2;158;6.51
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.roach;251;2;62;0.98
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.roach;371;2;92;1.45
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.carp;1478;2;369;4.13
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;c.roach;909;2;227;3.54
+Lukas_Pose;11000;2026-02-16;19;Kuori;99:107;Bolognese;naiad;ruffe;114;2;28;6.17
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;2053;2;513;5.73
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;8382;2;2095;23.41
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;sm_bass;883;2;220;6.23
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;8246;2;2061;23.03
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;2798;2;699;7.82
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;16314;3;4078;45.57
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;2449;2;612;6.84
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;9175;2;2293;25.63
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;1345;2;336;3.76
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;6194;2;1548;17.30
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;1599;2;399;4.47
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;18557;3;4639;51.83
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;white_crappie;421;2;105;1.77
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;3677;2;919;10.27
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;3560;2;890;9.94
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;2682;2;670;7.49
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;4440;2;1110;12.40
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;hs_bass;2126;2;531;13.92
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;13176;2;3294;36.80
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;wh_bass;1204;2;301;6.32
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;1338;2;334;3.74
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;1088;2;272;3.04
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;black_crappie;1742;3;435;41.05
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;4581;2;1145;12.80
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;1061;2;265;2.96
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;4848;2;1212;13.54
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;fwdrum;308;1;77;0.86
+Lukas_Pose;11000;2026-02-19;19;Elk Lake;74:93;Stippe;worm_01;b_gill;921;2;230;3.93
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;4946;3;1236;41.79
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;2434;2;608;6.55
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;e.chub;4819;3;1204;107.92
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;c.roach;244;2;61;0.86
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;e.chub;1341;2;335;7.05
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;s.orfe;2372;2;593;16.84
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;6298;3;1574;53.21
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;1237;2;309;3.33
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;2977;2;744;8.01
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;791;2;197;2.13
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;e.chub;754;2;188;3.97
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;gudgeon;64;2;25;3.61
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;gudgeon;60;2;25;3.39
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;gudgeon;65;2;25;3.67
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;4181;2;1045;11.25
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;s.bream;735;2;183;6.80
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;2148;2;537;5.78
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;1469;2;367;3.95
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;1304;2;326;3.51
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;e.chub;3105;2;776;16.33
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;2076;2;519;5.59
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;2922;2;730;7.87
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;4683;3;1170;39.57
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;1102;2;275;2.97
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;c.roach;1640;3;410;34.64
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;1219;2;304;3.28
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;c_nase;566;2;141;12.22
+Lukas_Pose;11000;2026-02-20;19;Windenbach;99:112;Stippe;porridge_pearl_barley;bream;875;2;218;2.36
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;bream;978;2;244;2.85
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;c.carp;353;2;88;0.98
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;carp;1529;2;382;2.51
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;c.carp;2339;3;584;20.88
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;c.carp;388;2;97;1.08
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;e.chub;1249;2;312;7.05
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;c.carp;820;2;205;2.28
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;bream;1603;2;400;4.67
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;bream;1629;2;407;4.75
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;bream;4008;2;1002;11.69
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;c.carp;1186;2;296;3.30
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;g_carp;4041;2;1010;7.27
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;g_carp;2905;2;726;5.23
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;c.carp;638;2;159;1.78
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;bream;1227;2;306;3.58
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;bream;821;2;205;2.39
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;crucian;440;2;110;1.13
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;g_carp;6345;2;1586;11.42
+Lukas_Pose;11000;2026-02-21;19;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;g_carp;21472;2;5368;38.65
+Lukas_Pose;11000;2026-02-21;20;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;g_carp;6717;2;1679;12.09
+Lukas_Pose;11000;2026-02-21;20;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;crucian;335;2;83;0.86
+Lukas_Pose;11000;2026-02-21;20;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;bream;2576;2;644;7.51
+Lukas_Pose;11000;2026-02-21;20;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;s.bream;221;2;55;2.30
+Lukas_Pose;11000;2026-02-21;20;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;c.roach;685;2;171;2.54
+Lukas_Pose;11000;2026-02-21;20;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;g_carp;9321;2;2330;16.78
+Lukas_Pose;11000;2026-02-21;20;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;g_carp;6597;2;1649;11.88
+Lukas_Pose;11000;2026-02-21;20;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;crucian;347;2;86;0.89
+Lukas_Pose;11000;2026-02-21;20;Alter Festungssee;23:38;Feststellpose;porridge_pearl_barley;c.roach;252;2;63;0.93
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;3263;2;815;16.61
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;1478;2;369;7.52
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;1682;2;420;8.56
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;2356;2;589;11.99
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;6590;2;1647;33.55
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;9393;3;2348;262.06
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;1414;2;353;7.20
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;2146;2;536;10.92
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;3153;2;788;16.05
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;8912;2;2228;45.37
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;6272;2;1568;31.93
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;1346;2;336;6.85
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;6250;2;1562;31.82
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;4313;2;1078;21.96
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;1231;2;307;6.27
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;7377;2;1844;37.56
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;3082;2;770;15.69
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;4000;2;1000;20.36
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;7327;2;1831;37.30
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;3283;2;820;16.71
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;1520;2;380;7.74
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;2001;2;500;10.19
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;1961;2;490;9.98
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;3635;2;908;18.51
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;8564;2;2141;43.60
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;1817;2;454;9.25
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;1164;2;291;5.93
+Lukas_Pose;11000;2026-02-22;20;Kuori;114:112;Feststellpose;fish_pieces;burbot;3867;2;966;19.69
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;16319;2;4079;22.03
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;c.carp;1744;2;436;4.96
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;6306;2;1576;8.51
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;carp;1467;2;366;2.42
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;17947;2;4486;24.23
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;7224;2;1806;9.75
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;8887;2;2221;12.00
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;22069;2;5517;29.79
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;3538;2;884;4.78
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;3909;2;977;5.28
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;6508;2;1627;8.79
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;3511;2;877;4.74
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;18177;2;4544;24.54
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;19187;2;4796;25.90
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;crucian;161;1;40;0.42
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;17784;2;4446;24.01
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;9357;2;2339;12.63
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;20419;2;5104;27.57
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;g_carp;21177;2;5294;37.98
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;3303;2;825;4.46
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;11371;2;2842;15.35
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;carp;6032;2;1508;9.94
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;4392;2;1098;5.93
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;c.carp;1446;2;361;4.11
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;23448;2;5862;31.66
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;13325;2;3331;17.99
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;3340;2;835;4.51
+Lukas_Pose;11000;2026-02-23;20;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;10457;2;2614;14.12
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;12971;2;3242;38.55
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;13073;2;3268;38.85
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;1802;2;450;5.36
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;174;1;43;0.52
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;16332;3;4083;48.54
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;3102;2;775;9.22
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;3780;2;945;11.23
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;7290;2;1822;21.67
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;13064;2;3266;38.83
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;6946;2;1736;20.64
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;3823;2;955;11.36
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;5794;2;1448;17.22
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;6401;2;1600;19.02
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;1810;2;452;5.38
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;warm;385;2;96;3.10
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;warm;326;2;81;2.63
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;s_bass;6924;2;1731;19.57
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;resfish;846;2;211;8.02
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;black_crappie;769;2;192;5.84
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;warm;108;2;27;0.87
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;5550;2;1387;16.50
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;black_crappie;870;2;217;6.61
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;1488;2;372;4.42
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;16952;3;4238;50.38
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fhcatfish;8511;2;2127;16.08
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;fwdrum;3510;2;877;10.43
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;bp_bass;2642;2;660;37.81
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;110:104;Bolognese;worm_01;s_bass;2124;2;531;6.00
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;bream;6103;3;1525;51.40
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;bream;2073;2;518;5.56
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;633;2;158;2.13
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;119;1;29;0.40
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;gudgeon;27;2;25;1.58
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;326;2;81;1.10
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;gudgeon;49;2;25;2.86
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;wa_bream;275;2;68;5.11
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;dreissena;57;2;25;7.32
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;bream;6075;3;1518;51.16
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;882;2;220;2.97
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;1123;2;280;3.78
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;589;2;147;1.98
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c_nase;677;2;169;14.33
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;s.bream;435;2;108;3.95
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;bream;1323;2;330;3.55
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;bream;3962;2;990;10.63
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;1241;3;310;25.10
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;357;2;89;1.20
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;bream;1058;2;264;2.84
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;1028;2;257;3.46
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;411;2;102;1.38
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;263;2;65;0.88
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;wa_bream;282;2;70;5.24
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;bream;3130;2;782;8.40
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;gudgeon;34;2;25;1.98
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;1838;3;459;37.17
+Lukas_Pose;11000;2026-02-27;20;Windenbach;104:123;Match/Waggler;porridge_pearl_barley;c.roach;927;2;231;3.12
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;bream;1867;2;466;5.93
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;477;2;119;1.90
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;231;2;57;0.92
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.carp;891;2;222;2.30
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;816;2;204;3.24
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;692;2;173;2.75
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.carp;340;2;85;0.88
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.carp;904;2;226;2.33
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;2127;4;531;101.62
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;411;2;102;1.63
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;bream;4222;2;1055;13.42
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;bream;1480;2;370;4.70
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;622;2;155;2.47
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;bream;3531;2;882;11.22
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;bream;4166;2;1041;13.24
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;293;2;73;1.16
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;1043;2;260;4.15
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;1001;2;250;3.98
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;305;2;76;1.21
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.carp;869;2;217;2.24
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;651;2;162;2.59
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;bream;3358;2;839;10.67
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;bream;4126;2;1031;13.11
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;bream;4699;3;1174;46.87
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.carp;897;2;224;2.31
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;1115;2;278;4.43
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;c.roach;263;2;65;1.05
+Lukas_Pose;11000;2026-02-28;20;Alter Festungssee;28:29;Match/Waggler;porridge_pearl_barley;crucian;423;2;105;1.10
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;c_bleak;33;1;25;2.00
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;1075;2;268;6.13
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;2154;2;538;12.28
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;c_bleak;109;2;27;6.62
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;c_bleak;91;2;25;5.53
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;c_bleak;40;2;25;2.43
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;c_bleak;48;2;25;2.92
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;c.roach;466;2;116;1.78
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;s.orfe;634;2;158;5.27
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;s.orfe;2232;2;558;18.56
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;550;2;137;3.13
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;2814;2;703;16.04
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;177;1;44;1.01
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;5770;3;1442;140.04
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;dace;202;2;50;12.34
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;dace;116;2;29;7.08
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;s.orfe;565;2;141;4.70
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;1134;2;283;6.46
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;c_bleak;46;2;25;2.79
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;3462;2;865;19.73
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;988;2;247;5.63
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;676;2;169;3.85
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;238;1;59;1.36
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;c.roach;480;2;120;1.83
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;s.orfe;1090;2;272;9.06
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;1721;2;430;9.81
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;e.chub;588;2;147;3.35
+Lukas_Pose;11000;2026-03-01;20;Belaja;75:50;Stippe;porridge_pearl_barley;dace;163;2;40;9.96
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;ruffe;44;2;25;2.43
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;burbot;5470;2;1367;28.06
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;c.roach;489;2;122;1.88
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;sig_kuor;3455;2;863;82.71
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;sevan_trout;628;2;157;5.02
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;sig_kuor;51;1;25;1.22
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;c.roach;476;2;119;1.83
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;ruffe;133;2;33;7.34
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;c.carp;444;2;111;1.14
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;s.bream;311;2;77;3.03
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;sig_kuor;3352;2;838;80.25
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;ruffe;71;2;25;3.92
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;salvel_l;1524;2;381;18.14
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;sig_kuor;357;2;89;8.55
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;burbot;2953;2;738;15.15
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;ruffe;104;2;26;5.74
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;ruffe;66;2;25;3.64
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;ruffe;61;2;25;3.37
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;sig_kuor;73;1;25;1.75
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;salvel_l;1450;2;362;17.26
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;salvel_l;815;2;203;9.70
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;c.carp;702;2;175;1.80
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;ruffe;113;2;28;6.24
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;salvel_l;517;2;129;6.15
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;c.roach;924;2;231;3.56
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;sig_kuor;716;2;179;17.14
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;salvel_l;4129;2;1032;49.15
+Lukas_Pose;11000;2026-03-02;20;Kuori;118:108;Stippe;naiad;salvel_l;4212;2;1053;50.14
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;7752;2;1938;9.29
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;6937;2;1734;8.31
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;14469;2;3617;17.34
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4465;2;1116;5.35
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;12088;2;3022;14.49
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;627;1;156;0.75
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;8997;2;2249;10.78
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;15550;2;3887;18.64
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;3446;2;861;4.13
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;22348;2;5587;26.79
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;3485;2;871;4.18
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;10048;2;2512;12.04
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;16652;2;4163;19.96
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;1279;1;319;1.53
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;6554;2;1638;7.86
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;3716;2;929;4.45
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;6448;2;1612;7.73
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;10330;2;2582;12.38
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4773;2;1193;5.72
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4605;2;1151;5.52
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;21447;2;5361;25.71
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;4523;2;1130;5.42
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;15063;2;3765;18.05
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;5223;2;1305;6.26
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;13296;2;3324;15.94
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;23564;2;5891;28.24
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;5520;2;1380;6.62
+Lukas_Pose;11000;2026-03-05;20;Moskitosee;89:62;Laufpose;boils_mm_bc_pu14;m_carp;24718;2;6179;29.63
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;15941;3;3985;44.33
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;3299;2;824;9.17
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;808;1;202;2.25
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;2200;2;550;6.12
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;1165;2;291;3.24
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;2228;2;557;6.20
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;1641;2;410;4.56
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;warm;107;2;26;0.87
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;4624;2;1156;12.86
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;6842;2;1710;19.03
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;6529;2;1632;18.16
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;1727;2;431;4.80
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;3837;2;959;10.67
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;5776;2;1444;16.06
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;1411;2;352;3.92
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;2616;2;654;7.27
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;warm;31;1;25;0.25
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;13023;2;3255;36.21
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;3001;2;750;8.35
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;5564;2;1391;15.47
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;warm;188;2;47;1.52
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;ch_catfish;3666;2;916;8.33
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;warm;397;2;99;3.22
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;warm;121;2;30;0.98
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;black_crappie;989;2;247;7.86
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;warm;538;2;134;4.36
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;fwdrum;1194;2;298;3.32
+Lukas_Pose;11000;2026-03-06;20;Elk Lake;114:103;Laufpose;worm_01;warm;549;2;137;4.45
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;s.bream;488;2;122;4.44
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;bream;2540;2;635;7.12
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;crucian;369;2;92;0.83
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;crucian;732;2;183;1.64
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;c.roach;261;2;65;0.89
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;dreissena;44;2;25;5.37
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;wa_bream;752;3;188;15.56
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;bream;2791;2;697;7.82
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;wa_bream;869;3;217;17.98
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;bream;1086;2;271;3.04
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;wa_bream;289;2;72;5.76
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;c_nase;231;2;57;4.97
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;bream;1454;2;363;4.07
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;freshwater_mussel;180;2;45;8.89
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;dreissena;84;2;25;10.25
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;dreissena;117;2;29;14.28
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;wa_bream;362;2;90;7.22
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;c_nase;251;2;62;5.40
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;bream;1593;2;398;4.46
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;c.roach;466;2;116;1.59
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;c_nase;107;1;26;2.30
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;bream;1019;2;254;2.86
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;c.roach;302;2;75;1.03
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;bream;5120;3;1280;45.03
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;bream;1191;2;297;3.34
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;bream;3605;2;901;10.10
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;c.roach;594;2;148;2.03
+Lukas_Pose;11000;2026-03-07;20;Windenbach;106:124;Bolognese;porridge_pearl_barley;dreissena;58;2;25;7.08
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;c.carp;1001;2;250;2.63
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;2479;3;619;20.27
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;520;2;130;1.33
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;1881;2;470;4.81
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;817;2;204;2.09
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;1038;2;259;2.65
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;400;2;100;1.02
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;1035;2;258;2.65
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;bream;4237;2;1059;12.63
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;881;2;220;2.25
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;bream;1876;2;469;5.59
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;941;2;235;2.41
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;939;2;234;2.40
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;2475;3;618;20.23
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;bream;1141;2;285;3.40
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;1749;2;437;4.47
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;bream;2186;2;546;6.51
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;bream;2122;2;530;6.32
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;52;1;25;0.20
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;886;2;221;2.27
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;3199;3;799;26.15
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;611;2;152;1.56
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;3056;3;764;24.98
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;512;2;128;1.31
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;1295;2;323;3.31
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;s.bream;989;3;247;36.52
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;carp;1528;2;382;2.53
+Lukas_Pose;11000;2026-03-08;20;Alter Festungssee;22:65;Bolognese;porridge_pearl_barley;crucian;314;2;78;0.80
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;691;2;172;15.52
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;bream;825;2;206;2.49
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;240;2;60;5.39
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c.carp;1005;2;251;2.60
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;freshwater_mussel;205;3;51;19.63
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c.carp;1495;2;373;3.87
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;656;2;164;14.73
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;510;2;127;11.46
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;522;2;130;11.73
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;carp;1234;2;308;1.95
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;659;2;164;14.80
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;759;2;189;17.05
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;564;2;141;12.67
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;598;2;149;13.43
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c.roach;256;2;64;1.02
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;bream;6996;3;1749;66.31
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;bream;1462;2;365;4.41
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;bream;6440;3;1610;61.04
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c.roach;732;2;183;2.92
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c.roach;740;2;185;2.95
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c.roach;1911;3;477;45.82
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c.carp;911;2;227;2.36
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;721;2;180;16.19
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;262;2;65;5.88
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;bream;872;2;218;2.63
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c.roach;486;2;121;1.94
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;gudgeon;97;2;25;6.10
+Lukas_Pose;11000;2026-03-09;20;Belaja;65:47;Match/Waggler;porridge_pearl_barley;c_nase;24;1;25;0.54
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;1096;2;274;5.85
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;1159;2;289;6.18
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;4483;3;1120;93.30
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;633;2;158;3.38
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;2681;2;670;14.30
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;2110;2;527;11.26
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;927;2;231;4.95
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;1502;2;375;8.01
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;1964;2;491;10.48
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;2023;2;505;10.79
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;carp;2027;2;506;3.53
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;1994;2;498;10.64
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;1677;2;419;8.95
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;864;2;216;4.61
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;1218;2;304;6.50
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;2707;2;676;14.44
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;crucian;2152;3;538;18.31
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;carp;1609;2;402;2.80
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;c.carp;889;2;222;2.60
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;2425;2;606;12.94
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;780;2;195;4.16
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;3376;2;844;18.01
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;3891;2;972;20.76
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;1713;2;428;9.14
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;carp;24235;3;6058;177.26
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;1575;2;393;8.40
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;carp;21774;3;5443;159.26
+Lukas_Pose;11000;2026-03-12;20;Wolchow;37:120;Stippe;boils_mm_bc_pu14;tench;805;2;201;4.29
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;m_carp;3185;2;796;3.57
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;m_carp;5529;2;1382;6.20
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;1422;2;355;3.63
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;2239;3;559;18.29
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;1642;2;410;4.19
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;m_carp;8711;2;2177;9.77
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;413;2;103;1.05
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;m_carp;10814;2;2703;12.13
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;m_carp;10299;2;2574;11.55
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;m_carp;7532;2;1883;8.45
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;1614;2;403;4.11
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;m_carp;9361;2;2340;10.50
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;m_carp;4004;2;1001;4.49
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;485;2;121;1.24
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;315;2;78;0.80
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;1639;2;409;4.18
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;1437;2;359;3.66
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;632;2;158;1.61
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;2287;3;571;18.69
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;592;2;148;1.51
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;tench;3512;2;878;15.10
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;1269;2;317;3.24
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;carp;9684;2;2421;14.39
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;1634;2;408;4.17
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;694;2;173;1.77
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;crucian;1285;2;321;3.01
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;1707;2;426;4.35
+Lukas_Pose;11000;2026-03-13;20;Moskitosee;89:58;Feststellpose;boils_mm_bc_pu14;c.carp;861;2;215;2.20
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;warm;168;2;42;1.42
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;9179;2;2294;27.64
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;64;1;25;0.20
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;3602;2;900;10.85
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;2664;2;666;8.02
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;4170;2;1042;12.56
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;6709;2;1677;20.21
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;12678;2;3169;38.18
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;resfish;1283;2;320;11.93
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;black_crappie;1765;3;441;44.79
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;5849;2;1462;17.62
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;resfish;516;2;129;4.80
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;resfish;1026;2;256;9.54
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;8423;2;2105;25.37
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;ch_catfish;3445;2;861;8.07
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;13856;3;3464;41.73
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;15136;3;3784;45.59
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;8108;2;2027;24.42
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;1917;2;479;5.77
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;1228;2;307;3.70
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fwdrum;1331;2;332;4.01
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;black_crappie;1843;3;460;46.77
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;warm;539;2;134;4.54
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;ch_catfish;4537;2;1134;10.62
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;fhcatfish;1823;2;455;3.43
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;black_crappie;1368;2;342;10.84
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;warm;176;2;44;1.48
+Lukas_Pose;11000;2026-03-14;20;Elk Lake;68:82;Feststellpose;worm_01;warm;102;2;25;0.86
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;bream;764;2;191;2.08
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;555;2;138;1.31
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;653;2;163;1.54
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;753;2;188;1.78
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.roach;413;2;103;1.41
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;550;2;137;1.30
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;349;2;87;0.83
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;bream;1368;2;342;3.72
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;bream;1564;2;391;4.26
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;1036;2;259;2.45
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;1342;2;335;3.18
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;547;2;136;1.30
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;810;2;202;1.92
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;522;2;130;1.24
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;451;2;112;1.07
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;283;2;70;0.67
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;747;2;186;1.77
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;freshwater_mussel;51;2;25;2.37
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;397;2;99;0.94
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;310;2;77;0.73
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;932;2;233;2.20
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;340;2;85;0.80
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;346;2;86;0.82
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;270;1;67;0.64
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;377;2;94;0.89
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;crucian;365;2;91;0.86
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.roach;278;2;69;0.95
+Lukas_Pose;11000;2026-03-15;20;Windenbach;75:94;Laufpose;porridge_pearl_barley;c.carp;379;2;94;0.90
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;bream;1770;2;442;5.11
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;bream;4342;2;1085;12.54
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;287;2;71;1.13
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;573;2;143;2.26
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;514;2;128;2.03
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;426;2;106;1.68
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;bream;2127;2;531;6.14
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;477;2;119;1.88
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.carp;511;2;127;1.40
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;769;2;192;3.03
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;510;2;127;2.01
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;270;2;67;1.06
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;1960;3;490;46.46
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;1245;3;311;29.51
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;crucian;1175;2;293;3.01
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;1004;2;251;3.96
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;1564;3;391;37.07
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;236;2;59;0.93
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;266;2;66;1.05
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;1318;3;329;31.24
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;325;2;81;1.28
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;bream;821;2;205;2.37
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;bream;1675;2;418;4.84
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;bream;1943;2;485;5.61
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.carp;422;2;105;1.16
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.roach;273;2;68;1.08
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;c.carp;2523;3;630;22.19
+Lukas_Pose;11000;2026-03-16;20;Alter Festungssee;54:36;Laufpose;porridge_pearl_barley;crucian;309;2;77;0.79
+Lukas_Pose;11000;2026-03-19;20;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;g_carp;13440;2;3360;23.26
+Lukas_Pose;11000;2026-03-19;20;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;24016;2;6004;33.67
+Lukas_Pose;11000;2026-03-19;20;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;4656;2;1164;6.53
+Lukas_Pose;11000;2026-03-19;20;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;c.carp;457;2;114;1.30
+Lukas_Pose;11000;2026-03-19;20;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;7381;2;1845;10.35
+Lukas_Pose;11000;2026-03-19;20;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;10678;2;2669;14.97
+Lukas_Pose;11000;2026-03-19;20;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;8288;2;2072;11.62
+Lukas_Pose;11000;2026-03-19;20;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;22097;2;5524;30.98
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;9934;2;2483;13.93
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;g_carp;16797;2;4199;29.07
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;crucian;75;1;25;0.20
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;g_carp;12381;2;3095;21.43
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;17829;2;4457;24.99
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;6354;2;1588;8.91
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;21454;2;5363;30.08
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;11841;2;2960;16.60
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;crucian;310;2;77;0.78
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;g_carp;9608;2;2402;16.63
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;g_carp;2964;2;741;5.13
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;g_carp;11534;2;2883;19.96
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;3910;2;977;5.48
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;3946;2;986;5.53
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;2748;1;687;3.85
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;m_carp;4095;2;1023;5.74
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;crucian;612;2;153;1.53
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;crucian;401;2;100;1.01
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;crucian;1235;2;308;3.10
+Lukas_Pose;11000;2026-03-19;21;Bärensee;55:34;Match/Waggler;boils_mm_bc_pu14;crucian;1842;2;460;4.62
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;1847;2;461;9.08
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;706;2;176;3.47
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;861;2;215;4.23
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;911;2;227;4.48
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;896;2;224;4.40
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;4025;3;1006;77.16
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;2769;2;692;13.61
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;3868;2;967;19.01
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;1069;2;267;5.25
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;2003;2;500;9.84
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;carp;1122;2;280;1.80
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;1712;2;428;8.41
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;carp;146;1;36;0.23
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;1355;2;338;6.66
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;1163;2;290;5.71
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;c.carp;2615;3;653;24.14
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;5112;3;1278;98.00
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;carp;3393;2;848;5.45
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;carp;2628;2;657;4.22
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;c.carp;907;2;226;2.61
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;c.carp;41;1;25;0.20
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;c.carp;335;2;83;0.97
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;3752;2;938;18.44
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;3322;2;830;16.32
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;2760;2;690;13.56
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;c.carp;563;2;140;1.62
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;carp;2996;2;749;4.81
+Lukas_Pose;11000;2026-03-20;21;Wolchow;105:97;Match/Waggler;boils_mm_bc_pu14;tench;2437;2;609;11.97
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;7462;2;1865;9.03
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;7399;2;1849;8.96
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;5001;2;1250;6.05
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;3110;2;777;3.76
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;5085;2;1271;6.15
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;8260;2;2065;10.00
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;3371;2;842;4.08
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;21198;2;5299;25.66
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;7290;2;1822;8.82
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;8781;2;2195;10.63
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;1532;1;383;1.85
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;7033;2;1758;8.51
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;carp;8709;2;2177;12.32
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;201;1;50;0.24
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;16314;2;4078;19.74
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;6976;2;1744;8.44
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;5597;2;1399;6.77
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;17569;2;4392;21.26
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;3416;2;854;4.13
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;15012;2;3753;18.17
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;24816;2;6204;30.03
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;4382;2;1095;5.30
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;7768;2;1942;9.40
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;23795;2;5948;28.80
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;14068;2;3517;17.03
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;3132;2;783;3.79
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;10943;2;2735;13.24
+Lukas_Pose;11000;2026-03-21;21;Moskitosee;89:62;Stippe;boils_mm_bc_pu14;m_carp;20225;2;5056;24.48
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;lm_b_bass;2530;2;632;19.96
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;5863;2;1465;17.29
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;sm_bass;2533;2;633;17.06
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;sm_bass;795;2;198;5.35
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;sm_bass;949;2;237;6.39
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;sm_bass;978;2;244;6.59
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fhcatfish;10341;2;2585;18.58
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;7948;2;1987;23.44
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fhcatfish;3931;2;982;7.06
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;241;1;60;0.71
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;1224;2;306;3.61
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;sm_bass;3362;3;840;67.94
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;sm_bass;454;2;113;3.06
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;3334;2;833;9.83
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;b_gill;297;2;74;1.27
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;11833;2;2958;34.90
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;17223;3;4305;50.79
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;3312;2;828;9.77
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;sm_bass;2925;2;731;19.70
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;1709;2;427;5.04
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;sm_bass;625;2;156;4.21
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;1798;2;449;5.30
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;warm;384;2;96;3.10
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;black_crappie;511;2;127;3.92
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;sm_bass;2454;2;613;16.53
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;4539;2;1134;13.39
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;warm;177;2;44;1.43
+Lukas_Pose;11000;2026-03-22;21;Elk Lake;98:87;Stippe;worm_01;fwdrum;6629;2;1657;19.55
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;s.bream;153;2;38;1.45
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;bream;1260;2;315;3.58
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;s.bream;151;2;37;1.44
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;s.bream;171;2;42;1.63
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;bream;2162;2;540;6.14
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;c.roach;665;2;166;2.43
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;s.bream;404;2;101;3.84
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;bream;1192;2;298;3.38
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;s.bream;73;1;25;0.69
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;c.roach;372;2;93;1.36
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;bream;1888;2;472;5.36
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;c.carp;817;2;204;1.96
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;bream;3429;2;857;9.73
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;s.bream;770;2;192;7.32
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;wa_bream;375;2;93;7.43
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;c.roach;792;2;198;2.90
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;bream;5645;3;1411;50.31
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;gudgeon;27;2;25;1.60
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;freshwater_mussel;152;2;38;7.01
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;c.roach;449;2;112;1.64
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;freshwater_mussel;155;2;38;7.14
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;gudgeon;96;2;25;5.71
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;dreissena;185;3;46;27.78
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;s.bream;243;2;60;2.31
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;bream;260;1;65;0.74
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;gudgeon;29;2;25;1.72
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;freshwater_mussel;121;2;30;5.58
+Lukas_Pose;11000;2026-03-23;21;Windenbach;102:122;Feststellpose;porridge_pearl_barley;gudgeon;52;2;25;3.09
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;burbot;7662;2;1915;42.66
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;burbot;8193;2;2048;45.62
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;1315;2;328;4.12
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;607;2;151;1.90
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;784;2;196;2.46
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;829;2;207;2.60
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;489;2;122;1.53
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;356;2;89;1.12
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;burbot;1662;2;415;9.25
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;burbot;1806;2;451;10.06
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;1433;2;358;4.49
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;421;2;105;1.32
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;774;2;193;2.43
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;501;2;125;1.57
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;850;2;212;2.66
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;1103;2;275;3.46
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;burbot;7946;2;1986;44.24
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;1295;2;323;4.06
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;431;2;107;1.35
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;510;2;127;1.60
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;314;2;78;0.98
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;burbot;3655;2;913;20.35
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;1580;2;395;4.95
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;1599;2;399;5.01
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;burbot;186;1;46;1.04
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;714;2;178;2.24
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;873;2;218;2.74
+Lukas_Pose;11000;2026-03-26;21;Kuori;90:98;Laufpose;perch_lf;perch;1360;2;340;4.26
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;g_carp;4209;2;1052;7.65
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;g_carp;11014;2;2753;20.03
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;g_carp;2969;2;742;5.40
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;g_carp;8808;2;2202;16.02
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;carp;20915;3;5228;149.94
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;c.carp;921;2;230;2.51
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;g_tench;2114;2;528;45.91
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;tench;1059;2;264;5.35
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;tench;744;2;186;3.76
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;carp;1296;2;324;2.21
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;carp;1134;2;283;1.94
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;m_carp;16649;2;4162;22.17
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;tench;1684;2;421;8.51
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;tench;1137;2;284;5.75
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;crucian;602;2;150;1.56
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;g_tench;788;2;197;17.11
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;tench;667;2;166;3.37
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;m_carp;9856;2;2464;13.12
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;g_carp;95;1;25;0.20
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;g_tench;4513;3;1128;294.00
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;n_carp;4894;2;1223;12.53
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;n_carp;3795;2;948;9.72
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;tench;1533;2;383;7.75
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;n_carp;22436;2;5609;57.46
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;crucian;1168;2;292;3.03
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;m_carp;15547;2;3886;20.70
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;n_carp;4463;2;1115;11.43
+Lukas_Pose;11000;2026-03-27;21;Bärensee;54:67;Bolognese;boils_mm_bc_pu14;n_carp;4648;2;1162;11.90
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;3820;2;955;21.27
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;1754;2;438;9.77
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;5405;2;1351;30.10
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;3986;2;996;22.20
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;10266;3;2566;313.33
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;3316;2;829;18.47
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;7133;2;1783;39.73
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;6460;2;1615;35.98
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;4310;2;1077;24.00
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;5908;2;1477;32.90
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;1737;2;434;9.67
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;1726;2;431;9.61
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;e.pikeperch;9204;3;2301;231.66
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;perch;66;1;25;0.22
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;3073;2;768;17.11
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;2077;2;519;11.57
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;4014;2;1003;22.35
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;1837;2;459;10.23
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;2616;2;654;14.57
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;1236;2;309;6.88
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;13570;3;3392;414.17
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;8358;2;2089;46.55
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;2423;2;605;13.49
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;6267;2;1566;34.90
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;7356;2;1839;40.97
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;6660;2;1665;37.09
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;1536;2;384;8.55
+Lukas_Pose;11000;2026-03-28;21;Wolchow;105:97;Bolognese;perch_lf;burbot;6161;2;1540;34.31
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;3820;2;955;4.25
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;24092;2;6023;26.78
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;15911;2;3977;17.69
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;4724;2;1181;5.25
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;4762;2;1190;5.29
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;23924;2;5981;26.59
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;14039;2;3509;15.61
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;12213;2;3053;13.58
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;7482;2;1870;8.32
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;13437;2;3359;14.94
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;6245;2;1561;6.94
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;5589;2;1397;6.21
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;21269;2;5317;23.64
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;11349;2;2837;12.61
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;7745;2;1936;8.61
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;22318;2;5579;24.81
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;15238;2;3809;16.94
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;c.carp;510;2;127;1.26
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;16856;2;4214;18.74
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;13341;2;3335;14.83
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;3860;2;965;4.29
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;19187;2;4796;21.33
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;13147;2;3286;14.61
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;3494;2;873;3.88
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;15882;2;3970;17.65
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;c.carp;675;2;168;1.66
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;19616;2;4904;21.80
+Lukas_Pose;11000;2026-03-29;21;Moskitosee;89:62;Match/Waggler;boils_mm_bc_pu14;m_carp;19871;2;4967;22.09
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;796;1;199;2.23
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;2365;2;591;6.64
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;1030;2;257;2.89
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;9199;2;2299;25.82
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;5683;2;1420;15.95
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;1753;2;438;4.92
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;4591;2;1147;12.89
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;4293;2;1073;12.05
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;16516;3;4129;46.36
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;4258;2;1064;11.95
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;3007;2;751;8.44
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;9431;2;2357;26.47
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;1317;2;329;3.70
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;12124;2;3031;34.03
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;resfish;1174;2;293;10.90
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;1191;2;297;3.34
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;4370;2;1092;12.27
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;2772;2;693;7.78
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;resfish;711;2;177;6.60
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;2708;2;677;7.60
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;1229;2;307;3.45
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;wh_bass;406;2;101;2.11
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;1412;2;353;3.96
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;7328;2;1832;20.57
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;1102;2;275;3.09
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;5625;2;1406;15.79
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;resfish;909;2;227;8.44
+Lukas_Pose;11000;2026-03-30;21;Elk Lake;125:87;Match/Waggler;worm_01;fwdrum;6105;2;1526;17.14
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;c.carp;1041;2;260;2.71
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;1575;2;393;4.67
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;1632;2;408;4.84
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;carp;23594;3;5898;166.12
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;2706;2;676;8.02
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;1654;2;413;4.90
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;c.carp;297;2;74;0.77
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;1606;2;401;4.76
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;crucian;61;1;25;0.20
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;gudgeon;53;2;25;3.43
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;crawfish;178;2;44;13.14
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;freshwater_mussel;161;2;40;8.82
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;gudgeon;110;3;27;31.21
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;carp;5634;2;1408;9.45
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;2160;2;540;6.40
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;crawfish;101;2;25;7.45
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;2336;2;584;6.92
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;c.carp;749;2;187;1.95
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;1659;2;414;4.92
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;c.roach;991;2;247;4.02
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;crucian;1232;2;308;3.14
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;1915;2;478;5.68
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;c.carp;491;2;122;1.28
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;2753;2;688;8.16
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;c.carp;384;2;96;1.00
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;c.carp;385;2;96;1.00
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;bream;1310;2;327;3.88
+Lukas_Pose;11000;2026-04-02;21;Belaja;75:50;Feststellpose;porridge_pearl_barley;c.carp;1374;2;343;3.57
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;crucian;1244;2;311;2.96
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;326;2;81;0.88
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;433;2;108;1.17
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.roach;1029;2;257;3.85
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.roach;1570;3;392;35.34
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.roach;70;1;25;0.26
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.roach;696;2;174;2.61
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;bream;3845;2;961;12.06
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.roach;79;1;25;0.30
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.roach;338;2;84;1.27
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;2429;3;607;21.12
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.roach;486;2;121;1.82
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;crucian;695;2;173;1.66
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;crucian;881;2;220;2.10
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;crucian;1659;2;414;3.95
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;297;2;74;0.81
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;427;2;106;1.16
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;1510;2;377;4.10
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;1169;2;292;3.17
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;1127;2;281;3.06
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;1162;2;290;3.15
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;976;2;244;2.65
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;613;2;153;1.66
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;390;2;97;1.06
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;771;2;192;2.09
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;706;2;176;1.92
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;1208;2;302;3.28
+Lukas_Pose;11000;2026-04-03;21;Kuori;96:101;Feststellpose;naiad;c.carp;1456;2;364;3.95
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;3096;2;774;4.07
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;17287;2;4321;22.71
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;14453;2;3613;18.98
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;14320;2;3580;18.81
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;c.carp;336;2;84;0.90
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;17429;2;4357;22.89
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;g_carp;24725;2;6181;45.22
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;c.carp;1478;2;369;3.97
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;7807;2;1951;10.25
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;8498;2;2124;11.16
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;11838;2;2959;15.55
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;c.carp;2059;3;514;17.73
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;6806;2;1701;8.94
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;3989;2;997;5.24
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;14733;2;3683;19.35
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;b_carp;14108;2;3527;44.68
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;19197;2;4799;25.22
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;23275;2;5818;30.57
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;b_carp;12541;2;3135;39.72
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;3022;2;755;3.97
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;12373;2;3093;16.25
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;17104;2;4276;22.47
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;4731;2;1182;6.21
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;7711;2;1927;10.13
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;6214;2;1553;8.16
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;5198;2;1299;6.83
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;10843;2;2710;14.24
+Lukas_Pose;11000;2026-04-04;21;Bärensee;52:28;Laufpose;boils_mm_bc_pu14;m_carp;6885;2;1721;9.04
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;450;2;112;1.52
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;1598;2;399;5.39
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;297;2;74;1.00
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;1470;2;367;4.96
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;305;2;76;1.03
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;305;2;76;1.03
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;1639;3;409;37.07
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;270;1;67;0.91
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;w_catfish;5888;2;1472;8.88
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;e.chub;4108;3;1027;102.43
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;834;2;208;2.81
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;1524;2;381;5.14
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;394;2;98;1.33
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;2125;3;531;48.06
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;517;2;129;1.74
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;1297;2;324;4.37
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;644;2;161;2.17
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;453;2;113;1.53
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;769;2;192;2.59
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;317;2;79;1.07
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;1392;2;348;4.70
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;444;2;111;1.50
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;w_catfish;1285;2;321;1.94
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;755;2;188;2.55
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;323;2;80;1.09
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;1596;2;399;5.38
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;2151;3;537;48.65
+Lukas_Pose;11000;2026-04-05;21;Wolchow;62:116;Laufpose;perch_lf;perch;1476;2;369;4.98
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;bream;3246;2;811;8.96
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;bream;1602;2;400;4.42
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;bream;3651;2;912;10.08
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;carp;3844;2;961;5.71
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;tench;653;2;163;2.98
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;carp;16389;2;4097;24.33
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;bream;1253;2;313;3.46
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;c.roach;760;2;190;2.80
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;bream;3705;2;926;10.23
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;c.roach;256;2;64;0.94
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;carp;18590;2;4647;27.60
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;carp;3711;2;927;5.51
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;bream;2408;2;602;6.65
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;carp;8345;2;2086;12.39
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;c.carp;502;2;125;1.26
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;s.bream;514;2;128;4.55
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;c.roach;950;2;237;3.51
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;carp;19471;2;4867;28.91
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;c.carp;322;2;80;0.81
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;c.roach;443;2;110;1.63
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;s.bream;215;2;53;1.90
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;carp;2419;2;604;3.59
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;bream;5449;3;1362;47.22
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;crucian;827;2;206;1.86
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;carp;1789;2;447;2.66
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;e.chub;4209;3;1052;95.83
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;c.roach;1133;2;283;4.18
+Lukas_Pose;11000;2026-04-06;21;Moskitosee;54:82;Bolognese;porridge_pearl_barley;e.chub;1785;2;446;9.55
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;c.carp;1395;2;348;3.76
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;1139;2;284;3.54
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;3084;2;771;9.60
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;c.roach;732;2;183;2.80
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;1414;2;353;4.40
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;1677;2;419;5.22
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;832;2;208;2.59
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;3029;2;757;9.43
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;c.carp;822;2;205;2.22
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;c.carp;228;1;57;0.61
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;3803;2;950;11.84
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;960;2;240;2.99
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;tench;4198;3;1049;77.50
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;865;2;216;2.69
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;c.carp;348;2;87;0.94
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;3371;2;842;10.49
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;2244;2;561;6.98
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;6550;3;1637;63.99
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;c.carp;1808;3;452;15.63
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;c.carp;1164;2;291;3.14
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;1821;2;455;5.67
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;c.carp;180;1;45;0.49
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;790;2;197;2.46
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;1043;2;260;3.25
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;4159;2;1039;12.94
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;c.carp;299;2;74;0.81
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;2605;2;651;8.11
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;53:41;Match/Waggler;porridge_pearl_barley;bream;1092;2;273;3.40
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c.roach;1113;2;278;4.16
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;bream;3274;2;818;10.07
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c_nase;231;2;57;5.21
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;e.chub;570;2;142;3.44
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c.roach;519;2;129;1.94
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c_nase;998;3;249;75.05
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c.roach;387;2;96;1.44
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c.roach;442;2;110;1.65
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c.roach;1085;2;271;4.05
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c.roach;1427;3;356;32.02
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;crucian;1019;2;254;2.66
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;gudgeon;29;2;25;1.90
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c.roach;253;2;63;0.94
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;e.chub;1663;2;415;10.05
+Lukas_Pose;11000;2026-04-10;21;Belaja;65:44;Stippe;porridge_pearl_barley;c.roach;477;2;119;1.78

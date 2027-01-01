@@ -458,7 +458,7 @@ func TestPose308KeepaliveAdvancesOnce(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// 限定一次推进为半小时。精力回到 0.85，饱食扣 0.12 + 0.6×0.5，
+	// 限定一次推进为半小时。精力回到 0.85，饱食扣 0.07 (0.14/h*0.5h) + 精力消耗饱食 0.108 -> 0.822，
 	// 雨天舒适度下降 0.25，无饥寒压力，健康损耗减少 0.025。
 	before := sqliteTotalChanges(t, srv)
 	start := time.Now()
@@ -466,7 +466,7 @@ func TestPose308KeepaliveAdvancesOnce(t *testing.T) {
 	if n := sqliteTotalChanges(t, srv) - before; n != 1 {
 		t.Fatalf("保活构造应只写回一次，实际变更 %d 行", n)
 	}
-	want := [7]float32{0.85, 0.58, 0, 0.70, 0.175, 11.375, 0}
+	want := [7]float32{0.85, 0.822, 0, 0.70, 0.175, 11.375, 0}
 	assertPose308Wire(t, rigRequestTree(t, pose).ArgItem(0), start, want)
 	assertPose308Wire(t, srv.buildPose308(t.Context(), uid), start, want)
 	row, err := db.EnsurePlayerCondition(t.Context(), uid)

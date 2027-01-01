@@ -33,6 +33,8 @@ type fishingSkillBonus struct {
 	RigSkillLearned     int64   // Player's own invested skill points in the active rig (0..3)
 	RigGearNodeBonus    int64   // Rod/reel +N bonus points for the active rig (Trophy only, never Super-Trophy)
 	CatGearMasteryBonus float64 // Rod/reel +N% category mastery bonus (Trophy only, never Super-Trophy)
+	OwnMasteryPct       float64 // Player's own category mastery (0..100)
+	EffMasteryPct       float64 // Effective category mastery incl. rod/reel bonus (0..120)
 }
 
 func neutralFishingSkillBonus() fishingSkillBonus {
@@ -404,6 +406,8 @@ func (s *Server) fishingBonus(ctx context.Context, uid, rigType int64, gears ...
 		return b
 	}
 	effect := effects.mastery(cat) * 0.15
+	b.OwnMasteryPct = clampFloat(effects.Mastery[cat], 0, 100)
+	b.EffMasteryPct = clampFloat(effects.Mastery[cat]+effects.GearMastery[cat], 0, 120)
 	b.BiteSpeed = 1.0 - effect/10.0*0.03
 	if b.BiteSpeed < 0.5 {
 		b.BiteSpeed = 0.5

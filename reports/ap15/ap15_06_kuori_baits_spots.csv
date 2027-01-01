@@ -1,0 +1,107 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Fischstücke (fish_pieces);Grund;728;674;92.6;3.3;4.1;67;39579.29 S.
+Koeder;Wurm (worm_01);Pose;743;674;90.7;4.2;5.1;49;4714.63 S.
+Koeder;Eintagsfliege (mayfly);Pose;675;628;93.0;3.7;3.3;65;8507.20 S.
+Koeder;spoon_2400 (spoon_2400);Spinning;556;504;90.6;4.7;4.7;45;13905.46 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;556;498;89.6;4.3;6.1;47;13832.82 S.
+Koeder;muckworm (muckworm);Grund;533;490;91.9;3.6;4.5;41;3329.47 S.
+Koeder;Blutwurm (bloodworm);Pose;478;440;92.1;3.1;4.8;50;3587.61 S.
+Koeder;Fliegen (fly);Pose;408;373;91.4;4.4;4.2;30;3507.76 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;291;269;92.4;4.1;3.4;20;6453.65 S.
+Koeder;shad_2571 (shad_2571);Spinning;289;262;90.7;3.1;6.2;22;12030.73 S.
+Koeder;shad_2556 (shad_2556);Spinning;267;242;90.6;5.6;3.7;22;7929.63 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;268;222;82.8;6.0;11.2;21;7144.05 S.
+Koeder;Made (maggot);Pose;217;196;90.3;4.1;5.5;16;1569.71 S.
+Koeder;Cricket (cricket);Pose;196;186;94.9;2.6;2.6;21;6483.67 S.
+Koeder;Köcherfliegenlarve (caddisfly);Pose;195;177;90.8;5.1;4.1;14;2157.68 S.
+Spot;-100:76;Hecht;64;61;4.9;0.0;0.0;5;Beifang 58
+Spot;-102:55;Hecht;64;57;5.3;0.0;0.0;5;Beifang 54
+Spot;-108:68;Quappe;64;60;10.0;0.0;0.0;4;Beifang 54
+Spot;-111:45;Hecht;64;60;15.0;0.0;0.0;4;Beifang 51
+Spot;-116:76;Brachse;64;61;0.0;0.0;0.0;2;Beifang 61
+Spot;-124:36;Flussbarsch;64;61;16.4;0.0;0.0;8;Beifang 51
+Spot;-124:52;Kaulbarsch;64;60;0.0;0.0;0.0;5;Beifang 60
+Spot;-129:23;Hecht;64;60;8.3;0.0;0.0;1;Beifang 55
+Spot;-131:44;Hecht;64;54;7.4;0.0;0.0;5;Beifang 50
+Spot;-132:52;Flussbarsch;64;62;17.7;0.0;0.0;5;Beifang 51
+Spot;-140:-9;Hecht;65;61;4.9;0.0;0.0;8;Beifang 58
+Spot;-148:-20;Flussbarsch;66;59;20.3;0.0;0.0;6;Beifang 47
+Spot;-151:46;Flussbarsch;67;58;22.4;0.0;0.0;4;Beifang 45
+Spot;-153:-57;Aland;68;58;6.9;0.0;0.0;4;Beifang 54
+Spot;-155:-49;Aland;69;64;21.9;0.0;0.0;3;Beifang 50
+Spot;-156:20;Hecht;70;66;4.5;0.0;0.0;5;Beifang 63
+Spot;-156:4;Flussbarsch;71;64;10.9;0.0;0.0;8;Beifang 57
+Spot;-157:-32;Hecht;72;64;6.2;0.0;0.0;6;Beifang 60
+Spot;-15:-25;Quappe;73;71;14.1;0.0;0.0;9;Beifang 61
+Spot;-164:-56;Aland;74;70;14.3;0.0;0.0;3;Beifang 60
+Spot;-20:-6;Aland;75;67;23.9;0.0;0.0;6;Beifang 51
+Spot;-30:-10;Quappe;76;69;11.6;0.0;0.0;8;Beifang 61
+Spot;-3:-37;Hecht;77;71;5.6;0.0;0.0;3;Beifang 67
+Spot;-4:20;Kaulbarsch;78;71;9.9;0.0;0.0;4;Beifang 64
+Spot;-52:-12;Hecht;79;76;5.3;0.0;0.0;4;Beifang 72
+Spot;-52:-44;Brachse;80;72;1.4;0.0;0.0;5;Beifang 71
+Spot;-60:-20;Brachse;80;73;4.1;0.0;0.0;6;Beifang 70
+Spot;-60:-92;Flussbarsch;80;71;11.3;0.0;0.0;6;Beifang 63
+Spot;-84:-12;Flussbarsch;80;78;20.5;0.0;0.0;10;Beifang 62
+Spot;100:20;Hecht;80;69;7.2;0.0;0.0;7;Beifang 64
+Spot;100:40;Quappe;80;73;16.4;0.0;0.0;8;Beifang 61
+Spot;101:94;Seesaibling;80;72;0.0;0.0;0.0;7;Beifang 72
+Spot;102:88;Seesaibling;80;74;0.0;0.0;0.0;5;Beifang 74
+Spot;103:89;Seesaibling;80;74;1.4;0.0;0.0;4;Beifang 73
+Spot;105:47;Flussbarsch;80;75;16.0;0.0;0.0;5;Beifang 63
+Spot;105:91;Europäische Äsche;80;73;0.0;0.0;0.0;5;Beifang 73
+Spot;106:99;Seesaibling;80;75;0.0;0.0;0.0;4;Beifang 75
+Spot;108:17;Hecht;80;72;5.6;0.0;0.0;8;Beifang 68
+Spot;109:95;Seesaibling;80;73;1.4;0.0;0.0;7;Beifang 72
+Spot;111:97;Seesaibling;80;68;0.0;0.0;0.0;7;Beifang 68
+Spot;113:92;Bachsaibling;80;71;1.4;0.0;0.0;13;Beifang 70
+Spot;114:55;Hecht;80;72;15.3;0.0;0.0;9;Beifang 61
+Spot;115:86;Seeforelle;80;75;2.7;0.0;0.0;7;Beifang 73
+Spot;116:-76;Kaulbarsch;80;71;5.6;0.0;0.0;9;Beifang 67
+Spot;116:52;Brachse;80;73;2.7;0.0;0.0;12;Beifang 71
+Spot;118:96;Europäische Äsche;80;71;1.4;0.0;0.0;5;Beifang 70
+Spot;120:20;Hecht;79;73;4.1;0.0;0.0;6;Beifang 70
+Spot;120:84;Seesaibling;78;72;1.4;0.0;0.0;4;Beifang 71
+Spot;124:90;Europäische Äsche;77;69;1.4;0.0;0.0;2;Beifang 68
+Spot;129:8;Hecht;76;67;10.4;0.0;0.0;5;Beifang 60
+Spot;130:87;Rotauge;75;67;4.5;0.0;0.0;5;Beifang 64
+Spot;132:-52;Hecht;74;65;3.1;0.0;0.0;5;Beifang 63
+Spot;132:52;Brachse;73;67;4.5;0.0;0.0;8;Beifang 64
+Spot;140:-20;Brachse;72;64;6.2;0.0;0.0;5;Beifang 60
+Spot;140:28;Flussbarsch;71;64;23.4;0.0;0.0;5;Beifang 49
+Spot;140:44;Kaulbarsch;70;63;9.5;0.0;0.0;0;Beifang 57
+Spot;156:-36;Quappe;69;66;9.1;0.0;0.0;7;Beifang 60
+Spot;156:-5;Hecht;68;62;9.7;0.0;0.0;7;Beifang 56
+Spot;164:28;Flussbarsch;67;63;25.4;0.0;0.0;4;Beifang 47
+Spot;28:-92;Kaulbarsch;66;59;6.8;0.0;0.0;7;Beifang 55
+Spot;34:-7;Quappe;65;60;15.0;0.0;0.0;4;Beifang 51
+Spot;36:-60;Brachse;64;59;3.4;0.0;0.0;7;Beifang 57
+Spot;38:-35;Hecht;64;55;1.8;0.0;0.0;2;Beifang 54
+Spot;42:41;Flussbarsch;64;58;12.1;0.0;0.0;7;Beifang 51
+Spot;43:-19;Quappe;64;61;6.6;0.0;0.0;3;Beifang 57
+Spot;44:-68;Quappe;64;59;15.3;0.0;0.0;9;Beifang 50
+Spot;44:60;Flussbarsch;64;55;18.2;0.0;0.0;7;Beifang 45
+Spot;4:44;Brachse;64;60;0.0;0.0;0.0;9;Beifang 60
+Spot;68:52;Flussbarsch;64;57;24.6;0.0;0.0;10;Beifang 43
+Spot;68:60;Quappe;64;59;15.3;0.0;0.0;5;Beifang 50
+Spot;76:-12;Hecht;64;58;8.6;0.0;0.0;6;Beifang 53
+Spot;76:-68;Brachse;64;57;1.8;0.0;0.0;2;Beifang 56
+Spot;76:76;Flussbarsch;64;58;19.0;0.0;0.0;5;Beifang 47
+Spot;81:118;Sumpfelritze;64;58;5.2;0.0;0.0;3;Beifang 55
+Spot;83:115;Europäische Äsche;64;59;0.0;0.0;0.0;9;Beifang 59
+Spot;84:28;Hecht;64;58;10.3;0.0;0.0;5;Beifang 52
+Spot;86:112;Rotauge;64;59;0.0;0.0;0.0;9;Beifang 59
+Spot;88:104;Europäische Äsche;64;58;0.0;0.0;0.0;7;Beifang 58
+Spot;88:37;Flussbarsch;64;61;19.7;0.0;0.0;6;Beifang 49
+Spot;89:109;Europäische Äsche;64;57;0.0;0.0;0.0;5;Beifang 57
+Spot;90:42;Hecht;64;58;5.2;0.0;0.0;6;Beifang 55
+Spot;90:92;Seesaibling Kuorsky;64;59;0.0;0.0;0.0;9;Beifang 59
+Spot;92:100;Seesaibling;64;59;1.7;0.0;0.0;5;Beifang 58
+Spot;92:52;Brachse;64;60;0.0;0.0;0.0;3;Beifang 60
+Spot;94:98;Seesaibling;64;61;3.3;0.0;0.0;13;Beifang 59
+Spot;96:95;Seesaibling Kuorsky;64;60;1.7;0.0;0.0;4;Beifang 59
+Spot;98:97;Sewan-Forelle;64;58;0.0;0.0;0.0;5;Beifang 58
+Spot;99:102;Seesaibling;64;56;0.0;0.0;0.0;2;Beifang 56
+Spot;Loch_10m_Nord_105_115;k_char;64;53;0.0;0.0;0.0;4;Beifang 53
+Spot;Loch_15m_Mitte_112_102;Quappe;64;56;14.3;0.0;0.0;5;Beifang 48
+Spot;Grundrauschen_95_95;;64;58;0.0;0.0;0.0;10;Beifang 0

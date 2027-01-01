@@ -1,0 +1,11 @@
+{
+  "cafe_rows": 12,
+  "catches_rows": 3424,
+  "completeness": "VOLLSTAENDIG (keine Stichprobe, keine Zeilenkappung)",
+  "db_backup": "C:\\Users\\ennim\\AppData\\Local\\Temp\\ap12_e2e_4players.sqlite3",
+  "exported_at": "2027-01-01T17:53:01+01:00",
+  "run_id": "AP12-20270101-175228",
+  "shop_rows": 8,
+  "skill_node_rows": 35,
+  "timeline_rows": 240
+}

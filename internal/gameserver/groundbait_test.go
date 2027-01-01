@@ -86,6 +86,8 @@ func TestGroundbaitLedgerPortionTimeAndOverdose(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	ctx := t.Context()
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uid = int64(1000001)
 	gbHoldClock(t, s, uid)
 
@@ -151,6 +153,8 @@ func rigSpinningTypeTest() int64 {
 func TestGroundbaitWeightRaisesPreyNotPredator(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uid = int64(1000001)
 	gbDeposit(t, s, uid, "feed_karp", 8, "feeder", "gb:w1")
 
@@ -182,6 +186,8 @@ func TestGroundbaitWeightRaisesPreyNotPredator(t *testing.T) {
 func TestGroundbaitWeatherSofteningLiftsWithinBaseline(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uid = int64(1000001)
 	gbDeposit(t, s, uid, "feed_karp", 8, "feeder", "gb:s1")
 
@@ -253,6 +259,8 @@ func TestGroundbaitCatapultThrowDepositsSpot(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	ctx := t.Context()
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uid = int64(1000001)
 
 	hand, err := s.CreateItem(ctx, uid, "wh_pc_gb", "backpack", 1)
@@ -347,6 +355,8 @@ func TestGroundbaitRecipeFollowsSplitMountableChild(t *testing.T) {
 func TestGroundbaitCastDepositMapsChannels(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uid = int64(1000001)
 	sess, _ := newTunnelProbe(t, s)
 	st := s.stateFor(uid)
@@ -391,6 +401,8 @@ func TestGroundbaitSpodDeductsOnSplashDown(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	ctx := t.Context()
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uid = int64(1000001)
 	gbHoldClock(t, s, uid)
 
@@ -481,6 +493,8 @@ func TestGroundbaitUnknownLandingStillWorks(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	ctx := t.Context()
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uidUnknown = int64(1000001)
 	const uidKnown = int64(1000002)
 	gbHoldClock(t, s, uidUnknown, uidKnown)
@@ -548,6 +562,8 @@ func TestGroundbaitNeighborCellCountsWeaker(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	ctx := t.Context()
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const (
 		uidNear = int64(1000001)
 		uidFar  = int64(1000002)
@@ -635,6 +651,8 @@ func TestGroundbaitThrowFallsBackToPlayerCell(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	ctx := t.Context()
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uid = int64(1000001)
 	gbHoldClock(t, s, uid)
 
@@ -922,6 +940,8 @@ func TestGroundbaitKeepaliveAdvancesOnlineClock(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	ctx := t.Context()
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uid = int64(1000001)
 	oldTS := float64(time.Now().Add(-20 * time.Second).Unix())
 	if _, err := s.DB.SQL.ExecContext(ctx, `INSERT INTO groundbait_clock(uid,real_ts,game_hours,updated_ts)
@@ -947,6 +967,8 @@ func TestGroundbaitHandThrowConsumesAndDeposits(t *testing.T) {
 	s, _ := newRigTestServer(t)
 	ctx := t.Context()
 	setWeatherTestTunable(t, s, "groundbait_enabled", "1")
+	setWeatherTestTunable(t, s, "groundbait_portion_hours", "0.6")
+	setWeatherTestTunable(t, s, "groundbait_hours_cap", "6.0")
 	const uid = int64(1000001)
 	gbHoldClock(t, s, uid)
 

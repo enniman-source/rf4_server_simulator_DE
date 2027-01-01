@@ -99,19 +99,26 @@ func TestFish27F19AutoHookByRigFamily(t *testing.T) {
 			}
 		}
 	}
-	// 浮钓族(1)：库中无该开关时缺省为 1，静置自动上钩与其余钓法同强度。
-	for _, species := range []string{"c.roach", "not_in_calib"} {
-		if got := f32At(srv.buildFish27(mk(species), "", "", 1), 19); got != 1 {
-			t.Fatalf("浮钓 %s 缺省 f19=%f，期望 1", species, got)
-		}
-	}
-	// 回滚开关置 0：浮钓族回到按鱼种/重量校准的曲线值，官方量级 (0, 0.01)。
-	srv.tunCache = map[string]float64{"float_f19_force_one": 0}
-	srv.tunAt = time.Now()
+	// 浮钓族(1)：AP16-10 起常规浮钓默认回落到按鱼种/重量校准的曲线值 (0, 0.01)，
+	// 仅底栖/自钩例外鱼种（如 crucian/gudgeon/eel/riv_brown_trout）或显式置
+	// float_f19_force_one=1 时下发 1。
 	for _, species := range []string{"c.roach", "not_in_calib"} {
 		got := f32At(srv.buildFish27(mk(species), "", "", 1), 19)
 		if got <= 0 || got >= 0.01 {
-			t.Fatalf("float_f19_force_one=0 时浮钓 %s f19=%f，期望官方量级曲线值 (0, 0.01)", species, got)
+			t.Fatalf("浮钓 %s 缺省 f19=%f，期望官方量级曲线值 (0, 0.01)", species, got)
+		}
+	}
+	for _, species := range []string{"crucian", "gudgeon", "eel", "riv_brown_trout"} {
+		if got := f32At(srv.buildFish27(mk(species), "", "", 1), 19); got != 1 {
+			t.Fatalf("浮钓例外鱼种 %s 缺省 f19=%f，期望 1", species, got)
+		}
+	}
+	// 显式开关置 1：浮钓族所有鱼种恢复下发 1。
+	srv.tunCache = map[string]float64{"float_f19_force_one": 1}
+	srv.tunAt = time.Now()
+	for _, species := range []string{"c.roach", "not_in_calib"} {
+		if got := f32At(srv.buildFish27(mk(species), "", "", 1), 19); got != 1 {
+			t.Fatalf("float_f19_force_one=1 时浮钓 %s f19=%f，期望 1", species, got)
 		}
 	}
 }

@@ -707,6 +707,8 @@ func lureLayerFromMotion(mask uint32, previous, dive float64) float64 {
 		layer = .94
 	case mask&0x800 != 0:
 		layer = .92
+	case mask&0x80 != 0:
+		layer = .90
 	case mask&0x200 != 0:
 		layer = .55
 	case mask&0x400 != 0:

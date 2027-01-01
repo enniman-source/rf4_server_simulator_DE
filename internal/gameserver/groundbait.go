@@ -23,6 +23,7 @@ import (
 	"math"
 	"slices"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -349,19 +350,30 @@ func (s *Server) depositGroundbaitUse(ctx context.Context, uid int64, loc string
 	if portions > 60 {
 		portions = 60
 	}
-	per := s.tunableF("groundbait_portion_hours", 0.6)
+	per := s.tunableF("groundbait_portion_hours", 1.6)
 	if per <= 0 {
 		return
 	}
 	hours := portions * per
-	// 单批窝时封顶：1 份 0.6 游戏小时，但一批最多 6 小时（产品口径：
-	// 「打 10 份饵 = 游戏里 6 小时有效」）。再多份数只抬强度 S，不再拖长时效。
-	capHours := s.tunableF("groundbait_hours_cap", 6.0)
+	// Official RF4 standard: 10 portions = 16 in-game hours (~40 real min).
+	capHours := s.tunableF("groundbait_hours_cap", 16.0)
 	if capHours > 0 && hours > capHours {
 		hours = capHours
 	}
-// Flüsse / Strömungsgewässer: -15 % Futter-Wirkdauer
-	hours *= groundbaitFlowFactor(loc)
+	// Hand-thrown / catapult single balls (1 portion) last at least 4.0 game hours (~10 real min)
+	// and stack up to capHours (16.0h = ~40 real min).
+	if (channel == "hand" || channel == "catapult") && capHours > 0 {
+		minHandHours := math.Min(capHours, 4.0)
+		if hours < minHandHours {
+			hours = minHandHours
+		}
+	}
+	// Rivers cut duration roughly in half unless Clay (feedadds_clay) is in the mix.
+	flowMult := groundbaitFlowFactor(loc)
+	if flowMult < 1.0 && slices.Contains(mats, "feedadds_clay") {
+		flowMult = 0.90
+	}
+	hours *= flowMult
 	bx, bz, hasPosInt := groundbaitCellFor(x, z, hasPos, spot)// groundbaitOverdoseP
 	acc := s.groundbaitGameHours(ctx, uid)
 	tx, err := s.DB.SQL.BeginTx(ctx, nil)
@@ -389,6 +401,11 @@ func (s *Server) depositGroundbaitUse(ctx context.Context, uid int64, loc string
 		s.log.Info("窝料投放重复上报已忽略", "uid", uid, "channel", channel,
 			"item", itemID, "txn", txnGuid)
 		return
+	}
+	if (channel == "hand" || channel == "catapult") && capHours > 0 {
+		_, _ = tx.ExecContext(ctx,
+			`UPDATE groundbait_deposit SET hours0 = MIN(?, hours0 + ?) WHERE uid=? AND loc=? AND bx=? AND bz=? AND deposit_hour < ?`,
+			capHours, per, uid, loc, bx, bz, acc)
 	}
 	if err := tx.Commit(); err != nil {
 		s.log.Warn("窝料投放提交失败", "err", err)
@@ -486,14 +503,16 @@ type groundbaitSpotState struct {
 	targetShare map[string]float64
 	// itemShare：这个格子里出现过哪些 item_id 及份数占比。只在运行时算不出
 	// 亲和（攻略吃饵表读不出来）时退回预烘亲和表用。
-	itemShare map[string]float64
+	itemShare     map[string]float64
+	materialShare map[string]float64
 }
 
 func newGroundbaitSpotState() groundbaitSpotState {
 	return groundbaitSpotState{
-		diet:        map[string]float64{},
-		targetShare: map[string]float64{},
-		itemShare:   map[string]float64{},
+		diet:          map[string]float64{},
+		targetShare:   map[string]float64{},
+		itemShare:     map[string]float64{},
+		materialShare: map[string]float64{},
 	}
 }
 
@@ -593,6 +612,7 @@ func (s *Server) groundbaitSpotAt(ctx context.Context, uid int64, loc string, x,
 	dietSum := map[string]float64{}
 	targetSum := map[string]float64{}
 	itemSum := map[string]float64{}
+	matSum := map[string]float64{}
 	holdSum := 0.0
 	for _, b := range alive {
 		st.units += b.units
@@ -604,6 +624,11 @@ func (s *Server) groundbaitSpotAt(ctx context.Context, uid int64, loc string, x,
 			st.near++
 		}
 		itemSum[b.itemID] += b.units
+		for _, m := range b.materials {
+			if m != "" {
+				matSum[m] += b.units
+			}
+		}
 		prof, hasProf := defs.batchProfile(b.itemID, b.materials)
 		if !hasProf {
 			// 没档案也没用料：这份窝照样计份数（照样压死窝），只是抬不起食性加成。
@@ -631,6 +656,9 @@ func (s *Server) groundbaitSpotAt(ctx context.Context, uid int64, loc string, x,
 	}
 	for item, v := range itemSum {
 		st.itemShare[item] = v / st.units
+	}
+	for mat, v := range matSum {
+		st.materialShare[mat] = v / st.units
 	}
 	st.hold = holdSum / st.units
 	return st
@@ -674,12 +702,12 @@ func (s *Server) groundbaitStrength(units float64) float64 {
 
 // groundbaitOverdoseP 死窝闸门：净窝份数超过阈值后线性压开口率，22 份以上归零。
 func (s *Server) groundbaitOverdoseP(units float64) float64 {
-	from := s.tunableF("groundbait_overdose_from", 18.0)
+	from := s.tunableF("groundbait_overdose_from", 15.0)
 	step := s.tunableF("groundbait_overdose_step", 0.15)
 	if units <= from || step <= 0 {
 		return 1
 	}
-	return clampFloat(1-step*(units-from), 0.15, 1)
+	return clampFloat(1-step*(units-from), 0, 1)
 }
 
 // groundbaitDiffuseFall 落点未知投放的衰减系数。弹弓与手抛只上报距离、不上报坐标，
@@ -983,17 +1011,39 @@ func (s *Server) applyGroundbaitWeight(ctx context.Context, c *fishRollContext, 
 	P := s.groundbaitOverdoseP(st.units)
 	foodOn := s.tunableF("fish_ecology_enabled", 0) == 1 && len(st.diet) > 0
 	cap := 1 + (s.tunableF("groundbait_cap", 2.60)-1)*P
+	statLoc := c.loc
+	if c.audit != nil && c.audit.statLoc != "" {
+		statLoc = c.audit.statLoc
+	} else if c.loc != "" {
+		statLoc = s.cachedResolveStatLoc(ctx, *c, c.loc)
+	}
+	starter := isStarterWaterLoc(statLoc)
+	flavorHit := groundbaitBaitSynergyMatch(st, c.baits)
 	for i, key := range keys {
 		if wts[i] <= 0 {
 			continue
 		}
-		if m := s.groundbaitSpeciesMultiplier(ctx, *c, st, key, S, P); m > 1 {
-			if foodOn {
-				dietScale := naturalGroundbaitScale(s.cachedFishEcology(ctx, *c, key), st.diet)
-				m = min(cap, 1+(m-1)*dietScale)
+		m := s.groundbaitSpeciesMultiplier(ctx, *c, st, key, S, P)
+		if m > 1 && foodOn {
+			dietScale := naturalGroundbaitScale(s.cachedFishEcology(ctx, *c, key), st.diet)
+			m = min(cap, 1+(m-1)*dietScale)
+		}
+		if starter {
+			// Starter waters: minimal 1-2% groundbait effect.
+			m = 1 + (m-1)*0.05
+			if groundbaitTargetMatch(st, key) {
+				m *= 1.015
 			}
 			wts[i] *= m
+			continue
 		}
+		if groundbaitTargetMatch(st, key) {
+			m *= 1 + 0.28*S*P
+		}
+		if flavorHit {
+			m *= 1 + 0.15*S*P
+		}
+		wts[i] *= m
 	}
 }
 
@@ -1124,19 +1174,20 @@ func groundbaitChannelFor(category, rigType int64) string {
 
 // groundbaitFlowFactor gibt 0.85 für Strömungsgewässer zurück (-15 % Wirkdauer), sonst 1.0.
 func groundbaitFlowFactor(loc string) float64 {
-switch loc {
-case "level_002_kirzah_river", // Windenbach
-"level_010_belaya",    // Belaja
-"level_005_volhov",    // Wolchow
-"level_008_sura_river", // Sura
-"level_009_ahtuba",    // Achtuba
-"level_015_tunguska",  // Untere Tunguska
-"level_013_sev_don",   // Donez
-"level_016_yama":      // Jama
-return 0.85
-default:
-return 1.0
-}
+	l := strings.ToLower(strings.TrimSpace(loc))
+	switch {
+	case strings.HasPrefix(l, "lvl_002_"), l == "level_002_kirzah_river", l == "惟有诺克河",
+		strings.HasPrefix(l, "lvl_010_"), l == "level_010_belaya", l == "白河",
+		strings.HasPrefix(l, "lvl_005_"), l == "level_005_volhov", l == "沃尔霍夫河",
+		strings.HasPrefix(l, "lvl_008_"), l == "level_008_sura_river", l == "苏拉河",
+		strings.HasPrefix(l, "lvl_009_"), l == "level_009_ahtuba", l == "阿赫图巴河",
+		strings.HasPrefix(l, "lvl_015_"), l == "level_015_tunguska", l == "下通古斯卡河",
+		strings.HasPrefix(l, "lvl_013_"), l == "level_013_sev_don", l == "北顿涅茨河",
+		strings.HasPrefix(l, "lvl_016_"), l == "level_016_yama", l == "亚马河":
+		return 0.55
+	default:
+		return 1.0
+	}
 }
 
 // groundbaitSizeAndTrophyMod berechnet ab dem Alten Festungssee einen Gewichts- und

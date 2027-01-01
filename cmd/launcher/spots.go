@@ -22,9 +22,10 @@ type WaterInfo struct {
 	LevelKey string `json:"level_key"`
 	NameDE   string `json:"name_de"`
 	Level    int    `json:"level"`
-	Category string `json:"category"` // See, Fluss, Karpfensee, Salmoniden, Archipel, Meer
-	IsMarine bool   `json:"is_marine"`
-	Tagline  string `json:"tagline"`
+	Category   string `json:"category"` // See, Fluss, Karpfensee, Salmoniden, Archipel, Meer
+	IsMarine   bool   `json:"is_marine"`
+	IsBoatable bool   `json:"is_boatable"`
+	Tagline    string `json:"tagline"`
 }
 
 // All 18 waters in canonical RF4 progression order.
@@ -34,19 +35,19 @@ var AllWaters = []WaterInfo{
 	{Loc: "惟有诺克河", LevelKey: "level_002_kirzah_river", NameDE: "Windenbach", Level: 1, Category: "Fluss", Tagline: "Flusslauf mit Nase, Döbel, Kaulbarsch, Donaukaulbarsch & Quappe"},
 	{Loc: "旧奥斯特罗格湖", LevelKey: "level_004_torfyanoe_ozero", NameDE: "Alter Festungssee", Level: 12, Category: "See", Tagline: "Krautschneisen & Seerosen für Amur, Schleie, Aal & Hecht"},
 	{Loc: "白河", LevelKey: "level_010_belaya", NameDE: "Belaja", Level: 12, Category: "Salmoniden", Tagline: "Felsufer für Bachforelle, Äsche & Taimen; Westufer für Friedfisch"},
-	{Loc: "廓里湖", LevelKey: "level_003_viiveri_lake", NameDE: "Kuori", Level: 16, Category: "Salmoniden", Tagline: "Glasklarer Bergsee für Saiblinge, Forellen, Maränen & Schilf-Hechte"},
+	{Loc: "廓里湖", LevelKey: "level_003_viiveri_lake", NameDE: "Kuori", Level: 16, Category: "Salmoniden", IsBoatable: true, Tagline: "Glasklarer Bergsee für Saiblinge, Forellen, Maränen & Schilf-Hechte"},
 	{Loc: "梅德韦杰湖", LevelKey: "level_007_grass_lake", NameDE: "Bärensee", Level: 18, Category: "Karpfensee", Tagline: "Klassischer Karpfensee mit Schuppen-, Spiegel-, Gras- & Schwarzem Amur"},
-	{Loc: "沃尔霍夫河", LevelKey: "level_005_volhov", NameDE: "Wolchow", Level: 20, Category: "Fluss", Tagline: "Mächtiger Strom für Atlantiklachs, Zander, Rapfen, Brasse & Aal"},
+	{Loc: "沃尔霍夫河", LevelKey: "level_005_volhov", NameDE: "Wolchow", Level: 20, Category: "Fluss", IsBoatable: true, Tagline: "Mächtiger Strom für Atlantiklachs, Zander, Rapfen, Brasse & Aal"},
 	{Loc: "北顿涅茨河", LevelKey: "level_013_sev_don", NameDE: "Donez", Level: 22, Category: "Fluss", Tagline: "Artenreicher Fluss für Hering, Schemaja, Zander, Barsch & Brasse"},
 	{Loc: "苏拉河", LevelKey: "level_008_sura_river", NameDE: "Sura", Level: 24, Category: "Fluss", Tagline: "Tiefe Löcher für Stör, Sterlet, Wels, Zander & Sazan"},
-	{Loc: "拉多加湖", LevelKey: "level_006_ladoga", NameDE: "Ladogasee", Level: 26, Category: "Salmoniden", Tagline: "Großsee für Palia, Felchen, Stör, Hecht & riesige Barsche"},
+	{Loc: "拉多加湖", LevelKey: "level_006_ladoga", NameDE: "Ladogasee", Level: 26, Category: "Salmoniden", IsBoatable: true, Tagline: "Großsee für Palia, Felchen, Stör, Hecht & riesige Barsche"},
 	{Loc: "琥珀湖", LevelKey: "level_014_carp_lake", NameDE: "Bernsteinsee", Level: 26, Category: "Karpfensee", Tagline: "Karpfen-Paradies mit Leder-, Zeilen-, Albino-, Ghost- & Koi-Karpfen"},
-	{Loc: "拉多加湖群岛", LevelKey: "level_011_ladoga_02", NameDE: "Ladoga-Archipel", Level: 27, Category: "Archipel", Tagline: "Schlepp- & Schärengewässer für Lachs, Forelle, Maräne & Hecht"},
-	{Loc: "阿赫图巴河", LevelKey: "level_009_ahtuba", NameDE: "Achtuba", Level: 28, Category: "Fluss", Tagline: "Legendärer Großfluss für Beluga, Störe, Büffel, Wels & Weißlachs"},
+	{Loc: "拉多加湖群岛", LevelKey: "level_011_ladoga_02", NameDE: "Ladoga-Archipel", Level: 27, Category: "Archipel", IsBoatable: true, Tagline: "Schlepp- & Schärengewässer für Lachs, Forelle, Maräne & Hecht"},
+	{Loc: "阿赫图巴河", LevelKey: "level_009_ahtuba", NameDE: "Achtuba", Level: 28, Category: "Fluss", IsBoatable: true, Tagline: "Legendärer Großfluss für Beluga, Störe, Büffel, Wels & Weißlachs"},
 	{Loc: "铜湖", LevelKey: "level_018_moskitnoe", NameDE: "Kupfersee", Level: 29, Category: "Karpfensee", Tagline: "Feines Karpfen- & Koi-Gewässer mit Schleien & Barben"},
-	{Loc: "下通古斯卡河", LevelKey: "level_015_tunguska", NameDE: "Untere Tunguska", Level: 30, Category: "Salmoniden", Tagline: "Sibirische Wildnis für Taimen, Lenok, Nelma, Omul & Chir"},
+	{Loc: "下通古斯卡河", LevelKey: "level_015_tunguska", NameDE: "Untere Tunguska", Level: 30, Category: "Salmoniden", IsBoatable: true, Tagline: "Sibirische Wildnis für Taimen, Lenok, Nelma, Omul & Chir"},
 	{Loc: "亚马河", LevelKey: "level_016_yama", NameDE: "Jama", Level: 32, Category: "Salmoniden", Tagline: "Fernöstlicher Lachsfluss für Königslachs, Keta, Nerka, Malma & Mikizha"},
-	{Loc: "挪威海", LevelKey: "level_012_north_sea", NameDE: "Europäisches Nordmeer", Level: 34, Category: "Meer", IsMarine: true, Tagline: "10 Hochsee-Bänke (34–215 m) für Heilbutt, Dorsch, Köhler & Rotbarsch"},
+	{Loc: "挪威海", LevelKey: "level_012_north_sea", NameDE: "Europäisches Nordmeer", Level: 34, Category: "Meer", IsMarine: true, IsBoatable: true, Tagline: "10 Hochsee-Bänke (34–215 m) für Heilbutt, Dorsch, Köhler & Rotbarsch"},
 }
 
 var waterByLoc = func() map[string]WaterInfo {
@@ -85,12 +86,16 @@ type ActiveSpotCard struct {
 	RemainingMin int      `json:"remaining_min"`
 	RemainingTxt string   `json:"remaining_txt"`
 	ActivePool   string   `json:"active_pool"` // e.g. "3 / 8 Spots aktiv"
-	Weight       int      `json:"weight"`
-	IsMarine     bool     `json:"is_marine"`
-	BankDepth    string   `json:"bank_depth,omitempty"`
-	Locked       bool     `json:"locked"`
-	UnlockCost   int      `json:"unlock_cost"`
-	IsFreeTip    bool     `json:"is_free_tip,omitempty"`
+	Weight          int      `json:"weight"`
+	IsMarine        bool     `json:"is_marine"`
+	BankDepth       string   `json:"bank_depth,omitempty"`
+	SuitableMethods []string `json:"suitable_methods,omitempty"`
+	SuitableLabels  []string `json:"suitable_labels,omitempty"`
+	IsDeepHole      bool     `json:"is_deep_hole,omitempty"`
+	FloatFriendly   bool     `json:"float_friendly,omitempty"`
+	Locked          bool     `json:"locked"`
+	UnlockCost      int      `json:"unlock_cost"`
+	IsFreeTip       bool     `json:"is_free_tip,omitempty"`
 }
 
 type WaterSpotsResponse struct {
@@ -507,46 +512,8 @@ func NewSpotEngine(dbPath string) *SpotEngine {
 }
 
 func (e *SpotEngine) loadTopBaitsMap(db *sql.DB) map[string][]string {
-	out := map[string][]string{}
-	rows, err := db.Query(`
-		SELECT p.fish_key, p.bait_id, COALESCE(ic.name, '')
-		FROM rf4stat_bait_fish_pref p
-		LEFT JOIN item_catalog ic ON ic.item_id = p.bait_id
-		WHERE p.tier >= 2
-		ORDER BY p.fish_key, p.tier DESC, p.evidence DESC
-	`)
-	if err != nil {
-		return out
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var fk, bid, catName string
-		if err := rows.Scan(&fk, &bid, &catName); err != nil {
-			continue
-		}
-		if len(out[fk]) >= 3 {
-			continue
-		}
-		label := baitNameDE(bid)
-		if looksLikeRawID(label) {
-			if strings.TrimSpace(catName) != "" && !looksLikeRawID(catName) {
-				label = strings.TrimSpace(catName)
-			} else {
-				continue // skip raw IDs and Chinese labels; fallbackBaitsDE fills clean German baits
-			}
-		}
-		dup := false
-		for _, ex := range out[fk] {
-			if ex == label {
-				dup = true
-				break
-			}
-		}
-		if !dup {
-			out[fk] = append(out[fk], label)
-		}
-	}
-	return out
+	baits, _ := e.loadBaitAndMethodEvidence(db)
+	return baits
 }
 
 func (e *SpotEngine) loadWaterDepths(db *sql.DB, loc string) map[[2]int]float64 {
@@ -660,16 +627,41 @@ func formatSpotCoords(levelKey string, fp paint.FixedPoint, depthM float64, meth
 		clipLabel = "Boot / Direkt"
 	}
 
-	if depthM > 0 {
-		if methodCode == "float" && depthM > 1.2 {
-			depthLabel = fmt.Sprintf("Pose %.1f–%.1f m (Grund %.1f m)", math.Min(0.6, depthM*0.4), math.Min(1.5, depthM*0.8), depthM)
-		} else {
-			depthLabel = fmt.Sprintf("Grund %.1f m", depthM)
-		}
-	} else {
-		depthLabel = "variabel"
-	}
+	depthLabel = formatSpotDepthLabel(depthM, methodCode, nil, 0, 0)
 	return
+}
+
+func formatSpotDepthLabel(depthM float64, methodCode string, suitableMethods []string, layerPref, prefDepth float64) string {
+	if depthM <= 0 {
+		return "variabel"
+	}
+	hasFloat := methodCode == "float"
+	for _, m := range suitableMethods {
+		switch m {
+		case "float", "whip", "match", "bolo", "waggler":
+			hasFloat = true
+		}
+	}
+	floatM := depthM * 0.6
+	if layerPref > 0 && layerPref <= 1.0 {
+		floatM = depthM * layerPref
+	} else if prefDepth > 0 && prefDepth < depthM {
+		floatM = prefDepth
+	}
+	if depthM <= 0.6 {
+		floatM = depthM
+	} else {
+		floatM = math.Max(0.4, math.Min(depthM-0.1, floatM))
+	}
+	floatM = math.Round(floatM*10) / 10
+
+	if methodCode == "float" {
+		return fmt.Sprintf("Pose ~%.1f m (Grund %.1f m)", floatM, depthM)
+	}
+	if hasFloat && depthM > 0.8 {
+		return fmt.Sprintf("Grund %.1f m · Pose ~%.1f m", depthM, floatM)
+	}
+	return fmt.Sprintf("Grund %.1f m", depthM)
 }
 
 // WaterSpots returns all currently active spots for the requested water (including North Sea banks).
@@ -694,7 +686,7 @@ func (e *SpotEngine) WaterSpots(loc string, now time.Time) (WaterSpotsResponse, 
 	}
 	defer db.Close()
 
-	baitsMap := e.loadTopBaitsMap(db)
+	baitsMap, methodSupportMap := e.loadBaitAndMethodEvidence(db)
 
 	if w.IsMarine {
 		cards := e.loadMarineBanks(db, w, baitsMap)
@@ -761,6 +753,18 @@ func (e *SpotEngine) WaterSpots(loc string, now time.Time) (WaterSpotsResponse, 
 
 	resp.SpeciesCnt = len(speciesRows)
 
+	layerPrefMap := map[string]float64{}
+	if lRows, err := db.Query(`SELECT fish_key, layer_pref FROM fish_ecology WHERE layer_pref > 0`); err == nil {
+		for lRows.Next() {
+			var fk string
+			var lp float64
+			if lRows.Scan(&fk, &lp) == nil {
+				layerPrefMap[fk] = lp
+			}
+		}
+		lRows.Close()
+	}
+
 	for _, sr := range speciesRows {
 		methodLbl, methodCode := classifyMethod(sr.fishKey, false)
 		topBaits := baitsMap[sr.fishKey]
@@ -797,41 +801,127 @@ func (e *SpotEngine) WaterSpots(loc string, now time.Time) (WaterSpotsResponse, 
 			}
 		}
 
-		depthM := lookupDepth(depths, bestFP.X, bestFP.Z, sr.prefDepth)
-		standHUD, targetHUD, direction, clipLabel, clipM, depthLabel := formatSpotCoords(w.LevelKey, bestFP, depthM, methodCode)
+		emitCard := func(fp paint.FixedPoint, depthM float64, suffix string) {
+			hasStand := fp.PX != 0 || fp.PZ != 0
+			if !hasStand && !w.IsBoatable {
+				return
+			}
+			standHUD, targetHUD, direction, clipLabel, clipM, _ := formatSpotCoords(w.LevelKey, fp, depthM, methodCode)
+			methods, labels, isDeepHole, floatFriendly := computeSpotSuitabilityWithEvidence(w, sr.fishKey, methodCode, clipM, depthM, methodSupportMap[sr.fishKey])
+			depthLabel := formatSpotDepthLabel(depthM, methodCode, methods, layerPrefMap[sr.fishKey], sr.prefDepth)
+			if !hasStand && w.IsBoatable {
+				floatFriendly = false
+				filteredM, filteredL := make([]string, 0, len(methods)), make([]string, 0, len(labels))
+				for idx, m := range methods {
+					if m == "whip" {
+						continue
+					}
+					filteredM = append(filteredM, m)
+					if idx < len(labels) {
+						filteredL = append(filteredL, labels[idx])
+					}
+				}
+				methods, labels = appendUniqueStr(filteredM, "trolling"), appendUniqueStr(filteredL, "Boot / Schleppen")
+			}
+			fishTitle := fishNameDE(sr.fishKey)
+			if suffix != "" {
+				fishTitle += " " + suffix
+			}
+			resp.Spots = append(resp.Spots, ActiveSpotCard{
+				Loc:             loc,
+				WaterDE:         w.NameDE,
+				WaterCat:        w.Category,
+				WaterLevel:      w.Level,
+				FishKey:         sr.fishKey,
+				FishDE:          fishTitle,
+				TierLabel:       tierLabelFor(sr.fishKey, false),
+				Method:          methodLbl,
+				MethodCode:      methodCode,
+				StandHUD:        standHUD,
+				TargetHUD:       targetHUD,
+				StandX:          round2(fp.PX),
+				StandZ:          round2(fp.PZ),
+				TargetX:         round2(fp.X),
+				TargetZ:         round2(fp.Z),
+				HasStand:        hasStand,
+				Direction:       direction,
+				ActiveTime:      activeTimeLabelFor(sr.fishKey),
+				ClipLabel:       clipLabel,
+				ClipM:           clipM,
+				DepthLabel:      depthLabel,
+				DepthM:          round2(depthM),
+				TopBaits:        topBaits,
+				CoActiveFish:    coActive,
+				RemainingMin:    sr.remMin,
+				RemainingTxt:    formatRemaining(sr.remMin),
+				ActivePool:      fmt.Sprintf("%d / %d Spots aktiv", len(sr.active), sr.poolLen),
+				Weight:          sr.weight,
+				SuitableMethods: methods,
+				SuitableLabels:  labels,
+				IsDeepHole:      isDeepHole,
+				FloatFriendly:   floatFriendly,
+			})
+		}
 
-		hasStand := bestFP.PX != 0 || bestFP.PZ != 0
-		resp.Spots = append(resp.Spots, ActiveSpotCard{
-			Loc:          loc,
-			WaterDE:      w.NameDE,
-			WaterCat:     w.Category,
-			WaterLevel:   w.Level,
-			FishKey:      sr.fishKey,
-			FishDE:       fishNameDE(sr.fishKey),
-			TierLabel:    tierLabelFor(sr.fishKey, false),
-			Method:       methodLbl,
-			MethodCode:   methodCode,
-			StandHUD:     standHUD,
-			TargetHUD:    targetHUD,
-			StandX:       round2(bestFP.PX),
-			StandZ:       round2(bestFP.PZ),
-			TargetX:      round2(bestFP.X),
-			TargetZ:      round2(bestFP.Z),
-			HasStand:     hasStand,
-			Direction:    direction,
-			ActiveTime:   activeTimeLabelFor(sr.fishKey),
-			ClipLabel:    clipLabel,
-			ClipM:        clipM,
-			DepthLabel:   depthLabel,
-			DepthM:       round2(depthM),
-			TopBaits:     topBaits,
-			CoActiveFish: coActive,
-			RemainingMin: sr.remMin,
-			RemainingTxt: formatRemaining(sr.remMin),
-			ActivePool:   fmt.Sprintf("%d / %d Spots aktiv", len(sr.active), sr.poolLen),
-			Weight:       sr.weight,
-		})
+		depthM := lookupDepth(depths, bestFP.X, bestFP.Z, sr.prefDepth)
+		emitCard(bestFP, depthM, "")
+
+		// If the primary spot is not short-distance float/whip-friendly, also surface a
+		// second active spot that fits 4-8m whip/float (<=12m clip, <=2.5m depth) if available.
+		_, _, _, primaryFloat := computeSpotSuitabilityWithEvidence(w, sr.fishKey, methodCode, int(math.Round(math.Hypot(bestFP.X-bestFP.PX, bestFP.Z-bestFP.PZ))), depthM, methodSupportMap[sr.fishKey])
+		if !primaryFloat {
+			for _, cand := range sr.active {
+				if cand.X == bestFP.X && cand.Z == bestFP.Z {
+					continue
+				}
+				if cand.PX == 0 && cand.PZ == 0 {
+					continue
+				}
+				cd := lookupDepth(depths, cand.X, cand.Z, sr.prefDepth)
+				cClip := int(math.Round(math.Hypot(cand.X-cand.PX, cand.Z-cand.PZ)))
+				if cClip <= 14 && cd >= 0.5 && cd <= 2.5 {
+					_, _, _, cFloat := computeSpotSuitabilityWithEvidence(w, sr.fishKey, methodCode, cClip, cd, methodSupportMap[sr.fishKey])
+					if cFloat {
+						emitCard(cand, cd, "(Ufer/Pose)")
+						break
+					}
+				}
+			}
+		}
 	}
+
+	// Deduplicate cards that point to the exact same physical spot coordinates,
+	// merging co-occurring species and suitable methods onto the primary spot card.
+	spotIdx := make(map[string]int, len(resp.Spots))
+	deduped := make([]ActiveSpotCard, 0, len(resp.Spots))
+	for _, card := range resp.Spots {
+		sKey := card.StandHUD + "|" + card.TargetHUD
+		if existingIdx, ok := spotIdx[sKey]; ok {
+			ex := &deduped[existingIdx]
+			if card.FishDE != "" && !strings.Contains(ex.FishDE, card.FishDE) {
+				ex.CoActiveFish = appendUniqueStr(ex.CoActiveFish, card.FishDE)
+			}
+			for _, cf := range card.CoActiveFish {
+				ex.CoActiveFish = appendUniqueStr(ex.CoActiveFish, cf)
+			}
+			for _, m := range card.SuitableMethods {
+				ex.SuitableMethods = appendUniqueStr(ex.SuitableMethods, m)
+			}
+			for _, l := range card.SuitableLabels {
+				ex.SuitableLabels = appendUniqueStr(ex.SuitableLabels, l)
+			}
+			if card.FloatFriendly {
+				ex.FloatFriendly = true
+			}
+			if card.IsDeepHole {
+				ex.IsDeepHole = true
+			}
+			continue
+		}
+		spotIdx[sKey] = len(deduped)
+		deduped = append(deduped, card)
+	}
+	resp.Spots = deduped
 
 	// Sort: Zielfisch/Rarität & higher weight first so interesting fish appear at the top.
 	sort.Slice(resp.Spots, func(i, j int) bool {
@@ -860,12 +950,129 @@ func spotDisplayPriority(c ActiveSpotCard) int {
 	}
 }
 
+func computeSpotSuitability(w WaterInfo, fishKey, methodCode string, clipM int, depthM float64) (methods, labels []string, isDeepHole, floatFriendly bool) {
+	return computeSpotSuitabilityWithEvidence(w, fishKey, methodCode, clipM, depthM, nil)
+}
+
+func computeSpotSuitabilityWithEvidence(w WaterInfo, fishKey, methodCode string, clipM int, depthM float64, supported map[string]bool) (methods, labels []string, isDeepHole, floatFriendly bool) {
+	if w.IsMarine {
+		return []string{"marine", "trolling"}, []string{"Meeresangeln", "Boot"}, false, false
+	}
+	hasEvidence := len(supported) > 0
+	allows := func(code string) bool {
+		if !hasEvidence {
+			return true
+		}
+		return supported[code]
+	}
+	seen := map[string]bool{}
+	add := func(code, lbl string) {
+		if !seen[code] {
+			seen[code] = true
+			methods = append(methods, code)
+			labels = append(labels, lbl)
+		}
+	}
+	add(methodCode, methodCode)
+
+	isFloatSalmonid := fishKey == "riv_brown_trout" || fishKey == "riv_rb_trout" ||
+		fishKey == "a_grayling" || fishKey == "zs_grayling" || fishKey == "os_grayling" ||
+		fishKey == "lenok_o" || fishKey == "lenok_t" || fishKey == "mikizha" ||
+		fishKey == "malma" || fishKey == "b_trout"
+
+	if (methodCode == "float" || methodCode == "coarse" || isFloatSalmonid || (methodCode == "carp" && depthM <= 3.5)) && allows("float") {
+		add("float", "Pose / Match")
+		if clipM > 0 && clipM <= 14 && depthM <= 2.5 && allows("whip") {
+			floatFriendly = true
+			add("whip", "Stippe 4–8m")
+		}
+	}
+	if (methodCode == "predator" || methodCode == "coarse" || methodCode == "carp" ||
+		fishKey == "burbot" || fishKey == "eel" || fishKey == "w_catfish" || fishKey == "bream") && allows("bottom") {
+		add("bottom", "Grundangeln")
+		if allows("loop") {
+			add("loop", "Schlaufenmontage")
+		}
+	}
+	// Carp & modern Kupfersee rigs (Hair, Pop-Up, Chod, Hinged Stiff, Method, Maggot, Zig)
+	if methodCode == "carp" || fishKey == "carp" || fishKey == "m_carp" || fishKey == "l_carp" ||
+		fishKey == "r_carp" || fishKey == "n_carp" || fishKey == "common_carp" || fishKey == "g_carp" ||
+		fishKey == "b_carp" || fishKey == "karasekarp" || fishKey == "hi_utsri" || fishKey == "kohaku" {
+		if allows("hair") {
+			add("hair", "Haarmontage")
+		}
+		if allows("popup") {
+			add("popup", "Pop-Up / Chod")
+		}
+		if allows("method") {
+			add("method", "Method-Feeder")
+		}
+		if allows("maggot") {
+			add("maggot", "Maggot-Rig")
+		}
+		if depthM >= 1.5 && allows("zig") {
+			add("zig", "Zig-Rig")
+		}
+	} else if fishKey == "tench" || fishKey == "g_tench" || fishKey == "kw_tench" ||
+		fishKey == "bream" || fishKey == "e_bream" || fishKey == "s.bream" ||
+		fishKey == "c_barbel" || fishKey == "crucian" || fishKey == "c.carp" {
+		if allows("maggot") {
+			add("maggot", "Maggot-Rig")
+		}
+		if allows("method") {
+			add("method", "Method-Feeder")
+		}
+	}
+	if (methodCode == "spin" || fishKey == "n.pike" || fishKey == "perch" || fishKey == "e.pikeperch" ||
+		fishKey == "asp" || fishKey == "e.chub" || fishKey == "barsch" || fishKey == "walleye" ||
+		fishKey == "lm_b_bass" || fishKey == "sm_bass" || fishKey == "sp_bass" || fishKey == "bp_bass") && allows("spin") {
+		add("spin", "Spinnfischen")
+		if allows("sbirolino") {
+			add("sbirolino", "Sbirolino")
+		}
+		if allows("wacky") {
+			add("wacky", "Wacky-Rig")
+		}
+	}
+	if w.IsBoatable && (methodCode == "spin" || fishKey == "n.pike" || fishKey == "e.pikeperch" ||
+		fishKey == "asp" || fishKey == "a_salmon" || fishKey == "l_salmon" || fishKey == "k_salmon" ||
+		fishKey == "bs_salmon" || fishKey == "lake_trout" || fishKey == "chartus_kuoriius" ||
+		fishKey == "a_char" || fishKey == "taimen" || fishKey == "osetr_balt") && allows("trolling") {
+		add("trolling", "Boot / Schleppen")
+	}
+	if depthM >= 2.0 && (fishKey == "e.pikeperch" || fishKey == "barsch" || fishKey == "walleye" ||
+		fishKey == "burbot" || fishKey == "w_catfish" || fishKey == "w_catfish_a" || fishKey == "a_catfish" ||
+		fishKey == "perch" || fishKey == "n.pike" || fishKey == "lm_b_bass" || fishKey == "sm_bass" ||
+		fishKey == "sp_bass" || fishKey == "bp_bass") {
+		if allows("jig") {
+			add("jig", "Jig-Montage")
+		}
+		if allows("texas") {
+			add("texas", "Texas Rig")
+		}
+	}
+	if depthM >= 3.0 {
+		isDeepHole = true
+		add("deep_hole", "Tiefes Loch")
+	}
+	return methods, labels, isDeepHole, floatFriendly
+}
+
+func appendUniqueStr(list []string, val string) []string {
+	for _, s := range list {
+		if s == val {
+			return list
+		}
+	}
+	return append(list, val)
+}
+
 func (e *SpotEngine) loadMarineBanks(db *sql.DB, w WaterInfo, baitsMap map[string][]string) []ActiveSpotCard {
 	rows, err := db.Query(`
 		SELECT spot, fish_key, catches
-		FROM rf4stat_sea_bank_fish
-		WHERE loc = ?
-		ORDER BY CAST(spot AS INTEGER) ASC, catches DESC
+		FROM spot_fish
+		WHERE loc = ? AND (spot GLOB '[0-9]*' OR spot LIKE '%m-Bank')
+		ORDER BY CAST(REPLACE(spot, 'm-Bank', '') AS INTEGER) ASC, catches DESC
 	`, w.Loc)
 	if err != nil {
 		return nil
@@ -878,17 +1085,67 @@ func (e *SpotEngine) loadMarineBanks(db *sql.DB, w WaterInfo, baitsMap map[strin
 	}
 	byBank := map[string][]bankFish{}
 	bankOrder := []string{}
+	seenDepth := map[int]bool{}
 	for rows.Next() {
 		var sp, fk string
 		var cnt int
 		if err := rows.Scan(&sp, &fk, &cnt); err != nil {
 			continue
 		}
-		if _, exists := byBank[sp]; !exists {
-			bankOrder = append(bankOrder, sp)
+		norm := strings.TrimSuffix(sp, "m-Bank")
+		var dInt int
+		fmt.Sscanf(norm, "%d", &dInt)
+		if dInt > 0 {
+			seenDepth[dInt] = true
 		}
-		byBank[sp] = append(byBank[sp], bankFish{fk: fk, catches: cnt})
+		if _, exists := byBank[norm]; !exists {
+			bankOrder = append(bankOrder, norm)
+		}
+		byBank[norm] = append(byBank[norm], bankFish{fk: fk, catches: cnt})
 	}
+
+	// Also load fish_paint species by preferred depth so chart structures without spot_fish
+	// (e.g. Harbor 5-12m, 60/66/72/90/100m slopes, 126-215m deep trenches) show real Grundrauschen & targets.
+	type paintFish struct {
+		fk   string
+		wt   int
+		pref float64
+	}
+	var paintPool []paintFish
+	if pRows, err := db.Query(`SELECT fish_key, weight, zone_pref_depth FROM fish_paint WHERE loc = ? AND enabled = 1 AND weight > 0 ORDER BY weight DESC`, w.Loc); err == nil {
+		for pRows.Next() {
+			var pf paintFish
+			if pRows.Scan(&pf.fk, &pf.wt, &pf.pref) == nil {
+				paintPool = append(paintPool, pf)
+			}
+		}
+		pRows.Close()
+	}
+
+	extraChartDepths := []int{5, 9, 12, 38, 45, 60, 66, 72, 90, 100, 126, 160, 180, 200, 215}
+	for _, d := range extraChartDepths {
+		if seenDepth[d] {
+			continue
+		}
+		key := fmt.Sprintf("%d", d)
+		var matched []bankFish
+		for _, pf := range paintPool {
+			if math.Abs(pf.pref-float64(d)) <= 30 || (d <= 45 && pf.wt >= 24 && pf.pref <= 80) || (d >= 120 && pf.pref >= 120) {
+				matched = append(matched, bankFish{fk: pf.fk, catches: pf.wt})
+			}
+		}
+		if len(matched) > 0 {
+			bankOrder = append(bankOrder, key)
+			byBank[key] = matched
+		}
+	}
+
+	sort.Slice(bankOrder, func(i, j int) bool {
+		var a, b int
+		fmt.Sscanf(bankOrder[i], "%d", &a)
+		fmt.Sscanf(bankOrder[j], "%d", &b)
+		return a < b
+	})
 
 	cards := make([]ActiveSpotCard, 0, len(bankOrder))
 	for _, bank := range bankOrder {
@@ -898,44 +1155,72 @@ func (e *SpotEngine) loadMarineBanks(db *sql.DB, w WaterInfo, baitsMap map[strin
 		}
 		top := list[0]
 		co := []string{}
+		seenCo := map[string]bool{top.fk: true}
 		for i := 1; i < len(list) && len(co) < 4; i++ {
+			if seenCo[list[i].fk] {
+				continue
+			}
+			seenCo[list[i].fk] = true
 			co = append(co, fishNameDE(list[i].fk))
 		}
 		baits := baitsMap[top.fk]
 		if len(baits) == 0 {
 			baits = fallbackBaitsDE(top.fk, true)
 		}
+		isCoordSpot := strings.Contains(bank, ":")
 		var depthVal float64
-		fmt.Sscanf(bank, "%f", &depthVal)
+		if !isCoordSpot {
+			fmt.Sscanf(bank, "%f", &depthVal)
+		}
 		rigHint := "Pilker / Paternoster"
-		if depthVal >= 120 {
-			rigHint = "Schweres Grundblei / Deep-Pilk"
-		} else if depthVal <= 55 {
+		tierLbl := "Hochsee-Bank"
+		if isCoordSpot {
+			rigHint = "Pilker / Paternoster / Drift"
+			tierLbl = "Seekarten-Spot"
+		} else if depthVal <= 15 && depthVal > 0 {
+			rigHint = "Flachwasser-Pilker / Paternoster / Grund"
+			tierLbl = "Hafen / Flachwasser"
+		} else if depthVal >= 120 {
+			rigHint = "Schweres Grundblei / Deep-Pilk / Rasselblei"
+			tierLbl = "Tiefes Loch / Rinne"
+		} else if depthVal <= 55 && depthVal > 0 {
 			rigHint = "Leichter Pilker / Gummifisch"
 		}
+		standHUD := bank
+		targetHUD := "Koord. " + bank
+		depthLabel := "Echolot / variabel"
+		activePool := fmt.Sprintf("%d Arten bei %s", len(list), bank)
+		if !isCoordSpot && depthVal > 0 {
+			standHUD = fmt.Sprintf("%.0f m Bank", depthVal)
+			targetHUD = fmt.Sprintf("Echolot %.0f m", depthVal)
+			depthLabel = fmt.Sprintf("%.0f m Wassertiefe", depthVal)
+			activePool = fmt.Sprintf("%d Arten auf der %.0fm-Bank", len(list), depthVal)
+		}
 		cards = append(cards, ActiveSpotCard{
-			Loc:          w.Loc,
-			WaterDE:      w.NameDE,
-			WaterCat:     w.Category,
-			WaterLevel:   w.Level,
-			FishKey:      top.fk,
-			FishDE:       fishNameDE(top.fk),
-			TierLabel:    "Hochsee-Bank",
-			Method:       rigHint,
-			MethodCode:   "marine",
-			StandHUD:     bank + " m Bank",
-			TargetHUD:    "Echolot " + bank + " m",
-			ClipLabel:    "Drift / Boot",
-			DepthLabel:   bank + " m Wassertiefe",
-			DepthM:       depthVal,
-			TopBaits:     baits,
-			CoActiveFish: co,
-			RemainingMin: 300,
-			RemainingTxt: "dauerhaft aktiv",
-			ActivePool:   fmt.Sprintf("%d Arten auf der %sm-Bank", len(list), bank),
-			Weight:       top.catches,
-			IsMarine:     true,
-			BankDepth:    bank,
+			Loc:             w.Loc,
+			WaterDE:         w.NameDE,
+			WaterCat:        w.Category,
+			WaterLevel:      w.Level,
+			FishKey:         top.fk,
+			FishDE:          fishNameDE(top.fk),
+			TierLabel:       tierLbl,
+			Method:          rigHint,
+			MethodCode:      "marine",
+			StandHUD:        standHUD,
+			TargetHUD:       targetHUD,
+			ClipLabel:       "Drift / Boot",
+			DepthLabel:      depthLabel,
+			DepthM:          depthVal,
+			TopBaits:        baits,
+			CoActiveFish:    co,
+			RemainingMin:    300,
+			RemainingTxt:    "dauerhaft aktiv",
+			ActivePool:      activePool,
+			Weight:          top.catches,
+			IsMarine:        true,
+			BankDepth:       bank,
+			SuitableMethods: []string{"marine", "trolling"},
+			SuitableLabels:  []string{"Meeresangeln", "Boot"},
 		})
 	}
 	return cards
@@ -1011,6 +1296,12 @@ func (e *SpotEngine) FeaturedSpots(shuffle int, now time.Time) ([]ActiveSpotCard
 
 // RecentCatches reads player catch statistics and latest catches from catch_log.
 func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
+	return e.RecentCatchesForUID(limit, 0)
+}
+
+// RecentCatchesForUID reads player catch statistics and latest catches from catch_log,
+// optionally filtered to a specific character UID when uid > 0.
+func (e *SpotEngine) RecentCatchesForUID(limit int, uid int64) (CatchSummary, error) {
 	if limit <= 0 || limit > 100 {
 		limit = 30
 	}
@@ -1050,35 +1341,52 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 		return loc
 	}
 
-	_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log`).Scan(&out.TotalCatches)
-	_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log WHERE grade = 3`).Scan(&out.Trophies)
-	_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log WHERE grade >= 4`).Scan(&out.SuperTrophies)
+	uidFilter := ""
+	var uidArgs []any
+	if uid > 0 {
+		uidFilter = " WHERE uid = ?"
+		uidArgs = append(uidArgs, uid)
+	}
+
+	_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log`+uidFilter, uidArgs...).Scan(&out.TotalCatches)
+	if uid > 0 {
+		_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log WHERE uid = ? AND grade = 3`, uid).Scan(&out.Trophies)
+		_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log WHERE uid = ? AND grade >= 4`, uid).Scan(&out.SuperTrophies)
+	} else {
+		_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log WHERE grade = 3`).Scan(&out.Trophies)
+		_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log WHERE grade >= 4`).Scan(&out.SuperTrophies)
+	}
 
 	todayStart := time.Now().Truncate(24 * time.Hour).Unix()
-	_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log WHERE ts >= ?`, todayStart).Scan(&out.TodayCatches)
+	if uid > 0 {
+		_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log WHERE uid = ? AND ts >= ?`, uid, todayStart).Scan(&out.TodayCatches)
+	} else {
+		_ = db.QueryRow(`SELECT COUNT(*) FROM catch_log WHERE ts >= ?`, todayStart).Scan(&out.TodayCatches)
+	}
 
 	var bigFK, bigLocLvl, bigLoc string
 	var bigW int
 	if err := db.QueryRow(`
 		SELECT fish_key, COALESCE(loc_level,''), COALESCE(loc,''), weight_g
-		FROM catch_log
+		FROM catch_log`+uidFilter+`
 		ORDER BY weight_g DESC
 		LIMIT 1
-	`).Scan(&bigFK, &bigLocLvl, &bigLoc, &bigW); err == nil && bigW > 0 {
+	`, uidArgs...).Scan(&bigFK, &bigLocLvl, &bigLoc, &bigW); err == nil && bigW > 0 {
 		out.BiggestFishDE = fishNameDE(bigFK)
 		out.BiggestWaterDE = resolveWater(bigLocLvl, bigLoc)
 		out.BiggestWeightTxt = formatWeight(bigW)
 	}
 
+	recentArgs := append(append([]any{}, uidArgs...), limit)
 	rows, err := db.Query(`
 		SELECT id, ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
 		       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
 		       COALESCE(xp,0), COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
 		       COALESCE(rod_power,0), COALESCE(stand_x,0), COALESCE(stand_z,0)
-		FROM catch_log
+		FROM catch_log`+uidFilter+`
 		ORDER BY id DESC
 		LIMIT ?
-	`, limit)
+	`, recentArgs...)
 	if err != nil {
 		// Fallback for older DBs before Migration 00156 (without stand_x/stand_z).
 		rows, err = db.Query(`
@@ -1086,10 +1394,10 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 			       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
 			       COALESCE(xp,0), COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
 			       COALESCE(rod_power,0), 0, 0
-			FROM catch_log
+			FROM catch_log`+uidFilter+`
 			ORDER BY id DESC
 			LIMIT ?
-		`, limit)
+		`, recentArgs...)
 		if err != nil {
 			return out, err
 		}
@@ -1123,15 +1431,19 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 	out.PersonalBests = []FishRecordCard{}
 	out.WatersCaught = []string{}
 	waterSet := map[string]bool{}
+	allFilter := "WHERE fish_key <> '' AND weight_g > 0"
+	if uid > 0 {
+		allFilter += " AND uid = ?"
+	}
 	allRows, err := db.Query(`
 		SELECT ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
 		       COALESCE(weight_g,0), COALESCE(length_m,0), COALESCE(bait,''), COALESCE(grade,0),
 		       COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
 		       COALESCE(rod_power,0), COALESCE(stand_x,0), COALESCE(stand_z,0)
 		FROM catch_log
-		WHERE fish_key <> '' AND weight_g > 0
+		`+allFilter+`
 		ORDER BY weight_g DESC, id DESC
-	`)
+	`, uidArgs...)
 	if err != nil {
 		allRows, err = db.Query(`
 			SELECT ts, COALESCE(loc_level,''), COALESCE(loc,''), COALESCE(fish_key,''),
@@ -1139,9 +1451,9 @@ func (e *SpotEngine) RecentCatches(limit int) (CatchSummary, error) {
 			       COALESCE(silver,0), COALESCE(rig_type,0), COALESCE(tackle_cat,0),
 			       COALESCE(rod_power,0), 0, 0
 			FROM catch_log
-			WHERE fish_key <> '' AND weight_g > 0
+			`+allFilter+`
 			ORDER BY weight_g DESC, id DESC
-		`)
+		`, uidArgs...)
 	}
 	if err == nil {
 		defer allRows.Close()
@@ -1349,14 +1661,16 @@ func rigMethodLabelDE(rigType, tackleCat int) string {
 	case 6:
 		return "Jig-Montage"
 	case 7:
-		return "Drop-Shot"
-	case 8:
 		return "Texas-Rig"
+	case 8:
+		return "Drop-Shot"
 	case 9:
 		return "Carolina-Rig"
 	case 10:
-		return "Wacky-Rig"
+		return "Three-Way-Rig"
 	case 11:
+		return "Wacky-Rig"
+	case 19, 20:
 		return "Sbirolino"
 	case 12:
 		return "Grund · Einfach"
@@ -1379,7 +1693,7 @@ func rigMethodLabelDE(rigType, tackleCat int) string {
 	case 26:
 		return "Karpfen · Pop-Up"
 	case 27:
-		return "Karpfen · Hinged Stiff"
+		return "Karpfen · High-End Stiff Rig"
 	case 28:
 		return "Karpfen · Chod-Rig"
 	case 29:

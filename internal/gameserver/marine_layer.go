@@ -75,17 +75,14 @@ func (s *Server) marineLayerBiteFactor(st *FishState) float64 {
 	return clampFloat(st.MarineLayer, marineLayerStart, marineLayerBottom)
 }
 
-// marineLayerBiteProbability 海钓水层影响开启时，整杆开口率按实时水层缩放，
-// 再按可出鱼的钩位/饵数分摊：每个钩位独立判定，整杆概率先除以钩位数，
-// 避免多钩把总开口率放大 N 倍。关闭开关或非海钓钓法原样返回 base。
+// marineLayerBiteProbability 海钓水层影响开启时，整杆开口率按实时水层缩放。
+// 多钩海钓组（如 Paternoster 57）不再按 1/baitCount 额外惩罚整杆开口率。
 func (s *Server) marineLayerBiteProbability(base float64, st *FishState, baitCount int) float64 {
 	if st == nil || !s.marineLayerEnabled() || !marineRigType(st.RigType) {
 		return base
 	}
-	if baitCount < 1 {
-		baitCount = 1
-	}
-	return base * s.marineLayerBiteFactor(st) / float64(baitCount)
+	_ = baitCount
+	return base * s.marineLayerBiteFactor(st)
 }
 
 // marineDescentSample 是某个“区号 + 钓组类别”的触底学习结果。

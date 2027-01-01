@@ -89,8 +89,80 @@ func TestAll18WatersHaveActiveSpots(t *testing.T) {
 	}
 }
 
+func TestAP13All18WatersMarkersAndUnits(t *testing.T) {
+	eng := NewSpotEngine(testDBPath(t))
+	now := time.Date(2026, 12, 25, 9, 0, 0, 0, time.UTC)
+
+	for _, w := range AllWaters {
+		res, err := eng.WaterSpots(w.Loc, now)
+		if err != nil {
+			t.Fatalf("WaterSpots(%s): %v", w.NameDE, err)
+		}
+		if len(res.Spots) == 0 {
+			t.Errorf("%s: 0 spots", w.NameDE)
+			continue
+		}
+		var wm WaterMapData
+		if !w.IsMarine {
+			wm, err = eng.LoadWaterMap(w.Loc)
+			if err != nil {
+				t.Fatalf("LoadWaterMap(%s): %v", w.NameDE, err)
+			}
+			if len(wm.Cells) == 0 {
+				t.Errorf("%s: WaterMap has 0 cells", w.NameDE)
+			}
+		}
+		minX := float64(wm.MinGX)*wm.CellM - 24
+		maxX := float64(wm.MaxGX+1)*wm.CellM + 24
+		minZ := float64(wm.MinGZ)*wm.CellM - 24
+		maxZ := float64(wm.MaxGZ+1)*wm.CellM + 24
+
+		for _, s := range res.Spots {
+			if s.DepthLabel == "" || s.ClipLabel == "" {
+				t.Errorf("%s/%s: empty DepthLabel or ClipLabel", w.NameDE, s.FishKey)
+			}
+			if (w.IsMarine && (containsColonAndMeter(s.DepthLabel) || containsColonAndMeter(s.ClipLabel))) {
+				t.Errorf("%s/%s: coordinate formatted as meter: depth=%q clip=%q", w.NameDE, s.FishKey, s.DepthLabel, s.ClipLabel)
+			}
+			if !w.IsMarine && len(wm.Cells) > 0 {
+				if s.TargetX < minX || s.TargetX > maxX || s.TargetZ < minZ || s.TargetZ > maxZ {
+					t.Errorf("%s/%s: marker (%.1f, %.1f) outside map bounds [%.1f..%.1f, %.1f..%.1f]",
+						w.NameDE, s.FishKey, s.TargetX, s.TargetZ, minX, maxX, minZ, maxZ)
+				}
+			}
+		}
+	}
+
+	// Verify Alte Festung sig_ostr shows both bottom and float depth (~3.0 m).
+	ostrog, err := eng.WaterSpots("旧奥斯特罗格湖", now)
+	if err != nil {
+		t.Fatalf("WaterSpots(Alte Festung): %v", err)
+	}
+	foundSig := false
+	for _, s := range ostrog.Spots {
+		if s.FishKey == "sig_ostr" {
+			foundSig = true
+			if s.DepthLabel != "Grund 4.0 m · Pose ~3.0 m" {
+				t.Errorf("Alte Festung sig_ostr DepthLabel = %q, want %q", s.DepthLabel, "Grund 4.0 m · Pose ~3.0 m")
+			}
+		}
+	}
+	if !foundSig {
+		t.Errorf("Alte Festung sig_ostr not found in active spots")
+	}
+}
+
+func containsColonAndMeter(s string) bool {
+	return len(s) > 0 && bytes.Contains([]byte(s), []byte(":")) && bytes.Contains([]byte(s), []byte(" m"))
+}
+
 func TestHTTPAPIHandlers(t *testing.T) {
 	dbPath := testDBPath(t)
+	if db, err := openReadWriteDB(dbPath); err == nil {
+		_, _ = db.Exec(`CREATE TABLE IF NOT EXISTS profile (uid INTEGER PRIMARY KEY, name TEXT NOT NULL, level INTEGER NOT NULL DEFAULT 1, xp INTEGER NOT NULL DEFAULT 0, silver INTEGER NOT NULL DEFAULT 0, gold INTEGER NOT NULL DEFAULT 0, region TEXT, membership INTEGER NOT NULL DEFAULT 0, membership_exp INTEGER NOT NULL DEFAULT 0, stars INTEGER NOT NULL DEFAULT 0, created_ts REAL, updated_ts REAL, last_level_key TEXT)`)
+		_, _ = db.Exec(`INSERT OR IGNORE INTO profile(uid, name, level, silver) VALUES (1001001, 'TestAngler', 5, 5000)`)
+		_ = db.Close()
+	}
 	root, _ := filepath.Abs(filepath.Join("..", ".."))
 	mgr := &Manager{
 		root:       root,
@@ -115,8 +187,8 @@ func TestHTTPAPIHandlers(t *testing.T) {
 		"/api/events",
 		"/api/tuning",
 		"/api/players",
-		"/api/points",
-		"/api/quests",
+		"/api/points?uid=1001001",
+		"/api/quests?uid=1001001",
 		"/api/admin/auth",
 		"/api/shop/bundles",
 		"/api/shop/search?q=premium",
@@ -134,6 +206,15 @@ func TestHTTPAPIHandlers(t *testing.T) {
 			if err := json.Unmarshal(rec.Body.Bytes(), &v); err != nil {
 				t.Errorf("GET %s invalid JSON: %v", ep, err)
 			}
+		}
+	}
+	// Missing UID must be rejected with 400 (AP12-F1: no silent UID-0/1001001 fallback).
+	for _, ep := range []string{"/api/points", "/api/quests"} {
+		req := httptest.NewRequest(http.MethodGet, ep, nil)
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+		if rec.Code != http.StatusBadRequest {
+			t.Errorf("GET %s without uid returned %d, want 400", ep, rec.Code)
 		}
 	}
 	// Admin-only endpoint must reject when locked.
@@ -560,13 +641,9 @@ func TestWeeklyQuestChainAnd30DayLoginBonus(t *testing.T) {
 	if err != nil || !qs.Stages[0].Claimed || !qs.Stages[1].Unlocked || msg1 == "" {
 		t.Fatalf("ClaimWeeklyQuestStage(1) failed: err=%v msg=%q stage2Unlocked=%v", err, msg1, qs.Stages[1].Unlocked)
 	}
-	// Verify +60 Min. Happy Hour wrote non-negative used_millis and positive bonus_millis (respecting CHECK(used_millis >= 0))!
-	db, _ = openReadOnlyDB(tmp)
-	var usedMs, bonusMs int64
-	if err := db.QueryRow(`SELECT used_millis, bonus_millis FROM happy_hour_state WHERE uid=1001001`).Scan(&usedMs, &bonusMs); err != nil || usedMs < 0 || bonusMs != 60*60*1000 {
-		t.Fatalf("expected used_millis>=0 and bonus_millis=3600000 after +60m Happy Hour grant, got used=%d bonus=%d err=%v", usedMs, bonusMs, err)
+	if qs.Stages[0].Reward.Points != 60 {
+		t.Fatalf("expected Stage 1 reward 60 points, got %d", qs.Stages[0].Reward.Points)
 	}
-	_ = db.Close()
 
 	// Complete Stage 2 and Stage 3, then claim Series Bonus and start a new series!
 	t2 := t0.Add(5 * time.Minute)
@@ -575,16 +652,29 @@ func TestWeeklyQuestChainAnd30DayLoginBonus(t *testing.T) {
 	if err != nil || !qs.Stages[2].Unlocked {
 		t.Fatalf("ClaimWeeklyQuestStage(2) failed: err=%v", err)
 	}
+	if qs.Stages[1].Reward.Points != 100 {
+		t.Fatalf("expected Stage 2 reward 100 points, got %d", qs.Stages[1].Reward.Points)
+	}
 	t3 := t2.Add(5 * time.Minute)
 	insertMatchingCatches(qs.Stages[2], float64(t3.Unix()+10))
 	qs, _, err = mgr.ClaimWeeklyQuestStage(1001001, 3, t3.Add(time.Minute))
 	if err != nil || !qs.SeriesBonusReady {
 		t.Fatalf("ClaimWeeklyQuestStage(3) failed: err=%v ready=%v", err, qs.SeriesBonusReady)
 	}
+	if qs.Stages[2].Reward.Points != 160 {
+		t.Fatalf("expected Stage 3 reward 160 points, got %d", qs.Stages[2].Reward.Points)
+	}
 	qs, bonusMsg, err := mgr.ClaimWeeklySeriesBonus(1001001, t3.Add(2*time.Minute))
 	if err != nil || !qs.SeriesBonusClaimed || !qs.CanStartNewSeries || bonusMsg == "" {
 		t.Fatalf("ClaimWeeklySeriesBonus failed: err=%v msg=%q", err, bonusMsg)
 	}
+	// Verify +120 Min. Happy Hour from Series Bonus wrote non-negative used_millis and positive bonus_millis (respecting CHECK(used_millis >= 0))!
+	db, _ = openReadOnlyDB(tmp)
+	var usedMs, bonusMs int64
+	if err := db.QueryRow(`SELECT used_millis, bonus_millis FROM happy_hour_state WHERE uid=1001001`).Scan(&usedMs, &bonusMs); err != nil || usedMs < 0 || bonusMs != 120*60*1000 {
+		t.Fatalf("expected used_millis>=0 and bonus_millis=7200000 after +120m Series Bonus Happy Hour grant, got used=%d bonus=%d err=%v", usedMs, bonusMs, err)
+	}
+	_ = db.Close()
 	qsNext, err := mgr.StartNewWeeklyQuestSeries(1001001, t3.Add(3*time.Minute))
 	if err != nil || qsNext.SeriesNumber != 2 || !qsNext.Stages[0].Unlocked || qsNext.Stages[0].Claimed {
 		t.Fatalf("StartNewWeeklyQuestSeries failed: %+v err=%v", qsNext, err)
@@ -1052,5 +1142,155 @@ func TestLauncherCreateCharacterAndCommunityDefaults(t *testing.T) {
 	mux.ServeHTTP(recAgain, httptest.NewRequest(http.MethodPost, "/api/accounts/create", bytes.NewReader(b3)))
 	if recAgain.Code != http.StatusOK {
 		t.Fatalf("username must be free again after delete: status=%d body=%s", recAgain.Code, recAgain.Body.String())
+	}
+}
+
+func TestMultiCharacterUIDIsolation(t *testing.T) {
+	tmp := filepath.Join(t.TempDir(), "test_multi_uid.db")
+	db, err := openReadWriteDB(tmp)
+	if err != nil {
+		t.Fatalf("openReadWriteDB: %v", err)
+	}
+	_, err = db.Exec(`
+		CREATE TABLE profile(uid INTEGER PRIMARY KEY, name TEXT, level INTEGER, xp INTEGER, silver INTEGER, gold INTEGER, membership INTEGER, membership_exp INTEGER, updated_ts REAL);
+		INSERT INTO profile VALUES
+			(1001, 'CharOne', 20, 0, 5000, 0, 0, 0, 0),
+			(1002, 'CharTwo', 25, 0, 5000, 0, 0, 0, 0);
+		CREATE TABLE catch_log(
+			id INTEGER PRIMARY KEY AUTOINCREMENT,
+			ts REAL DEFAULT 0,
+			uid INTEGER DEFAULT 0,
+			loc_level TEXT DEFAULT '',
+			loc TEXT DEFAULT '',
+			fish_key TEXT DEFAULT '',
+			weight_g INTEGER DEFAULT 0,
+			length_m REAL DEFAULT 0,
+			bait TEXT DEFAULT '',
+			grade INTEGER DEFAULT 1,
+			xp INTEGER DEFAULT 0,
+			silver INTEGER DEFAULT 0,
+			rig_type INTEGER DEFAULT 0,
+			tackle_cat INTEGER DEFAULT 0,
+			rod_power INTEGER DEFAULT 0,
+			stand_x REAL DEFAULT 0,
+			stand_z REAL DEFAULT 0
+		);
+		CREATE TABLE tunables(key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_by TEXT NOT NULL DEFAULT '', updated_ts REAL NOT NULL DEFAULT 0);
+		CREATE TABLE admin_queue(id INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL, created_ts REAL NOT NULL);
+		CREATE TABLE spot_fish(loc TEXT, spot TEXT, fish_key TEXT, catches INTEGER);
+		CREATE TABLE loc_alias(alias TEXT, loc TEXT);
+		CREATE TABLE fish_paint(loc TEXT, fish_key TEXT, weight INTEGER, enabled INTEGER, zone_pref_depth REAL, zone_fixed_points_json TEXT);
+		INSERT INTO loc_alias VALUES('level_010_belaya', '白河');
+		INSERT INTO spot_fish VALUES('白河', '72:39', 'riv_brown_trout', 120);
+		INSERT INTO fish_paint VALUES('白河', 'riv_brown_trout', 100, 1, 1.5, '["72:39"]');
+	`)
+	if err != nil {
+		t.Fatalf("create tables: %v", err)
+	}
+	_ = db.Close()
+
+	root, _ := filepath.Abs(filepath.Join("..", ".."))
+	mgr := &Manager{root: root, dbPath: tmp}
+	mux := http.NewServeMux()
+	registerRoutes(mux, mgr, NewSpotEngine(tmp), func() {})
+
+	// Initialize both characters' point balances (20 welcome points each).
+	for _, uid := range []string{"1001", "1002"} {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/points?uid="+uid, nil))
+		if rec.Code != http.StatusOK {
+			t.Fatalf("/api/points?uid=%s failed: %d %s", uid, rec.Code, rec.Body.String())
+		}
+	}
+
+	// Insert catches for uid=1001 (trophy+super+trophy = +45 -> 65), uid=1002 (super = +25 -> 45), and uid=0 (must be ignored).
+	db, _ = openReadWriteDB(tmp)
+	_, err = db.Exec(`
+		INSERT INTO catch_log(ts, uid, loc_level, loc, fish_key, weight_g, grade) VALUES
+			(1700000001, 1001, 'level_010_belaya', '白河', 'riv_brown_trout', 2500, 3),
+			(1700000002, 1001, 'level_010_belaya', '白河', 'riv_brown_trout', 3500, 4),
+			(1700000003, 1001, 'level_010_belaya', '白河', 'riv_brown_trout', 2600, 3),
+			(1700000004, 1002, 'level_010_belaya', '白河', 'taimen', 15000, 4),
+			(1700000005, 0, 'level_010_belaya', '白河', 'c.roach', 150, 2);
+	`)
+	_ = db.Close()
+	if err != nil {
+		t.Fatalf("insert catches: %v", err)
+	}
+
+	// Verify points isolation: 1001 = 20+45 = 65, 1002 = 20+25 = 45.
+	var pts1, pts2 PointsState
+	rec1 := httptest.NewRecorder()
+	mux.ServeHTTP(rec1, httptest.NewRequest(http.MethodGet, "/api/points?uid=1001", nil))
+	if err := json.Unmarshal(rec1.Body.Bytes(), &pts1); err != nil {
+		t.Fatalf("decode pts1: %v", err)
+	}
+	rec2 := httptest.NewRecorder()
+	mux.ServeHTTP(rec2, httptest.NewRequest(http.MethodGet, "/api/points?uid=1002", nil))
+	if err := json.Unmarshal(rec2.Body.Bytes(), &pts2); err != nil {
+		t.Fatalf("decode pts2: %v", err)
+	}
+	if pts1.UID != 1001 || pts1.Balance != 65 {
+		t.Fatalf("expected uid=1001 balance=65, got %+v", pts1)
+	}
+	if pts2.UID != 1002 || pts2.Balance != 45 {
+		t.Fatalf("expected uid=1002 balance=45, got %+v", pts2)
+	}
+
+	// Unlock Spot-Finder pass ONLY for uid=1002 (costs 30 -> balance 15).
+	passBody, _ := json.Marshal(map[string]any{"uid": 1002})
+	recPass := httptest.NewRecorder()
+	mux.ServeHTTP(recPass, httptest.NewRequest(http.MethodPost, "/api/spots/unlock_pass", bytes.NewReader(passBody)))
+	if recPass.Code != http.StatusOK {
+		t.Fatalf("unlock_pass for 1002 failed: %d %s", recPass.Code, recPass.Body.String())
+	}
+
+	// Verify /api/spots/water?loc=白河&uid=1001 is still locked, while uid=1002 is unlocked.
+	var w1, w2 WaterSpotsResponse
+	recW1 := httptest.NewRecorder()
+	mux.ServeHTTP(recW1, httptest.NewRequest(http.MethodGet, "/api/spots/water?loc=%E7%99%BD%E6%B2%B3&uid=1001", nil))
+	if recW1.Code != http.StatusOK {
+		t.Fatalf("water spots uid=1001 failed: %d %s", recW1.Code, recW1.Body.String())
+	}
+	_ = json.Unmarshal(recW1.Body.Bytes(), &w1)
+	recW2 := httptest.NewRecorder()
+	mux.ServeHTTP(recW2, httptest.NewRequest(http.MethodGet, "/api/spots/water?loc=%E7%99%BD%E6%B2%B3&uid=1002", nil))
+	if recW2.Code != http.StatusOK {
+		t.Fatalf("water spots uid=1002 failed: %d %s", recW2.Code, recW2.Body.String())
+	}
+	_ = json.Unmarshal(recW2.Body.Bytes(), &w2)
+	if w1.SpotFinderUnlocked {
+		t.Fatal("expected uid=1001 spot finder to remain locked")
+	}
+	if !w2.SpotFinderUnlocked {
+		t.Fatal("expected uid=1002 spot finder to be unlocked")
+	}
+
+	// Redeem a shop bundle for uid=1001 (gold_bait_10 costs 60 -> 65-60 = 5) and verify uid=1002 stays at 15.
+	shopBody, _ := json.Marshal(map[string]any{"uid": 1001, "bundle_id": "gold_bait_10"})
+	recShop := httptest.NewRecorder()
+	mux.ServeHTTP(recShop, httptest.NewRequest(http.MethodPost, "/api/shop/redeem_bundle", bytes.NewReader(shopBody)))
+	if recShop.Code != http.StatusOK {
+		t.Fatalf("redeem_bundle for 1001 failed: %d %s", recShop.Code, recShop.Body.String())
+	}
+	st1After, _ := mgr.SyncAndGetPoints(1001)
+	st2After, _ := mgr.SyncAndGetPoints(1002)
+	if st1After.Balance != 5 || st2After.Balance != 15 {
+		t.Fatalf("unexpected balances after shop redeem: uid1001=%d uid1002=%d", st1After.Balance, st2After.Balance)
+	}
+
+	// Verify /api/catches?uid=1001 vs ?uid=1002 only returns each character's own catches.
+	var c1, c2 CatchSummary
+	recC1 := httptest.NewRecorder()
+	mux.ServeHTTP(recC1, httptest.NewRequest(http.MethodGet, "/api/catches?limit=30&uid=1001", nil))
+	_ = json.Unmarshal(recC1.Body.Bytes(), &c1)
+	recC2 := httptest.NewRecorder()
+	mux.ServeHTTP(recC2, httptest.NewRequest(http.MethodGet, "/api/catches?limit=30&uid=1002", nil))
+	_ = json.Unmarshal(recC2.Body.Bytes(), &c2)
+	if c1.TotalCatches != 3 || len(c1.Recent) != 3 || c1.Recent[0].FishKey != "riv_brown_trout" {
+		t.Fatalf("expected 3 catches (riv_brown_trout) for uid=1001, got %+v", c1)
+	}
+	if c2.TotalCatches != 1 || len(c2.Recent) != 1 || c2.Recent[0].FishKey != "taimen" {
+		t.Fatalf("expected 1 catch (taimen) for uid=1002, got %+v", c2)
 	}
 }

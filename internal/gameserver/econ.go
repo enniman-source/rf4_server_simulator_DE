@@ -199,6 +199,8 @@ func (s *Server) fishingKeep(ctx *Ctx) ([]byte, bool) {
 			ctx.Sess.pushSystemChat(multiHookKeepChat(extraKept, s.chatLanguage()))
 		}
 		s.notifyFishKept(ctx.Sess, &kept)
+		ctx.Log.Info("14/5 fish keep", "userid", uid, "species", pending.Species,
+			"weight_g", pending.WeightG, "grade", pending.Grade, "kept_in_net", keptInNet, "loc", keepLoc)
 		// 稀有鱼 / 超级稀有鱼鱼种数奖座**不在这里判定**：官方结算界面（801）在
 		// 玩家选择入护或放生之前就弹出奖座礼物卡，因此口径是「钓到过的鱼种数」，
 		// 已在 14/4 结算时按 catch_seen 判定并随 801.f4 下发（见 rarity_milestones.go）。
@@ -400,6 +402,8 @@ func (s *Server) fishingRelease(ctx *Ctx) ([]byte, bool) {
 			ctx.ReplyFailure("System.IO.IOException", s.chatText(msgReleaseFishSaveFailed))
 			return nil, true
 		}
+		ctx.Log.Info("14/6 fish release", "userid", uid, "species", pending.Species,
+			"weight_g", pending.WeightG, "grade", pending.Grade, "bonus_xp", bonus, "loc", loc, "replayed", replayed)
 		st.mu.Lock()
 		st.Pending = nil
 		st.CastActive = false

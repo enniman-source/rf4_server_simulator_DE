@@ -1,6 +1,10 @@
 package gameserver
 
-import "time"
+import (
+	"math"
+	"strings"
+	"time"
+)
 
 // drinkRule 是本地设定的饮酒经验规则。
 type drinkRule struct {
@@ -176,7 +180,41 @@ func consumableRestoreForItem(itemID string) (string, bool) {
 		"pm_medovuha_alcfree", "pm_medovuha_alcfree_g", "lb_bottle_ale_ny_a0":
 		return "soft_drink", true
 	}
+	id := strings.ToLower(strings.TrimSpace(itemID))
+	if strings.Contains(id, "soup") || strings.Contains(id, "dish") || strings.Contains(id, "borsh") {
+		return "food", true
+	}
 	return "", false
+}
+
+// foodHungerRestoreAmount scales hunger restoration by meal class:
+// snacks ~0.25, bread/cheese/sandwiches ~0.50, warm soups & hearty main dishes ~0.90.
+func foodHungerRestoreAmount(itemID string, base float64) float64 {
+	id := strings.ToLower(strings.TrimSpace(itemID))
+	switch id {
+	case "borshch", "fish_soup_nal", "fish_soup_red", "fish_soup_tr",
+		"christmas_dish", "christmas_pancakes", "pot_roast", "pelmeni",
+		"shashlyk_p", "salmon_steak", "pike_cutlets", "cutlet_p", "po_flotski",
+		"buckwheat_porridge", "fried_potato", "fish_potato", "bowl_potato", "hd_box":
+		return math.Max(base, 0.90)
+	case "rye_bread_r", "loaf_01", "kalach", "bublik", "r_pie", "pancakes",
+		"sandwich_cafe", "farm_cheese", "ff_proc_cheese", "farm_c_cheese",
+		"boiled_crayfish", "fried_bychki", "fried_carp", "fried_karasy",
+		"fried_nalim", "fried_sudak", "sm_pikeperch", "sm_trout",
+		"smoked_bream", "smoked_catfish", "smoked_salmon", "ff_ins_noodles":
+		return math.Max(base, 0.50)
+	default:
+		if strings.Contains(id, "soup") || strings.Contains(id, "dish") || strings.Contains(id, "borsh") {
+			return math.Max(base, 0.90)
+		}
+		return base
+	}
+}
+
+func isWarmSoupItem(itemID string) bool {
+	id := strings.ToLower(strings.TrimSpace(itemID))
+	return id == "borshch" || id == "christmas_dish" || strings.HasPrefix(id, "fish_soup_") ||
+		strings.Contains(id, "soup") || strings.Contains(id, "borsh")
 }
 
 // drinkRate 前 75% 时间为峰值，最后 25% 时间线性降至零。

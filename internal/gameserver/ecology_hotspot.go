@@ -162,8 +162,26 @@ func (s *Server) applyFishHotspot(ctx context.Context, statLoc string, keys []st
 	}
 	useZoneEngine := s.spotZoneEngineEnabled() && statLoc != "挪威海"
 	var waterIdx *waterMaskIndex
+	hasActiveCoreSpot := false
 	if useZoneEngine {
 		waterIdx = s.waterMaskIndexFor(ctx, statLoc)
+		trolling := c.onBoat && (c.lureBait || rigTypeLureFamily[c.rigType])
+		for i, key := range keys {
+			if wts[i] <= 0 || math.IsNaN(wts[i]) || math.IsInf(wts[i], 0) {
+				continue
+			}
+			p, ok := paints[key]
+			if !ok || !p.ZoneEnabled || paint.ActiveHotspotArea(p.EffectiveHotspots()) <= 0 {
+				continue
+			}
+			if spotTierForLoc(statLoc, key) == spotTierRare {
+				continue
+			}
+			if evaluateSpotZoneForCast(statLoc, key, p, c.x, c.z, c.now, waterIdx, trolling).zone == spotZoneCore {
+				hasActiveCoreSpot = true
+				break
+			}
+		}
 	}
 
 	for i, key := range keys {
@@ -203,7 +221,22 @@ func (s *Server) applyFishHotspot(ctx context.Context, statLoc string, keys []st
 				}
 				wts[i] *= coreBoost * eval.weightMult
 			case spotZoneEdge, spotZoneCold:
-				wts[i] *= eval.weightMult
+				mult := eval.weightMult
+				if hasActiveCoreSpot {
+					// AP16-1: Damp generic background noise when fishing inside an active spot's Core.
+					if eval.zone == spotZoneCold {
+						mult *= 0.55
+					} else {
+						mult *= 0.72
+					}
+				}
+				// AP16-2: Shallow-water bycatch tuning on starter & Old Burg waters.
+				if key == "tench" && (statLoc == "旧奥斯特罗格湖" || statLoc == "克马羚诺也湖" || statLoc == "惟有诺克河") {
+					mult *= 0.62
+				} else if key == "s.bream" && (statLoc == "旧奥斯特罗格湖" || statLoc == "克马羚诺也湖" || statLoc == "惟有诺克河") {
+					mult *= 1.25
+				}
+				wts[i] *= mult
 			default:
 				if hotspotHitXY(p, c.x, c.z) {
 					wts[i] *= hf

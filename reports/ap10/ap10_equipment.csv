@@ -1,0 +1,188 @@
+﻿Spieler;UID;Level;Gewaesser;Spot;Ereignis;Ursache;Kosten_Silber
+Lukas_Pose;11000;8;Elk Lake;114:103;Schnurbruch im Drill;ch_catfish 9.6 kg;8.00
+Lukas_Pose;11000;8;Elk Lake;114:103;Schnurbruch im Drill;hs_bass 9.8 kg;8.00
+Lukas_Pose;11000;9;Windenbach;99:112;Upgrade Rute+Rolle (14 kg);Geplanter Kauf;280.00
+Lukas_Pose;11000;14;Alter Festungssee;39:60;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;15;Moskitosee;89:62;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;16;Belaja;66:50;Upgrade Heavy-Setup (32 kg);Geplanter Kauf;950.00
+Lukas_Pose;11000;17;Belaja;65:28;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;18;Elk Lake;98:87;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;18;Elk Lake;98:87;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;19;Elk Lake;145:109;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;19;Elk Lake;74:93;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;20;Elk Lake;110:104;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;20;Moskitosee;89:62;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;20;Wolchow;37:120;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;20;Bärensee;55:34;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;21;Kuori;90:98;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;21;Belaja;75:50;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;21;Alter Festungssee;53:41;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;21;Windenbach;104:123;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;22;Kuori;134:93;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;22;Alter Festungssee;52:35;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;22;Elk Lake;74:93;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;22;Donez;161:84;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;22;Bärensee;55:34;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;22;Belaja;68:28;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;23;Windenbach;90:117;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;23;Moskitosee;66:81;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;23;Wolchow;150:137;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;23;Kuori;118:110;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;23;Alter Festungssee;21:36;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;23;Elk Lake;68:82;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;23;Donez;95:169;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;23;Bärensee;52:25;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;24;Elk Lake;133:101;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;24;Donez;95:169;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;24;Kuori;99:107;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;24;Windenbach;104:123;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;24;Sura;60:41;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;24;Bärensee;52:33;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;24;Alter Festungssee;31:58;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;24;Moskitosee;89:58;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;24;Wolchow;105:97;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;25;Belaja;63:46;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;25;Elk Lake;68:93;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;25;Donez;108:127;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;25;Kuori;118:110;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;25;Windenbach;114:128;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;25;Sura;34:46;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;25;Bärensee;54:67;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;25;Alter Festungssee;22:44;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;25;Moskitosee;87:84;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;26;Elk Lake;140:113;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;26;Donez;76:170;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;26;Alter Festungssee;59:54;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;26;Ladogasee;25:52;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Lukas_Pose;11000;26;Kuori;102:109;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;2;Windenbach;88:114;Schnurbruch im Drill;n.pike 19.0 kg;8.00
+Markus_Grund;11100;2;Windenbach;88:114;Schnurbruch im Drill;n.pike 10.9 kg;8.00
+Markus_Grund;11100;7;Windenbach;88:114;Schnurbruch im Drill;n.pike 10.5 kg;8.00
+Markus_Grund;11100;8;Moskitosee;87:84;Upgrade Rute+Rolle (14 kg);Geplanter Kauf;280.00
+Markus_Grund;11100;14;Belaja;70:57;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;16;Elk Lake;68:82;Upgrade Heavy-Setup (32 kg);Geplanter Kauf;950.00
+Markus_Grund;11100;16;Belaja;75:50;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;17;Kuori;90:98;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;18;Windenbach;106:124;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;19;Windenbach;114:128;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;20;Belaja;83:48;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;20;Alter Festungssee;35:27;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;20;Windenbach;110:101;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;21;Elk Lake;74:93;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;21;Moskitosee;89:58;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;21;Wolchow;149:126;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;21;Bärensee;54:67;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;21;Kuori;97:95;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;22;Elk Lake;111:90;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;22;Donez;74:164;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;22;Bärensee;52:63;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;22;Belaja;65:47;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;22;Windenbach;70:83;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;22;Moskitosee;89:58;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;23;Wolchow;137:120;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;23;Kuori;94:98;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;23;Alter Festungssee;35:27;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;23;Elk Lake;111:90;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;23;Donez;113:124;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;23;Bärensee;52:33;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;23;Belaja;75:50;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;23;Windenbach;101:122;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;24;Donez;95:169;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;24;Kuori;77:115;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;24;Windenbach;101:122;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;24;Sura;74:30;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;24;Bärensee;41:49;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;24;Alter Festungssee;46:32;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;25;Moskitosee;87:84;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;25;Wolchow;102:122;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;25;Belaja;65:44;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;25;Elk Lake;145:109;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;25;Donez;68:162;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;25;Kuori;120:108;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;25;Windenbach;96:112;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;25;Sura;86:103;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;25;Bärensee;54:67;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;26;Alter Festungssee;28:29;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;26;Ladogasee;63:55;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;26;Kuori;94:98;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;26;Moskitosee;89:62;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;26;Wolchow;149:126;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;26;Windenbach;106:124;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;26;Sura;74:30;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;26;Belaja;68:71;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;26;Bernsteinsee;96:135;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Markus_Grund;11100;27;Windenbach;88:114;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;1;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 10.3 kg;8.00
+Jonas_Spin;11200;5;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 12.7 kg;8.00
+Jonas_Spin;11200;7;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 12.8 kg;8.00
+Jonas_Spin;11200;7;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 13.6 kg;8.00
+Jonas_Spin;11200;7;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 11.7 kg;8.00
+Jonas_Spin;11200;7;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 16.8 kg;8.00
+Jonas_Spin;11200;7;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 12.1 kg;8.00
+Jonas_Spin;11200;7;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 10.2 kg;8.00
+Jonas_Spin;11200;7;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 16.8 kg;8.00
+Jonas_Spin;11200;8;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 11.1 kg;8.00
+Jonas_Spin;11200;8;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 13.3 kg;8.00
+Jonas_Spin;11200;8;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 17.0 kg;8.00
+Jonas_Spin;11200;9;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 10.2 kg;8.00
+Jonas_Spin;11200;9;Elk Lake;68:93;Schnurbruch im Drill;fwdrum 16.3 kg;8.00
+Jonas_Spin;11200;9;Windenbach;107:98;Upgrade Rute+Rolle (14 kg);Geplanter Kauf;280.00
+Jonas_Spin;11200;13;Moskitosee;80:57;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;15;Belaja;71:63;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;16;Elk Lake;108:98;Upgrade Heavy-Setup (32 kg);Geplanter Kauf;950.00
+Jonas_Spin;11200;16;Moskitosee;90:50;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;18;Alter Festungssee;14:41;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;18;Bärensee;54:68;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;19;Bärensee;54:68;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;19;Belaja;71:63;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;20;Wolchow;62:116;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;20;Kuori;115:98;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;20;Windenbach;122:112;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;21;Kuori;80:115;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;21;Alter Festungssee;66:53;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;21;Elk Lake;140:113;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;21;Bärensee;54:68;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;21;Kuori;80:115;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;22;Moskitosee;47:76;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;22;Kuori;117:106;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;22;Elk Lake;140:113;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;22;Bärensee;54:68;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Jonas_Spin;11200;22;Windenbach;99:118;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;7;Elk Lake;114:103;Schnurbruch im Drill;hs_bass 9.7 kg;8.00
+Tim_Allround;11300;8;Windenbach;99:112;Upgrade Rute+Rolle (14 kg);Geplanter Kauf;280.00
+Tim_Allround;11300;13;Alter Festungssee;59:54;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;15;Windenbach;113:102;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;16;Windenbach;114:128;Upgrade Heavy-Setup (32 kg);Geplanter Kauf;950.00
+Tim_Allround;11300;16;Windenbach;106:124;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;17;Alter Festungssee;11:62;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;18;Kuori;123:111;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;19;Elk Lake;113:99;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;20;Alter Festungssee;35:60;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;20;Belaja;75:47;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;20;Belaja;75:50;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;20;Moskitosee;89:62;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;21;Windenbach;88:114;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;21;Belaja;75:47;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;21;Bärensee;52:28;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;21;Elk Lake;107:91;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;22;Alter Festungssee;23:31;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;22;Windenbach;124:120;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;22;Belaja;75:47;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;22;Belaja;76:58;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;22;Bärensee;54:67;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;22;Donez;108:127;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;22;Wolchow;128:93;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;23;Wolchow;102:110;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;23;Bärensee;52:33;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;23;Kuori;80:111;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;23;Alter Festungssee;27:56;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;23;Kuori;115:98;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;23;Bärensee;54:68;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;23;Windenbach;99:112;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;23;Belaja;75:50;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;24;Windenbach;88:114;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;24;Belaja;65:28;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;24;Alter Festungssee;34:27;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;24;Bärensee;52:33;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;24;Wolchow;105:97;Werkstatt-Reparatur;Verschleiss > 35%;5.00
+Tim_Allround;11300;24;Windenbach;102:122;Werkstatt-Reparatur;Verschleiss > 35%;5.00

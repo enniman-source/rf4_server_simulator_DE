@@ -1,0 +1,44 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Wurm (worm_01);Pose;774;727;93.9;3.2;2.7;57;6374.15 S.
+Koeder;Blutwurm (bloodworm);Pose;724;673;93.0;3.9;3.0;68;6505.89 S.
+Koeder;Made (maggot);Pose;564;518;91.8;4.4;3.5;44;4225.35 S.
+Koeder;Köcherfliegenlarve (caddisfly);Pose;565;516;91.3;4.2;4.4;58;4995.56 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;535;437;81.7;2.8;6.0;27;6639.40 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;450;399;88.7;3.8;2.7;31;7706.62 S.
+Koeder;shad_2571 (shad_2571);Spinning;420;389;92.6;3.1;3.8;40;15997.60 S.
+Koeder;Cricket (cricket);Pose;358;338;94.4;2.2;3.4;25;8632.92 S.
+Koeder;spoon_lures_1793 (spoon_lures_1793);Spinning;357;321;89.9;3.1;4.8;29;11088.56 S.
+Koeder;Eintagsfliege (mayfly);Pose;339;311;91.7;5.0;3.2;19;5485.71 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;358;311;86.9;5.3;5.9;28;8055.42 S.
+Koeder;Fischstücke (fish_pieces);Grund;366;311;85.0;3.8;4.6;14;5136.70 S.
+Koeder;muckworm (muckworm);Grund;233;208;89.3;3.9;6.9;14;1652.22 S.
+Koeder;Fliegen (fly);Pose;207;189;91.3;3.9;4.8;21;5502.65 S.
+Koeder;softplastic_g_1285 (softplastic_g_1285);Spinning;150;133;88.7;4.0;2.0;12;2669.74 S.
+Spot;63:56;Güster;229;205;3.4;0.0;0.0;17;Beifang 198
+Spot;64:52;Güster;228;214;5.1;0.0;0.0;11;Beifang 203
+Spot;65:60;Hecht;227;205;4.4;0.0;0.0;12;Beifang 196
+Spot;66:55;Rapfen;226;207;3.4;0.0;0.0;18;Beifang 200
+Spot;67:49;Döbel;225;211;7.1;0.0;0.0;20;Beifang 196
+Spot;68:38;Quappe;224;203;1.0;0.0;0.0;20;Beifang 201
+Spot;68:53;Laube;224;208;0.0;0.0;0.0;17;Beifang 208
+Spot;69:44;Quappe;224;204;0.5;0.0;0.0;22;Beifang 203
+Spot;69:51;Aland;224;198;12.1;0.0;0.0;19;Beifang 174
+Spot;70:54;Hasel;224;207;2.9;0.0;0.0;24;Beifang 201
+Spot;71:42;Sterlet;225;203;0.5;0.0;0.0;14;Beifang 202
+Spot;71:52;Laube;226;201;0.0;0.0;0.0;16;Beifang 201
+Spot;72:40;Europäische Äsche;227;206;0.5;0.0;0.0;17;Beifang 205
+Spot;72:60;Europäische Äsche;228;206;0.5;0.0;0.0;12;Beifang 205
+Spot;72:61;Europäische Äsche;229;210;0.5;0.0;0.0;15;Beifang 209
+Spot;73:48;Hasel;230;206;1.0;0.0;0.0;14;Beifang 204
+Spot;73:49;Aland;231;205;13.7;0.0;0.0;19;Beifang 177
+Spot;73:53;Taimen;232;207;0.5;0.0;0.0;11;Beifang 206
+Spot;73:57;Europäische Äsche;232;216;0.9;0.0;0.0;24;Beifang 214
+Spot;74:39;Quappe;232;206;0.0;0.0;0.0;23;Beifang 206
+Spot;74:46;Europäische Äsche;232;204;0.0;0.0;0.0;22;Beifang 204
+Spot;74:63;Rapfen;232;211;1.4;0.0;0.0;15;Beifang 208
+Spot;75:51;Europäische Äsche;232;211;0.9;0.0;0.0;27;Beifang 209
+Spot;76:55;Europäische Äsche;232;212;0.5;0.0;0.0;15;Beifang 211
+Spot;77:60;Zander;232;205;4.4;0.0;0.0;15;Beifang 196
+Spot;Loch_71_41_Tief_4.5m;Quappe;232;197;0.5;0.0;0.0;17;Beifang 196
+Spot;Loch_74_39_Tief_5.0m;Wels;231;200;6.5;0.0;0.0;20;Beifang 187
+Spot;Grundrauschen_68_48;;230;213;0.0;0.0;0.0;11;Beifang 0

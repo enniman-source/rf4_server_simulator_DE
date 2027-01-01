@@ -602,6 +602,9 @@ func lureSpeciesCompatibilityFactor(loc, fishKey string, b ruleBait) float64 {
 	if pureCoarseZeroLureSpecies[fishKey] {
 		return 0.0
 	}
+	if fishKey == "burbot" && (b.lureType == 2 || strings.Contains(strings.ToLower(b.id), "spoon")) {
+		return 0.0
+	}
 	if archipelTrollingSturgeons[fishKey] {
 		if b.lureType == 4 && b.sizeClass >= 2 {
 			return 1.0

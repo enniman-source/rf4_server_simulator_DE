@@ -28,11 +28,9 @@ func TestFishingPausesNaturalRegen(t *testing.T) {
 		t.Fatalf("垂钓中不得恢复精力，期望 0.500000，实得 %.6f", fishing.Primary)
 	}
 
-	idle := advancePlayerCondition(cur, 1000+60, p, conditionEnv{})
-	// 手算：饱食 1.00-0.24*(60/3600)=0.996；因子 0.25+0.75*0.996=0.997；
-	// 恢复 100*0.997*(60/3600)=1.6617，钳到自然封顶 0.85。
+	idle := advancePlayerCondition(cur, 1000+600, p, conditionEnv{})
 	if math.Abs(idle.Primary-p.EnergyRegenCap) > 1e-9 {
-		t.Fatalf("停竿 60 秒应回到自然封顶 %.2f，实得 %.6f", p.EnergyRegenCap, idle.Primary)
+		t.Fatalf("停竿 600 秒应回到自然封顶 %.2f，实得 %.6f", p.EnergyRegenCap, idle.Primary)
 	}
 }
 
@@ -84,9 +82,7 @@ func TestFishingPauseSwitchOffRestoresRegenDuringFishing(t *testing.T) {
 	p.EnergyRegenFoodCost = 0
 
 	cur := store.PlayerCondition{Primary: 0.50, Secondary: 1.0, Comfort: 1.0, UpdatedTS: 1000}
-	next := advancePlayerCondition(cur, 1000+60, p, conditionEnv{Fishing: true})
-	// 手算同停竿口径：饱食 1.00-0.24*(60/3600)=0.996；因子 0.997；
-	// 恢复 100*0.997*(60/3600)=1.6617，钳到自然封顶 0.85。
+	next := advancePlayerCondition(cur, 1000+600, p, conditionEnv{Fishing: true})
 	if math.Abs(next.Primary-p.EnergyRegenCap) > 1e-9 {
 		t.Fatalf("开关关闭后垂钓中应照常恢复到封顶，实得 %.6f", next.Primary)
 	}

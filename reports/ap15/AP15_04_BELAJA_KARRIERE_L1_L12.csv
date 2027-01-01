@@ -1,0 +1,9 @@
+charakter;spezialisierung;startgewaesser;premium;tage_bis_l12;auswuerfe_bis_l12;xp;fischmarkt_s;shop_tackle_s;koeder_s;silber_stand_l12_s;geschenke
+CareerL12_Pose_NoPrem;Posenangler;Moskitosee;false;20;235;49176;2915.34;25.00;47.00;3343.34;9 Geschenke (L2-L12)
+CareerL12_Pose_Prem;Posenangler;Moskitosee;true;15;178;49195;2131.89;22.50;32.04;2577.35;9 Geschenke (L2-L12)
+CareerL12_Grund_NoPrem;Grundangler;Windenbach;false;13;152;64157;2032.70;1225.30;30.40;1277.00;9 Geschenke (L2-L12)
+CareerL12_Grund_Prem;Grundangler;Windenbach;true;14;166;49005;1749.07;1102.77;29.88;1116.42;9 Geschenke (L2-L12)
+CareerL12_Spin_NoPrem;Spinnangler;Windenbach;false;7;78;52473;2014.31;794.80;0.00;1719.51;9 Geschenke (L2-L12)
+CareerL12_Spin_Prem;Spinnangler;Windenbach;true;4;45;52615;1301.14;715.32;0.00;1085.82;9 Geschenke (L2-L12)
+CareerL12_Allround_NoPrem;Allrounder;Moskitosee;false;7;77;55623;1196.63;1275.30;10.20;411.13;9 Geschenke (L2-L12)
+CareerL12_Allround_Prem;Allrounder;Moskitosee;true;3;30;53437;964.34;1147.77;3.60;312.97;9 Geschenke (L2-L12)

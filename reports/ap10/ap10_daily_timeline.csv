@@ -1,0 +1,77 @@
+﻿Spieler;UID;Spieltag;Datum;Level;XP;Gewaesser;Montage;Tagesfaenge;Tagessilber;Kontostand
+Lukas_Pose;11000;1;2026-01-01;9;12723;Elk Lake;Stippe;26;414.41;5402.41
+Lukas_Pose;11000;15;2026-01-15;16;295596;Moskitosee;Laufpose;28;409.38;8018.16
+Lukas_Pose;11000;30;2026-01-30;18;548057;Windenbach;Stippe;28;523.56;11056.91
+Lukas_Pose;11000;45;2026-02-14;19;726054;Alter Festungssee;Laufpose;28;159.96;16121.26
+Lukas_Pose;11000;60;2026-03-01;20;970116;Belaja;Stippe;28;321.69;19996.90
+Lukas_Pose;11000;75;2026-03-16;20;1182555;Alter Festungssee;Laufpose;28;232.82;23314.88
+Lukas_Pose;11000;120;2026-04-30;22;2033590;Alter Festungssee;Stippe;28;327.95;36280.79
+Lukas_Pose;11000;135;2026-05-15;22;2265663;Moskitosee;Laufpose;28;306.03;41026.63
+Lukas_Pose;11000;150;2026-05-30;22;2564985;Bärensee;Stippe;28;367.82;44891.61
+Lukas_Pose;11000;165;2026-06-14;23;2784920;Alter Festungssee;Laufpose;28;311.72;50830.30
+Lukas_Pose;11000;180;2026-06-29;23;3042254;Moskitosee;Stippe;28;479.67;55679.46
+Lukas_Pose;11000;225;2026-08-13;24;3739575;Kuori;Laufpose;28;108.07;65342.74
+Lukas_Pose;11000;240;2026-08-28;24;4033605;Moskitosee;Stippe;28;344.90;70018.92
+Lukas_Pose;11000;255;2026-09-12;24;4328347;Kuori;Laufpose;28;964.71;74470.23
+Lukas_Pose;11000;270;2026-09-27;25;4614029;Moskitosee;Stippe;28;210.13;78203.60
+Lukas_Pose;11000;285;2026-10-12;25;4814944;Kuori;Laufpose;28;1085.72;83778.59
+Lukas_Pose;11000;330;2026-11-26;25;5788193;Moskitosee;Stippe;28;346.87;101204.33
+Lukas_Pose;11000;345;2026-12-11;26;5996209;Sura;Laufpose;28;506.91;106325.71
+Lukas_Pose;11000;360;2026-12-26;26;6273064;Moskitosee;Stippe;28;309.92;109970.98
+Markus_Grund;11100;1;2026-01-01;8;8980;Windenbach;Einfache Grundmontage;24;285.68;5273.68
+Markus_Grund;11100;15;2026-01-15;16;293604;Belaja;Pop-Up;28;279.64;7847.28
+Markus_Grund;11100;30;2026-01-30;18;579195;Alter Festungssee;Pop-Up;28;69.83;14220.10
+Markus_Grund;11100;45;2026-02-14;20;918296;Bärensee;Snowman;28;349.26;21268.72
+Markus_Grund;11100;60;2026-03-01;20;1154921;Kuori;Snowman;28;175.87;25859.08
+Markus_Grund;11100;75;2026-03-16;21;1410210;Belaja;Haarmontage;28;278.09;31824.08
+Markus_Grund;11100;120;2026-04-30;22;2232225;Belaja;Method Feeder;28;448.38;45543.34
+Markus_Grund;11100;135;2026-05-15;22;2546705;Elk Lake;Schlaufenmontage;28;527.95;51423.05
+Markus_Grund;11100;150;2026-05-30;23;2817523;Wolchow;Schlaufenmontage;28;213.18;57704.79
+Markus_Grund;11100;165;2026-06-14;23;3039520;Belaja;Inline;28;331.40;61443.95
+Markus_Grund;11100;180;2026-06-29;23;3309998;Elk Lake;Inline;28;403.18;66630.21
+Markus_Grund;11100;225;2026-08-13;24;4236112;Bärensee;Einfache Grundmontage;28;308.00;82512.34
+Markus_Grund;11100;240;2026-08-28;25;4619493;Elk Lake;Einfache Grundmontage;28;361.83;88243.31
+Markus_Grund;11100;255;2026-09-12;25;4936770;Bärensee;Pop-Up;28;383.78;93005.41
+Markus_Grund;11100;270;2026-09-27;25;5208068;Elk Lake;Pop-Up;28;393.53;98111.76
+Markus_Grund;11100;285;2026-10-12;25;5532352;Bärensee;Snowman;28;255.81;104360.14
+Markus_Grund;11100;330;2026-11-26;26;6564607;Wolchow;Haarmontage;28;345.58;121398.22
+Markus_Grund;11100;345;2026-12-11;26;6908817;Ladogasee;Method Feeder;28;251.45;126094.83
+Markus_Grund;11100;360;2026-12-26;27;7306570;Elk Lake;Method Feeder;28;609.49;132044.07
+Jonas_Spin;11200;1;2026-01-01;1;0;Moskitosee;Spinner/Blinker/Wobbler;0;0.00;4988.00
+Jonas_Spin;11200;15;2026-01-15;1;0;Windenbach;Spinner/Blinker/Wobbler;0;0.00;4976.00
+Jonas_Spin;11200;30;2026-01-30;1;0;Windenbach;Spinner/Blinker/Wobbler;0;0.00;4952.00
+Jonas_Spin;11200;45;2026-02-14;1;0;Windenbach;Spinner/Blinker/Wobbler;0;0.00;4928.00
+Jonas_Spin;11200;60;2026-03-01;1;0;Windenbach;Spinner/Blinker/Wobbler;0;0.00;4904.00
+Jonas_Spin;11200;75;2026-03-16;1;0;Windenbach;Spinner/Blinker/Wobbler;0;0.00;4868.00
+Jonas_Spin;11200;120;2026-04-30;12;77309;Windenbach;Spinner/Blinker/Wobbler;0;0.00;7363.30
+Jonas_Spin;11200;135;2026-05-15;15;191161;Windenbach;Jig-Montage;0;0.00;10268.67
+Jonas_Spin;11200;150;2026-05-30;17;374368;Windenbach;Wacky-Rig;0;0.00;15393.33
+Jonas_Spin;11200;165;2026-06-14;18;520993;Bärensee;Wacky-Rig;0;0.00;20437.27
+Jonas_Spin;11200;180;2026-06-29;19;687838;Moskitosee;Sbirolino;0;0.00;24557.52
+Jonas_Spin;11200;225;2026-08-13;20;1064568;Alter Festungssee;Spinner/Blinker/Wobbler;0;0.00;36236.59
+Jonas_Spin;11200;240;2026-08-28;21;1262679;Windenbach;Jig-Montage;0;0.00;42867.90
+Jonas_Spin;11200;255;2026-09-12;21;1385300;Elk Lake;Jig-Montage;0;0.00;47534.35
+Jonas_Spin;11200;270;2026-09-27;21;1550682;Moskitosee;Texas-Rig;28;747.80;53660.57
+Jonas_Spin;11200;285;2026-10-12;21;1690875;Wolchow;Texas-Rig;28;707.37;57706.46
+Jonas_Spin;11200;330;2026-11-26;22;2113125;Donez;Drop-Shot;28;1296.93;74198.19
+Jonas_Spin;11200;345;2026-12-11;22;2283635;Kuori;Drop-Shot;28;827.84;78483.89
+Jonas_Spin;11200;360;2026-12-26;22;2397465;Windenbach;Wacky-Rig;0;0.00;81962.95
+Tim_Allround;11300;1;2026-01-01;8;11116;Elk Lake;Stippe;27;376.41;5364.41
+Tim_Allround;11300;15;2026-01-15;14;162495;Alter Festungssee;Spinnfischen;0;0.00;7361.69
+Tim_Allround;11300;30;2026-01-30;16;315996;Alter Festungssee;Stippe;28;406.66;9732.45
+Tim_Allround;11300;45;2026-02-14;18;569268;Bärensee;Spinnfischen;0;0.00;14353.28
+Tim_Allround;11300;60;2026-03-01;20;819688;Wolchow;Stippe;28;287.01;19602.79
+Tim_Allround;11300;75;2026-03-16;20;950644;Bärensee;Spinnfischen;0;0.00;22621.51
+Tim_Allround;11300;120;2026-04-30;21;1505442;Alter Festungssee;Stippe;28;577.11;34947.05
+Tim_Allround;11300;135;2026-05-15;21;1700908;Windenbach;Spinnfischen;0;0.00;40001.66
+Tim_Allround;11300;150;2026-05-30;22;1959701;Moskitosee;Stippe;28;344.64;45766.16
+Tim_Allround;11300;165;2026-06-14;22;2146912;Bärensee;Spinnfischen;0;0.00;48682.03
+Tim_Allround;11300;180;2026-06-29;22;2276934;Alter Festungssee;Stippe;28;350.26;52573.59
+Tim_Allround;11300;225;2026-08-13;23;2826664;Alter Festungssee;Spinnfischen;0;0.00;62707.69
+Tim_Allround;11300;240;2026-08-28;23;3073953;Moskitosee;Stippe;28;312.56;66970.67
+Tim_Allround;11300;255;2026-09-12;23;3198866;Bärensee;Spinnfischen;0;0.00;69253.57
+Tim_Allround;11300;270;2026-09-27;23;3304798;Alter Festungssee;Stippe;28;247.51;72565.74
+Tim_Allround;11300;285;2026-10-12;23;3462915;Moskitosee;Spinnfischen;0;0.00;76105.57
+Tim_Allround;11300;330;2026-11-26;24;3891746;Alter Festungssee;Stippe;28;384.80;87668.55
+Tim_Allround;11300;345;2026-12-11;24;4036182;Donez;Spinnfischen;0;0.00;91410.38
+Tim_Allround;11300;360;2026-12-26;24;4195567;Alter Festungssee;Stippe;28;509.66;94556.11

@@ -1,0 +1,361 @@
+﻿Fang_Nr;Gewässer;Loc;Spot;Tiefe_m;Methode;Rig;Rig_ID;Köder_ID;Köder_DE;Gefangener_Fisch_Key;Gefangener_Fisch_DE;Gewicht_g;Grade;Status
+1;Moskitosee;克马羚诺也湖;428:357;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;s.bream;Güster;147;2;GEFANGEN
+2;Moskitosee;克马羚诺也湖;428:357;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;42;2;GEFANGEN
+3;Moskitosee;克马羚诺也湖;436:245;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;bloodworm;Blutwurm;ruffe;Kaulbarsch;117;2;GEFANGEN
+4;Moskitosee;克马羚诺也湖;436:245;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;vjun;Schlammpeitzger;79;2;GEFANGEN
+5;Moskitosee;克马羚诺也湖;433:420;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;e.chub;Döbel;2858;2;GEFANGEN
+6;Moskitosee;克马羚诺也湖;433:420;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.roach;Rotauge;255;2;GEFANGEN
+7;Moskitosee;克马羚诺也湖;434:418;7.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;m_carp;Spiegelkarpfen;7312;2;GEFANGEN
+8;Moskitosee;克马羚诺也湖;434:418;7.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;m_carp;Spiegelkarpfen;20327;2;GEFANGEN
+9;Moskitosee;克马羚诺也湖;401:285;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;s.orfe;Aland;4691;3;GEFANGEN
+10;Moskitosee;克马羚诺也湖;401:285;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;n.pike;Hecht;12951;3;GEFANGEN
+11;Moskitosee;克马羚诺也湖;258:388;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;s.bream;Güster;199;2;GEFANGEN
+12;Moskitosee;克马羚诺也湖;258:388;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;vjun;Schlammpeitzger;123;2;GEFANGEN
+13;Moskitosee;克马羚诺也湖;273:451;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;vjun;Schlammpeitzger;89;2;GEFANGEN
+14;Moskitosee;克马羚诺也湖;273:451;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;crucian;Giebel;1173;2;GEFANGEN
+15;Moskitosee;克马羚诺也湖;434:427;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;m_carp;Spiegelkarpfen;21149;2;GEFANGEN
+16;Moskitosee;克马羚诺也湖;434:427;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;m_carp;Spiegelkarpfen;15002;2;GEFANGEN
+17;Moskitosee;克马羚诺也湖;434:427;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;m_carp;Spiegelkarpfen;23103;2;GEFANGEN
+18;Moskitosee;克马羚诺也湖;434:427;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;e.chub;Döbel;951;2;GEFANGEN
+19;Moskitosee;克马羚诺也湖;318:396;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;c.roach;Rotauge;508;2;GEFANGEN
+20;Moskitosee;克马羚诺也湖;318:396;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;m_carp;Spiegelkarpfen;7971;2;GEFANGEN
+21;Elk Lake;埃尔克湖;152:298;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;black_crappie;Schwarzer Crappie;1812;3;GEFANGEN
+22;Elk Lake;埃尔克湖;152:298;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;hjig_2847;hjig_2847;bp_bass;Augenfleckenkammbarsch;2731;2;GEFANGEN
+23;Elk Lake;埃尔克湖;539:425;1.0 m;Spinnfischen;Spinn-Montage / Jig;30;hjig_2847;hjig_2847;fwdrum;Süßwassertrommler;11312;2;GEFANGEN
+24;Elk Lake;埃尔克湖;539:425;1.0 m;Spinnfischen;Spinn-Montage / Jig;30;softplastic_2610;softplastic_2610;black_crappie;Schwarzer Crappie;440;2;GEFANGEN
+25;Elk Lake;埃尔克湖;521:492;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;fhcatfish;Flachkopfwels;4924;2;GEFANGEN
+26;Elk Lake;埃尔克湖;521:492;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;hjig_2847;hjig_2847;warm;Warmouth;261;2;GEFANGEN
+27;Elk Lake;埃尔克湖;437:386;3.0 m;Spinnfischen;Spinn-Montage / Jig;30;hjig_2847;hjig_2847;hs_bass;Streifenbarsch;4124;2;GEFANGEN
+28;Elk Lake;埃尔克湖;437:386;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ch_catfish;Getüpfelter Gabelwels;13350;2;GEFANGEN
+29;Elk Lake;埃尔克湖;359:313;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;hjig_2847;hjig_2847;ch_catfish;Getüpfelter Gabelwels;1718;2;GEFANGEN
+30;Elk Lake;埃尔克湖;359:313;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;resfish;Rotohr-Sonnenbarsch;362;2;GEFANGEN
+31;Elk Lake;埃尔克湖;440:388;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_w_1443;topwater_w_1443;hs_bass;Streifenbarsch;8755;3;GEFANGEN
+32;Elk Lake;埃尔克湖;440:388;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;softplastic_2610;softplastic_2610;hs_bass;Streifenbarsch;2041;2;GEFANGEN
+33;Elk Lake;埃尔克湖;542:445;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;spinner_2712;spinner_2712;black_crappie;Schwarzer Crappie;522;2;GEFANGEN
+34;Elk Lake;埃尔克湖;542:445;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;warm;Warmouth;333;2;GEFANGEN
+35;Elk Lake;埃尔克湖;307:318;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fish_pieces;Fischstücke;ch_catfish;Getüpfelter Gabelwels;10131;2;GEFANGEN
+36;Elk Lake;埃尔克湖;307:318;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;black_crappie;Schwarzer Crappie;1816;3;GEFANGEN
+37;Elk Lake;埃尔克湖;193:339;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;hjig_2847;hjig_2847;resfish;Rotohr-Sonnenbarsch;777;2;GEFANGEN
+38;Elk Lake;埃尔克湖;193:339;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;fhcatfish;Flachkopfwels;3915;2;GEFANGEN
+39;Elk Lake;埃尔克湖;322:358;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_c_2330;plug_c_2330;hs_bass;Streifenbarsch;11076;4;GEFANGEN
+40;Elk Lake;埃尔克湖;322:358;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_w_1443;topwater_w_1443;hs_bass;Streifenbarsch;2324;2;GEFANGEN
+41;Windenbach;惟有诺克河;36:-21;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;c_bleak;Laube;58;2;GEFANGEN
+42;Windenbach;惟有诺克河;36:-21;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;maggot_caster;Zauberer;bream;Brachse;1668;2;GEFANGEN
+43;Windenbach;惟有诺克河;115:100;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;freshwater_mussel;Flussmuschel;169;2;GEFANGEN
+44;Windenbach;惟有诺克河;115:100;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;crawfish;Flusskrebs;186;2;GEFANGEN
+45;Windenbach;惟有诺克河;-4:92;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_p_1480;topwater_p_1480;asp;Rapfen;1750;2;GEFANGEN
+46;Windenbach;惟有诺克河;-4:92;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;perch;Flussbarsch;896;2;GEFANGEN
+47;Windenbach;惟有诺克河;-60:74;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;dace;Hasel;280;3;GEFANGEN
+48;Windenbach;惟有诺克河;-60:74;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;tench;Schleie;1019;2;GEFANGEN
+49;Windenbach;惟有诺克河;9:74;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;freshwater_mussel;Flussmuschel;98;2;GEFANGEN
+50;Windenbach;惟有诺克河;9:74;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;watergrass;Algen;freshwater_mussel;Flussmuschel;94;2;GEFANGEN
+51;Windenbach;惟有诺克河;105:124;2.5 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;e.chub;Döbel;932;2;GEFANGEN
+52;Windenbach;惟有诺克河;105:124;2.5 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;e.pikeperch;Zander;3684;2;GEFANGEN
+53;Windenbach;惟有诺克河;3:111;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;wa_bream;Zobel;240;2;GEFANGEN
+54;Windenbach;惟有诺克河;3:111;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;wa_bream;Zobel;602;3;GEFANGEN
+55;Windenbach;惟有诺克河;-123:-15;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;dreissena;Fluss-Wandermuschel;106;2;GEFANGEN
+56;Windenbach;惟有诺克河;-123:-15;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;64;2;GEFANGEN
+57;Windenbach;惟有诺克河;-60:72;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;tench;Schleie;5457;3;GEFANGEN
+58;Windenbach;惟有诺克河;-60:72;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;c_nase;Nase;646;2;GEFANGEN
+59;Windenbach;惟有诺克河;-124:-13;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;cheese_cube;Käsewürfel;c.roach;Rotauge;292;2;GEFANGEN
+60;Windenbach;惟有诺克河;-124:-13;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;freshwater_mussel;Flussmuschel;132;2;GEFANGEN
+61;Alter Festungssee;旧奥斯特罗格湖;292:252;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;170;3;GEFANGEN
+62;Alter Festungssee;旧奥斯特罗格湖;292:252;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;s.bream;Güster;164;2;GEFANGEN
+63;Alter Festungssee;旧奥斯特罗格湖;124:168;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;perch;Flussbarsch;742;2;GEFANGEN
+64;Alter Festungssee;旧奥斯特罗格湖;124:168;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;24;1;GEFANGEN
+65;Alter Festungssee;旧奥斯特罗格湖;52:320;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;w_catfish;Wels;17870;2;GEFANGEN
+66;Alter Festungssee;旧奥斯特罗格湖;52:320;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;burbot;Quappe;4681;2;GEFANGEN
+67;Alter Festungssee;旧奥斯特罗格湖;142:138;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;c.roach;Rotauge;451;2;GEFANGEN
+68;Alter Festungssee;旧奥斯特罗格湖;142:138;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.roach;Rotauge;1472;3;GEFANGEN
+69;Alter Festungssee;旧奥斯特罗格湖;104:179;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;86;2;GEFANGEN
+70;Alter Festungssee;旧奥斯特罗格湖;104:179;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;54;2;GEFANGEN
+71;Alter Festungssee;旧奥斯特罗格湖;180:300;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;tench;Schleie;3222;2;GEFANGEN
+72;Alter Festungssee;旧奥斯特罗格湖;180:300;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;carp;Schuppenkarpfen;13331;2;GEFANGEN
+73;Alter Festungssee;旧奥斯特罗格湖;96:320;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;c.carp;Karausche;647;2;GEFANGEN
+74;Alter Festungssee;旧奥斯特罗格湖;96:320;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;c.carp;Karausche;889;2;GEFANGEN
+75;Alter Festungssee;旧奥斯特罗格湖;123:185;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;c.roach;Rotauge;813;2;GEFANGEN
+76;Alter Festungssee;旧奥斯特罗格湖;123:185;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;carp;Schuppenkarpfen;2731;2;GEFANGEN
+77;Alter Festungssee;旧奥斯特罗格湖;235:108;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;crucian;Giebel;510;2;GEFANGEN
+78;Alter Festungssee;旧奥斯特罗格湖;235:108;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;carp;Schuppenkarpfen;14909;2;GEFANGEN
+79;Alter Festungssee;旧奥斯特罗格湖;231:101;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;carp;Schuppenkarpfen;2805;2;GEFANGEN
+80;Alter Festungssee;旧奥斯特罗格湖;231:101;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;a.sleeper;Schläfergrundel;186;2;GEFANGEN
+81;Belaja;白河;390:245;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;perch;Flussbarsch;361;2;GEFANGEN
+82;Belaja;白河;390:245;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;maggot_caster;Zauberer;crucian;Giebel;474;2;GEFANGEN
+83;Belaja;白河;303:118;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;wa_bream;Zobel;208;2;GEFANGEN
+84;Belaja;白河;303:118;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;wa_bream;Zobel;132;2;GEFANGEN
+85;Belaja;白河;389:233;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;sig_p;Kleine Bodenrenke;3875;2;GEFANGEN
+86;Belaja;白河;389:233;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;e.pikeperch;Zander;2720;2;GEFANGEN
+87;Belaja;白河;316:228;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_p_1480;topwater_p_1480;perch;Flussbarsch;1286;2;GEFANGEN
+88;Belaja;白河;316:228;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;s.orfe;Aland;688;2;GEFANGEN
+89;Belaja;白河;333:234;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;s.orfe;Aland;1789;2;GEFANGEN
+90;Belaja;白河;333:234;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;crawfish;Flusskrebs;121;2;GEFANGEN
+91;Belaja;白河;375:232;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;bream;Brachse;4064;2;GEFANGEN
+92;Belaja;白河;375:232;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;bream;Brachse;1214;2;GEFANGEN
+93;Belaja;白河;372:204;1.8 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.carp;Karausche;834;2;GEFANGEN
+94;Belaja;白河;372:204;1.8 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;watergrass;Algen;s.bream;Güster;331;2;GEFANGEN
+95;Belaja;白河;376:248;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;carp;Schuppenkarpfen;1233;2;GEFANGEN
+96;Belaja;白河;376:248;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;perch;Flussbarsch;459;2;GEFANGEN
+97;Belaja;白河;303:118;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;wa_bream;Zobel;434;2;GEFANGEN
+98;Belaja;白河;303:118;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;perch;Flussbarsch;675;2;GEFANGEN
+99;Belaja;白河;370:206;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;freshwater_mussel;Flussmuschel;134;2;GEFANGEN
+100;Belaja;白河;370:206;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_volh;Wolchow-Mistwurm;crawfish;Flusskrebs;19;1;GEFANGEN
+101;Kuori;廓里湖;84:28;6.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;chartus_kuoriius;Seesaibling Kuorsky;1167;2;GEFANGEN
+102;Kuori;廓里湖;84:28;6.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;gc_smelt;Seeforelle;6625;2;GEFANGEN
+103;Kuori;廓里湖;116:-76;4.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;58;2;GEFANGEN
+104;Kuori;廓里湖;116:-76;4.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;108;2;GEFANGEN
+105;Kuori;廓里湖;42:41;7.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;97;2;GEFANGEN
+106;Kuori;廓里湖;42:41;7.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;47;2;GEFANGEN
+107;Kuori;廓里湖;34:-7;9.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fish_pieces;Fischstücke;burbot;Quappe;4673;2;GEFANGEN
+108;Kuori;廓里湖;34:-7;9.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;burbot;Quappe;3419;2;GEFANGEN
+109;Kuori;廓里湖;-132:44;4.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;caddisfly;Köcherfliegenlarve;ruffe;Kaulbarsch;52;2;GEFANGEN
+110;Kuori;廓里湖;-132:44;4.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;naiad;Eintagsfliegenlarve;c.roach;Rotauge;575;2;GEFANGEN
+111;Kuori;廓里湖;90:42;9.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;sevan_trout;Sewan-Forelle;5548;2;GEFANGEN
+112;Kuori;廓里湖;90:42;9.0 m;Spinnfischen;Spinn-Montage / Jig;30;hm_pl_min_75f_006_lq;hm_pl_min_75f_006_lq;sevan_trout;Sewan-Forelle;1208;2;GEFANGEN
+113;Kuori;廓里湖;76:-68;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;bream;Brachse;3234;2;GEFANGEN
+114;Kuori;廓里湖;76:-68;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;golyan;Sumpfelritze;66;2;GEFANGEN
+115;Kuori;廓里湖;84:-60;14.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;carp;Schuppenkarpfen;1574;2;GEFANGEN
+116;Kuori;廓里湖;84:-60;14.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;carp;Schuppenkarpfen;5092;2;GEFANGEN
+117;Kuori;廓里湖;-27:7;14.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;crucian;Giebel;392;2;GEFANGEN
+118;Kuori;廓里湖;-27:7;14.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;crucian;Giebel;1547;2;GEFANGEN
+119;Kuori;廓里湖;118:67;14.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;crucian;Giebel;902;2;GEFANGEN
+120;Kuori;廓里湖;118:67;14.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;crucian;Giebel;1574;2;GEFANGEN
+121;Bärensee;梅德韦杰湖;212:228;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;carp;Schuppenkarpfen;3121;2;GEFANGEN
+122;Bärensee;梅德韦杰湖;212:228;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;g_carp;Weißer Amur;15552;2;GEFANGEN
+123;Bärensee;梅德韦杰湖;209:312;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;s.orfe;Aland;2298;2;GEFANGEN
+124;Bärensee;梅德韦杰湖;209:312;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;166;3;GEFANGEN
+125;Bärensee;梅德韦杰湖;273:330;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;freshwater_mussel;Flussmuschel;80;2;GEFANGEN
+126;Bärensee;梅德韦杰湖;273:330;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;watergrass;Algen;g_carp;Weißer Amur;9553;2;GEFANGEN
+127;Bärensee;梅德韦杰湖;210:231;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;m_carp;Spiegelkarpfen;4258;2;GEFANGEN
+128;Bärensee;梅德韦杰湖;210:231;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;m_carp;Spiegelkarpfen;4090;2;GEFANGEN
+129;Bärensee;梅德韦杰湖;271:340;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;n.pike;Hecht;2694;2;GEFANGEN
+130;Bärensee;梅德韦杰湖;271:340;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;n.pike;Hecht;5560;2;GEFANGEN
+131;Bärensee;梅德韦杰湖;196:244;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;carp;Schuppenkarpfen;1259;2;GEFANGEN
+132;Bärensee;梅德韦杰湖;196:244;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;bream;Brachse;4233;2;GEFANGEN
+133;Bärensee;梅德韦杰湖;268:164;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;bream;Brachse;4260;2;GEFANGEN
+134;Bärensee;梅德韦杰湖;268:164;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;crucian;Giebel;1024;2;GEFANGEN
+135;Bärensee;梅德韦杰湖;272:337;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;m_carp;Spiegelkarpfen;15782;2;GEFANGEN
+136;Bärensee;梅德韦杰湖;272:337;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;m_carp;Spiegelkarpfen;4566;2;GEFANGEN
+137;Bärensee;梅德韦杰湖;252:156;4.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;g_carp;Weißer Amur;8825;2;GEFANGEN
+138;Bärensee;梅德韦杰湖;252:156;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;g_carp;Weißer Amur;17089;2;GEFANGEN
+139;Bärensee;梅德韦杰湖;260:140;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;c.carp;Karausche;1700;2;GEFANGEN
+140;Bärensee;梅德韦杰湖;260:140;4.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;n_carp;Lederkarpfen;5449;2;GEFANGEN
+141;Wolchow;沃尔霍夫河;510:549;3.5 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;vendace;Zwergmaräne;443;2;GEFANGEN
+142;Wolchow;沃尔霍夫河;510:549;3.5 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;perch;Flussbarsch;1279;2;GEFANGEN
+143;Wolchow;沃尔霍夫河;487:550;3.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;23;1;GEFANGEN
+144;Wolchow;沃尔霍夫河;487:550;3.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;s.bream;Güster;454;2;GEFANGEN
+145;Wolchow;沃尔霍夫河;510:549;6.0 m;Spinnfischen;Spinn-Montage / Jig;30;crank_s_1908;crank_s_1908;e.pikeperch;Zander;2202;2;GEFANGEN
+146;Wolchow;沃尔霍夫河;510:549;6.0 m;Spinnfischen;Spinn-Montage / Jig;30;wacky_worm_1446;wacky_worm_1446;e.pikeperch;Zander;1593;2;GEFANGEN
+147;Wolchow;沃尔霍夫河;644:461;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;crawfish;Flusskrebs;100;2;GEFANGEN
+148;Wolchow;沃尔霍夫河;644:461;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;gudgeon;Gründling;82;2;GEFANGEN
+149;Wolchow;沃尔霍夫河;317:260;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;dace;Hasel;107;2;GEFANGEN
+150;Wolchow;沃尔霍夫河;317:260;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;maggot_caster;Zauberer;ruffe;Kaulbarsch;115;2;GEFANGEN
+151;Wolchow;沃尔霍夫河;355:340;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fish_pieces;Fischstücke;a.sleeper;Schläfergrundel;404;3;GEFANGEN
+152;Wolchow;沃尔霍夫河;355:340;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;b_bream;Zope;478;2;GEFANGEN
+153;Wolchow;沃尔霍夫河;512:487;6.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fish_pieces;Fischstücke;burbot;Quappe;4321;2;GEFANGEN
+154;Wolchow;沃尔霍夫河;512:487;6.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;c.carp;Karausche;2088;3;GEFANGEN
+155;Wolchow;沃尔霍夫河;356:380;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.carp;Karausche;353;2;GEFANGEN
+156;Wolchow;沃尔霍夫河;356:380;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;carp;Schuppenkarpfen;1215;2;GEFANGEN
+157;Wolchow;沃尔霍夫河;494:91;3.5 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_p_1480;topwater_p_1480;asp;Rapfen;1548;2;GEFANGEN
+158;Wolchow;沃尔霍夫河;494:91;3.5 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;s.orfe;Aland;959;2;GEFANGEN
+159;Wolchow;沃尔霍夫河;805:542;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;frog;Grasfrosch;168;2;GEFANGEN
+160;Wolchow;沃尔霍夫河;805:542;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.carp;Karausche;50;1;GEFANGEN
+161;Donez;北顿涅茨河;542:636;3.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_p_1480;topwater_p_1480;s.orfe;Aland;2151;2;GEFANGEN
+162;Donez;北顿涅茨河;542:636;3.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;asp;Rapfen;5356;2;GEFANGEN
+163;Donez;北顿涅茨河;476:730;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;freshwater_mussel;Flussmuschel;142;2;GEFANGEN
+164;Donez;北顿涅茨河;476:730;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;watergrass;Algen;g_carp;Weißer Amur;8035;2;GEFANGEN
+165;Donez;北顿涅茨河;308:756;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;s.orfe;Aland;1497;2;GEFANGEN
+166;Donez;北顿涅茨河;308:756;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;gudgeon;Gründling;59;2;GEFANGEN
+167;Donez;北顿涅茨河;396:839;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;freshwater_mussel;Flussmuschel;164;2;GEFANGEN
+168;Donez;北顿涅茨河;396:839;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;scolytinae;Borkenkäferlarve;s.bream;Güster;110;1;GEFANGEN
+169;Donez;北顿涅茨河;100:827;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;perch;Flussbarsch;537;2;GEFANGEN
+170;Donez;北顿涅茨河;100:827;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;maggot_caster;Zauberer;gudgeon;Gründling;153;3;GEFANGEN
+171;Donez;北顿涅茨河;628:612;2.1 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c_nase;Nase;646;2;GEFANGEN
+172;Donez;北顿涅茨河;628:612;2.1 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;gudgeon;Gründling;28;2;GEFANGEN
+173;Donez;北顿涅茨河;805:463;3.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;s.orfe;Aland;1455;2;GEFANGEN
+174;Donez;北顿涅茨河;805:463;3.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;perch;Flussbarsch;1442;2;GEFANGEN
+175;Donez;北顿涅茨河;141:726;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;crucian;Giebel;2104;3;GEFANGEN
+176;Donez;北顿涅茨河;141:726;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;scolytinae;Borkenkäferlarve;c.roach;Rotauge;872;2;GEFANGEN
+177;Donez;北顿涅茨河;804:420;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;common_carp;Wildkarpfen;7211;2;GEFANGEN
+178;Donez;北顿涅茨河;804:420;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;freshwater_mussel;Flussmuschel;137;2;GEFANGEN
+179;Donez;北顿涅茨河;420:524;6.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;crucian;Giebel;434;2;GEFANGEN
+180;Donez;北顿涅茨河;420:524;6.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;crucian;Giebel;1590;2;GEFANGEN
+181;Sura;苏拉河;516:191;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;s.orfe;Aland;554;2;GEFANGEN
+182;Sura;苏拉河;516:191;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;maggot_caster;Zauberer;s.bream;Güster;200;2;GEFANGEN
+183;Sura;苏拉河;580:292;2.4 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;b_bream;Zope;423;2;GEFANGEN
+184;Sura;苏拉河;580:292;2.4 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;72;2;GEFANGEN
+185;Sura;苏拉河;46:355;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;c.roach;Rotauge;1196;2;GEFANGEN
+186;Sura;苏拉河;46:355;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;scolytinae;Borkenkäferlarve;s.bream;Güster;379;2;GEFANGEN
+187;Sura;苏拉河;379:126;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_p_1480;topwater_p_1480;n.pike;Hecht;2316;2;GEFANGEN
+188;Sura;苏拉河;379:126;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;perch;Flussbarsch;735;2;GEFANGEN
+189;Sura;苏拉河;132:420;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;perch;Flussbarsch;706;2;GEFANGEN
+190;Sura;苏拉河;132:420;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;b_bream;Zope;227;2;GEFANGEN
+191;Sura;苏拉河;68:383;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.roach;Rotauge;712;2;GEFANGEN
+192;Sura;苏拉河;68:383;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;watergrass;Algen;freshwater_mussel;Flussmuschel;34;1;GEFANGEN
+193;Sura;苏拉河;207:294;2.4 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;crucian;Giebel;1670;2;GEFANGEN
+194;Sura;苏拉河;207:294;2.4 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;c.roach;Rotauge;350;2;GEFANGEN
+195;Sura;苏拉河;77:260;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;gudgeon;Gründling;44;2;GEFANGEN
+196;Sura;苏拉河;77:260;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;gudgeon;Gründling;54;2;GEFANGEN
+197;Sura;苏拉河;140:271;3.5 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;n.pike;Hecht;8151;2;GEFANGEN
+198;Sura;苏拉河;140:271;3.5 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;perch;Flussbarsch;291;2;GEFANGEN
+199;Sura;苏拉河;408:125;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;plt_cb_cwf14;plt_cb_cwf14;bh_carp;Marmorkarpfen;71;1;GEFANGEN
+200;Sura;苏拉河;408:125;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_op_cm_sl14;boils_op_cm_sl14;bh_carp;Marmorkarpfen;7879;2;GEFANGEN
+201;Ladogasee;拉多加湖;124:261;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;caddisfly;Köcherfliegenlarve;perch;Flussbarsch;759;2;GEFANGEN
+202;Ladogasee;拉多加湖;124:261;1.5 m;Spinnfischen;Spinn-Montage / Jig;30;wacky_worm_1447;wacky_worm_1447;w_catfish;Wels;1956;2;GEFANGEN
+203;Ladogasee;拉多加湖;348:297;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;e.chub;Döbel;719;2;GEFANGEN
+204;Ladogasee;拉多加湖;348:297;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;e.pikeperch;Zander;7396;2;GEFANGEN
+205;Ladogasee;拉多加湖;492:52;5.4 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;burbot;Quappe;9160;3;GEFANGEN
+206;Ladogasee;拉多加湖;492:52;5.4 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;70;2;GEFANGEN
+207;Ladogasee;拉多加湖;320:178;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;crank_s_1908;crank_s_1908;e.pikeperch;Zander;9003;3;GEFANGEN
+208;Ladogasee;拉多加湖;320:178;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;wacky_worm_1446;wacky_worm_1446;salvel_l;Bachsaibling;1019;2;GEFANGEN
+209;Ladogasee;拉多加湖;300:276;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;perch;Flussbarsch;1204;2;GEFANGEN
+210;Ladogasee;拉多加湖;300:276;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.roach;Rotauge;1674;3;GEFANGEN
+211;Ladogasee;拉多加湖;132:228;5.4 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;perch;Flussbarsch;1135;2;GEFANGEN
+212;Ladogasee;拉多加湖;132:228;5.4 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;c.carp;Karausche;1526;2;GEFANGEN
+213;Ladogasee;拉多加湖;460:100;17.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fish_pieces;Fischstücke;burbot;Quappe;4599;2;GEFANGEN
+214;Ladogasee;拉多加湖;460:100;17.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;133;2;GEFANGEN
+215;Ladogasee;拉多加湖;293:293;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;dace;Hasel;85;2;GEFANGEN
+216;Ladogasee;拉多加湖;293:293;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;maggot_caster;Zauberer;dace;Hasel;317;3;GEFANGEN
+217;Ladogasee;拉多加湖;270:184;2.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;caddisfly;Köcherfliegenlarve;ruffe;Kaulbarsch;110;2;GEFANGEN
+218;Ladogasee;拉多加湖;270:184;2.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;naiad;Eintagsfliegenlarve;ruffe;Kaulbarsch;90;2;GEFANGEN
+219;Ladogasee;拉多加湖;308:300;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;e.chub;Döbel;2532;2;GEFANGEN
+220;Ladogasee;拉多加湖;308:300;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;e.chub;Döbel;523;2;GEFANGEN
+221;Bernsteinsee;琥珀湖;452:750;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.roach;Rotauge;757;2;GEFANGEN
+222;Bernsteinsee;琥珀湖;452:750;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;e.chub;Döbel;797;2;GEFANGEN
+223;Bernsteinsee;琥珀湖;429:774;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;perch;Flussbarsch;303;2;GEFANGEN
+224;Bernsteinsee;琥珀湖;429:774;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;w_catfish;Wels;1166;2;GEFANGEN
+225;Bernsteinsee;琥珀湖;485:669;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;perch;Flussbarsch;2070;3;GEFANGEN
+226;Bernsteinsee;琥珀湖;485:669;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.roach;Rotauge;339;2;GEFANGEN
+227;Bernsteinsee;琥珀湖;628:524;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;56;2;GEFANGEN
+228;Bernsteinsee;琥珀湖;628:524;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;79;2;GEFANGEN
+229;Bernsteinsee;琥珀湖;841:663;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;m_carp;Spiegelkarpfen;5606;2;GEFANGEN
+230;Bernsteinsee;琥珀湖;841:663;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;g_carp;Weißer Amur;3487;2;GEFANGEN
+231;Bernsteinsee;琥珀湖;380:730;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;s.bream;Güster;637;2;GEFANGEN
+232;Bernsteinsee;琥珀湖;380:730;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;carp;Schuppenkarpfen;2065;2;GEFANGEN
+233;Bernsteinsee;琥珀湖;205:654;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;g_carp;Weißer Amur;2150;2;GEFANGEN
+234;Bernsteinsee;琥珀湖;205:654;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;tench;Schleie;3152;2;GEFANGEN
+235;Bernsteinsee;琥珀湖;517:812;4.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;g_carp;Weißer Amur;3727;2;GEFANGEN
+236;Bernsteinsee;琥珀湖;517:812;4.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;m_carp;Spiegelkarpfen;14429;2;GEFANGEN
+237;Bernsteinsee;琥珀湖;620:340;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;a.sleeper;Schläfergrundel;297;2;GEFANGEN
+238;Bernsteinsee;琥珀湖;620:340;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.carp;Karausche;1828;3;GEFANGEN
+239;Bernsteinsee;琥珀湖;196:652;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;c.carp;Karausche;1232;2;GEFANGEN
+240;Bernsteinsee;琥珀湖;196:652;4.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;tench;Schleie;691;2;GEFANGEN
+241;Ladoga-Archipel;拉多加湖群岛;730:1071;6.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;caddisfly;Köcherfliegenlarve;ruffe;Kaulbarsch;89;2;GEFANGEN
+242;Ladoga-Archipel;拉多加湖群岛;730:1071;6.0 m;Spinnfischen;Spinn-Montage / Jig;30;wacky_worm_1447;wacky_worm_1447;perch;Flussbarsch;697;2;GEFANGEN
+243;Ladoga-Archipel;拉多加湖群岛;1412:980;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;s.orfe;Aland;2418;2;GEFANGEN
+244;Ladoga-Archipel;拉多加湖群岛;1412:980;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;w_catfish;Wels;2616;2;GEFANGEN
+245;Ladoga-Archipel;拉多加湖群岛;593:1075;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;135;2;GEFANGEN
+246;Ladoga-Archipel;拉多加湖群岛;593:1075;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;57;2;GEFANGEN
+247;Ladoga-Archipel;拉多加湖群岛;703:1270;12.0 m;Spinnfischen;Spinn-Montage / Jig;30;crank_s_1908;crank_s_1908;e.pikeperch;Zander;9308;3;GEFANGEN
+248;Ladoga-Archipel;拉多加湖群岛;703:1270;12.0 m;Spinnfischen;Spinn-Montage / Jig;30;wacky_worm_1446;wacky_worm_1446;e.pikeperch;Zander;3707;2;GEFANGEN
+249;Ladoga-Archipel;拉多加湖群岛;2460:-4;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;perch;Flussbarsch;745;2;GEFANGEN
+250;Ladoga-Archipel;拉多加湖群岛;2460:-4;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;perch;Flussbarsch;2037;3;GEFANGEN
+251;Ladoga-Archipel;拉多加湖群岛;832:2322;15.6 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;s.orfe;Aland;600;2;GEFANGEN
+252;Ladoga-Archipel;拉多加湖群岛;832:2322;15.6 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;s.bream;Güster;237;2;GEFANGEN
+253;Ladoga-Archipel;拉多加湖群岛;155:1577;29.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fish_pieces;Fischstücke;burbot;Quappe;2610;2;GEFANGEN
+254;Ladoga-Archipel;拉多加湖群岛;155:1577;29.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;carp;Schuppenkarpfen;3668;2;GEFANGEN
+255;Ladoga-Archipel;拉多加湖群岛;832:2322;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;c_bleak;Laube;118;3;GEFANGEN
+256;Ladoga-Archipel;拉多加湖群岛;832:2322;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;maggot_caster;Zauberer;c_bleak;Laube;51;2;GEFANGEN
+257;Ladoga-Archipel;拉多加湖群岛;835:2331;15.6 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;caddisfly;Köcherfliegenlarve;c.roach;Rotauge;969;2;GEFANGEN
+258;Ladoga-Archipel;拉多加湖群岛;835:2331;15.6 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;naiad;Eintagsfliegenlarve;c_bleak;Laube;93;2;GEFANGEN
+259;Ladoga-Archipel;拉多加湖群岛;835:2331;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;s.orfe;Aland;412;1;GEFANGEN
+260;Ladoga-Archipel;拉多加湖群岛;835:2331;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;s.orfe;Aland;2085;2;GEFANGEN
+261;Achtuba;阿赫图巴河;716:524;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_p_1480;topwater_p_1480;asp;Rapfen;1185;2;GEFANGEN
+262;Achtuba;阿赫图巴河;716:524;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;asp;Rapfen;4549;2;GEFANGEN
+263;Achtuba;阿赫图巴河;635:550;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;dace;Hasel;90;2;GEFANGEN
+264;Achtuba;阿赫图巴河;635:550;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;91;2;GEFANGEN
+265;Achtuba;阿赫图巴河;225:709;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;123;2;GEFANGEN
+266;Achtuba;阿赫图巴河;225:709;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;watergrass;Algen;e_bream;Ostbrasse;887;2;GEFANGEN
+267;Achtuba;阿赫图巴河;707:482;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;g_carp;Weißer Amur;6278;2;GEFANGEN
+268;Achtuba;阿赫图巴河;707:482;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;c.roach;Rotauge;391;2;GEFANGEN
+269;Achtuba;阿赫图巴河;498:300;5.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;cheese_cube;Käsewürfel;s.bream;Güster;814;3;GEFANGEN
+270;Achtuba;阿赫图巴河;498:300;5.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;sterlet;Sterlet;6369;2;GEFANGEN
+271;Achtuba;阿赫图巴河;266:448;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;dace;Hasel;317;3;GEFANGEN
+272;Achtuba;阿赫图巴河;266:448;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;maggot_caster;Zauberer;bream;Brachse;1882;2;GEFANGEN
+273;Achtuba;阿赫图巴河;651:619;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;c.roach;Rotauge;1139;2;GEFANGEN
+274;Achtuba;阿赫图巴河;651:619;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;scolytinae;Borkenkäferlarve;stickleback_ss;Südlicher Neunstachliger Stichling;78;3;GEFANGEN
+275;Achtuba;阿赫图巴河;627:640;4.0 m;Grundangeln;Haarmontage / Method-Feeder;24;plt_cb_cwf14;plt_cb_cwf14;common_carp;Wildkarpfen;3076;2;GEFANGEN
+276;Achtuba;阿赫图巴河;627:640;4.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_op_cm_sl14;boils_op_cm_sl14;common_carp;Wildkarpfen;6917;2;GEFANGEN
+277;Achtuba;阿赫图巴河;348:623;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;gudgeon;Gründling;44;2;GEFANGEN
+278;Achtuba;阿赫图巴河;348:623;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;e.chub;Döbel;1709;2;GEFANGEN
+279;Achtuba;阿赫图巴河;709:476;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;scolytinae;Borkenkäferlarve;crucian;Giebel;1156;2;GEFANGEN
+280;Achtuba;阿赫图巴河;709:476;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;mayfly;Eintagsfliege;shemaya;Seelaube;508;2;GEFANGEN
+281;Kupfersee;铜湖;157:175;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;s.bream;Güster;311;2;GEFANGEN
+282;Kupfersee;铜湖;157:175;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;s.bream;Güster;486;2;GEFANGEN
+283;Kupfersee;铜湖;26:58;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;s.orfe;Aland;1461;2;GEFANGEN
+284;Kupfersee;铜湖;26:58;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;n.pike;Hecht;9351;2;GEFANGEN
+285;Kupfersee;铜湖;68:100;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fly;Fliegen;s.orfe;Aland;567;2;GEFANGEN
+286;Kupfersee;铜湖;68:100;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;c.carp;Karausche;1902;3;GEFANGEN
+287;Kupfersee;铜湖;145:126;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;tench;Schleie;2004;2;GEFANGEN
+288;Kupfersee;铜湖;145:126;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;c.carp;Karausche;756;2;GEFANGEN
+289;Kupfersee;铜湖;148:124;1.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;kw_tench;Kvolsdorfsky-Schleie;819;2;GEFANGEN
+290;Kupfersee;铜湖;148:124;1.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu8;boils_mm_bc_pu8;karasekarp;F1 Karpfen;1987;2;GEFANGEN
+291;Kupfersee;铜湖;94:142;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;n_carp;Lederkarpfen;11532;2;GEFANGEN
+292;Kupfersee;铜湖;94:142;3.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;m_carp;Spiegelkarpfen;9458;2;GEFANGEN
+293;Kupfersee;铜湖;198:156;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;c.carp;Karausche;1785;2;GEFANGEN
+294;Kupfersee;铜湖;198:156;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;karasekarp;F1 Karpfen;585;2;GEFANGEN
+295;Kupfersee;铜湖;108:72;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;c.carp;Karausche;586;2;GEFANGEN
+296;Kupfersee;铜湖;108:72;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_gh20;boils_mm_gh20;carp;Schuppenkarpfen;8067;2;GEFANGEN
+297;Kupfersee;铜湖;147:167;1.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;din_m_carp;Dinkelsbühler Spiegelkarpfen;10717;2;GEFANGEN
+298;Kupfersee;铜湖;147:167;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;crn_op_scy;crn_op_scy;c.carp;Karausche;1762;2;GEFANGEN
+299;Kupfersee;铜湖;197:164;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;porridge_pearl_barley;Graupenbrei;c.carp;Karausche;1665;2;GEFANGEN
+300;Kupfersee;铜湖;197:164;2.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;tench;Schleie;1016;2;GEFANGEN
+301;Untere Tunguska;下通古斯卡河;809:341;3.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;caddisfly;Köcherfliegenlarve;crucian;Giebel;1249;2;GEFANGEN
+302;Untere Tunguska;下通古斯卡河;809:341;3.0 m;Spinnfischen;Spinn-Montage / Jig;30;spinnerbaits_2217;spinnerbaits_2217;nelma;Nelma;21518;2;GEFANGEN
+303;Untere Tunguska;下通古斯卡河;188:642;5.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;a_omul;Arktische Maräne;984;2;GEFANGEN
+304;Untere Tunguska;下通古斯卡河;188:642;5.0 m;Spinnfischen;Spinn-Montage / Jig;30;plug_s_2367;plug_s_2367;burbot;Quappe;1864;2;GEFANGEN
+305;Untere Tunguska;下通古斯卡河;412:804;5.7 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;56;2;GEFANGEN
+306;Untere Tunguska;下通古斯卡河;412:804;5.7 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;ruffe;Kaulbarsch;58;2;GEFANGEN
+307;Untere Tunguska;下通古斯卡河;564:332;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;freshwater_mussel;Flussmuschel;154;2;GEFANGEN
+308;Untere Tunguska;下通古斯卡河;564:332;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;ruffe;Kaulbarsch;99;2;GEFANGEN
+309;Untere Tunguska;下通古斯卡河;412:1188;18.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fish_pieces;Fischstücke;burbot;Quappe;2091;2;GEFANGEN
+310;Untere Tunguska;下通古斯卡河;412:1188;18.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;syb_roach;Tunguska Rotauge;360;2;GEFANGEN
+311;Untere Tunguska;下通古斯卡河;468:468;5.7 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;freshwater_mussel;Flussmuschel;135;2;GEFANGEN
+312;Untere Tunguska;下通古斯卡河;468:468;5.7 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;watergrass;Algen;freshwater_mussel;Flussmuschel;133;2;GEFANGEN
+313;Untere Tunguska;下通古斯卡河;338:525;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;caddisfly;Köcherfliegenlarve;chir;Große Bodenrenke;3737;2;GEFANGEN
+314;Untere Tunguska;下通古斯卡河;338:525;4.0 m;Spinnfischen;Spinn-Montage / Jig;30;softplastic_2434;softplastic_2434;chir;Große Bodenrenke;2450;2;GEFANGEN
+315;Untere Tunguska;下通古斯卡河;584:565;18.0 m;Grundangeln;Haarmontage / Method-Feeder;24;boils_mm_bc_pu14;boils_mm_bc_pu14;tench;Schleie;633;2;GEFANGEN
+316;Untere Tunguska;下通古斯卡河;584:565;18.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;syb_gudgeon;Sibirischer Gründling;80;2;GEFANGEN
+317;Untere Tunguska;下通古斯卡河;915:850;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;valyok;Prosopium;209;2;GEFANGEN
+318;Untere Tunguska;下通古斯卡河;915:850;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;spinnerbaits_2238;spinnerbaits_2238;gorbusha;Buckellachs;801;2;GEFANGEN
+319;Untere Tunguska;下通古斯卡河;118:518;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;caddisfly;Köcherfliegenlarve;bullhead_syb;Sibirische Groppe;23;2;GEFANGEN
+320;Untere Tunguska;下通古斯卡河;118:518;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;bloodworm;Blutwurm;syb_roach;Tunguska Rotauge;209;2;GEFANGEN
+321;Jama;亚马河;1190:951;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;caddisfly;Köcherfliegenlarve;a_smelt;Regenbogenstint;49;2;GEFANGEN
+322;Jama;亚马河;1190:951;1.5 m;Spinnfischen;Spinn-Montage / Jig;30;spinnerbaits_2217;spinnerbaits_2217;perch;Flussbarsch;1538;2;GEFANGEN
+323;Jama;亚马河;982:999;1.5 m;Spinnfischen;Spinn-Montage / Jig;30;spinnerbaits_2217;spinnerbaits_2217;onkor_mg;Masu-Lachs (Sesshaft);5634;3;GEFANGEN
+324;Jama;亚马河;982:999;1.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;lamprey_lf;Sibirisches Neunauge (lebender Köder);onkor_m;Masu-Lachs;1310;2;GEFANGEN
+325;Jama;亚马河;965:1005;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;perch;Flussbarsch;397;2;GEFANGEN
+326;Jama;亚马河;965:1005;4.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;muckworm;muckworm;perch;Flussbarsch;1912;3;GEFANGEN
+327;Jama;亚马河;1300:948;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;fish_pieces;Fischstücke;burbot;Quappe;6854;2;GEFANGEN
+328;Jama;亚马河;1300:948;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;worm_01;Wurm;a_smelt;Regenbogenstint;125;2;GEFANGEN
+329;Jama;亚马河;1184:940;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;spinnerbaits_2217;spinnerbaits_2217;kunja;Japanischer Saibling;1174;2;GEFANGEN
+330;Jama;亚马河;1184:940;2.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;lamprey_lf;Sibirisches Neunauge (lebender Köder);burbot;Quappe;10504;3;GEFANGEN
+331;Jama;亚马河;385:620;1.5 m;Spinnfischen;Spinn-Montage / Jig;30;spinnerbaits_2217;spinnerbaits_2217;keta;Keta-Lachs;1946;2;GEFANGEN
+332;Jama;亚马河;385:620;1.5 m;Spinnfischen;Spinn-Montage / Jig;30;spoon_lures_1799;spoon_lures_1799;perch;Flussbarsch;638;2;GEFANGEN
+333;Jama;亚马河;940:1006;1.0 m;Spinnfischen;Spinn-Montage / Jig;30;spinnerbaits_2217;spinnerbaits_2217;perch;Flussbarsch;1310;2;GEFANGEN
+334;Jama;亚马河;940:1006;1.0 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;lamprey_lf;Sibirisches Neunauge (lebender Köder);perch;Flussbarsch;2600;3;GEFANGEN
+335;Jama;亚马河;1364:781;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;a_smelt;Regenbogenstint;54;2;GEFANGEN
+336;Jama;亚马河;1364:781;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_2028;topwater_2028;a_smelt;Regenbogenstint;95;2;GEFANGEN
+337;Jama;亚马河;695:645;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;topwater_1928;topwater_1928;perch;Flussbarsch;672;2;GEFANGEN
+338;Jama;亚马河;695:645;2.0 m;Spinnfischen;Spinn-Montage / Jig;30;spinnerbaits_2238;spinnerbaits_2238;perch;Flussbarsch;820;2;GEFANGEN
+339;Jama;亚马河;1340:860;2.5 m;Posen- / Grundangeln;Pose / Einfache Grundmontage;1;lamprey_lf;Sibirisches Neunauge (lebender Köder);perch;Flussbarsch;790;2;GEFANGEN
+340;Jama;亚马河;1340:860;2.5 m;Spinnfischen;Spinn-Montage / Jig;30;spinnerbaits_2217;spinnerbaits_2217;perch;Flussbarsch;588;2;GEFANGEN
+341;Europäisches Nordmeer;挪威海;20:20 m Bank;20.0 m;Meeresangeln;Pilker / Paternoster;50;shr_21108_1;shr_21108_1;lh_kambala;Kliesche;2292;2;GEFANGEN
+342;Europäisches Nordmeer;挪威海;24:26 m Bank;24.0 m;Meeresangeln;Pilker / Paternoster;50;okt_21094_3;okt_21094_3;hippoglos_p;Doggerscharbe;3148;2;GEFANGEN
+343;Europäisches Nordmeer;挪威海;28:32 m Bank;28.0 m;Meeresangeln;Pilker / Paternoster;50;shr_21108_1;shr_21108_1;pollachius;Steinköhler;3474;2;GEFANGEN
+344;Europäisches Nordmeer;挪威海;30 m Bank;30.0 m;Meeresangeln;Pilker / Paternoster;50;pilkerlures_2691;pilkerlures_2691;centroloph_n;Schwarzfisch;1882;2;GEFANGEN
+345;Europäisches Nordmeer;挪威海;30m-Bank m Bank;30.0 m;Meeresangeln;Pilker / Paternoster;50;pilkerlures_2691;pilkerlures_2691;b_scabbardfish;Schwarzer Degenfisch;2928;2;GEFANGEN
+346;Europäisches Nordmeer;挪威海;31m-Bank m Bank;31.0 m;Meeresangeln;Pilker / Paternoster;50;pilkerlures_2691;pilkerlures_2691;lophius_p;Seeteufel;10244;2;GEFANGEN
+347;Europäisches Nordmeer;挪威海;34 m Bank;34.0 m;Meeresangeln;Pilker / Paternoster;50;pilkerlures_2691;pilkerlures_2691;rk_crab;Königskrabbe;2849;2;GEFANGEN
+348;Europäisches Nordmeer;挪威海;34:38 m Bank;34.0 m;Meeresangeln;Pilker / Paternoster;50;fb_lugworm;fb_lugworm;piksha;Schellfisch;4981;2;GEFANGEN
+349;Europäisches Nordmeer;挪威海;34m-Bank m Bank;34.0 m;Meeresangeln;Pilker / Paternoster;50;pilkerlures_2691;pilkerlures_2691;molva;Gewöhnlicher Leng;9428;2;GEFANGEN
+350;Europäisches Nordmeer;挪威海;40:44 m Bank;40.0 m;Meeresangeln;Pilker / Paternoster;50;monojig_2453;monojig_2453;sebastes_m;Rotbarsch;6013;3;GEFANGEN
+351;Europäisches Nordmeer;挪威海;41 m Bank;41.0 m;Meeresangeln;Pilker / Paternoster;50;monojig_2453;monojig_2453;merlang;Wittling;2912;2;GEFANGEN
+352;Europäisches Nordmeer;挪威海;41:543 m Bank;41.0 m;Meeresangeln;Pilker / Paternoster;50;softplastic_g_1285;softplastic_g_1285;piksha;Schellfisch;7733;2;GEFANGEN
+353;Europäisches Nordmeer;挪威海;41m-Bank m Bank;41.0 m;Meeresangeln;Pilker / Paternoster;50;pilkerlures_2691;pilkerlures_2691;poutassou;Blauer Wittling;1031;3;GEFANGEN
+354;Europäisches Nordmeer;挪威海;42:543 m Bank;42.0 m;Meeresangeln;Pilker / Paternoster;50;softplastic_g_1285;softplastic_g_1285;hippoglos_p;Doggerscharbe;1473;2;GEFANGEN
+355;Europäisches Nordmeer;挪威海;48:52 m Bank;48.0 m;Meeresangeln;Pilker / Paternoster;50;okt_21094_3;okt_21094_3;sebastes_m;Rotbarsch;1295;2;GEFANGEN
+356;Europäisches Nordmeer;挪威海;54:58 m Bank;54.0 m;Meeresangeln;Pilker / Paternoster;50;fb_lugworm;fb_lugworm;m_zubatka;Blauer Seewolf;9561;2;GEFANGEN
+357;Europäisches Nordmeer;挪威海;55 m Bank;55.0 m;Meeresangeln;Pilker / Paternoster;50;monojig_2453;monojig_2453;chlamys_isl;Isländische Kammmuschel;227;2;GEFANGEN
+358;Europäisches Nordmeer;挪威海;55 noname m Bank;55.0 m;Meeresangeln;Pilker / Paternoster;50;pilkerlures_21176;pilkerlures_21176;halibut_w;Heilbutt;9590;2;GEFANGEN
+359;Europäisches Nordmeer;挪威海;62:66 m Bank;62.0 m;Meeresangeln;Pilker / Paternoster;50;monojig_2453;monojig_2453;turbot;Steinbutt;1320;2;GEFANGEN
+360;Europäisches Nordmeer;挪威海;75 m Bank;75.0 m;Meeresangeln;Pilker / Paternoster;50;pilkerlures_2691;pilkerlures_2691;coalfish;Köhler;19764;3;GEFANGEN

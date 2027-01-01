@@ -12,6 +12,7 @@ package gameserver
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"strconv"
 	"strings"
@@ -70,80 +71,91 @@ func levelGiftFor(level, skillCat int64) ([]levelGift, bool) {
 }
 
 // communityLevelGiftTable 德语社区版分级升级套装与会员券（tunable community_level_sets_enabled>0 启用）：
-// Lvl 3 起按装备实际等级锁阶梯赠送开箱套装，Lvl 4/7/10/12/14 分阶段赠送可自选激活的 3天/7天会员券。
+// Maximal 3 Geschenke pro Level; L2–16 je Angelart, L29 Kupfersee, L34 Nordmeer.
 var communityLevelGiftTable = map[int64][]levelGift{
-	2:  {{"box_baits_01", 1}, {"muckworm", 100}},
-	3:  {{"box_float_start", 1}, {"binoculars_01", 1}},
-	4:  {{"premium_7d", 1}, {"ef_land_net_3m", 1}},
-	5:  {{"shovel_ny25", 1}, {"camp_lamp_03", 1}},
-	6:  {{"box_float_start_plus", 1}},
-	7:  {{"float_set_ny25", 1}, {"hook_box_ny25", 1}},
-	8:  {{"box_feeder_pro", 1}},
-	9:  {{"fishing_pliers", 1}, {"feeder_bell", 1}},
-	10: {{"pom_mono_box", 1}, {"rivsinker_30165", 1}},
-	11: {{"feeder_10054_FD130", 1}, {"spin_5184", 1}},
-	12: {{"mono_15236", 1}},
-	13: {{"premium_3d", 1}, {"premium_3d", 1}},
-	14: {{"box_cast_belaya", 1}},
-	15: {{"tool_scoop", 1}},
-	16: {{"tour_norw_sea_120", 1}},
-	17: {{"premium_7d", 1}},
-	18: {{"tour_mednoe_120", 1}},
-	34: {{"box_sea_baits", 1}},
+	2:  {{"box_baits_01", 1}, {"muckworm", 100}, {"bloodworm", 100}},
+	3:  {{"box_float_start", 1}, {"ef_land_net_3m", 1}, {"maggot", 100}},
+	4:  {{"camp_lamp", 1}, {"shovel_ny25", 1}, {"fishing_pliers", 1}},
+	5:  {{"premium_7d", 1}, {"porridge_pearl_barley", 100}, {"dough_sweet", 100}},
+	6:  {{"box_feeder_start", 1}, {"dough_honey", 100}, {"mayfly", 100}},
+	7:  {{"pom_mono_box", 1}, {"f_chair_ny25", 1}, {"dough_sweet", 100}},
+	8:  {{"box_spin_start", 1}, {"box_feeder_pro", 1}, {"hook_box_ny25", 1}},
+	9:  {{"camp_lamp_ny25", 1}, {"waggler_boxny5", 1}, {"porridge_corn", 100}},
+	10: {{"premium_7d", 1}, {"spinner_box_ny25", 1}, {"jig_box_ny25", 1}},
+	11: {{"box_spin_pro", 1}, {"scolytinae", 100}, {"christmas_cup", 100}},
+	12: {{"premium_7d", 1}, {"hotbev_set_ny25", 1}, {"tool_scoop", 1}},
+	13: {{"box_float_start_plus", 1}, {"box_baitfrog_20", 1}, {"lim_ny25_pack_6", 1}},
+	14: {{"box_float_pro", 1}, {"var_hny25_box", 1}, {"box_bait_dreissena_20", 1}},
+	15: {{"lure_box_ny25", 1}, {"float_set_ny25", 1}, {"dough_sweet", 100}},
+	16: {{"box_cast_belaya", 1}, {"binoculars_01", 1}, {"mayfly", 100}},
+	18: {{"hotbev_set_ny25", 1}, {"mayfly", 100}},
+	20: {{"premium_7d", 1}, {"var_hny25_box", 1}},
+	22: {{"box_baitfrog_20", 1}, {"scolytinae", 100}},
+	24: {{"box_bait_dreissena_20", 1}, {"porridge_corn", 100}},
+	26: {{"premium_7d", 1}, {"lim_ny25_pack_6", 1}},
+	28: {{"dough_honey", 100}, {"dough_sweet", 100}},
+	29: {{"tour_mednoe_120", 1}, {"papermap_copper", 1}, {"box_bait_dreissena_20", 1}},
+	30: {{"premium_7d", 1}, {"christmas_cup", 100}, {"christmas_dish", 100}},
+	34: {{"tour_norw_sea_120", 1}, {"box_sea_baits", 1}, {"papermap_north_sea", 1}},
+	35: {{"premium_7d", 1}, {"box_sea_baits", 1}},
+	40: {{"premium_7d", 1}, {"var_hny25_box", 1}},
+	45: {{"premium_7d", 1}, {"tour_norw_sea_120", 1}},
+	50: {{"premium_7d", 1}, {"tour_norw_sea_120", 1}, {"box_sea_baits", 1}},
 }
-// --- Specialized Starter Tables (Lvl 1-16) ---
+
+// --- Specialized Starter Tables (Lvl 2-16, max 3 items/level, level- & skill-compatible) ---
 var communityFloatGiftTable = map[int64][]levelGift{
-	2:  {{"box_float_start", 1}, {"box_ff_pearl_barley_10", 1}, {"worm_01", 30}},
-	3:  {{"box_float_start_plus", 1}, {"ef_land_net_3m", 1}},
-	4:  {{"premium_7d", 1}},
-	5:  {{"dough_honey", 30}, {"dough_sweet", 30}, {"porridge_semolina", 30}},
-	6:  {{"box_float_start_plus", 1}},
-	7:  {{"camp_lamp", 1}, {"box_bloodworm_20", 1}},
-	8:  {{"box_float_pro", 1}},
-	9:  {{"f_chair_03_camo", 1}, {"mono_15067", 1}},
-	10: {{"box_ff_pearl_barley_20", 1}, {"premium_3d", 1}},
-	11: {{"feeder_10048_FD390", 1}, {"box_float_pro", 1}},
-	12: {{"premium_3d", 2}},
-	13: {{"box_cast_belaya", 1}, {"box_bloodworm_50", 1}},
-	14: {{"premium_7d", 1}},
-	15: {{"box_ff_pearl_barley_50", 1}, {"premium_7d", 1}},
-	16: {{"premium_7d", 1}},
+	2:  {{"box_baits_01", 1}, {"muckworm", 100}, {"porridge_pearl_barley", 100}},
+	3:  {{"box_float_start", 1}, {"ef_land_net_3m", 1}, {"bloodworm", 100}},
+	4:  {{"binoculars_01", 1}, {"camp_lamp", 1}, {"shovel_ny25", 1}},
+	5:  {{"christmas_cup", 100}, {"christmas_dish", 100}, {"premium_7d", 1}},
+	6:  {{"box_float_start_plus", 1}, {"maggot", 100}, {"mayfly", 100}},
+	7:  {{"fishing_pliers", 1}, {"pom_mono_box", 1}, {"f_chair_ny25", 1}},
+	8:  {{"waggler_boxny5", 1}, {"hook_box_ny25", 1}, {"dough_sweet", 100}},
+	9:  {{"camp_lamp_ny25", 1}, {"porridge_corn", 100}, {"maggot", 100}},
+	10: {{"premium_7d", 1}, {"float_set_ny25", 1}, {"dough_honey", 100}},
+	11: {{"scolytinae", 100}, {"mayfly", 100}, {"bloodworm", 100}},
+	12: {{"premium_7d", 1}, {"hotbev_set_ny25", 1}, {"tool_scoop", 1}},
+	13: {{"var_hny25_box", 1}, {"box_baitfrog_20", 1}, {"lim_ny25_pack_6", 1}},
+	14: {{"box_float_pro", 1}, {"box_bait_dreissena_20", 1}, {"porridge_pearl_barley", 100}},
+	15: {{"dough_sweet", 100}, {"dough_honey", 100}, {"scolytinae", 100}},
+	16: {{"christmas_cup", 100}, {"christmas_dish", 100}, {"mayfly", 100}},
 }
 
 var communityBottomGiftTable = map[int64][]levelGift{
-	2:  {{"box_feeder_start", 1}, {"box_ff_pearl_barley_10", 1}, {"worm_01", 30}},
-	3:  {{"box_feeder_start_2", 1}, {"ef_land_net_3m", 1}},
-	4:  {{"premium_7d", 1}},
-	5:  {{"dough_honey", 30}, {"porridge_semolina", 30}, {"feeder_bell", 1}},
-	6:  {{"box_feeder_start_2", 1}},
-	7:  {{"feeder_bell_sq", 1}, {"camp_lamp", 1}},
-	8:  {{"box_feeder_pro", 1}},
-	9:  {{"f_chair_03_camo", 1}, {"feeder_bell_ro", 1}, {"mono_15097", 1}},
-	10: {{"premium_3d", 1}, {"feeder_10048_FD390", 1}},
-	11: {{"feeder_10048_FD420", 1}, {"box_feeder_pro", 1}},
-	12: {{"premium_3d", 2}},
-	13: {{"box_cast_belaya", 1}, {"feeder_10048_FD420", 1}},
-	14: {{"premium_7d", 1}},
-	15: {{"box_feeder_pro", 1}, {"premium_7d", 1}},
-	16: {{"premium_7d", 1}},
+	2:  {{"box_baits_01", 1}, {"muckworm", 100}, {"bloodworm", 100}},
+	3:  {{"box_feeder_start", 1}, {"ef_land_net_3m", 1}, {"porridge_pearl_barley", 100}},
+	4:  {{"camp_lamp", 1}, {"shovel_ny25", 1}, {"fishing_pliers", 1}},
+	5:  {{"premium_7d", 1}, {"dough_sweet", 100}, {"dough_honey", 100}},
+	6:  {{"porridge_corn", 100}, {"maggot", 100}, {"mayfly", 100}},
+	7:  {{"pom_mono_box", 1}, {"f_chair_ny25", 1}, {"dough_sweet", 100}},
+	8:  {{"box_feeder_pro", 1}, {"hook_box_ny25", 1}, {"scolytinae", 100}},
+	9:  {{"camp_lamp_ny25", 1}, {"porridge_corn", 100}, {"bloodworm", 100}},
+	10: {{"premium_7d", 1}, {"christmas_cup", 100}, {"christmas_dish", 100}},
+	11: {{"dough_sweet", 100}, {"dough_honey", 100}, {"muckworm", 100}},
+	12: {{"premium_7d", 1}, {"hotbev_set_ny25", 1}, {"tool_scoop", 1}},
+	13: {{"box_baitfrog_20", 1}, {"box_bait_dreissena_20", 1}, {"lim_ny25_pack_6", 1}},
+	14: {{"var_hny25_box", 1}, {"binoculars_01", 1}, {"scolytinae", 100}},
+	15: {{"porridge_corn", 100}, {"porridge_pearl_barley", 100}, {"maggot", 100}},
+	16: {{"dough_honey", 100}, {"bloodworm", 100}, {"muckworm", 100}},
 }
 
 var communitySpinGiftTable = map[int64][]levelGift{
-	2:  {{"box_spin_l_start", 1}, {"s_leader_40001", 1}, {"worm_01", 20}},
-	3:  {{"box_cast", 1}, {"ef_land_net_3m", 1}},
-	4:  {{"premium_7d", 1}},
-	5:  {{"box_spin_l_pro", 1}, {"leader_40002", 1}, {"dough_honey", 20}},
-	6:  {{"box_cast_2", 1}},
-	7:  {{"camp_lamp", 1}, {"box_bloodworm_10", 1}},
-	8:  {{"box_cast_belaya", 1}},
-	9:  {{"f_chair_03_camo", 1}, {"mono_15249", 1}, {"hs_leader_40005", 1}},
-	10: {{"premium_3d", 1}, {"cast_10011_C80M", 1}},
-	11: {{"box_cast_belaya", 1}, {"premium_3d", 1}},
-	12: {{"premium_3d", 2}},
-	13: {{"box_cast_belaya", 1}, {"hs_leader_40006", 1}},
-	14: {{"premium_7d", 1}},
-	15: {{"box_cast_belaya", 1}, {"box_spin_l_pro", 1}},
-	16: {{"premium_7d", 1}},
+	2:  {{"box_baits_01", 1}, {"muckworm", 100}, {"bloodworm", 100}},
+	3:  {{"box_spin_start", 1}, {"ef_land_net_3m", 1}, {"maggot", 100}},
+	4:  {{"camp_lamp", 1}, {"shovel_ny25", 1}, {"fishing_pliers", 1}},
+	5:  {{"box_spin_l_start", 1}, {"premium_7d", 1}, {"spinner_box_ny25", 1}},
+	6:  {{"pom_mono_box", 1}, {"lure_box_ny25", 1}, {"mayfly", 100}},
+	7:  {{"f_chair_ny25", 1}, {"camp_lamp_ny25", 1}, {"scolytinae", 100}},
+	8:  {{"jig_box_ny25", 1}, {"hook_box_ny25", 1}, {"binoculars_01", 1}},
+	9:  {{"scolytinae", 100}, {"hotbev_set_ny25", 1}, {"lim_ny25_pack_6", 1}},
+	10: {{"box_spin_pro", 1}, {"premium_7d", 1}, {"var_hny25_box", 1}},
+	11: {{"christmas_cup", 100}, {"christmas_dish", 100}, {"spinner_box_ny25", 1}},
+	12: {{"premium_7d", 1}, {"lure_box_ny25", 1}, {"tool_scoop", 1}},
+	13: {{"box_baitfrog_20", 1}, {"box_bait_dreissena_20", 1}, {"scolytinae", 100}},
+	14: {{"box_cast_belaya", 1}, {"hotbev_set_ny25", 1}, {"mayfly", 100}},
+	15: {{"christmas_cup", 100}, {"christmas_dish", 100}, {"lim_ny25_pack_6", 1}},
+	16: {{"var_hny25_box", 1}, {"scolytinae", 100}, {"muckworm", 100}},
 }
 
 func selectCommunityGiftTable(skillCat int64) map[int64][]levelGift {
@@ -220,9 +232,10 @@ func (s *Server) grantLevelUpGifts(ctx context.Context, uid, fromLevel, toLevel,
 	if s.tunableF("level_gifts_enabled", 1) <= 0 {
 		return nil
 	}
+	effSkillCat := s.effectiveGiftSkillCat(ctx, uid, skillCat)
 	var grants []levelGiftGrant
 	for level := fromLevel + 1; level <= toLevel; level++ {
-		rows, err := s.grantLevelUpGift(ctx, uid, level, skillCat)
+		rows, err := s.grantLevelUpGift(ctx, uid, level, effSkillCat)
 		if err != nil {
 			s.log.Warn("升级礼物发放失败", "uid", uid, "level", level, "err", err)
 			continue
@@ -231,7 +244,7 @@ func (s *Server) grantLevelUpGifts(ctx context.Context, uid, fromLevel, toLevel,
 			continue
 		}
 		grants = append(grants, levelGiftGrant{Level: level, Items: rows})
-		s.notifyLevelUpGiftChat(uid, level, skillCat)
+		s.notifyLevelUpGiftChat(uid, level, effSkillCat)
 	}
 	return grants
 }
@@ -245,7 +258,7 @@ func (s *Server) notifyLevelUpGiftChat(uid, level, skillCat int64) {
 	}
 	parts := make([]string, 0, len(gifts))
 	for _, g := range gifts {
-		parts = append(parts, fmt.Sprintf("%s×%d", i18n.ItemName(s.chatLanguage(), g.ItemID, ""), g.Qty))
+		parts = append(parts, fmt.Sprintf("%s×%d", levelGiftDisplayName(s.chatLanguage(), g.ItemID), g.Qty))
 	}
 	text := fmt.Sprintf(s.chatText(msgLevelGift), level, strings.Join(parts, s.chatText(msgRewardListSeparator)))
 	for _, sess := range s.sessionsForUID(uid) {
@@ -403,19 +416,179 @@ func (s *Server) giftRows811Arg(ctx context.Context, newLevel int64, rows []*sto
 	return s.giftRows811(ctx, []gift811Line{{source: giftSourceNewLevel, param: newLevel, items: rows}})
 }
 
+// isUniqueEquipmentGiftCategory marks non-consumable equipment, boxes, and tools
+// that must not be granted twice if the player already owns them.
+func isUniqueEquipmentGiftCategory(cat int64) bool {
+	switch cat {
+	case 3, 6, 35, 40, 41, 55:
+		return true
+	default:
+		return false
+	}
+}
+
+func substituteConsumableForGift(effSkillCat int64, used map[string]bool) levelGift {
+	var pool []levelGift
+	switch effSkillCat {
+	case 1:
+		pool = []levelGift{{"bloodworm", 100}, {"maggot", 100}, {"dough_sweet", 100}, {"mayfly", 100}}
+	case 2:
+		pool = []levelGift{{"scolytinae", 100}, {"mayfly", 100}, {"christmas_cup", 100}, {"christmas_dish", 100}}
+	case 3:
+		pool = []levelGift{{"porridge_corn", 100}, {"dough_honey", 100}, {"muckworm", 100}, {"bloodworm", 100}}
+	default:
+		pool = []levelGift{{"muckworm", 100}, {"bloodworm", 100}, {"maggot", 100}, {"dough_sweet", 100}}
+	}
+	for _, c := range pool {
+		if !used[c.ItemID] {
+			used[c.ItemID] = true
+			return c
+		}
+	}
+	return pool[0]
+}
+
+type giftBoxAttrs struct {
+	ReqLevel int64 `json:"dlmaaeecbci"`
+	RodType  int64 `json:"fopbhlmkcpe"`
+	Items    []struct {
+		ItemID string `json:"cemjmlpafmc"`
+	} `json:"nbkhfhenbag"`
+}
+
+func (s *Server) playerOwnsItem(ctx context.Context, uid int64, itemID string, seenUnique map[string]bool) bool {
+	if seenUnique[itemID] {
+		return true
+	}
+	var owned int
+	_ = s.DB.SQL.QueryRowContext(ctx, `SELECT COUNT(*) FROM item WHERE uid = ? AND item_id = ?`, uid, itemID).Scan(&owned)
+	return owned > 0
+}
+
+func (s *Server) playerHasBaitcastingSkill(ctx context.Context, uid int64) bool {
+	var nodeLvl int64
+	if err := s.DB.SQL.QueryRowContext(ctx, `SELECT COALESCE(level, 0) FROM skill_node WHERE uid = ? AND node_id = 716`, uid).Scan(&nodeLvl); err == nil && nodeLvl > 0 {
+		return true
+	}
+	var pts float64
+	if err := s.DB.SQL.QueryRowContext(ctx, `SELECT COALESCE(points, 0) FROM skill WHERE uid = ? AND skill_id = 2`, uid).Scan(&pts); err == nil && pts >= 15.0 {
+		return true
+	}
+	return false
+}
+
+func (s *Server) playerHasAnyReel(ctx context.Context, uid int64) bool {
+	var cnt int
+	_ = s.DB.SQL.QueryRowContext(ctx, `SELECT COUNT(*) FROM item WHERE uid = ? AND type_id = 6`, uid).Scan(&cnt)
+	return cnt > 0
+}
+
+// giftEligibleAndUnique checks level/skill/reel prerequisites and prevents granting
+// duplicate equipment sets or sets whose rod/reel parts the player already owns.
+func (s *Server) giftEligibleAndUnique(ctx context.Context, uid, level int64, itemID string, def *store.ItemDef, seenUnique map[string]bool, hasReelInBatch bool) bool {
+	if def == nil {
+		return false
+	}
+	if isUniqueEquipmentGiftCategory(def.Category) && s.playerOwnsItem(ctx, uid, itemID, seenUnique) {
+		return false
+	}
+	var attrs giftBoxAttrs
+	if strings.TrimSpace(def.AttrsJSON) != "" {
+		_ = json.Unmarshal([]byte(def.AttrsJSON), &attrs)
+	}
+	if attrs.ReqLevel > 0 && level < attrs.ReqLevel {
+		return false
+	}
+	if (def.Category == 3 || def.Category == 6) && attrs.RodType == 2 && !s.playerHasBaitcastingSkill(ctx, uid) {
+		return false
+	}
+	// Single non-telescopic rod without a reel in the same batch or inventory is unusable.
+	if def.Category == 3 && attrs.RodType != 3 && !hasReelInBatch && !s.playerHasAnyReel(ctx, uid) {
+		return false
+	}
+	// For gift boxes/sets (cat=55), inspect every contained item for level/skill/sub-part duplicates.
+	if def.Category == 55 && len(attrs.Items) > 0 {
+		hasReelInSet := false
+		for _, sub := range attrs.Items {
+			subDef, err := s.DB.GetItemDefByItemID(ctx, sub.ItemID)
+			if err != nil || subDef == nil {
+				continue
+			}
+			if subDef.Category == 6 {
+				hasReelInSet = true
+			}
+			var subAttrs giftBoxAttrs
+			if strings.TrimSpace(subDef.AttrsJSON) != "" {
+				_ = json.Unmarshal([]byte(subDef.AttrsJSON), &subAttrs)
+			}
+			if subAttrs.ReqLevel > 0 && level < subAttrs.ReqLevel {
+				return false
+			}
+			if (subDef.Category == 3 || subDef.Category == 6) && subAttrs.RodType == 2 && !s.playerHasBaitcastingSkill(ctx, uid) {
+				return false
+			}
+			if (subDef.Category == 3 || subDef.Category == 6) && s.playerOwnsItem(ctx, uid, sub.ItemID, seenUnique) {
+				return false
+			}
+		}
+		// If a set contains a non-telescopic rod without a reel in the set or inventory, skip it.
+		for _, sub := range attrs.Items {
+			subDef, err := s.DB.GetItemDefByItemID(ctx, sub.ItemID)
+			if err != nil || subDef == nil || subDef.Category != 3 {
+				continue
+			}
+			var subAttrs giftBoxAttrs
+			if strings.TrimSpace(subDef.AttrsJSON) != "" {
+				_ = json.Unmarshal([]byte(subDef.AttrsJSON), &subAttrs)
+			}
+			if subAttrs.RodType != 3 && !hasReelInSet && !s.playerHasAnyReel(ctx, uid) {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 // grantLevelUpGift 单级发放：幂等键与全部物品在同一事务内提交，先到先得。
 // 计件物品按官方件数精确发放（prepareNewItemWithCount），装备类逐件建行；
 // 任一物品构造失败则整体回滚，不留半份。
 func (s *Server) grantLevelUpGift(ctx context.Context, uid, level, skillCat int64) ([]*store.Item, error) {
-	gifts, ok := s.levelGiftForServer(level, skillCat)
+	effSkillCat := s.effectiveGiftSkillCat(ctx, uid, skillCat)
+	gifts, ok := s.levelGiftForServer(level, effSkillCat)
 	if !ok {
 		return nil, nil
+	}
+	usedInLevel := make(map[string]bool, len(gifts))
+	seenUnique := make(map[string]bool, len(gifts))
+	hasReelInBatch := false
+	for _, g := range gifts {
+		usedInLevel[g.ItemID] = true
+		if d, derr := s.DB.GetItemDefByItemID(ctx, g.ItemID); derr == nil && d != nil && d.Category == 6 {
+			hasReelInBatch = true
+		}
 	}
 	prepared := make([]*store.Item, 0, len(gifts))
 	for _, g := range gifts {
 		def, err := s.DB.GetItemDefByItemID(ctx, g.ItemID)
 		if err != nil || def == nil {
 			return nil, fmt.Errorf("礼物物品定义不存在: %s", g.ItemID)
+		}
+		if !s.giftEligibleAndUnique(ctx, uid, level, g.ItemID, def, seenUnique, hasReelInBatch) {
+			g = substituteConsumableForGift(effSkillCat, usedInLevel)
+			def, err = s.DB.GetItemDefByItemID(ctx, g.ItemID)
+			if err != nil || def == nil {
+				return nil, fmt.Errorf("Ersatz-Verbrauchsmaterial fehlt: %s", g.ItemID)
+			}
+		}
+		if isUniqueEquipmentGiftCategory(def.Category) {
+			seenUnique[g.ItemID] = true
+			var attrs giftBoxAttrs
+			if strings.TrimSpace(def.AttrsJSON) != "" {
+				_ = json.Unmarshal([]byte(def.AttrsJSON), &attrs)
+			}
+			for _, sub := range attrs.Items {
+				seenUnique[sub.ItemID] = true
+			}
 		}
 		var it *store.Item
 		if countableCategories[def.Category] {
@@ -456,4 +629,57 @@ func (s *Server) grantLevelUpGift(ctx context.Context, uid, level, skillCat int6
 	}
 	s.log.Info("发放升级礼物", "uid", uid, "level", level, "items", len(granted))
 	return granted, nil
+}
+
+var levelGiftNamesDE = map[string]string{
+	"christmas_cup":         "Neujahrs-Tasse (Heißgetränk)",
+	"christmas_dish":        "Neujahrs-Suppe",
+	"christmas_pancakes":    "Neujahrs-Pfannkuchen",
+	"var_hny25_box":         "Neujahrs-Überraschungsbox",
+	"hotbev_set_ny25":       "Heißgetränke-Set",
+	"lim_ny25_pack_6":       "Festtags-Limonade (6er-Pack)",
+	"spinner_box_ny25":      "Spinner-Box",
+	"jig_box_ny25":          "Jig-Box",
+	"lure_box_ny25":         "Kunstköder-Box",
+	"float_set_ny25":        "Posen-Set",
+	"waggler_boxny5":        "Waggler-Box",
+	"hook_box_ny25":         "Haken-Box",
+	"camp_lamp_ny25":        "Lagerfeuer-Lampe",
+	"shovel_ny25":           "Neujahrs-Schaufel",
+	"f_chair_ny25":          "Anglerstuhl",
+	"pom_mono_box":          "Pomor-Schnur-Set",
+	"tour_mednoe_120":       "Kupfersee-Tour (5 Tage)",
+	"tour_norw_sea_120":     "Nordmeer-Tour (5 Tage)",
+	"papermap_copper":       "Karte: Kupfersee",
+	"papermap_north_sea":    "Seekarte: Nordmeer",
+	"box_sea_baits":         "Meeresköder-Box",
+	"box_baitfrog_20":       "Köderfrosch-Box (20×)",
+	"box_bait_dreissena_20": "Dreissena-Muschel-Box (20×)",
+	"box_spin_pro":          "Spinn-Pro-Set",
+	"box_float_start":       "Posen-Startset",
+	"box_float_start_plus":  "Posen-Startset Plus",
+	"box_float_pro":         "Posen-Pro-Set",
+	"box_feeder_start":      "Feeder-Startset",
+	"box_feeder_pro":        "Feeder-Pro-Set",
+	"box_cast_belaya":       "Belaja-Casting-Set",
+	"box_baits_01":          "Köder-Startbox",
+	"ef_land_net_3m":        "Kescher (3 m)",
+	"binoculars_01":         "Fernglas",
+	"camp_lamp":             "Lagerlampe",
+	"fishing_pliers":        "Lösezange",
+	"tool_scoop":            "Schöpfkelle",
+	"premium_7d":            "Premium (7 Tage)",
+}
+
+func levelGiftDisplayName(lang, itemID string) string {
+	name := strings.TrimSpace(i18n.ItemName(lang, itemID, ""))
+	if name != "" && name != itemID {
+		return name
+	}
+	if strings.HasPrefix(strings.ToLower(lang), "de") {
+		if de, ok := levelGiftNamesDE[itemID]; ok {
+			return de
+		}
+	}
+	return itemID
 }

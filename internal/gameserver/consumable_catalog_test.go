@@ -62,7 +62,10 @@ func TestConsumableCatalogUse(t *testing.T) {
 				if alcohol {
 					pushes = 1
 				} else {
-					satiety = .55
+					satiety = math.Min(1.0, satiety+foodHungerRestoreAmount(id, s.conditionParams().FoodHungerRestore))
+					if isWarmSoupItem(id) {
+						comfort = math.Min(1.0, comfort+0.08)
+					}
 				}
 			}
 			// 部分罐装茶、咖啡和乳饮在静态库标成食品，按实际用途核验。
@@ -74,7 +77,7 @@ func TestConsumableCatalogUse(t *testing.T) {
 				if err != nil || def == nil {
 					t.Fatalf("读取消耗品定义 %s: %v", id, err)
 				}
-				hot := energy > .50 || comfort > .10
+				hot := energy > .50 || (comfort > .10 && !isWarmSoupItem(id))
 				wantQty := int64(2)
 				if itemDefInt(def, "fopbhlmkcpe") == 2 || hot || id == "farm_milk" || id == "ff_pack_milk" || id == "ff_pack_kefir" {
 					body, ok := hItemUse(full)

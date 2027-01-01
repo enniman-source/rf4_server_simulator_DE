@@ -19,6 +19,8 @@ certs/
 *.db
 *.db-shm
 *.db-wal
+*.sqlite3-shm
+*.sqlite3-wal
 *.bak*
 data_*.sqlite3
 data_*.sqlite3-shm

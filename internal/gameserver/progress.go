@@ -1,5 +1,7 @@
 package gameserver
 
+import "rf4server/internal/store"
+
 // 等级曲线，最高 58 级。
 // levelXPReq[n] 是从 n+1 升到 n+2 所需经验；xp 是累计值，
 // 等级由 levelForXp 重算。写点处另行保证等级不下降。
@@ -78,16 +80,13 @@ func skillPointsTotal(level int64) int64 {
 	return sum
 }
 
-// skillPointsTotalWithEarlyDouble 在开启早期双倍技能点（2~19 级每级 2 点，而非 1 点）时
-// 汇总等级累计技能点；20 级起维持原曲线（2/3/4/5）。
+// skillPointsTotalWithEarlyDouble berechnet die kumulierten Skillpunkte:
+//   - earlyDouble=false (Vanilla-Basis): unveränderte RF4-Kurve (1/2/3/4/5, ohne Meilensteine).
+//   - earlyDouble=true: exakt identisch zu store.SkillPointsTotalWithEarlyDouble
+//     (L2..18: 2/Level; ab L19 regulär 1/2/3/4/5/6...; +5 Meilenstein ab L20 alle 5 Level).
 func skillPointsTotalWithEarlyDouble(level int64, earlyDouble bool) int64 {
-	total := skillPointsTotal(level)
-	if earlyDouble && level >= 2 {
-		earlyLevels := level - 1
-		if earlyLevels > 18 { // L2..L19 共 18 次升级
-			earlyLevels = 18
-		}
-		total += earlyLevels
+	if !earlyDouble {
+		return skillPointsTotal(level)
 	}
-	return total
+	return store.SkillPointsTotalWithEarlyDouble(level)
 }

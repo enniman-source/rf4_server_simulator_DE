@@ -335,7 +335,7 @@ var stage1SpeciesPool = []questSpeciesGroup{
 	{Key: "bream", LabelDE: "Brasse", FishKeys: []string{"bream", "e_bream", "b_bream"}, MinLevel: 1, MinTarget: 2, MaxTarget: 4, TackleHint: 3},
 	{Key: "sbream", LabelDE: "Güster", FishKeys: []string{"s.bream"}, MinLevel: 1, MinTarget: 3, MaxTarget: 5},
 	{Key: "tench", LabelDE: "Schleie", FishKeys: []string{"tench", "g_tench", "kw_tench"}, MinLevel: 1, MinTarget: 1, MaxTarget: 2},
-	{Key: "rudd", LabelDE: "Rotfeder", FishKeys: []string{"rudd"}, MinLevel: 1, MinTarget: 2, MaxTarget: 4, TackleHint: 1},
+	{Key: "rudd", LabelDE: "Rotfeder", FishKeys: []string{"rudd"}, MinLevel: 22, MinTarget: 2, MaxTarget: 4, TackleHint: 1},
 	{Key: "bleak", LabelDE: "Ukelei (Laube)", FishKeys: []string{"c_bleak"}, MinLevel: 1, MinTarget: 5, MaxTarget: 9, TackleHint: 1},
 	{Key: "perch", LabelDE: "Barsch", FishKeys: []string{"perch"}, MinLevel: 1, MinTarget: 3, MaxTarget: 5, TackleHint: 2},
 	{Key: "chub_orfe", LabelDE: "Döbel oder Aland", FishKeys: []string{"e.chub", "s.orfe"}, MinLevel: 1, MinTarget: 2, MaxTarget: 4},
@@ -347,8 +347,10 @@ var stage1SpeciesPool = []questSpeciesGroup{
 var stage2SpeciesPool = []questSpeciesGroup{
 	{Key: "carp_mix", LabelDE: "Karpfen (Schuppen-/Spiegel-/Leder-)", FishKeys: []string{"carp", "m_carp", "l_carp", "r_carp", "n_carp", "common_carp"}, MinLevel: 1, MinTarget: 2, MaxTarget: 4, TackleHint: 3},
 	{Key: "amur_carp", LabelDE: "Gras-/Schwarzer Amur oder Karpfen", FishKeys: []string{"g_carp", "b_carp", "carp", "m_carp", "common_carp"}, MinLevel: 12, MinTarget: 2, MaxTarget: 4, TackleHint: 3},
-	{Key: "pike", LabelDE: "Hecht", FishKeys: []string{"n.pike"}, MinLevel: 1, MinTarget: 2, MaxTarget: 3, TackleHint: 2},
-	{Key: "zander_burbot", LabelDE: "Zander oder Quappe", FishKeys: []string{"e.pikeperch", "burbot"}, MinLevel: 1, MinTarget: 1, MaxTarget: 3},
+	{Key: "pike", LabelDE: "Hecht", FishKeys: []string{"n.pike"}, MinLevel: 12, MinTarget: 2, MaxTarget: 3, TackleHint: 2},
+	{Key: "zander_burbot", LabelDE: "Zander oder Quappe", FishKeys: []string{"e.pikeperch", "burbot"}, MinLevel: 16, MinTarget: 1, MaxTarget: 3, TackleHint: 2},
+	{Key: "roach_rudd_orfe", LabelDE: "Rotauge, Rotfeder oder Aland", FishKeys: []string{"c.roach", "rudd", "s.orfe"}, MinLevel: 1, MinTarget: 4, MaxTarget: 7, TackleHint: 1},
+	{Key: "bream_sbream_float", LabelDE: "Güster, Brasse oder Karausche", FishKeys: []string{"s.bream", "bream", "crucian"}, MinLevel: 1, MinTarget: 3, MaxTarget: 6, TackleHint: 1},
 	{Key: "asp_chub", LabelDE: "Rapfen oder Döbel", FishKeys: []string{"asp", "e.chub"}, MinLevel: 12, MinTarget: 2, MaxTarget: 4, TackleHint: 2},
 	{Key: "trout_grayling", LabelDE: "Forelle oder Äsche", FishKeys: []string{"riv_brown_trout", "riv_rb_trout", "sevan_trout", "a_grayling", "os_grayling", "zs_grayling"}, MinLevel: 12, MinTarget: 2, MaxTarget: 4, TackleHint: 2},
 	{Key: "char_palia", LabelDE: "Saibling, Palia oder Stint", FishKeys: []string{"a_char", "palia_lud", "gc_smelt"}, MinLevel: 30, MinTarget: 2, MaxTarget: 3, TackleHint: 2},
@@ -359,6 +361,61 @@ var stage2SpeciesPool = []questSpeciesGroup{
 	{Key: "koi_copper", LabelDE: "Koi- oder Spiegelkarpfen", FishKeys: []string{"hi_utsri", "kohaku", "karasekarp", "m_carp", "l_carp"}, MinLevel: 30, MinTarget: 2, MaxTarget: 3, TackleHint: 3},
 	{Key: "salmon_east", LabelDE: "Lachs oder Lenok", FishKeys: []string{"a_salmon", "l_salmon", "keta", "nerka", "gorbusha", "lenok_o"}, MinLevel: 30, MinTarget: 2, MaxTarget: 3, TackleHint: 2},
 	{Key: "marine_fish", LabelDE: "Dorsch, Köhler, Lumb oder Schellfisch", FishKeys: []string{"atl_cod", "coalfish", "menek", "piksha"}, MinLevel: 34, MinTarget: 3, MaxTarget: 5},
+}
+
+// filterQuestPoolByLocFish ensures every procedural quest group has at least one
+// target species present in loc_fish for an unlocked water at playerLevel.
+func filterQuestPoolByLocFish(db *sql.DB, pool []questSpeciesGroup, playerLevel int) []questSpeciesGroup {
+	if db == nil {
+		return pool
+	}
+	unlocked := make([]string, 0, len(AllWaters))
+	for _, w := range AllWaters {
+		if w.Level <= playerLevel {
+			unlocked = append(unlocked, w.Loc)
+		}
+	}
+	if len(unlocked) == 0 {
+		return pool
+	}
+	avail := map[string]bool{}
+	placeholders := strings.Repeat("?,", len(unlocked))
+	placeholders = placeholders[:len(placeholders)-1]
+	args := make([]any, len(unlocked))
+	for i, loc := range unlocked {
+		args[i] = loc
+	}
+	rows, err := db.Query(`SELECT DISTINCT fish_key FROM loc_fish WHERE loc IN (`+placeholders+`)`, args...)
+	if err != nil {
+		return pool
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var fk string
+		if rows.Scan(&fk) == nil {
+			avail[fk] = true
+		}
+	}
+	if len(avail) == 0 {
+		return pool
+	}
+	out := make([]questSpeciesGroup, 0, len(pool))
+	for _, g := range pool {
+		ok := false
+		for _, fk := range g.FishKeys {
+			if avail[fk] {
+				ok = true
+				break
+			}
+		}
+		if ok {
+			out = append(out, g)
+		}
+	}
+	if len(out) == 0 {
+		return pool
+	}
+	return out
 }
 
 var questWaterThemes = []questWaterTheme{
@@ -384,7 +441,7 @@ var questWaterThemes = []questWaterTheme{
 		Key: "water_elk", LocLevel: "level_019_american_pond", WaterDE: "Elk Lake", MinLevel: 1,
 		Title: "Elk-Lake-Ausflug", Subtitle: "Spinn- und Posenangeln am amerikanischen Elk Lake",
 		Groups: []questSpeciesGroup{
-			{Key: "e_bass", LabelDE: "Schwarzbarsch (Forellen-/Schwarz-)", FishKeys: []string{"lm_b_bass", "sm_bass"}, MinTarget: 2, MaxTarget: 4},
+			{Key: "e_bass", LabelDE: "Schwarzbarsch (Forellen-/Schwarz-)", FishKeys: []string{"lm_b_bass", "sm_bass"}, MinTarget: 2, MaxTarget: 4, TackleHint: 2},
 			{Key: "e_any", LabelDE: "Beliebige Fische am Elk Lake", MinTarget: 5, MaxTarget: 8},
 		},
 	},
@@ -393,20 +450,20 @@ var questWaterThemes = []questWaterTheme{
 		Title: "Alte-Festung-Allrounder", Subtitle: "Krautschneisen & Seerosen an der Alten Festung",
 		Groups: []questSpeciesGroup{
 			{Key: "o_bream", LabelDE: "Brasse oder Schleie", FishKeys: []string{"bream", "tench"}, MinTarget: 3, MaxTarget: 5},
-			{Key: "o_carp", LabelDE: "Graskarpfen, Karpfen oder Hecht", FishKeys: []string{"g_carp", "b_carp", "carp", "n.pike"}, MinTarget: 1, MaxTarget: 3},
-			{Key: "o_eel", LabelDE: "Aal, Quappe oder Karausche", FishKeys: []string{"eel", "burbot", "crucian", "c.carp"}, MinTarget: 2, MaxTarget: 4},
+			{Key: "o_carp", LabelDE: "Graskarpfen, Karpfen oder Hecht", FishKeys: []string{"g_carp", "b_carp", "carp", "n.pike"}, MinTarget: 1, MaxTarget: 3, TackleHint: 3},
+			{Key: "o_eel", LabelDE: "Aal, Quappe oder Karausche", FishKeys: []string{"eel", "burbot", "crucian", "c.carp"}, MinTarget: 2, MaxTarget: 4, TackleHint: 3},
 		},
 	},
 	{
 		Key: "water_belaya", LocLevel: "level_010_belaya", WaterDE: "Belaja", MinLevel: 12,
 		Title: "Belaja-Felsufer", Subtitle: "Leichtes Spinnangeln oder Grundfischen an der Belaja",
 		Groups: []questSpeciesGroup{
-			{Key: "b_trout", LabelDE: "Bachforelle oder Äsche", FishKeys: []string{"riv_brown_trout", "a_grayling"}, MinTarget: 2, MaxTarget: 4},
+			{Key: "b_trout", LabelDE: "Bachforelle oder Äsche", FishKeys: []string{"riv_brown_trout", "a_grayling"}, MinTarget: 2, MaxTarget: 4, TackleHint: 2},
 			{Key: "b_chub", LabelDE: "Döbel, Barsch oder Aland", FishKeys: []string{"e.chub", "perch", "s.orfe"}, MinTarget: 3, MaxTarget: 5},
 		},
 	},
 	{
-		Key: "water_kuori", LocLevel: "level_003_viiveri_lake", WaterDE: "Kuori", MinLevel: 30,
+		Key: "water_kuori", LocLevel: "level_003_viiveri_lake", WaterDE: "Kuori", MinLevel: 16,
 		Title: "Kuori-Bergsee-Tour", Subtitle: "Glasklares Wasser auf Forelle, Saibling & Hecht",
 		Groups: []questSpeciesGroup{
 			{Key: "k_salmonid", LabelDE: "Forelle, Saibling oder Palia", FishKeys: []string{"riv_brown_trout", "riv_rb_trout", "sevan_trout", "a_char", "palia_lud"}, MinTarget: 2, MaxTarget: 4},
@@ -414,7 +471,7 @@ var questWaterThemes = []questWaterTheme{
 		},
 	},
 	{
-		Key: "water_bear", LocLevel: "level_007_grass_lake", WaterDE: "Bärensee", MinLevel: 30,
+		Key: "water_bear", LocLevel: "level_007_grass_lake", WaterDE: "Bärensee", MinLevel: 18,
 		Title: "Bärensee-Karpfenansitz", Subtitle: "Boilie, Pellets & Mais am klassischen Karpfensee",
 		Groups: []questSpeciesGroup{
 			{Key: "br_carp", LabelDE: "Karpfen (Schuppen-/Spiegel-/Leder-)", FishKeys: []string{"carp", "m_carp", "l_carp", "common_carp"}, MinTarget: 2, MaxTarget: 4},
@@ -422,7 +479,7 @@ var questWaterThemes = []questWaterTheme{
 		},
 	},
 	{
-		Key: "water_volkhov", LocLevel: "level_005_volhov", WaterDE: "Wolchow", MinLevel: 30,
+		Key: "water_volkhov", LocLevel: "level_005_volhov", WaterDE: "Wolchow", MinLevel: 20,
 		Title: "Wolchow-Stromfahrt", Subtitle: "Großfluss-Session auf Brasse, Zander, Rapfen & Lachs",
 		Groups: []questSpeciesGroup{
 			{Key: "v_pred", LabelDE: "Zander, Rapfen, Lachs oder Hecht", FishKeys: []string{"e.pikeperch", "asp", "a_salmon", "n.pike"}, MinTarget: 2, MaxTarget: 4},
@@ -430,7 +487,7 @@ var questWaterThemes = []questWaterTheme{
 		},
 	},
 	{
-		Key: "water_donets", LocLevel: "level_013_sev_don", WaterDE: "Donez", MinLevel: 30,
+		Key: "water_donets", LocLevel: "level_013_sev_don", WaterDE: "Donez", MinLevel: 22,
 		Title: "Donez-Artenvielfalt", Subtitle: "Fluss-Allrounder am Nord-Donez",
 		Groups: []questSpeciesGroup{
 			{Key: "d_white", LabelDE: "Rotauge, Taran, Brasse oder Güster", FishKeys: []string{"c.roach", "taran", "bream", "s.bream"}, MinTarget: 4, MaxTarget: 6},
@@ -438,7 +495,7 @@ var questWaterThemes = []questWaterTheme{
 		},
 	},
 	{
-		Key: "water_sura", LocLevel: "level_008_sura_river", WaterDE: "Sura", MinLevel: 30,
+		Key: "water_sura", LocLevel: "level_008_sura_river", WaterDE: "Sura", MinLevel: 24,
 		Title: "Tiefe Löcher an der Sura", Subtitle: "Grund- und Jig-Runde auf Stör, Zander & Wels",
 		Groups: []questSpeciesGroup{
 			{Key: "s_deep", LabelDE: "Sterlet, Stör, Wels oder Sazan", FishKeys: []string{"sterlet", "r_sturgeon", "w_catfish", "common_carp"}, MinTarget: 1, MaxTarget: 3},
@@ -446,7 +503,7 @@ var questWaterThemes = []questWaterTheme{
 		},
 	},
 	{
-		Key: "water_amber", LocLevel: "level_014_carp_lake", WaterDE: "Bernsteinsee", MinLevel: 30,
+		Key: "water_amber", LocLevel: "level_014_carp_lake", WaterDE: "Bernsteinsee", MinLevel: 26,
 		Title: "Bernsteinsee-Boilie-Runde", Subtitle: "Edle Karpfenvarianten am Bernsteinsee",
 		Groups: []questSpeciesGroup{
 			{Key: "a_carp", LabelDE: "Karpfen (Spiegel-/Leder-/Zeilen-/Nackt-)", FishKeys: []string{"carp", "m_carp", "l_carp", "r_carp", "n_carp"}, MinTarget: 3, MaxTarget: 5},
@@ -454,11 +511,35 @@ var questWaterThemes = []questWaterTheme{
 		},
 	},
 	{
-		Key: "water_copper", LocLevel: "level_018_moskitnoe", WaterDE: "Kupfersee", MinLevel: 30,
+		Key: "water_copper", LocLevel: "level_018_moskitnoe", WaterDE: "Kupfersee", MinLevel: 29,
 		Title: "Kupfersee-Koi & Karpfen", Subtitle: "Feine Rigs (Zig-, Method-, Maggot-Rig) am Kupfersee",
 		Groups: []questSpeciesGroup{
 			{Key: "cu_koi", LabelDE: "Koi oder Spiegel-/Lederkarpfen", FishKeys: []string{"hi_utsri", "kohaku", "karasekarp", "m_carp", "l_carp", "carp"}, MinTarget: 2, MaxTarget: 4},
 			{Key: "cu_side", LabelDE: "Barbe, Goldschleie oder Schleie", FishKeys: []string{"c_barbel", "g_tench", "tench"}, MinTarget: 1, MaxTarget: 3},
+		},
+	},
+	{
+		Key: "water_ladoga", LocLevel: "level_006_ladoga", WaterDE: "Ladogasee", MinLevel: 26,
+		Title: "Tiefen & Kanten am Ladogasee", Subtitle: "Saibling, Lachs, Maräne & Quappe im großen Nordsee-Becken",
+		Groups: []questSpeciesGroup{
+			{Key: "lg_salm", LabelDE: "Ladoga-/Kriazh-Saibling oder Lachs", FishKeys: []string{"palia_lud", "palia_kr", "salvel_l", "a_salmon", "l_salmon"}, MinTarget: 2, MaxTarget: 4},
+			{Key: "lg_white", LabelDE: "Valaam-/Vuoksa-Maräne oder Quappe", FishKeys: []string{"sig_valaam", "sig_vouksa", "burbot"}, MinTarget: 2, MaxTarget: 4},
+		},
+	},
+	{
+		Key: "water_ladoga_archipel", LocLevel: "level_011_ladoga_02", WaterDE: "Ladoga-Archipel", MinLevel: 27,
+		Title: "Insel-Schären am Ladoga-Archipel", Subtitle: "Schleppen & Grundangeln zwischen Felsenbuchten",
+		Groups: []questSpeciesGroup{
+			{Key: "la_troll", LabelDE: "Atlantischer/Binnenlachs oder Ladoga-Saibling", FishKeys: []string{"a_salmon", "l_salmon", "palia_lud"}, MinTarget: 2, MaxTarget: 4},
+			{Key: "la_deep", LabelDE: "Maräne, Quappe oder Baltischer Stör", FishKeys: []string{"sig_valaam", "sig_vouksa", "burbot", "osetr_balt"}, MinTarget: 2, MaxTarget: 4},
+		},
+	},
+	{
+		Key: "water_ahtuba", LocLevel: "level_009_ahtuba", WaterDE: "Achtuba", MinLevel: 28,
+		Title: "Untere Wolga — Achtuba-Expedition", Subtitle: "Heringe, Weißfisch, Wels & Stör im Mündungsarm",
+		Groups: []questSpeciesGroup{
+			{Key: "ah_stream", LabelDE: "Schemaja, Kaspischer/Brazhnikov-Hering oder Weißlachs", FishKeys: []string{"shemaya", "b_herring", "c_herring", "wfish"}, MinTarget: 3, MaxTarget: 5},
+			{Key: "ah_heavy", LabelDE: "Wels, Persischer Stör, Büffel oder Sazan", FishKeys: []string{"w_catfish", "p_sturgeon", "buffalo", "common_carp"}, MinTarget: 1, MaxTarget: 3},
 		},
 	},
 	{
@@ -515,9 +596,6 @@ func playerLevelForUID(db *sql.DB, uid int64) int {
 	if err := db.QueryRow(`SELECT COALESCE(level, 1) FROM profile WHERE uid = ?`, uid).Scan(&lvl); err == nil && lvl > 0 {
 		return lvl
 	}
-	if err := db.QueryRow(`SELECT COALESCE(MAX(level), 1) FROM profile`).Scan(&lvl); err == nil && lvl > 0 {
-		return lvl
-	}
 	return 1
 }
 
@@ -525,34 +603,59 @@ func stageRewardSpec(stageNum int) QuestRewardSpec {
 	switch stageNum {
 	case 1:
 		return QuestRewardSpec{
-			Silver:       500,
-			HappyHourMin: 60,
-			GoldBaitQty:  10,
-			SummaryDE:    "+500 Silber · +60 Min. Happy Hour · 10× Goldköder",
+			Points:    60,
+			SummaryDE: "+60 Angelpunkte",
 		}
 	case 2:
 		return QuestRewardSpec{
-			PremiumDays:  3,
-			HappyHourMin: 60,
-			ShopCons:     true,
-			SummaryDE:    "+3 Tage Premium · +60 Min. Happy Hour · Shop-Zubehör (Schnur/Haken/Pose)",
+			Points:    100,
+			SummaryDE: "+100 Angelpunkte",
 		}
 	default:
 		return QuestRewardSpec{
-			Gold:         5,
-			Silver:       750,
-			HappyHourMin: 120,
-			GoldBaitQty:  10,
-			SummaryDE:    "+5 Gold · +750 Silber · +120 Min. Happy Hour · 10× Goldköder",
+			Points:    160,
+			SummaryDE: "+160 Angelpunkte",
 		}
 	}
 }
 
-func pickDistinctGroups(pool []questSpeciesGroup, playerLevel, count int) []questSpeciesGroup {
+func playerHasAnySkillRows(db *sql.DB, uid int64) bool {
+	if db == nil || uid <= 0 {
+		return false
+	}
+	var cnt int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM skill WHERE uid = ?`, uid).Scan(&cnt); err == nil {
+		return cnt > 0
+	}
+	return false
+}
+
+func weeklyMethodEligible(db *sql.DB, uid int64, playerLevel int, tackleCat int, minLevel int) bool {
+	if playerLevel < minLevel {
+		return false
+	}
+	anglerCat := resolvePlayerAnglerCat(db, uid)
+	if anglerCat > 0 && tackleCat > 0 && tackleCat != anglerCat {
+		return false
+	}
+	if tackleCat == 2 && db != nil && uid > 0 && playerHasAnySkillRows(db, uid) {
+		return playerCatSkillPct(db, uid, 2) > 0
+	}
+	return true
+}
+
+func pickDistinctGroups(pool []questSpeciesGroup, playerLevel, anglerCat, count int) []questSpeciesGroup {
 	eligible := make([]questSpeciesGroup, 0, len(pool))
 	for _, g := range pool {
-		if g.MinLevel <= playerLevel {
+		if g.MinLevel <= playerLevel && (anglerCat == 0 || g.TackleHint == 0 || g.TackleHint == anglerCat) {
 			eligible = append(eligible, g)
+		}
+	}
+	if len(eligible) == 0 {
+		for _, g := range pool {
+			if g.MinLevel <= playerLevel {
+				eligible = append(eligible, g)
+			}
 		}
 	}
 	if len(eligible) == 0 {
@@ -570,6 +673,10 @@ func pickDistinctGroups(pool []questSpeciesGroup, playerLevel, count int) []ques
 }
 
 func buildStageCandidate(stageNum, playerLevel int) WeeklyQuestStage {
+	return buildStageCandidateWithDB(nil, 0, stageNum, playerLevel)
+}
+
+func buildStageCandidateWithDB(db *sql.DB, uid int64, stageNum, playerLevel int) WeeklyQuestStage {
 	if playerLevel < 1 {
 		playerLevel = 1
 	}
@@ -585,14 +692,13 @@ func buildStageCandidate(stageNum, playerLevel int) WeeklyQuestStage {
 		// 35% water-specific starter tour, 25% method sprint (Pose/Grund/Spinn), 40% procedural species mix.
 		roll := cryptoRandIntn(100)
 		if roll < 35 && len(unlockedWaters) > 0 {
-			// Prefer accessible early/mid waters for Stage 1 quick warm-up.
-			pool := unlockedWaters
-			if len(pool) > 6 {
-				pool = pool[:6]
-			}
-			wt := pool[cryptoRandIntn(len(pool))]
+			anglerCat := resolvePlayerAnglerCat(db, uid)
+			wt := unlockedWaters[cryptoRandIntn(len(unlockedWaters))]
 			objs := make([]QuestObjective, 0, len(wt.Groups)+1)
 			for _, g := range wt.Groups {
+				if anglerCat > 0 && g.TackleHint > 0 && g.TackleHint != anglerCat {
+					continue
+				}
 				objs = append(objs, QuestObjective{
 					LabelDE:  g.LabelDE,
 					FishKeys: append([]string(nil), g.FishKeys...),
@@ -619,41 +725,56 @@ func buildStageCandidate(stageNum, playerLevel int) WeeklyQuestStage {
 			}
 		}
 		if roll < 60 {
-			methods := []struct {
+			allMethods := []struct {
 				cat      int
+				minLv    int
 				key      string
 				title    string
 				subtitle string
 			}{
-				{1, "method_float", "Posen-Aufwärmrunde", "Entspanntes Stippen, Match- oder Bolognesefischen"},
-				{3, "method_bottom", "Feeder- & Grund-Start", "Korb füllen, auswerfen und entspannt Bisse abwarten"},
-				{2, "method_spin", "Spinn-Einstieg", "Aktive Runde mit Spinner, Blinker, Jig oder Wobbler"},
+				{1, 1, "method_float", "Posen-Aufwärmrunde", "Entspanntes Stippen, Match- oder Bolognesefischen"},
+				{3, 1, "method_bottom", "Feeder- & Grund-Start", "Korb füllen, auswerfen und entspannt Bisse abwarten"},
+				{2, 1, "method_spin", "Spinn-Einstieg", "Aktive Runde mit Spinner, Blinker, Jig oder Wobbler"},
 			}
-			m := methods[cryptoRandIntn(len(methods))]
-			var speciesObj QuestObjective
-			switch m.cat {
-			case 1:
-				speciesObj = QuestObjective{LabelDE: "Rotauge, Rotfeder, Ukelei oder Karausche", FishKeys: []string{"c.roach", "rudd", "c_bleak", "crucian", "c.carp"}, TackleCat: 1, MethodDE: "Posenangeln", Target: randBetween(4, 7)}
-			case 2:
-				speciesObj = QuestObjective{LabelDE: "Barsch, Hecht, Döbel oder Forelle", FishKeys: []string{"perch", "n.pike", "e.chub", "riv_brown_trout", "lm_b_bass", "sm_bass"}, TackleCat: 2, MethodDE: "Spinnangeln", Target: randBetween(3, 5)}
-			default:
-				speciesObj = QuestObjective{LabelDE: "Brasse, Güster, Kaulbarsch oder Schleie", FishKeys: []string{"bream", "s.bream", "ruffe", "gudgeon", "tench", "crucian"}, TackleCat: 3, MethodDE: "Grundangeln", Target: randBetween(4, 6)}
+			methods := make([]struct {
+				cat      int
+				minLv    int
+				key      string
+				title    string
+				subtitle string
+			}, 0, len(allMethods))
+			for _, cand := range allMethods {
+				if weeklyMethodEligible(db, uid, playerLevel, cand.cat, cand.minLv) {
+					methods = append(methods, cand)
+				}
 			}
-			return WeeklyQuestStage{
-				Stage:       1,
-				TemplateKey: "s1_" + m.key,
-				Title:       m.title,
-				Subtitle:    m.subtitle,
-				Objectives: []QuestObjective{
-					speciesObj,
-					{LabelDE: fmt.Sprintf("Beliebige Fische (%s)", methodLabelForQuest(m.cat)), TackleCat: m.cat, MethodDE: methodLabelForQuest(m.cat), Target: randBetween(7, 11)},
-					{LabelDE: "Chat-Fische (beliebige Art)", MinGrade: 2, Target: randBetween(2, 4)},
-				},
-				Reward: stageRewardSpec(1),
+			if len(methods) > 0 {
+				m := methods[cryptoRandIntn(len(methods))]
+				var speciesObj QuestObjective
+				switch m.cat {
+				case 1:
+					speciesObj = QuestObjective{LabelDE: "Rotauge, Rotfeder, Ukelei oder Karausche", FishKeys: []string{"c.roach", "rudd", "c_bleak", "crucian", "c.carp"}, TackleCat: 1, MethodDE: "Posenangeln", Target: randBetween(4, 7)}
+				case 2:
+					speciesObj = QuestObjective{LabelDE: "Barsch, Hecht, Döbel oder Forelle", FishKeys: []string{"perch", "n.pike", "e.chub", "riv_brown_trout", "lm_b_bass", "sm_bass"}, TackleCat: 2, MethodDE: "Spinnangeln", Target: randBetween(3, 5)}
+				default:
+					speciesObj = QuestObjective{LabelDE: "Brasse, Güster, Kaulbarsch oder Schleie", FishKeys: []string{"bream", "s.bream", "ruffe", "gudgeon", "tench", "crucian"}, TackleCat: 3, MethodDE: "Grundangeln", Target: randBetween(4, 6)}
+				}
+				return WeeklyQuestStage{
+					Stage:       1,
+					TemplateKey: "s1_" + m.key,
+					Title:       m.title,
+					Subtitle:    m.subtitle,
+					Objectives: []QuestObjective{
+						speciesObj,
+						{LabelDE: fmt.Sprintf("Beliebige Fische (%s)", methodLabelForQuest(m.cat)), TackleCat: m.cat, MethodDE: methodLabelForQuest(m.cat), Target: randBetween(7, 11)},
+						{LabelDE: "Chat-Fische (beliebige Art)", MinGrade: 2, Target: randBetween(2, 4)},
+					},
+					Reward: stageRewardSpec(1),
+				}
 			}
 		}
 		// Procedural 3-species mix (hundreds of combos!)
-		picked := pickDistinctGroups(stage1SpeciesPool, playerLevel, 3)
+		picked := pickDistinctGroups(filterQuestPoolByLocFish(db, stage1SpeciesPool, playerLevel), playerLevel, resolvePlayerAnglerCat(db, uid), 3)
 		titles := []string{"Entspannter Ufer-Mix", "Bunter Friedfisch-Start", "Feierabend-Runde", "Krautkanten-Mix", "Steg- & Ufer-Tour"}
 		objs := make([]QuestObjective, 0, 3)
 		keyParts := []string{"s1_mix"}
@@ -678,15 +799,27 @@ func buildStageCandidate(stageNum, playerLevel int) WeeklyQuestStage {
 		// 45% level-scaled water safari (bias toward higher unlocked waters!), 55% procedural mid-session combo.
 		roll := cryptoRandIntn(100)
 		if roll < 45 && len(unlockedWaters) > 0 {
+			anglerCat := resolvePlayerAnglerCat(db, uid)
 			wt := unlockedWaters[cryptoRandIntn(len(unlockedWaters))]
 			objs := make([]QuestObjective, 0, len(wt.Groups)+1)
 			for _, g := range wt.Groups {
+				if anglerCat > 0 && g.TackleHint > 0 && g.TackleHint != anglerCat {
+					continue
+				}
 				objs = append(objs, QuestObjective{
 					LabelDE:  g.LabelDE,
 					FishKeys: append([]string(nil), g.FishKeys...),
 					LocLevel: wt.LocLevel,
 					WaterDE:  wt.WaterDE,
 					Target:   randBetween(g.MinTarget, g.MaxTarget),
+				})
+			}
+			if len(objs) == 0 {
+				objs = append(objs, QuestObjective{
+					LabelDE:  fmt.Sprintf("Beliebige Fische (%s)", wt.WaterDE),
+					LocLevel: wt.LocLevel,
+					WaterDE:  wt.WaterDE,
+					Target:   randBetween(6, 10),
 				})
 			}
 			objs = append(objs, QuestObjective{
@@ -705,7 +838,7 @@ func buildStageCandidate(stageNum, playerLevel int) WeeklyQuestStage {
 				Reward:      stageRewardSpec(2),
 			}
 		}
-		picked := pickDistinctGroups(stage2SpeciesPool, playerLevel, 2)
+		picked := pickDistinctGroups(filterQuestPoolByLocFish(db, stage2SpeciesPool, playerLevel), playerLevel, resolvePlayerAnglerCat(db, uid), 2)
 		titles := []string{"Zielfisch-Strecke", "Allrounder-Session", "Meister-Mix", "Abend-Ansitz", "Revier-Herausforderung"}
 		objs := make([]QuestObjective, 0, 3)
 		keyParts := []string{"s2_mix"}
@@ -795,7 +928,7 @@ func buildStageCandidate(stageNum, playerLevel int) WeeklyQuestStage {
 				},
 			},
 			{
-				key: "s3_predator_pro", minLv: 1,
+				key: "s3_predator_pro", minLv: 3,
 				build: func() WeeklyQuestStage {
 					return WeeklyQuestStage{
 						Stage: 3, TemplateKey: "s3_predator_pro",
@@ -855,20 +988,38 @@ func buildStageCandidate(stageNum, playerLevel int) WeeklyQuestStage {
 				},
 			},
 		}
+		anglerCat := resolvePlayerAnglerCat(db, uid)
 		eligible := make([]s3Builder, 0, len(builders))
 		for _, b := range builders {
-			if b.minLv <= playerLevel {
-				eligible = append(eligible, b)
+			if b.minLv > playerLevel {
+				continue
 			}
+			if b.key == "s3_predator_pro" && !weeklyMethodEligible(db, uid, playerLevel, 2, b.minLv) {
+				continue
+			}
+			if anglerCat == 1 && b.key == "s3_heavy_carp" {
+				continue
+			}
+			if anglerCat == 2 && (b.key == "s3_heavy_carp" || b.key == "s3_night_shift") {
+				continue
+			}
+			if anglerCat == 3 && b.key == "s3_salmonid_gold" {
+				continue
+			}
+			eligible = append(eligible, b)
 		}
 		return eligible[cryptoRandIntn(len(eligible))].build()
 	}
 }
 
 func generateStageAvoidRecent(stageNum, playerLevel int, avoid map[string]bool) WeeklyQuestStage {
+	return generateStageAvoidRecentWithDB(nil, 0, stageNum, playerLevel, avoid)
+}
+
+func generateStageAvoidRecentWithDB(db *sql.DB, uid int64, stageNum, playerLevel int, avoid map[string]bool) WeeklyQuestStage {
 	var best WeeklyQuestStage
 	for attempt := 0; attempt < 64; attempt++ {
-		cand := buildStageCandidate(stageNum, playerLevel)
+		cand := buildStageCandidateWithDB(db, uid, stageNum, playerLevel)
 		best = cand
 		if !avoid[cand.TemplateKey] {
 			return cand
@@ -888,7 +1039,7 @@ func appendRecentKey(recent []string, key string) []string {
 		}
 	}
 	out = append(out, key)
-	if len(out) > 16 {
+	if len(out) > 18 {
 		out = out[len(out)-18:]
 	}
 	return out
@@ -934,11 +1085,11 @@ func stageConflictsSeries(cand WeeklyQuestStage, usedFish, usedWater map[string]
 	return false
 }
 
-func generateStageStrict(stageNum, playerLevel int, avoid map[string]bool, usedFish, usedWater map[string]bool) WeeklyQuestStage {
+func generateStageStrict(db *sql.DB, uid int64, stageNum, playerLevel int, avoid map[string]bool, usedFish, usedWater map[string]bool) WeeklyQuestStage {
 	var fallback WeeklyQuestStage
 	// Pass 1: strikt (kein Template-Repeat + keine Fisch-/Gew?sser-Kollision in der Reihe)
 	for attempt := 0; attempt < 96; attempt++ {
-		cand := buildStageCandidate(stageNum, playerLevel)
+		cand := buildStageCandidateWithDB(db, uid, stageNum, playerLevel)
 		if fallback.TemplateKey == "" {
 			fallback = cand
 		}
@@ -948,7 +1099,7 @@ func generateStageStrict(stageNum, playerLevel int, avoid map[string]bool, usedF
 	}
 	// Pass 2: nur Template-Repeat vermeiden, falls Pool zu klein ist
 	for attempt := 0; attempt < 64; attempt++ {
-		cand := buildStageCandidate(stageNum, playerLevel)
+		cand := buildStageCandidateWithDB(db, uid, stageNum, playerLevel)
 		if !avoid[cand.TemplateKey] {
 			return cand
 		}
@@ -957,6 +1108,10 @@ func generateStageStrict(stageNum, playerLevel int, avoid map[string]bool, usedF
 }
 
 func generateWeeklyQuestSeries(uid int64, weekKey string, seriesNum int, playerLevel int, recentKeys []string, now time.Time) WeeklyQuestSeriesState {
+	return generateWeeklyQuestSeriesWithDB(nil, uid, weekKey, seriesNum, playerLevel, recentKeys, now)
+}
+
+func generateWeeklyQuestSeriesWithDB(db *sql.DB, uid int64, weekKey string, seriesNum int, playerLevel int, recentKeys []string, now time.Time) WeeklyQuestSeriesState {
 	if playerLevel < 1 {
 		playerLevel = 1
 	}
@@ -976,11 +1131,11 @@ func generateWeeklyQuestSeries(uid int64, weekKey string, seriesNum int, playerL
 			usedWater[wk] = true
 		}
 	}
-	s1 := generateStageStrict(1, playerLevel, avoid, usedFish, usedWater)
+	s1 := generateStageStrict(db, uid, 1, playerLevel, avoid, usedFish, usedWater)
 	recordStage(s1)
-	s2 := generateStageStrict(2, playerLevel, avoid, usedFish, usedWater)
+	s2 := generateStageStrict(db, uid, 2, playerLevel, avoid, usedFish, usedWater)
 	recordStage(s2)
-	s3 := generateStageStrict(3, playerLevel, avoid, usedFish, usedWater)
+	s3 := generateStageStrict(db, uid, 3, playerLevel, avoid, usedFish, usedWater)
 	recordStage(s3)
 
 	nowTs := float64(now.Unix())
@@ -1051,7 +1206,7 @@ func evaluateQuestProgress(db *sql.DB, st *WeeklyQuestSeriesState) {
 	catchQuery := fmt.Sprintf(`
 		SELECT COALESCE(fish_key,''), COALESCE(grade,0), COALESCE(weight_g,0), %s, %s, %s
 		FROM catch_log
-		WHERE ts >= ? AND (uid = ? OR uid = 0)
+		WHERE ts >= ? AND uid = ?
 	`, locLevelExpr, locExpr, tackleExpr)
 
 	// Map level_key -> Chinese loc name for extra matching resilience.
@@ -1155,7 +1310,7 @@ func (m *Manager) GetWeeklyQuests(requestedUID int64, now time.Time) (WeeklyQues
 	}
 	wk := currentWeekKey(now)
 	if !fileExists(m.dbPath) {
-		return generateWeeklyQuestSeries(1001001, wk, 1, 1, nil, now), nil
+		return WeeklyQuestSeriesState{}, errors.New("Datenbank data/rf4server.db nicht gefunden")
 	}
 	db, err := openReadWriteDB(m.dbPath)
 	if err != nil {
@@ -1166,7 +1321,10 @@ func (m *Manager) GetWeeklyQuests(requestedUID int64, now time.Time) (WeeklyQues
 		return WeeklyQuestSeriesState{}, err
 	}
 
-	uid, _ := resolvePrimaryUID(db, requestedUID)
+	uid, _, err := resolveStrictProfileUID(db, requestedUID)
+	if err != nil {
+		return WeeklyQuestSeriesState{}, err
+	}
 	playerLevel := playerLevelForUID(db, uid)
 	var raw string
 	err = db.QueryRow(`SELECT state_json FROM launcher_weekly_quests WHERE uid = ? AND week_key = ?`, uid, wk).Scan(&raw)
@@ -1181,7 +1339,7 @@ func (m *Manager) GetWeeklyQuests(requestedUID int64, now time.Time) (WeeklyQues
 				prevRecent = prevSt.RecentKeys
 			}
 		}
-		st = generateWeeklyQuestSeries(uid, wk, 1, playerLevel, prevRecent, now)
+		st = generateWeeklyQuestSeriesWithDB(db, uid, wk, 1, playerLevel, prevRecent, now)
 		b, _ := json.Marshal(st)
 		_, _ = db.Exec(`INSERT OR REPLACE INTO launcher_weekly_quests(uid, week_key, state_json, updated_ts) VALUES (?, ?, ?, ?)`,
 			uid, wk, string(b), float64(now.Unix()))
@@ -1189,7 +1347,7 @@ func (m *Manager) GetWeeklyQuests(requestedUID int64, now time.Time) (WeeklyQues
 		return WeeklyQuestSeriesState{}, err
 	} else {
 		if err := json.Unmarshal([]byte(raw), &st); err != nil || len(st.Stages) != 3 {
-			st = generateWeeklyQuestSeries(uid, wk, 1, playerLevel, nil, now)
+			st = generateWeeklyQuestSeriesWithDB(db, uid, wk, 1, playerLevel, nil, now)
 		}
 		st.UID = uid
 		st.PlayerLevel = playerLevel
@@ -1233,7 +1391,12 @@ func (m *Manager) RerollWeeklyQuestStage(requestedUID int64, stageNum int, now t
 	oldTitle := st.Stages[idx].Title
 	oldKey := st.Stages[idx].TemplateKey
 
-	fresh := generateStageAvoidRecent(stageNum, st.PlayerLevel, avoid)
+	db, err := openReadWriteDB(m.dbPath)
+	if err != nil {
+		return st, "", err
+	}
+	defer db.Close()
+	fresh := generateStageAvoidRecentWithDB(db, st.UID, stageNum, st.PlayerLevel, avoid)
 	fresh.Stage = stageNum
 	fresh.Reward = st.Stages[idx].Reward
 	fresh.StartedTS = float64(now.Unix())
@@ -1246,11 +1409,6 @@ func (m *Manager) RerollWeeklyQuestStage(requestedUID int64, stageNum int, now t
 	st.RecentKeys = appendRecentKey(st.RecentKeys, oldKey)
 	st.RecentKeys = appendRecentKey(st.RecentKeys, fresh.TemplateKey)
 
-	db, err := openReadWriteDB(m.dbPath)
-	if err != nil {
-		return st, "", err
-	}
-	defer db.Close()
 	b, _ := json.Marshal(st)
 	if _, err := db.Exec(`INSERT OR REPLACE INTO launcher_weekly_quests(uid, week_key, state_json, updated_ts) VALUES (?, ?, ?, ?)`,
 		st.UID, st.WeekKey, string(b), float64(now.Unix())); err != nil {
@@ -1296,6 +1454,18 @@ func (m *Manager) ClaimWeeklyQuestStage(requestedUID int64, stageNum int, now ti
 		return st, "", err
 	}
 	defer tx.Rollback()
+
+	// Re-check persisted state inside the transaction to prevent double-claims on concurrent requests.
+	var curJSON string
+	if err := tx.QueryRow(`SELECT state_json FROM launcher_weekly_quests WHERE uid = ? AND week_key = ?`, st.UID, st.WeekKey).Scan(&curJSON); err == nil {
+		var cur WeeklyQuestSeriesState
+		if json.Unmarshal([]byte(curJSON), &cur) == nil && idx < len(cur.Stages) {
+			if cur.Stages[idx].Claimed {
+				return st, "", errors.New("Belohnung wurde bereits abgeholt")
+			}
+			st = cur
+		}
+	}
 
 	detail, err := applyRewardBundleTx(tx, st.UID, st.Stages[idx].Reward, fmt.Sprintf("Quest Stufe %d: %s", stageNum, st.Stages[idx].Title), now)
 	if err != nil {
@@ -1349,6 +1519,18 @@ func (m *Manager) ClaimWeeklySeriesBonus(requestedUID int64, now time.Time) (Wee
 	}
 	defer tx.Rollback()
 
+	// Re-check persisted state inside the transaction to prevent double-claims on concurrent requests.
+	var curJSON string
+	if err := tx.QueryRow(`SELECT state_json FROM launcher_weekly_quests WHERE uid = ? AND week_key = ?`, st.UID, st.WeekKey).Scan(&curJSON); err == nil {
+		var cur WeeklyQuestSeriesState
+		if json.Unmarshal([]byte(curJSON), &cur) == nil {
+			if cur.SeriesBonusClaimed {
+				return st, "", errors.New("Abschlussbonus wurde bereits abgeholt")
+			}
+			st = cur
+		}
+	}
+
 	detail, err := applyRewardBundleTx(tx, st.UID, st.SeriesBonus, "Wochen-Questreihe Abschlussbonus", now)
 	if err != nil {
 		return st, "", err
@@ -1384,7 +1566,7 @@ func (m *Manager) StartNewWeeklyQuestSeries(requestedUID int64, now time.Time) (
 	}
 	defer db.Close()
 	playerLevel := playerLevelForUID(db, cur.UID)
-	next := generateWeeklyQuestSeries(cur.UID, cur.WeekKey, cur.SeriesNumber+1, playerLevel, cur.RecentKeys, now)
+	next := generateWeeklyQuestSeriesWithDB(db, cur.UID, cur.WeekKey, cur.SeriesNumber+1, playerLevel, cur.RecentKeys, now)
 	b, _ := json.Marshal(next)
 	if _, err := db.Exec(`INSERT OR REPLACE INTO launcher_weekly_quests(uid, week_key, state_json, updated_ts) VALUES (?, ?, ?, ?)`,
 		next.UID, next.WeekKey, string(b), float64(now.Unix())); err != nil {
@@ -1433,6 +1615,11 @@ func buildLoginBonusCalendar() []LoginBonusDay {
 			d.Title = "+3 Tage Premium · 500 S · Event-Geschenk"
 			d.Milestone = true
 			d.Reward = QuestRewardSpec{PremiumDays: 3, Silver: 500, EventConsBox: true, SummaryDE: "+3 Tage Premium · +500 Silber · Weihnachts-/Event-Verbrauchsgeschenk"}
+		case 15:
+			d.Icon = "💎"
+			d.Title = "+20 Gold · +30 Pkt. · 5× Goldköder"
+			d.Milestone = true
+			d.Reward = QuestRewardSpec{Gold: 20, Points: 30, GoldBaitQty: 5, SummaryDE: "+20 Gold · +30 Angelpunkte · 5× Goldköder"}
 		case 21:
 			d.Icon = "🔥"
 			d.Title = "+5 Gold · 120m HH · 10× Goldköder"
@@ -1440,9 +1627,9 @@ func buildLoginBonusCalendar() []LoginBonusDay {
 			d.Reward = QuestRewardSpec{Gold: 5, HappyHourMin: 120, GoldBaitQty: 10, SummaryDE: "+5 Gold · +120 Min. Happy Hour · 10× Goldköder"}
 		case 30:
 			d.Icon = "🏆"
-			d.Title = "MONATSPREIS: +15 Gold · 7T Prem · 120m HH · Geschenk"
+			d.Title = "MONATSPREIS: 30 Tage Premium · +15 Gold · Geschenk"
 			d.Milestone = true
-			d.Reward = QuestRewardSpec{Gold: 15, PremiumDays: 7, HappyHourMin: 120, EventConsBox: true, SummaryDE: "+15 Gold · +7 Tage Premium · +120 Min. Happy Hour · Event-Geschenk"}
+			d.Reward = QuestRewardSpec{Gold: 15, PremiumDays: 30, HappyHourMin: 120, EventConsBox: true, SummaryDE: "30 Tage Premium · +15 Gold · +120 Min. Happy Hour · Event-Geschenk"}
 		default:
 			switch i % 5 {
 			case 1:
@@ -1498,7 +1685,10 @@ func (m *Manager) GetLoginBonusState(requestedUID int64, now time.Time) (LoginBo
 		return out, err
 	}
 
-	uid, _ := resolvePrimaryUID(db, requestedUID)
+	uid, _, err := resolveStrictProfileUID(db, requestedUID)
+	if err != nil {
+		return out, err
+	}
 	out.UID = uid
 	var dayCount, cycle int
 	var lastDay string
@@ -1574,6 +1764,12 @@ func (m *Manager) ClaimLoginBonus(requestedUID int64, now time.Time) (LoginBonus
 		return st, "", err
 	}
 	defer tx.Rollback()
+
+	// Re-check last_claim_day inside the transaction to prevent double-claims on concurrent requests.
+	var lastDay string
+	if err := tx.QueryRow(`SELECT last_claim_day FROM launcher_login_bonus WHERE uid = ?`, st.UID).Scan(&lastDay); err == nil && lastDay == st.TodayStr {
+		return st, "", errors.New("Du hast deinen heutigen Tagesbonus bereits abgeholt. Komm morgen wieder!")
+	}
 
 	detail, err := applyRewardBundleTx(tx, st.UID, daySpec.Reward, fmt.Sprintf("Login-Bonus Tag %d (Monat %d)", nextDay, nextCycle), now)
 	if err != nil {

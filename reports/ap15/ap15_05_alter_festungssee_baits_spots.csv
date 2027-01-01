@@ -1,0 +1,46 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Maiskörner (corn);Pose;1079;991;91.8;4.4;3.1;91;15266.39 S.
+Koeder;Käsewürfel (cheese_cube);Pose;807;737;91.3;4.7;3.6;76;10899.47 S.
+Koeder;shad_2571 (shad_2571);Spinning;511;471;92.2;4.1;3.7;47;14344.93 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;535;429;80.2;4.1;10.1;40;11726.96 S.
+Koeder;Blutwurm (bloodworm);Pose;438;403;92.0;4.8;3.0;38;4552.44 S.
+Koeder;Fischstücke (fish_pieces);Grund;415;352;84.8;6.0;4.6;25;8947.94 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;379;344;90.8;2.1;5.5;32;8731.31 S.
+Koeder;spoon_lures_1793 (spoon_lures_1793);Spinning;378;325;86.0;5.0;5.0;30;8701.61 S.
+Koeder;Nasses Brot (bread);Pose;340;311;91.5;3.8;4.7;26;2038.91 S.
+Koeder;Erbsenbrei (porridge_pea);Pose;211;198;93.8;4.7;1.4;17;1562.30 S.
+Koeder;Made (maggot);Pose;207;192;92.8;2.9;4.3;20;2045.00 S.
+Koeder;Fliegen (fly);Pose;208;191;91.8;4.8;3.4;20;4245.07 S.
+Koeder;Wurm (worm_01);Pose;212;188;88.7;4.7;5.7;20;1870.39 S.
+Koeder;muckworm (muckworm);Grund;180;168;93.3;3.9;2.8;10;1400.76 S.
+Koeder;softplastic_g_1285 (softplastic_g_1285);Spinning;183;166;90.7;3.8;3.3;14;3855.45 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;184;161;87.5;3.3;4.3;8;4118.96 S.
+Koeder;Graupenbrei (porridge_pearl_barley);Pose;133;119;89.5;4.5;6.0;5;560.81 S.
+Spot;09:50;Güster;229;199;10.1;0.0;0.0;25;Beifang 179
+Spot;10:44;Brachse;228;213;12.2;0.0;0.0;18;Beifang 187
+Spot;12:40;Güster;227;197;6.1;0.0;0.0;18;Beifang 185
+Spot;14:48;Brachse;226;206;3.4;0.0;0.0;18;Beifang 199
+Spot;16:56;Schwarzer Amur;225;196;0.0;0.0;0.0;10;Beifang 196
+Spot;19:52;Schleie;224;197;5.1;0.0;0.0;11;Beifang 187
+Spot;20:65;Karausche;224;200;9.0;0.0;0.0;19;Beifang 182
+Spot;21:67;Schwarzer Amur;224;203;0.0;0.0;0.0;21;Beifang 203
+Spot;22:67;Brachse;224;202;8.4;0.0;0.0;20;Beifang 185
+Spot;23:67;Brachse;224;200;3.5;0.0;0.0;18;Beifang 193
+Spot;24:33;Schuppenkarpfen;225;206;4.9;0.0;0.0;22;Beifang 196
+Spot;26:62;Karausche;226;204;9.8;0.0;0.0;18;Beifang 184
+Spot;27:28;Aal;227;206;1.0;0.0;0.0;22;Beifang 204
+Spot;29:44;Karausche;228;211;10.9;0.0;0.0;22;Beifang 188
+Spot;31:24;Aal;229;208;0.0;0.0;0.0;18;Beifang 208
+Spot;32:38;Schwarzer Amur;230;206;0.0;0.0;0.0;23;Beifang 206
+Spot;38:52;Hecht;231;202;8.4;0.0;0.0;17;Beifang 185
+Spot;40:30;Schuppenkarpfen;232;206;3.9;0.0;0.0;25;Beifang 198
+Spot;42:20;Hecht;232;205;17.1;0.0;0.0;18;Beifang 170
+Spot;46:26;Hecht;232;211;16.6;0.0;0.0;17;Beifang 176
+Spot;52:32;Quappe;232;210;1.0;0.0;0.0;23;Beifang 208
+Spot;56:40;Quappe;232;210;1.9;0.0;0.0;20;Beifang 206
+Spot;58:54;Brachse;232;209;6.2;0.0;0.0;12;Beifang 196
+Spot;63:59;Hecht;232;208;7.7;0.0;0.0;13;Beifang 192
+Spot;64:18;Hecht;232;211;10.0;0.0;0.0;19;Beifang 190
+Spot;Loch_09_50_Tief_4.0m;Ostrog Felchen;232;202;0.0;0.0;0.0;15;Beifang 202
+Spot;Loch_52_32_Tief_4.5m;Quappe;231;207;1.4;0.0;0.0;16;Beifang 204
+Spot;Grundrauschen_30_45;;230;211;0.0;0.0;0.0;21;Beifang 0

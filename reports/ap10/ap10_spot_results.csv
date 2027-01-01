@@ -1,0 +1,473 @@
+﻿Spieler;UID;Gewaesser;Spot;Methoden;Wuerfe;Faenge;Trophies
+Lukas_Pose;11000;Moskitosee;58:86;Bolognese, Laufpose, Stippe;140;140;4
+Lukas_Pose;11000;Alter Festungssee;30:33;Match/Waggler;28;28;3
+Lukas_Pose;11000;Alter Festungssee;27:56;Feststellpose;28;28;1
+Lukas_Pose;11000;Kuori;77:115;Laufpose;28;28;4
+Lukas_Pose;11000;Donez;108:127;Match/Waggler;56;56;7
+Lukas_Pose;11000;Sura;36:121;Laufpose;28;28;1
+Lukas_Pose;11000;Alter Festungssee;59:54;Stippe;28;28;2
+Lukas_Pose;11000;Alter Festungssee;22:44;Feststellpose;56;56;4
+Lukas_Pose;11000;Sura;79:30;Feststellpose;28;28;2
+Lukas_Pose;11000;Bärensee;46:15;Bolognese, Laufpose;84;84;1
+Lukas_Pose;11000;Donez;116:124;Bolognese, Match/Waggler;84;84;9
+Lukas_Pose;11000;Bärensee;52:25;Laufpose, Stippe;84;84;2
+Lukas_Pose;11000;Alter Festungssee;24:55;Feststellpose;28;28;0
+Lukas_Pose;11000;Wolchow;73:67;Bolognese;28;28;1
+Lukas_Pose;11000;Elk Lake;125:87;Laufpose, Match/Waggler, Stippe;84;84;5
+Lukas_Pose;11000;Kuori;114:112;Feststellpose;28;28;1
+Lukas_Pose;11000;Belaja;65:47;Match/Waggler;28;28;4
+Lukas_Pose;11000;Wolchow;105:97;Bolognese, Feststellpose, Laufpose, Match/Waggler;196;196;21
+Lukas_Pose;11000;Moskitosee;54:82;Bolognese, Match/Waggler;56;56;6
+Lukas_Pose;11000;Kuori;134:93;Feststellpose, Stippe;56;56;5
+Lukas_Pose;11000;Donez;161:84;Laufpose;28;28;6
+Lukas_Pose;11000;Moskitosee;66:81;Feststellpose;28;28;3
+Lukas_Pose;11000;Alter Festungssee;23:38;Feststellpose;56;56;5
+Lukas_Pose;11000;Moskitosee;63:80;Stippe;28;28;3
+Lukas_Pose;11000;Donez;95:169;Bolognese, Match/Waggler;56;56;1
+Lukas_Pose;11000;Alter Festungssee;46:28;Feststellpose;28;28;2
+Lukas_Pose;11000;Donez;76:170;Laufpose, Match/Waggler;84;84;7
+Lukas_Pose;11000;Elk Lake;68:93;Match/Waggler, Stippe;56;56;3
+Lukas_Pose;11000;Elk Lake;116:100;Match/Waggler, Stippe;56;56;3
+Lukas_Pose;11000;Bärensee;42:46;Bolognese;28;28;0
+Lukas_Pose;11000;Moskitosee;89:58;Feststellpose, Laufpose, Match/Waggler, Stippe;280;279;11
+Lukas_Pose;11000;Sura;28:73;Match/Waggler;28;28;0
+Lukas_Pose;11000;Belaja;76:52;Laufpose;28;28;5
+Lukas_Pose;11000;Belaja;66:50;Bolognese;28;28;1
+Lukas_Pose;11000;Kuori;118:108;Bolognese, Stippe;56;56;3
+Lukas_Pose;11000;Elk Lake;145:109;Feststellpose;28;28;2
+Lukas_Pose;11000;Windenbach;114:128;Bolognese, Feststellpose, Laufpose, Stippe;140;140;16
+Lukas_Pose;11000;Kuori;74:109;Laufpose;28;28;1
+Lukas_Pose;11000;Sura;74:30;Match/Waggler;28;28;0
+Lukas_Pose;11000;Wolchow;105:95;Bolognese;28;28;2
+Lukas_Pose;11000;Alter Festungssee;34:27;Feststellpose;28;28;3
+Lukas_Pose;11000;Moskitosee;89:62;Laufpose, Match/Waggler, Stippe;224;224;1
+Lukas_Pose;11000;Donez;159:134;Stippe;28;28;3
+Lukas_Pose;11000;Sura;47:46;Match/Waggler;28;28;4
+Lukas_Pose;11000;Donez;68:162;Match/Waggler;28;28;3
+Lukas_Pose;11000;Alter Festungssee;28:28;Laufpose;28;28;2
+Lukas_Pose;11000;Wolchow;150:137;Bolognese, Feststellpose, Match/Waggler;84;84;6
+Lukas_Pose;11000;Belaja;68:28;Laufpose, Match/Waggler;56;56;6
+Lukas_Pose;11000;Windenbach;106:126;Feststellpose;28;28;3
+Lukas_Pose;11000;Wolchow;76:63;Laufpose;28;28;3
+Lukas_Pose;11000;Bernsteinsee;43:132;Match/Waggler;28;28;1
+Lukas_Pose;11000;Windenbach;120:122;Feststellpose, Stippe;56;56;6
+Lukas_Pose;11000;Windenbach;107:98;Feststellpose;28;28;4
+Lukas_Pose;11000;Ladogasee;68:62;Bolognese;28;28;1
+Lukas_Pose;11000;Belaja;65:28;Bolognese, Feststellpose;56;56;5
+Lukas_Pose;11000;Windenbach;102:122;Feststellpose;56;56;6
+Lukas_Pose;11000;Donez;119:84;Feststellpose;28;28;3
+Lukas_Pose;11000;Windenbach;113:102;Laufpose;28;28;1
+Lukas_Pose;11000;Windenbach;101:122;Feststellpose;28;28;3
+Lukas_Pose;11000;Windenbach;99:112;Feststellpose, Stippe;84;84;8
+Lukas_Pose;11000;Elk Lake;98:87;Bolognese, Match/Waggler, Stippe;112;112;11
+Lukas_Pose;11000;Alter Festungssee;35:27;Bolognese, Match/Waggler;56;56;6
+Lukas_Pose;11000;Alter Festungssee;46:32;Laufpose, Stippe;56;56;7
+Lukas_Pose;11000;Windenbach;88:114;Feststellpose;28;28;2
+Lukas_Pose;11000;Kuori;96:101;Feststellpose, Laufpose, Match/Waggler, Stippe;140;140;13
+Lukas_Pose;11000;Belaja;63:46;Feststellpose, Laufpose;56;56;4
+Lukas_Pose;11000;Bärensee;54:67;Bolognese, Match/Waggler;112;112;4
+Lukas_Pose;11000;Alter Festungssee;53:41;Match/Waggler, Stippe;56;56;5
+Lukas_Pose;11000;Windenbach;124:120;Bolognese;28;28;2
+Lukas_Pose;11000;Bärensee;52:28;Bolognese, Feststellpose, Laufpose;140;140;4
+Lukas_Pose;11000;Wolchow;37:120;Bolognese, Stippe;56;56;5
+Lukas_Pose;11000;Kuori;94:98;Stippe;28;28;0
+Lukas_Pose;11000;Alter Festungssee;21:36;Feststellpose;28;28;3
+Lukas_Pose;11000;Belaja;76:41;Laufpose;28;28;3
+Lukas_Pose;11000;Moskitosee;89:86;Feststellpose;28;28;1
+Lukas_Pose;11000;Donez;74:164;Feststellpose;28;28;4
+Lukas_Pose;11000;Ladogasee;60:60;Laufpose;28;28;0
+Lukas_Pose;11000;Alter Festungssee;31:58;Feststellpose;28;28;6
+Lukas_Pose;11000;Alter Festungssee;51:35;Feststellpose;28;28;4
+Lukas_Pose;11000;Ladogasee;25:52;Match/Waggler;28;28;3
+Lukas_Pose;11000;Elk Lake;114:103;Laufpose, Stippe;56;54;3
+Lukas_Pose;11000;Moskitosee;59:79;Stippe;28;28;1
+Lukas_Pose;11000;Belaja;73:33;Bolognese;28;28;4
+Lukas_Pose;11000;Bärensee;41:49;Feststellpose;28;28;1
+Lukas_Pose;11000;Kuori;80:115;Laufpose, Match/Waggler;56;56;6
+Lukas_Pose;11000;Elk Lake;84:86;Feststellpose;28;28;4
+Lukas_Pose;11000;Kuori;99:107;Bolognese, Feststellpose, Laufpose;196;196;15
+Lukas_Pose;11000;Kuori;124:109;Feststellpose, Laufpose;56;56;6
+Lukas_Pose;11000;Elk Lake;110:104;Bolognese, Stippe;56;56;3
+Lukas_Pose;11000;Windenbach;75:94;Feststellpose, Laufpose;56;56;1
+Lukas_Pose;11000;Kuori;102:109;Feststellpose, Laufpose;56;56;6
+Lukas_Pose;11000;Windenbach;90:117;Laufpose;28;28;2
+Lukas_Pose;11000;Elk Lake;133:101;Stippe;56;56;5
+Lukas_Pose;11000;Sura;60:41;Match/Waggler;56;56;5
+Lukas_Pose;11000;Windenbach;106:124;Bolognese, Feststellpose;56;56;3
+Lukas_Pose;11000;Bärensee;55:34;Bolognese, Match/Waggler, Stippe;84;84;4
+Lukas_Pose;11000;Belaja;75:47;Laufpose, Match/Waggler;56;56;8
+Lukas_Pose;11000;Donez;113:124;Bolognese, Match/Waggler;56;56;4
+Lukas_Pose;11000;Wolchow;159:104;Bolognese;28;28;3
+Lukas_Pose;11000;Elk Lake;140:113;Bolognese, Stippe;84;84;2
+Lukas_Pose;11000;Windenbach;96:112;Stippe;28;28;4
+Lukas_Pose;11000;Belaja;78:47;Laufpose;56;56;3
+Lukas_Pose;11000;Alter Festungssee;50:33;Match/Waggler;28;28;5
+Lukas_Pose;11000;Elk Lake;133:110;Match/Waggler, Stippe;56;56;9
+Lukas_Pose;11000;Windenbach;101:123;Match/Waggler;28;28;3
+Lukas_Pose;11000;Bärensee;52:33;Bolognese;28;28;1
+Lukas_Pose;11000;Alter Festungssee;54:36;Bolognese, Laufpose;56;56;6
+Lukas_Pose;11000;Kuori;90:98;Laufpose;28;28;0
+Lukas_Pose;11000;Elk Lake;119:103;Bolognese;28;28;2
+Lukas_Pose;11000;Sura;34:46;Match/Waggler;28;28;5
+Lukas_Pose;11000;Belaja;71:63;Feststellpose, Match/Waggler, Stippe;84;84;7
+Lukas_Pose;11000;Windenbach;104:123;Bolognese, Feststellpose, Match/Waggler, Stippe;140;140;10
+Lukas_Pose;11000;Alter Festungssee;28:29;Feststellpose, Match/Waggler;56;56;4
+Lukas_Pose;11000;Belaja;75:50;Bolognese, Feststellpose, Stippe;84;84;4
+Lukas_Pose;11000;Wolchow;73:97;Laufpose, Stippe;56;56;5
+Lukas_Pose;11000;Elk Lake;74:93;Bolognese, Stippe;84;84;7
+Lukas_Pose;11000;Belaja;63:30;Stippe;28;28;0
+Lukas_Pose;11000;Sura;137:87;Match/Waggler;28;28;3
+Lukas_Pose;11000;Wolchow;162:106;Bolognese;56;56;7
+Lukas_Pose;11000;Elk Lake;68:82;Feststellpose, Match/Waggler, Stippe;84;84;10
+Lukas_Pose;11000;Belaja;76:47;Feststellpose, Match/Waggler;56;56;7
+Lukas_Pose;11000;Alter Festungssee;22:65;Bolognese;28;28;5
+Lukas_Pose;11000;Belaja;65:44;Laufpose, Stippe;84;84;11
+Lukas_Pose;11000;Alter Festungssee;52:35;Stippe;28;28;3
+Lukas_Pose;11000;Elk Lake;53:79;Feststellpose;28;28;4
+Lukas_Pose;11000;Kuori;118:110;Bolognese, Laufpose;84;84;10
+Lukas_Pose;11000;Sura;42:65;Match/Waggler;28;28;3
+Lukas_Pose;11000;Wolchow;62:116;Laufpose, Match/Waggler;56;56;5
+Lukas_Pose;11000;Moskitosee;87:84;Stippe;28;28;0
+Lukas_Pose;11000;Windenbach;70:83;Match/Waggler;28;28;4
+Lukas_Pose;11000;Bernsteinsee;45:128;Bolognese;28;28;0
+Lukas_Pose;11000;Alter Festungssee;39:60;Match/Waggler;56;56;7
+Lukas_Pose;11000;Elk Lake;111:90;Laufpose;28;28;1
+Lukas_Pose;11000;Kuori;69:104;Stippe;28;28;4
+Lukas_Pose;11000;Belaja;76:49;Laufpose, Stippe;56;56;4
+Lukas_Pose;11000;Bärensee;52:63;Bolognese;56;56;1
+Lukas_Pose;11000;Sura;140:86;Match/Waggler;28;28;0
+Markus_Grund;11100;Bernsteinsee;62:92;Schlaufenmontage;28;28;0
+Markus_Grund;11100;Belaja;75:50;Einfache Grundmontage, Haarmontage, Inline, Paternoster, Pop-Up, Schlaufenmontage;224;224;21
+Markus_Grund;11100;Kuori;114:112;Inline, Method Feeder, Schlaufenmontage;84;84;7
+Markus_Grund;11100;Wolchow;149:126;Haarmontage, Pop-Up;56;56;7
+Markus_Grund;11100;Alter Festungssee;54:36;Pop-Up, Snowman;56;56;7
+Markus_Grund;11100;Moskitosee;89:62;Haarmontage, Method Feeder, Paternoster, Pop-Up, Schlaufenmontage, Snowman;252;252;5
+Markus_Grund;11100;Elk Lake;53:79;Method Feeder;28;28;3
+Markus_Grund;11100;Donez;95:169;Inline, Pop-Up;56;56;6
+Markus_Grund;11100;Ladogasee;63:55;Inline;28;28;2
+Markus_Grund;11100;Kuori;90:98;Method Feeder, Schlaufenmontage;56;56;10
+Markus_Grund;11100;Belaja;74:38;Paternoster;28;28;0
+Markus_Grund;11100;Bärensee;42:46;Einfache Grundmontage, Paternoster, Snowman;112;112;1
+Markus_Grund;11100;Belaja;65:47;Method Feeder, Snowman;56;56;5
+Markus_Grund;11100;Sura;140:86;Einfache Grundmontage;28;28;1
+Markus_Grund;11100;Wolchow;150:137;Pop-Up, Schlaufenmontage;84;84;6
+Markus_Grund;11100;Elk Lake;111:90;Paternoster, Pop-Up;84;84;4
+Markus_Grund;11100;Alter Festungssee;53:41;Inline;28;28;2
+Markus_Grund;11100;Donez;119:84;Paternoster;28;28;2
+Markus_Grund;11100;Donez;23:167;Haarmontage, Inline, Pop-Up;84;84;4
+Markus_Grund;11100;Sura;74:30;Haarmontage, Method Feeder;56;56;0
+Markus_Grund;11100;Alter Festungssee;39:60;Schlaufenmontage;28;28;1
+Markus_Grund;11100;Bärensee;55:34;Haarmontage, Schlaufenmontage, Snowman;112;112;3
+Markus_Grund;11100;Belaja;71:63;Schlaufenmontage;28;28;0
+Markus_Grund;11100;Alter Festungssee;21:36;Pop-Up;28;28;2
+Markus_Grund;11100;Donez;161:132;Paternoster;28;28;2
+Markus_Grund;11100;Ladogasee;73:56;Method Feeder;28;28;0
+Markus_Grund;11100;Elk Lake;145:109;Inline, Method Feeder;56;56;8
+Markus_Grund;11100;Sura;86:103;Einfache Grundmontage, Method Feeder, Schlaufenmontage;84;84;0
+Markus_Grund;11100;Kuori;80:115;Einfache Grundmontage, Inline;56;56;3
+Markus_Grund;11100;Elk Lake;74:93;Einfache Grundmontage, Inline, Method Feeder, Snowman;112;112;8
+Markus_Grund;11100;Alter Festungssee;28:29;Inline, Pop-Up;84;84;8
+Markus_Grund;11100;Elk Lake;116:100;Haarmontage;28;28;7
+Markus_Grund;11100;Wolchow;28:60;Einfache Grundmontage;28;28;1
+Markus_Grund;11100;Bernsteinsee;76:146;Haarmontage;28;28;3
+Markus_Grund;11100;Windenbach;102:122;Inline;28;28;4
+Markus_Grund;11100;Kuori;131:93;Einfache Grundmontage, Haarmontage, Schlaufenmontage, Snowman;112;112;10
+Markus_Grund;11100;Alter Festungssee;46:32;Haarmontage, Method Feeder;56;56;9
+Markus_Grund;11100;Kuori;77:115;Schlaufenmontage, Snowman;84;84;5
+Markus_Grund;11100;Kuori;118:108;Paternoster;28;28;0
+Markus_Grund;11100;Belaja;76:47;Einfache Grundmontage;28;28;3
+Markus_Grund;11100;Sura;33:52;Einfache Grundmontage, Inline;56;56;1
+Markus_Grund;11100;Bärensee;46:15;Method Feeder, Pop-Up;56;56;2
+Markus_Grund;11100;Bärensee;52:25;Haarmontage, Inline;56;56;1
+Markus_Grund;11100;Windenbach;102:118;Haarmontage;28;28;2
+Markus_Grund;11100;Windenbach;113:102;Inline, Method Feeder, Paternoster;140;140;11
+Markus_Grund;11100;Windenbach;114:128;Inline, Pop-Up;56;56;6
+Markus_Grund;11100;Wolchow;73:97;Pop-Up, Schlaufenmontage;56;56;5
+Markus_Grund;11100;Donez;74:164;Einfache Grundmontage, Haarmontage, Schlaufenmontage, Snowman;112;112;11
+Markus_Grund;11100;Donez;132:124;Paternoster;28;28;3
+Markus_Grund;11100;Alter Festungssee;55:15;Einfache Grundmontage;28;28;2
+Markus_Grund;11100;Ladogasee;61:61;Method Feeder;28;28;4
+Markus_Grund;11100;Kuori;97:95;Einfache Grundmontage, Inline, Snowman;84;84;8
+Markus_Grund;11100;Belaja;71:60;Haarmontage, Paternoster, Schlaufenmontage;84;84;8
+Markus_Grund;11100;Alter Festungssee;68:55;Inline;28;28;3
+Markus_Grund;11100;Elk Lake;114:103;Haarmontage;28;28;3
+Markus_Grund;11100;Belaja;65:44;Method Feeder, Snowman;56;56;5
+Markus_Grund;11100;Belaja;75:47;Pop-Up, Schlaufenmontage;56;56;6
+Markus_Grund;11100;Bärensee;52:33;Einfache Grundmontage, Haarmontage;84;84;0
+Markus_Grund;11100;Windenbach;72:88;Einfache Grundmontage, Method Feeder;56;56;5
+Markus_Grund;11100;Donez;108:127;Schlaufenmontage;28;28;1
+Markus_Grund;11100;Windenbach;70:83;Pop-Up;28;28;3
+Markus_Grund;11100;Bärensee;52:28;Paternoster;28;28;1
+Markus_Grund;11100;Donez;161:84;Paternoster;28;28;3
+Markus_Grund;11100;Belaja;76:49;Paternoster;56;56;5
+Markus_Grund;11100;Elk Lake;68:93;Einfache Grundmontage, Haarmontage, Inline;84;84;6
+Markus_Grund;11100;Windenbach;124:120;Einfache Grundmontage, Paternoster;56;56;5
+Markus_Grund;11100;Alter Festungssee;58:47;Method Feeder, Paternoster;56;56;2
+Markus_Grund;11100;Elk Lake;140:113;Einfache Grundmontage, Inline, Paternoster;112;112;9
+Markus_Grund;11100;Windenbach;110:101;Method Feeder;28;28;1
+Markus_Grund;11100;Windenbach;120:122;Inline;28;28;2
+Markus_Grund;11100;Wolchow;105:97;Haarmontage, Paternoster, Schlaufenmontage;84;84;7
+Markus_Grund;11100;Bärensee;41:49;Einfache Grundmontage, Snowman;56;56;1
+Markus_Grund;11100;Kuori;109:86;Einfache Grundmontage, Method Feeder, Pop-Up;84;84;6
+Markus_Grund;11100;Moskitosee;58:86;Haarmontage, Method Feeder, Paternoster, Pop-Up, Schlaufenmontage;168;168;8
+Markus_Grund;11100;Wolchow;33:46;Einfache Grundmontage;28;28;2
+Markus_Grund;11100;Windenbach;101:122;Method Feeder, Paternoster, Pop-Up;84;84;5
+Markus_Grund;11100;Sura;79:30;Schlaufenmontage, Snowman;84;84;0
+Markus_Grund;11100;Alter Festungssee;28:28;Inline;28;28;3
+Markus_Grund;11100;Alter Festungssee;27:56;Paternoster;28;28;1
+Markus_Grund;11100;Kuori;118:110;Einfache Grundmontage;28;28;3
+Markus_Grund;11100;Bärensee;52:63;Einfache Grundmontage, Inline, Method Feeder, Paternoster, Snowman;168;168;6
+Markus_Grund;11100;Donez;113:124;Method Feeder;28;28;4
+Markus_Grund;11100;Windenbach;99:112;Snowman;28;28;2
+Markus_Grund;11100;Wolchow;62:116;Paternoster, Snowman;56;56;6
+Markus_Grund;11100;Ladoga-Archipel;245:282;Haarmontage;28;28;4
+Markus_Grund;11100;Elk Lake;68:82;Einfache Grundmontage, Method Feeder, Snowman;112;112;11
+Markus_Grund;11100;Belaja;68:28;Haarmontage, Inline;56;56;6
+Markus_Grund;11100;Kuori;126:110;Method Feeder, Snowman;84;84;6
+Markus_Grund;11100;Belaja;65:28;Haarmontage, Method Feeder;56;56;8
+Markus_Grund;11100;Alter Festungssee;10:48;Schlaufenmontage;28;28;3
+Markus_Grund;11100;Bernsteinsee;41:131;Haarmontage;28;28;0
+Markus_Grund;11100;Alter Festungssee;46:28;Haarmontage;28;28;2
+Markus_Grund;11100;Donez;68:162;Haarmontage;28;28;3
+Markus_Grund;11100;Belaja;70:57;Method Feeder;28;28;5
+Markus_Grund;11100;Windenbach;106:124;Einfache Grundmontage, Snowman;56;56;6
+Markus_Grund;11100;Alter Festungssee;24:55;Inline;28;28;1
+Markus_Grund;11100;Windenbach;96:112;Einfache Grundmontage, Method Feeder, Paternoster;112;112;12
+Markus_Grund;11100;Kuori;120:108;Paternoster, Schlaufenmontage;56;56;9
+Markus_Grund;11100;Windenbach;88:114;Einfache Grundmontage, Snowman;56;52;8
+Markus_Grund;11100;Alter Festungssee;12:45;Pop-Up;28;28;1
+Markus_Grund;11100;Alter Festungssee;35:27;Haarmontage, Paternoster;56;56;10
+Markus_Grund;11100;Wolchow;128:93;Pop-Up;28;28;2
+Markus_Grund;11100;Belaja;83:48;Haarmontage;28;28;4
+Markus_Grund;11100;Alter Festungssee;36:60;Paternoster;28;28;0
+Markus_Grund;11100;Wolchow;102:122;Inline, Paternoster, Schlaufenmontage;84;84;7
+Markus_Grund;11100;Ladogasee;26:42;Snowman;28;28;1
+Markus_Grund;11100;Bernsteinsee;38:132;Pop-Up;28;28;0
+Markus_Grund;11100;Alter Festungssee;46:31;Paternoster;28;28;4
+Markus_Grund;11100;Elk Lake;133:101;Snowman;28;28;7
+Markus_Grund;11100;Wolchow;162:106;Haarmontage;28;28;1
+Markus_Grund;11100;Wolchow;100:110;Pop-Up;28;28;3
+Markus_Grund;11100;Windenbach;106:126;Snowman;56;56;4
+Markus_Grund;11100;Wolchow;137:120;Einfache Grundmontage, Snowman;56;56;5
+Markus_Grund;11100;Elk Lake;84:86;Method Feeder, Paternoster, Schlaufenmontage;84;84;9
+Markus_Grund;11100;Bernsteinsee;96:135;Schlaufenmontage;28;28;1
+Markus_Grund;11100;Bernsteinsee;74:60;Method Feeder;28;28;0
+Markus_Grund;11100;Moskitosee;87:84;Einfache Grundmontage, Haarmontage, Paternoster, Pop-Up, Schlaufenmontage;168;167;11
+Markus_Grund;11100;Bärensee;54:67;Inline, Pop-Up, Schlaufenmontage;84;84;0
+Markus_Grund;11100;Sura;30:63;Method Feeder;28;28;0
+Markus_Grund;11100;Moskitosee;89:58;Einfache Grundmontage, Inline, Method Feeder, Pop-Up, Schlaufenmontage;224;224;7
+Markus_Grund;11100;Wolchow;159:104;Paternoster;28;28;3
+Markus_Grund;11100;Kuori;94:98;Inline, Snowman;56;56;8
+Markus_Grund;11100;Bärensee;54:68;Inline;28;28;5
+Markus_Grund;11100;Alter Festungssee;51:35;Haarmontage;28;28;2
+Markus_Grund;11100;Donez;116:124;Haarmontage, Pop-Up;56;56;5
+Markus_Grund;11100;Belaja;68:71;Pop-Up;28;28;3
+Jonas_Spin;11200;Elk Lake;124:124;Jig-Montage, Spinner/Blinker/Wobbler, Wacky-Rig;168;0;0
+Jonas_Spin;11200;Alter Festungssee;35:28;Texas-Rig;28;28;2
+Jonas_Spin;11200;Moskitosee;78:84;Texas-Rig;28;28;3
+Jonas_Spin;11200;Alter Festungssee;21:37;Texas-Rig;28;28;3
+Jonas_Spin;11200;Wolchow;102:122;Drop-Shot, Jig-Montage;56;28;5
+Jonas_Spin;11200;Kuori;126:90;Jig-Montage;28;28;1
+Jonas_Spin;11200;Alter Festungssee;12:58;Drop-Shot;28;28;0
+Jonas_Spin;11200;Donez;57:146;Jig-Montage;28;0;0
+Jonas_Spin;11200;Moskitosee;54:78;Jig-Montage, Spinner/Blinker/Wobbler, Texas-Rig;252;28;2
+Jonas_Spin;11200;Wolchow;159:104;Jig-Montage, Spinner/Blinker/Wobbler;56;0;0
+Jonas_Spin;11200;Moskitosee;90:50;Drop-Shot, Sbirolino, Spinner/Blinker/Wobbler, Texas-Rig;392;112;7
+Jonas_Spin;11200;Windenbach;107:98;Jig-Montage, Sbirolino, Spinner/Blinker/Wobbler, Texas-Rig;224;28;3
+Jonas_Spin;11200;Alter Festungssee;14:41;Drop-Shot;28;28;3
+Jonas_Spin;11200;Alter Festungssee;67:55;Spinner/Blinker/Wobbler;28;0;0
+Jonas_Spin;11200;Elk Lake;113:99;Spinner/Blinker/Wobbler;56;0;0
+Jonas_Spin;11200;Elk Lake;68:93;Spinner/Blinker/Wobbler;28;14;0
+Jonas_Spin;11200;Kuori;126:110;Drop-Shot, Wacky-Rig;56;56;5
+Jonas_Spin;11200;Bärensee;52:28;Texas-Rig;28;28;2
+Jonas_Spin;11200;Elk Lake;90:82;Jig-Montage, Spinner/Blinker/Wobbler, Texas-Rig, Wacky-Rig;112;28;0
+Jonas_Spin;11200;Moskitosee;47:76;Jig-Montage, Sbirolino, Spinner/Blinker/Wobbler, Wacky-Rig;196;0;0
+Jonas_Spin;11200;Belaja;78:47;Drop-Shot, Texas-Rig;112;112;8
+Jonas_Spin;11200;Elk Lake;116:78;Texas-Rig, Wacky-Rig;56;28;4
+Jonas_Spin;11200;Elk Lake;108:98;Drop-Shot, Jig-Montage, Spinner/Blinker/Wobbler;196;28;2
+Jonas_Spin;11200;Moskitosee;75:88;Drop-Shot, Sbirolino, Spinner/Blinker/Wobbler, Texas-Rig;224;84;7
+Jonas_Spin;11200;Alter Festungssee;28:62;Texas-Rig;28;28;2
+Jonas_Spin;11200;Kuori;80:115;Texas-Rig, Wacky-Rig;84;84;13
+Jonas_Spin;11200;Alter Festungssee;30:59;Spinner/Blinker/Wobbler, Texas-Rig;56;28;2
+Jonas_Spin;11200;Kuori;115:98;Drop-Shot, Jig-Montage;56;56;4
+Jonas_Spin;11200;Donez;68:162;Texas-Rig;28;28;3
+Jonas_Spin;11200;Belaja;71:63;Drop-Shot, Jig-Montage, Sbirolino, Texas-Rig;140;139;5
+Jonas_Spin;11200;Alter Festungssee;38:60;Drop-Shot;84;84;7
+Jonas_Spin;11200;Kuori;117:106;Drop-Shot, Jig-Montage, Wacky-Rig;84;84;7
+Jonas_Spin;11200;Alter Festungssee;56:17;Jig-Montage, Wacky-Rig;56;0;0
+Jonas_Spin;11200;Alter Festungssee;66:53;Texas-Rig;28;28;2
+Jonas_Spin;11200;Donez;57:151;Drop-Shot;28;28;2
+Jonas_Spin;11200;Elk Lake;133:103;Spinner/Blinker/Wobbler, Texas-Rig;56;28;3
+Jonas_Spin;11200;Elk Lake;114:103;Drop-Shot, Jig-Montage, Spinner/Blinker/Wobbler;112;28;5
+Jonas_Spin;11200;Alter Festungssee;46:23;Jig-Montage;28;0;0
+Jonas_Spin;11200;Belaja;73:33;Drop-Shot, Jig-Montage, Sbirolino, Texas-Rig, Wacky-Rig;252;252;14
+Jonas_Spin;11200;Bärensee;54:68;Drop-Shot, Jig-Montage, Sbirolino, Spinner/Blinker/Wobbler, Texas-Rig, Wacky-Rig;504;168;12
+Jonas_Spin;11200;Kuori;78:109;Spinner/Blinker/Wobbler, Wacky-Rig;56;56;7
+Jonas_Spin;11200;Elk Lake;140:113;Texas-Rig, Wacky-Rig;56;56;8
+Jonas_Spin;11200;Alter Festungssee;43:23;Sbirolino;28;0;0
+Jonas_Spin;11200;Elk Lake;81:99;Spinner/Blinker/Wobbler;84;0;0
+Jonas_Spin;11200;Windenbach;107:96;Jig-Montage, Spinner/Blinker/Wobbler, Texas-Rig, Wacky-Rig;224;28;4
+Jonas_Spin;11200;Alter Festungssee;44:59;Drop-Shot;28;28;1
+Jonas_Spin;11200;Alter Festungssee;66:52;Spinner/Blinker/Wobbler;28;0;0
+Jonas_Spin;11200;Alter Festungssee;23:36;Jig-Montage, Wacky-Rig;56;0;0
+Jonas_Spin;11200;Elk Lake;107:91;Jig-Montage, Spinner/Blinker/Wobbler, Texas-Rig;168;56;5
+Jonas_Spin;11200;Alter Festungssee;45:23;Wacky-Rig;28;0;0
+Jonas_Spin;11200;Wolchow;62:116;Drop-Shot, Jig-Montage, Wacky-Rig;112;56;6
+Jonas_Spin;11200;Windenbach;99:118;Spinner/Blinker/Wobbler, Wacky-Rig;112;0;0
+Jonas_Spin;11200;Elk Lake;109:95;Drop-Shot, Jig-Montage, Spinner/Blinker/Wobbler;168;28;1
+Jonas_Spin;11200;Windenbach;107:126;Spinner/Blinker/Wobbler, Texas-Rig;168;28;1
+Jonas_Spin;11200;Windenbach;70:83;Spinner/Blinker/Wobbler, Texas-Rig, Wacky-Rig;196;28;3
+Jonas_Spin;11200;Belaja;65:28;Carolina-Rig, Drop-Shot, Jig-Montage;112;112;8
+Jonas_Spin;11200;Belaja;68:28;Drop-Shot, Jig-Montage, Wacky-Rig;112;112;7
+Jonas_Spin;11200;Kuori;131:99;Jig-Montage, Spinner/Blinker/Wobbler;56;56;7
+Jonas_Spin;11200;Windenbach;72:88;Jig-Montage, Sbirolino, Spinner/Blinker/Wobbler, Wacky-Rig;224;0;0
+Jonas_Spin;11200;Alter Festungssee;16:45;Wacky-Rig;28;0;0
+Jonas_Spin;11200;Kuori;118:108;Spinner/Blinker/Wobbler, Texas-Rig, Wacky-Rig;112;112;11
+Jonas_Spin;11200;Wolchow;102:110;Texas-Rig;56;56;6
+Jonas_Spin;11200;Donez;108:127;Drop-Shot, Sbirolino;56;28;4
+Jonas_Spin;11200;Alter Festungssee;29:30;Jig-Montage;28;0;0
+Jonas_Spin;11200;Windenbach;122:112;Drop-Shot, Jig-Montage, Spinner/Blinker/Wobbler;224;56;7
+Jonas_Spin;11200;Elk Lake;112:101;Spinner/Blinker/Wobbler;56;0;0
+Jonas_Spin;11200;Elk Lake;119:103;Drop-Shot, Spinner/Blinker/Wobbler;56;28;3
+Jonas_Spin;11200;Alter Festungssee;60:55;Spinner/Blinker/Wobbler;28;0;0
+Jonas_Spin;11200;Wolchow;105:97;Spinner/Blinker/Wobbler;28;0;0
+Jonas_Spin;11200;Wolchow;161:108;Spinner/Blinker/Wobbler, Wacky-Rig;56;0;0
+Jonas_Spin;11200;Alter Festungssee;30:62;Drop-Shot, Spinner/Blinker/Wobbler;56;28;3
+Jonas_Spin;11200;Alter Festungssee;28:57;Wacky-Rig;28;0;0
+Jonas_Spin;11200;Wolchow;157:108;Jig-Montage, Sbirolino, Wacky-Rig;84;0;0
+Jonas_Spin;11200;Moskitosee;80:57;Carolina-Rig, Drop-Shot, Jig-Montage, Sbirolino, Spinner/Blinker/Wobbler, Texas-Rig, Wacky-Rig;336;56;5
+Tim_Allround;11300;Bärensee;46:15;Einfache Grundmontage, Method Feeder;56;56;0
+Tim_Allround;11300;Belaja;63:46;Einfache Grundmontage, Stippe;56;56;4
+Tim_Allround;11300;Donez;57:146;Spinnfischen;56;0;0
+Tim_Allround;11300;Moskitosee;89:62;Einfache Grundmontage, Method Feeder, Stippe;224;223;4
+Tim_Allround;11300;Alter Festungssee;28:28;Method Feeder, Stippe;56;56;8
+Tim_Allround;11300;Kuori;69:104;Spinnfischen;28;28;2
+Tim_Allround;11300;Elk Lake;107:91;Spinnfischen;28;0;0
+Tim_Allround;11300;Elk Lake;110:104;Method Feeder;56;56;4
+Tim_Allround;11300;Alter Festungssee;27:56;Einfache Grundmontage;28;28;0
+Tim_Allround;11300;Alter Festungssee;35:27;Stippe;28;28;0
+Tim_Allround;11300;Wolchow;162:106;Method Feeder;28;28;2
+Tim_Allround;11300;Bärensee;41:49;Einfache Grundmontage, Method Feeder;56;56;1
+Tim_Allround;11300;Kuori;77:115;Einfache Grundmontage;28;28;5
+Tim_Allround;11300;Wolchow;73:97;Einfache Grundmontage, Jig-Montage, Spinnfischen;112;28;1
+Tim_Allround;11300;Alter Festungssee;66:52;Jig-Montage;28;0;0
+Tim_Allround;11300;Wolchow;70:94;Jig-Montage;28;0;0
+Tim_Allround;11300;Windenbach;72:88;Jig-Montage;56;0;0
+Tim_Allround;11300;Kuori;115:98;Spinnfischen;28;28;2
+Tim_Allround;11300;Belaja;65:44;Einfache Grundmontage, Method Feeder, Stippe;84;84;7
+Tim_Allround;11300;Bärensee;55:34;Method Feeder;28;28;1
+Tim_Allround;11300;Elk Lake;74:93;Method Feeder, Stippe;56;56;6
+Tim_Allround;11300;Alter Festungssee;41:60;Jig-Montage;28;0;0
+Tim_Allround;11300;Windenbach;113:102;Method Feeder;28;28;1
+Tim_Allround;11300;Belaja;75:50;Method Feeder, Stippe;84;84;8
+Tim_Allround;11300;Kuori;117:106;Jig-Montage, Spinnfischen;56;56;4
+Tim_Allround;11300;Belaja;75:47;Einfache Grundmontage, Method Feeder, Stippe;196;196;17
+Tim_Allround;11300;Moskitosee;80:57;Jig-Montage;84;0;0
+Tim_Allround;11300;Elk Lake;124:124;Jig-Montage, Spinnfischen;56;0;0
+Tim_Allround;11300;Belaja;76:47;Method Feeder;28;28;7
+Tim_Allround;11300;Windenbach;122:112;Spinnfischen;28;0;0
+Tim_Allround;11300;Belaja;76:49;Stippe;56;56;4
+Tim_Allround;11300;Sura;24:100;Jig-Montage;28;0;0
+Tim_Allround;11300;Alter Festungssee;31:58;Stippe;28;28;3
+Tim_Allround;11300;Elk Lake;68:82;Einfache Grundmontage, Method Feeder;56;56;5
+Tim_Allround;11300;Windenbach;110:101;Method Feeder;28;28;2
+Tim_Allround;11300;Elk Lake;140:113;Einfache Grundmontage, Jig-Montage;56;56;5
+Tim_Allround;11300;Alter Festungssee;22:65;Stippe;28;28;2
+Tim_Allround;11300;Belaja;65:47;Stippe;28;28;1
+Tim_Allround;11300;Windenbach;99:112;Einfache Grundmontage, Method Feeder, Stippe;84;84;9
+Tim_Allround;11300;Kuori;78:114;Einfache Grundmontage, Method Feeder;112;112;15
+Tim_Allround;11300;Windenbach;107:98;Spinnfischen;28;0;0
+Tim_Allround;11300;Alter Festungssee;30:59;Jig-Montage;28;0;0
+Tim_Allround;11300;Alter Festungssee;12:45;Stippe;28;28;3
+Tim_Allround;11300;Alter Festungssee;11:62;Jig-Montage;28;0;0
+Tim_Allround;11300;Donez;161:90;Jig-Montage, Method Feeder, Spinnfischen;84;28;3
+Tim_Allround;11300;Alter Festungssee;53:41;Stippe;28;28;1
+Tim_Allround;11300;Sura;107:52;Jig-Montage;28;0;0
+Tim_Allround;11300;Bärensee;54:68;Jig-Montage, Spinnfischen;280;0;0
+Tim_Allround;11300;Belaja;73:33;Jig-Montage, Spinnfischen, Stippe;112;112;5
+Tim_Allround;11300;Bärensee;52:28;Einfache Grundmontage, Stippe;84;84;3
+Tim_Allround;11300;Alter Festungssee;36:60;Stippe;28;28;3
+Tim_Allround;11300;Elk Lake;84:86;Method Feeder;56;56;5
+Tim_Allround;11300;Alter Festungssee;62:56;Spinnfischen;28;0;0
+Tim_Allround;11300;Alter Festungssee;46:28;Stippe;28;28;1
+Tim_Allround;11300;Kuori;123:111;Spinnfischen;28;28;1
+Tim_Allround;11300;Alter Festungssee;23:31;Spinnfischen;28;0;0
+Tim_Allround;11300;Donez;84:104;Method Feeder;28;28;2
+Tim_Allround;11300;Donez;132:126;Jig-Montage, Spinnfischen;84;0;0
+Tim_Allround;11300;Donez;108:127;Spinnfischen;56;0;0
+Tim_Allround;11300;Elk Lake;133:101;Method Feeder, Stippe;56;56;4
+Tim_Allround;11300;Elk Lake;114:103;Stippe;28;27;3
+Tim_Allround;11300;Kuori;97:95;Einfache Grundmontage, Method Feeder;112;112;14
+Tim_Allround;11300;Moskitosee;87:84;Stippe;28;28;2
+Tim_Allround;11300;Elk Lake;53:79;Einfache Grundmontage;28;28;5
+Tim_Allround;11300;Wolchow;149:126;Method Feeder;28;28;4
+Tim_Allround;11300;Belaja;68:71;Stippe;28;28;3
+Tim_Allround;11300;Elk Lake;113:99;Jig-Montage, Spinnfischen;84;0;0
+Tim_Allround;11300;Kuori;80:115;Einfache Grundmontage, Jig-Montage;56;56;6
+Tim_Allround;11300;Moskitosee;89:86;Einfache Grundmontage;28;28;4
+Tim_Allround;11300;Kuori;118:108;Einfache Grundmontage, Spinnfischen, Stippe;112;112;12
+Tim_Allround;11300;Wolchow;128:93;Stippe;84;84;7
+Tim_Allround;11300;Alter Festungssee;28:29;Method Feeder;28;28;2
+Tim_Allround;11300;Belaja;78:47;Spinnfischen;28;28;1
+Tim_Allround;11300;Moskitosee;90:50;Jig-Montage, Spinnfischen;84;0;0
+Tim_Allround;11300;Elk Lake;119:103;Jig-Montage;28;0;0
+Tim_Allround;11300;Windenbach;107:96;Jig-Montage;28;0;0
+Tim_Allround;11300;Windenbach;70:83;Jig-Montage, Spinnfischen;84;0;0
+Tim_Allround;11300;Belaja;71:60;Stippe;28;28;2
+Tim_Allround;11300;Alter Festungssee;35:60;Spinnfischen;28;0;0
+Tim_Allround;11300;Alter Festungssee;51:35;Einfache Grundmontage;28;28;3
+Tim_Allround;11300;Kuori;114:112;Einfache Grundmontage, Stippe;56;56;3
+Tim_Allround;11300;Kuori;126:110;Jig-Montage, Spinnfischen;56;56;3
+Tim_Allround;11300;Moskitosee;54:78;Jig-Montage;112;0;0
+Tim_Allround;11300;Alter Festungssee;55:15;Method Feeder;28;28;6
+Tim_Allround;11300;Belaja;76:58;Einfache Grundmontage;28;28;3
+Tim_Allround;11300;Donez;116:124;Method Feeder;28;28;1
+Tim_Allround;11300;Elk Lake;81:99;Spinnfischen;56;0;0
+Tim_Allround;11300;Belaja;68:28;Jig-Montage, Spinnfischen;84;84;7
+Tim_Allround;11300;Wolchow;62:116;Spinnfischen;28;0;0
+Tim_Allround;11300;Bärensee;54:67;Einfache Grundmontage;112;112;5
+Tim_Allround;11300;Windenbach;124:120;Einfache Grundmontage, Method Feeder;56;56;8
+Tim_Allround;11300;Windenbach;75:94;Einfache Grundmontage;28;28;3
+Tim_Allround;11300;Kuori;80:111;Jig-Montage;28;28;2
+Tim_Allround;11300;Windenbach;102:118;Stippe;28;28;3
+Tim_Allround;11300;Sura;134:96;Jig-Montage;28;0;0
+Tim_Allround;11300;Bärensee;42:46;Einfache Grundmontage;28;28;0
+Tim_Allround;11300;Windenbach;102:122;Method Feeder, Stippe;56;56;7
+Tim_Allround;11300;Windenbach;88:114;Einfache Grundmontage, Method Feeder;84;84;5
+Tim_Allround;11300;Donez;34:140;Method Feeder;28;28;0
+Tim_Allround;11300;Wolchow;159:104;Spinnfischen;56;0;0
+Tim_Allround;11300;Wolchow;100:110;Einfache Grundmontage;28;28;3
+Tim_Allround;11300;Windenbach;114:128;Einfache Grundmontage;56;56;3
+Tim_Allround;11300;Moskitosee;47:76;Jig-Montage;112;0;0
+Tim_Allround;11300;Wolchow;102:122;Einfache Grundmontage, Jig-Montage;56;28;2
+Tim_Allround;11300;Alter Festungssee;34:27;Stippe;56;56;7
+Tim_Allround;11300;Belaja;83:48;Einfache Grundmontage;28;28;4
+Tim_Allround;11300;Belaja;71:63;Jig-Montage;28;28;1
+Tim_Allround;11300;Donez;119:84;Stippe;28;28;6
+Tim_Allround;11300;Elk Lake;133:110;Method Feeder;28;28;3
+Tim_Allround;11300;Alter Festungssee;59:54;Method Feeder, Stippe;56;56;6
+Tim_Allround;11300;Donez;95:169;Einfache Grundmontage;28;28;2
+Tim_Allround;11300;Donez;89:174;Spinnfischen;56;0;0
+Tim_Allround;11300;Moskitosee;75:88;Spinnfischen;28;0;0
+Tim_Allround;11300;Donez;164:96;Spinnfischen;28;0;0
+Tim_Allround;11300;Elk Lake;116:100;Method Feeder, Stippe;84;84;12
+Tim_Allround;11300;Wolchow;105:97;Method Feeder, Spinnfischen;112;56;7
+Tim_Allround;11300;Windenbach;106:126;Einfache Grundmontage, Method Feeder;56;56;5
+Tim_Allround;11300;Wolchow;102:110;Jig-Montage, Stippe;56;28;1
+Tim_Allround;11300;Kuori;131:99;Jig-Montage;28;28;3
+Tim_Allround;11300;Windenbach;96:112;Method Feeder;56;56;4
+Tim_Allround;11300;Moskitosee;89:58;Einfache Grundmontage, Method Feeder, Stippe;112;112;4
+Tim_Allround;11300;Kuori;120:108;Einfache Grundmontage, Method Feeder, Stippe;140;140;18
+Tim_Allround;11300;Windenbach;106:124;Method Feeder;56;56;4
+Tim_Allround;11300;Alter Festungssee;10:48;Einfache Grundmontage;28;28;1
+Tim_Allround;11300;Kuori;109:86;Stippe;28;28;1
+Tim_Allround;11300;Alter Festungssee;30:62;Spinnfischen;28;0;0
+Tim_Allround;11300;Alter Festungssee;16:45;Spinnfischen;28;0;0
+Tim_Allround;11300;Belaja;65:28;Jig-Montage, Stippe;56;56;5
+Tim_Allround;11300;Elk Lake;111:90;Method Feeder, Stippe;56;56;5
+Tim_Allround;11300;Alter Festungssee;52:35;Stippe;56;56;5
+Tim_Allround;11300;Wolchow;157:108;Jig-Montage, Spinnfischen;56;0;0
+Tim_Allround;11300;Bärensee;52:33;Einfache Grundmontage, Method Feeder, Stippe;84;84;1
+Tim_Allround;11300;Sura;93:73;Jig-Montage;56;0;0
+Tim_Allround;11300;Moskitosee;58:86;Einfache Grundmontage, Method Feeder;112;111;0
+Tim_Allround;11300;Alter Festungssee;56:17;Spinnfischen;28;0;0

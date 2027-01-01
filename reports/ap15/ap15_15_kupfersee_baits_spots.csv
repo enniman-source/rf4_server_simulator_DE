@@ -1,0 +1,40 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Maiskörner (corn);Pose;990;885;89.4;5.7;4.3;91;42041.39 S.
+Koeder;Käsewürfel (cheese_cube);Pose;775;694;89.5;4.1;6.2;75;17001.94 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;536;492;91.8;2.1;6.2;47;12892.58 S.
+Koeder;Wurm (worm_01);Pose;532;490;92.1;3.2;4.5;48;8763.67 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;534;477;89.3;3.2;7.5;35;7160.88 S.
+Koeder;boils_cb_bg20 (boils_cb_bg20);Pose;458;421;91.9;4.1;3.9;43;15922.42 S.
+Koeder;shad_2571 (shad_2571);Spinning;463;419;90.5;4.8;4.8;41;14811.70 S.
+Koeder;spoon_2400 (spoon_2400);Spinning;347;324;93.4;2.9;3.7;34;7743.89 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;347;316;91.1;4.6;4.3;33;4503.70 S.
+Koeder;boils_cb_bg16 (boils_cb_bg16);Grund;267;245;91.8;3.4;4.9;21;9529.28 S.
+Koeder;Nasses Brot (bread);Pose;267;237;88.8;2.2;7.9;16;5444.10 S.
+Koeder;boils_cb_bg26 (boils_cb_bg26);Grund;213;198;93.0;4.2;2.8;23;10943.99 S.
+Koeder;boils_cb_bg_pu16 (boils_cb_bg_pu16);Grund;212;187;88.2;5.7;6.1;15;6655.13 S.
+Koeder;pb_d_choc (pb_d_choc);Pose;459;0;0.0;100.0;0.0;0;0.00 S.
+Spot;34:31;F1 Karpfen;256;204;1.0;0.0;0.0;24;Beifang 202
+Spot;38:58;Barbe;256;210;3.3;0.0;0.0;18;Beifang 203
+Spot;42:33;Brachse;256;203;1.0;0.0;0.0;18;Beifang 201
+Spot;42:34;Rotauge;256;213;8.5;0.0;0.0;28;Beifang 195
+Spot;44:54;Kohaku;256;220;0.0;0.0;0.0;24;Beifang 220
+Spot;47:51;Narumi Asagi;256;217;0.0;0.0;0.0;17;Beifang 217
+Spot;48:46;Hi Utsuri;256;215;0.0;0.0;0.0;20;Beifang 215
+Spot;48:51;Dinkelsbühler Spiegelkarpfen;256;201;1.5;0.0;0.0;18;Beifang 198
+Spot;50:28;F1 Karpfen;256;215;0.9;0.0;0.0;17;Beifang 213
+Spot;51:63;Dinkelsbühler Spiegelkarpfen;256;222;1.4;0.0;0.0;23;Beifang 219
+Spot;52:40;Rotauge;256;218;6.0;0.0;0.0;18;Beifang 205
+Spot;56:44;Rotauge;256;227;4.4;0.0;0.0;26;Beifang 217
+Spot;56:50;F1 Karpfen;256;214;1.4;0.0;0.0;21;Beifang 211
+Spot;57:50;Dinkelsbühler Spiegelkarpfen;256;203;1.0;0.0;0.0;22;Beifang 201
+Spot;58:50;F1 Karpfen;256;213;1.9;0.0;0.0;13;Beifang 209
+Spot;58:51;C2 SuperFreak;256;227;0.0;0.0;0.0;22;Beifang 227
+Spot;58:62;Schuppenkarpfen;256;231;9.5;0.0;0.0;27;Beifang 209
+Spot;59:51;C2 SuperFreak;256;222;0.0;0.0;0.0;17;Beifang 222
+Spot;60:48;F1 Karpfen;256;212;1.4;0.0;0.0;24;Beifang 209
+Spot;61:53;Orenji Ogon;256;207;0.0;0.0;0.0;15;Beifang 207
+Spot;64:52;Brachse;256;214;2.3;0.0;0.0;26;Beifang 209
+Spot;66:36;Schuppenkarpfen;256;213;7.5;0.0;0.0;22;Beifang 197
+Spot;67:57;Schleie;256;222;4.5;0.0;0.0;23;Beifang 212
+Spot;Loch_5m_Kupfer_50_50;Schuppenkarpfen;256;231;8.7;0.0;0.0;19;Beifang 211
+Spot;Grundrauschen_45_45;;256;211;0.0;0.0;0.0;20;Beifang 0

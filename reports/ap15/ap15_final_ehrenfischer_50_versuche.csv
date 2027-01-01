@@ -1,0 +1,325 @@
+nr;gewaesser;art_id;art_de;spot;versuche;faenge;trophies;supertrophies;bestanden;top_koeder
+1;Moskitosee;s.orfe;Aland;Zentrum (500:500);17;7;1;0;true;mayfly
+1;Moskitosee;c.roach;Rotauge;Zentrum (500:500);50;6;0;0;false;caddisfly
+1;Moskitosee;ruffe;Kaulbarsch;Zentrum (500:500);50;8;0;0;false;caddisfly
+1;Moskitosee;a.sleeper;Schläfergrundel;Zentrum (500:500);50;0;0;0;false;
+1;Moskitosee;c.carp;Karausche;Zentrum (500:500);50;2;0;0;false;corn
+1;Moskitosee;crucian;Giebel;Zentrum (500:500);50;3;0;0;false;corn
+1;Moskitosee;frog;Grasfrosch;Zentrum (500:500);50;3;0;0;false;fly
+1;Moskitosee;perch;Flussbarsch;Zentrum (500:500);2;2;1;0;true;spoon_2400
+2;Windenbach;gudgeon;Gründling;Zentrum (500:500);50;1;0;0;false;worm_01
+2;Windenbach;c_bleak;Laube;Zentrum (500:500);50;0;0;0;false;
+2;Windenbach;dreissena;Fluss-Wandermuschel;Zentrum (500:500);50;5;0;0;false;caddisfly
+2;Windenbach;crawfish;Flusskrebs;Zentrum (500:500);50;19;0;0;false;fish_pieces
+2;Windenbach;freshwater_mussel;Flussmuschel;Zentrum (500:500);50;2;0;0;false;caddisfly
+2;Windenbach;e.chub;Döbel;Zentrum (500:500);50;0;0;0;false;
+2;Windenbach;s.bream;Güster;Zentrum (500:500);50;4;0;0;false;cheese_cube
+2;Windenbach;ruffe_n;Don-Kaulbarsch;Zentrum (500:500);50;0;0;0;false;
+2;Windenbach;dace;Hasel;Zentrum (500:500);50;3;0;0;false;mayfly
+2;Windenbach;perch;Flussbarsch;Zentrum (500:500);50;17;0;0;false;spinnerbaits_2228
+3;Elk Lake;lm_b_bass;Forellenbarsch;Zentrum (500:500);50;2;0;0;false;shad_2571
+3;Elk Lake;warm;Warmouth;Zentrum (500:500);50;11;0;0;false;caddisfly
+3;Elk Lake;resfish;Rotohr-Sonnenbarsch;Zentrum (500:500);50;2;0;0;false;worm_01
+3;Elk Lake;sm_bass;Schwarzbarsch;Zentrum (500:500);50;0;0;0;false;
+3;Elk Lake;ch_catfish;Getüpfelter Gabelwels;Zentrum (500:500);50;5;0;0;false;fish_pieces
+3;Elk Lake;sp_bass;Gepunkteter Barsch;Zentrum (500:500);50;5;0;0;false;softplastic_m_1333
+3;Elk Lake;hs_bass;Streifenbarsch;Zentrum (500:500);50;5;0;0;false;softplastic_m_1333
+3;Elk Lake;s_bass;Felsenbarsch;Zentrum (500:500);50;2;0;0;false;spoon_2400
+3;Elk Lake;fwdrum;Süßwassertrommler;Zentrum (500:500);50;18;0;0;false;maggot
+3;Elk Lake;walleye;Walleye;Zentrum (500:500);1;1;1;0;true;shad_2571
+3;Elk Lake;white_crappie;Weißer Crappie;Zentrum (500:500);50;2;0;0;false;worm_01
+3;Elk Lake;bp_bass;Augenfleckenkammbarsch;Zentrum (500:500);50;0;0;0;false;
+3;Elk Lake;g_shad;Amerikanischer Maifisch;Zentrum (500:500);50;0;0;0;false;
+3;Elk Lake;b_gill;Blauer Sonnenbarsch;Zentrum (500:500);50;1;0;0;false;bloodworm
+3;Elk Lake;wh_bass;Weißbarsch;Zentrum (500:500);37;4;1;0;true;spoon_2400
+3;Elk Lake;fhcatfish;Flachkopfwels;Zentrum (500:500);49;4;1;0;true;fish_pieces
+3;Elk Lake;black_crappie;Schwarzer Crappie;Zentrum (500:500);50;1;0;0;false;worm_01
+4;Alter Festungssee;tench;Schleie;16:56;14;6;1;0;true;boils_cb_bg20
+4;Alter Festungssee;c.roach;Rotauge;Zentrum (500:500);50;8;0;0;false;maggot
+4;Alter Festungssee;n.pike;Hecht;14:48;17;5;1;0;true;spoon_2400
+4;Alter Festungssee;carp;Schuppenkarpfen;16:56;9;2;1;0;true;corn
+4;Alter Festungssee;bream;Brachse;10:44;1;1;1;0;true;bloodworm
+4;Alter Festungssee;g_carp;Weißer Amur;16:56;50;2;0;0;false;boils_cb_bg20
+4;Alter Festungssee;a.sleeper;Schläfergrundel;21:67;50;1;0;0;false;worm_01
+4;Alter Festungssee;c.carp;Karausche;16:56;33;3;1;0;true;corn
+4;Alter Festungssee;crucian;Giebel;Zentrum (500:500);50;4;0;0;false;corn
+4;Alter Festungssee;s.bream;Güster;09:50;50;7;0;0;false;cheese_cube
+4;Alter Festungssee;frog;Grasfrosch;19:52;32;6;1;0;true;mayfly
+4;Alter Festungssee;perch;Flussbarsch;14:48;20;4;1;0;true;softplastic_m_1953
+4;Alter Festungssee;eel;Aal;12:40;50;1;0;0;false;fish_pieces
+4;Alter Festungssee;b_carp;Schwarzer Amur;16:56;50;0;0;0;false;
+5;Belaja;c.roach;Rotauge;Zentrum (500:500);1;1;1;0;true;bloodworm
+5;Belaja;ruffe;Kaulbarsch;Zentrum (500:500);16;2;1;0;true;caddisfly
+5;Belaja;c_bleak;Laube;65:60;35;2;1;0;true;bloodworm
+5;Belaja;burbot;Quappe;63:56;50;4;0;0;false;fish_pieces
+5;Belaja;crawfish;Flusskrebs;63:56;1;1;1;0;true;fish_pieces
+5;Belaja;a_grayling;Europäische Äsche;72:40;50;0;0;0;false;
+5;Belaja;e.chub;Döbel;66:55;28;2;1;0;true;caddisfly
+5;Belaja;s.bream;Güster;63:56;50;5;0;0;false;bloodworm
+5;Belaja;dace;Hasel;64:52;50;8;0;0;false;mayfly
+5;Belaja;riv_brown_trout;Bachforelle;67:49;50;1;0;0;false;shad_2571
+6;Kuori;a_char;Seesaibling;101:94;50;2;0;0;false;softplastic_m_1333
+6;Kuori;s.orfe;Aland;Zentrum (500:500);4;2;1;0;true;cricket
+6;Kuori;sevan_trout;Sewan-Forelle;101:94;50;1;0;0;false;shad_2571
+6;Kuori;n.pike;Hecht;Zentrum (500:500);21;4;1;0;true;shad_2571
+6;Kuori;sig_kuor;Kuori Felchen;102:88;50;0;0;0;false;
+6;Kuori;chartus_kuoriius;Seesaibling Kuorsky;101:94;50;0;0;0;false;
+6;Kuori;ruffe;Kaulbarsch;Zentrum (500:500);50;10;0;0;false;worm_01
+6;Kuori;vendace;Zwergmaräne;115:86;50;1;0;0;false;mayfly
+6;Kuori;bream;Brachse;Zentrum (500:500);19;5;1;0;true;bloodworm
+6;Kuori;burbot;Quappe;Zentrum (500:500);25;8;1;1;true;fish_pieces
+6;Kuori;gc_smelt;Seeforelle;109:95;50;1;0;0;false;softplastic_m_1333
+6;Kuori;salvel_l;Bachsaibling;101:94;22;1;1;0;true;spoon_2400
+6;Kuori;riv_rb_trout;Regenbogenforelle;101:94;36;1;1;0;true;shad_2571
+6;Kuori;perch;Flussbarsch;Zentrum (500:500);50;23;0;0;false;softplastic_m_1333
+7;Bärensee;tench;Schleie;Zentrum (500:500);50;0;0;0;false;
+7;Bärensee;c_barbel;Barbe;36:52;50;5;0;0;false;boils_cb_bg20
+7;Bärensee;n_carp;Lederkarpfen;Zentrum (500:500);49;2;1;0;true;corn
+7;Bärensee;carp;Schuppenkarpfen;Zentrum (500:500);50;8;0;0;false;boils_cb_bg20
+7;Bärensee;c_bleak;Laube;Zentrum (500:500);50;2;0;0;false;fly
+7;Bärensee;g_carp;Weißer Amur;36:52;33;4;1;0;true;corn
+7;Bärensee;g_tench;Goldschleie;38:44;50;1;0;0;false;corn
+7;Bärensee;c.carp;Karausche;38:44;21;3;1;0;true;corn
+7;Bärensee;crucian;Giebel;Zentrum (500:500);50;5;0;0;false;corn
+7;Bärensee;s.bream;Güster;Zentrum (500:500);50;6;0;0;false;worm_01
+7;Bärensee;m_carp;Spiegelkarpfen;Zentrum (500:500);50;5;0;0;false;boils_cb_bg20
+7;Bärensee;b_carp;Schwarzer Amur;36:52;50;0;0;0;false;
+8;Wolchow;b_bream;Zope;119:112;50;0;0;0;false;
+8;Wolchow;s.orfe;Aland;102:114;15;8;1;0;true;bloodworm
+8;Wolchow;c_nase;Nase;Zentrum (500:500);50;2;0;0;false;bloodworm
+8;Wolchow;c.roach;Rotauge;108:96;50;2;0;0;false;worm_01
+8;Wolchow;n.pike;Hecht;102:114;50;4;0;0;false;spinnerbaits_2228
+8;Wolchow;gudgeon;Gründling;108:96;50;2;0;0;false;worm_01
+8;Wolchow;l_salmon;Ladoga Lachs;108:96;50;0;0;0;false;
+8;Wolchow;v_bream;Zährte;112:102;50;0;0;0;false;
+8;Wolchow;ruffe;Kaulbarsch;121:122;44;7;1;0;true;worm_01
+8;Wolchow;e.pikeperch;Zander;100:95;50;0;0;0;false;
+8;Wolchow;vendace;Zwergmaräne;Zentrum (500:500);50;0;0;0;false;
+8;Wolchow;bream;Brachse;Zentrum (500:500);50;2;0;0;false;bloodworm
+8;Wolchow;burbot;Quappe;Zentrum (500:500);13;3;1;0;true;fish_pieces
+8;Wolchow;wa_bream;Zobel;112:102;50;0;0;0;false;
+8;Wolchow;asp;Rapfen;102:114;50;4;0;0;false;shad_2571
+8;Wolchow;s.bream;Güster;Zentrum (500:500);50;3;0;0;false;bloodworm
+8;Wolchow;dace;Hasel;108:96;50;3;0;0;false;caddisfly
+8;Wolchow;perch;Flussbarsch;Zentrum (500:500);30;11;1;0;true;softplastic_m_1953
+9;Donez;tench;Schleie;82:102;36;7;1;0;true;cheese_cube
+9;Donez;common_carp;Wildkarpfen;104:116;50;0;0;0;false;
+9;Donez;taran;Taran;104:116;50;7;0;0;false;worm_01
+9;Donez;s.orfe;Aland;112:124;11;4;1;1;true;fly
+9;Donez;c_nase;Nase;124:140;50;0;0;0;false;
+9;Donez;n.pike;Hecht;Zentrum (500:500);50;3;0;0;false;shad_2571
+9;Donez;e.pikeperch;Zander;112:124;1;1;1;0;true;shad_2571
+9;Donez;tiulka;Tyulka-Sardine;118:132;50;0;0;0;false;
+9;Donez;sabrefish;Sichling;112:124;26;8;1;0;true;fly
+9;Donez;rudd;Rotfeder;82:102;50;0;0;0;false;
+9;Donez;g_carp;Weißer Amur;104:116;46;3;1;0;true;boils_cb_bg20
+9;Donez;cha_herring;Donauhering;112:124;50;0;0;0;false;
+9;Donez;ruffe_n;Don-Kaulbarsch;156:168;50;0;0;0;false;
+9;Donez;dace;Hasel;148:162;50;2;0;0;false;cricket
+9;Donez;pumps_sunfish;Kürbiskernbarsch;82:102;50;0;0;0;false;
+9;Donez;vyrezub;Schwarzmeer-Kutum;124:140;50;0;0;0;false;
+9;Donez;shemaya_cha;Schwarzmeer-Seelaube;118:132;50;0;0;0;false;
+10;Sura;common_carp;Wildkarpfen;42:62;50;0;0;0;false;
+10;Sura;b_bream;Zope;Zentrum (500:500);50;1;0;0;false;cheese_cube
+10;Sura;barsch;Steinschill;26:94;50;0;0;0;false;
+10;Sura;r_sturgeon;Russischer Stör;Zentrum (500:500);50;0;0;0;false;
+10;Sura;s.orfe;Aland;Zentrum (500:500);12;6;1;0;true;mayfly
+10;Sura;c_nase;Nase;Zentrum (500:500);50;0;0;0;false;
+10;Sura;sterlet;Sterlet;Zentrum (500:500);50;0;0;0;false;
+10;Sura;n.pike;Hecht;Zentrum (500:500);50;1;0;0;false;softplastic_m_1333
+10;Sura;e.pikeperch;Zander;26:94;50;0;0;0;false;
+10;Sura;w_catfish;Wels;48:54;50;1;0;0;false;fish_pieces
+10;Sura;sabrefish;Sichling;Zentrum (500:500);50;1;0;0;false;bloodworm
+10;Sura;rudd;Rotfeder;42:62;50;0;0;0;false;
+10;Sura;asp;Rapfen;26:94;50;11;0;0;false;shad_2571
+10;Sura;dace;Hasel;Zentrum (500:500);50;7;0;0;false;bloodworm
+10;Sura;s_carp;Silberkarpfen;54:80;50;0;0;0;false;
+10;Sura;bh_carp;Marmorkarpfen;62:74;50;0;0;0;false;
+11;Ladogasee;stickleback_threesp;Dreistachliger Stichling;Zentrum (500:500);50;0;0;0;false;
+11;Ladogasee;b_bream;Zope;Zentrum (500:500);50;0;0;0;false;
+11;Ladogasee;c.roach;Rotauge;Zentrum (500:500);50;3;0;0;false;bloodworm
+11;Ladogasee;n.pike;Hecht;Zentrum (500:500);50;0;0;0;false;
+11;Ladogasee;ripus;Ripus-Maräne;240:268;50;0;0;0;false;
+11;Ladogasee;l_salmon;Ladoga Lachs;64:54;50;0;0;0;false;
+11;Ladogasee;v_bream;Zährte;28:70;50;0;0;0;false;
+11;Ladogasee;e.pikeperch;Zander;28:70;50;0;0;0;false;
+11;Ladogasee;vendace;Zwergmaräne;Zentrum (500:500);50;0;0;0;false;
+11;Ladogasee;sig_vouksa;Vuoksi-Renke;240:268;50;0;0;0;false;
+11;Ladogasee;sig;Wolchow-Renke;240:268;50;0;0;0;false;
+11;Ladogasee;gc_smelt;Seeforelle;272:301;50;0;0;0;false;
+11;Ladogasee;sig_valaam;Valaam-Buckelmaräne;240:268;50;0;0;0;false;
+11;Ladogasee;palia_lud;Ludoga-Saibling;72:46;50;0;0;0;false;
+11;Ladogasee;salvel_l;Bachsaibling;64:54;50;0;0;0;false;
+11;Ladogasee;e_smelt;Stint;240:268;50;0;0;0;false;
+11;Ladogasee;sig_ludoga;Ludoga-Renke;254:282;50;0;0;0;false;
+11;Ladogasee;palia_kr;Klotzsaibling;72:46;50;0;0;0;false;
+12;Bernsteinsee;tench;Schleie;142:110;50;5;0;0;false;boils_cb_bg20
+12;Bernsteinsee;m_carp_red;Goldener Spiegelkarpfen;102:132;50;0;0;0;false;
+12;Bernsteinsee;carp_red;Goldkarpfen;114:142;50;0;0;0;false;
+12;Bernsteinsee;s.orfe;Aland;112:76;19;13;1;1;true;cricket
+12;Bernsteinsee;l_carp;Zeilkarpfen;114:142;50;0;0;0;false;
+12;Bernsteinsee;l_carp_ghost;Geister-Zeilkarpfen;124:66;50;0;0;0;false;
+12;Bernsteinsee;l_carp_albino;Albino-Zeilkarpfen;120:155;50;0;0;0;false;
+12;Bernsteinsee;n.pike;Hecht;Zentrum (500:500);16;3;1;0;true;shad_2571
+12;Bernsteinsee;c_barbel;Barbe;108:138;50;2;0;0;false;corn
+12;Bernsteinsee;n_carp;Lederkarpfen;102:132;50;0;0;0;false;
+12;Bernsteinsee;n_carp_ghost;Geister-Lederkarpfen;124:66;50;0;0;0;false;
+12;Bernsteinsee;n_carp_albino;Albino-Lederkarpfen;102:132;50;0;0;0;false;
+12;Bernsteinsee;carp;Schuppenkarpfen;128:134;50;3;0;0;false;boils_cb_bg20
+12;Bernsteinsee;r_carp;Gerahmter Spiegelkarpfen;118:84;50;1;0;0;false;corn
+12;Bernsteinsee;r_carp_ghost;Geister-Gerahmter Spiegelkarpfen;102:132;50;0;0;0;false;
+12;Bernsteinsee;r_carp_albino;Albino Gerahmter Spiegelkarpfen;102:132;50;0;0;0;false;
+12;Bernsteinsee;bream;Brachse;112:76;50;3;0;0;false;bloodworm
+12;Bernsteinsee;g_carp;Weißer Amur;114:142;50;3;0;0;false;corn
+12;Bernsteinsee;m_carp;Spiegelkarpfen;128:134;34;7;1;0;true;boils_cb_bg20
+12;Bernsteinsee;m_carp_ghost;Geister-Spiegelkarpfen;108:138;50;0;0;0;false;
+12;Bernsteinsee;m_carp_albino;Albino-Spiegelkarpfen;108:138;50;0;0;0;false;
+12;Bernsteinsee;carp_ghost;Geister-Schuppenkarpfen;108:138;50;0;0;0;false;
+12;Bernsteinsee;carp_albino;Albino-Schuppenkarpfen;108:138;50;0;0;0;false;
+13;Ladoga-Archipel;a_salmon;Atlantischer Lachs;66:58;50;0;0;0;false;
+13;Ladoga-Archipel;n.pike;Hecht;Zentrum (500:500);50;0;0;0;false;
+13;Ladoga-Archipel;sig_o_l;Ladogasee Felchen;252:284;50;0;0;0;false;
+13;Ladoga-Archipel;ripus;Ripus-Maräne;238:270;50;0;0;0;false;
+13;Ladoga-Archipel;l_salmon;Ladoga Lachs;66:58;50;0;0;0;false;
+13;Ladoga-Archipel;ruffe;Kaulbarsch;Zentrum (500:500);14;3;1;0;true;worm_01
+13;Ladoga-Archipel;e.pikeperch;Zander;29:68;50;0;0;0;false;
+13;Ladoga-Archipel;vendace;Zwergmaräne;Zentrum (500:500);50;0;0;0;false;
+13;Ladoga-Archipel;sig_vouksa;Vuoksi-Renke;238:270;50;0;0;0;false;
+13;Ladoga-Archipel;burbot;Quappe;29:68;50;0;0;0;false;
+13;Ladoga-Archipel;osetr_balt;Baltischer Stör;62:34;50;0;0;0;false;
+13;Ladoga-Archipel;gc_smelt;Seeforelle;270:299;31;1;1;0;true;shad_2571
+13;Ladoga-Archipel;sig_valaam;Valaam-Buckelmaräne;238:270;50;0;0;0;false;
+13;Ladoga-Archipel;palia_lud;Ludoga-Saibling;74:28;50;0;0;0;false;
+13;Ladoga-Archipel;salvel_l;Bachsaibling;62:34;50;0;0;0;false;
+13;Ladoga-Archipel;e_smelt;Stint;238:270;50;0;0;0;false;
+13;Ladoga-Archipel;a_grayling;Europäische Äsche;Zentrum (500:500);50;0;0;0;false;
+13;Ladoga-Archipel;sig_ludoga;Ludoga-Renke;252:284;50;0;0;0;false;
+13;Ladoga-Archipel;perch;Flussbarsch;29:68;21;8;1;0;true;shad_2571
+13;Ladoga-Archipel;palia_kr;Klotzsaibling;74:28;50;0;0;0;false;
+13;Ladoga-Archipel;sig_black;Schwarzes Felchen;252:284;50;0;0;0;false;
+14;Achtuba;common_carp;Wildkarpfen;126:122;50;2;0;0;false;corn
+14;Achtuba;b_bream;Zope;Zentrum (500:500);50;0;0;0;false;
+14;Achtuba;e_bream;Ostbrasse;33:103;50;0;0;0;false;
+14;Achtuba;r_sturgeon;Russischer Stör;100:57;50;0;0;0;false;
+14;Achtuba;b_herring;Braschnikow-Hering;74:92;50;0;0;0;false;
+14;Achtuba;s.orfe;Aland;44:108;21;8;1;0;true;fly
+14;Achtuba;buffalo;Großmäuliger Büffelfisch;126:122;50;1;0;0;false;corn
+14;Achtuba;c_nase;Nase;Zentrum (500:500);50;0;0;0;false;
+14;Achtuba;sterlet;Sterlet;104:59;50;0;0;0;false;
+14;Achtuba;n.pike;Hecht;82:84;50;0;0;0;false;
+14;Achtuba;stickleback_ss;Südlicher Neunstachliger Stichling;138:95;50;1;0;0;false;worm_01
+14;Achtuba;kutum;Kutum;42:98;50;0;0;0;false;
+14;Achtuba;shemaya;Seelaube;64:128;50;0;0;0;false;
+14;Achtuba;ruffe;Kaulbarsch;Zentrum (500:500);50;5;0;0;false;worm_01
+14;Achtuba;e.pikeperch;Zander;82:84;50;0;0;0;false;
+14;Achtuba;w_catfish;Wels;118:29;50;0;0;0;false;
+14;Achtuba;sabrefish;Sichling;64:128;13;7;1;0;true;caddisfly
+14;Achtuba;c_bleak;Laube;Zentrum (500:500);50;1;0;0;false;fly
+14;Achtuba;burbot;Quappe;118:29;50;0;0;0;false;
+14;Achtuba;p_sturgeon;Persischer Stör;100:57;50;0;0;0;false;
+14;Achtuba;vjun;Schlammpeitzger;126:122;50;0;0;0;false;
+14;Achtuba;wa_bream;Zobel;Zentrum (500:500);50;1;0;0;false;maggot
+14;Achtuba;wfish;Weißlachs;42:98;50;0;0;0;false;
+14;Achtuba;sh_barbel;Aral-Barbe;33:103;50;0;0;0;false;
+14;Achtuba;rudd;Rotfeder;138:95;50;0;0;0;false;
+14;Achtuba;g_carp;Weißer Amur;126:122;50;5;0;0;false;corn
+14;Achtuba;osetr_ship;Glatt-Stör;104:59;50;0;0;0;false;
+14;Achtuba;asp;Rapfen;74:92;50;3;0;0;false;shad_2571
+14;Achtuba;vobla;Wobla;Zentrum (500:500);50;1;0;0;false;caddisfly
+14;Achtuba;c_herring;Kaspi-Maifisch;74:92;50;0;0;0;false;
+14;Achtuba;k_salmon;Kaspische Forelle;74:92;50;0;0;0;false;
+14;Achtuba;st_sturgeon;Scherg;104:59;50;0;0;0;false;
+14;Achtuba;dace;Hasel;Zentrum (500:500);50;1;0;0;false;fly
+14;Achtuba;s_carp;Silberkarpfen;126:122;50;0;0;0;false;
+14;Achtuba;bh_carp;Marmorkarpfen;132:115;50;0;0;0;false;
+14;Achtuba;bl_buffalo;Schwarzer Büffelfisch;126:122;50;0;0;0;false;
+14;Achtuba;k_herring;Kaspischer Schwarzrücken-Hering;141:97;50;0;0;0;false;
+15;Kupfersee;s_freaks;C2 SuperFreak;50:28;50;0;0;0;false;
+15;Kupfersee;din_l_carp;Dinkelsbühler Zeilenkarpfen;38:58;50;0;0;0;false;
+15;Kupfersee;din_m_carp;Dinkelsbühler Spiegelkarpfen;38:58;50;0;0;0;false;
+15;Kupfersee;tench;Schleie;44:54;50;4;0;0;false;boils_cb_bg20
+15;Kupfersee;s.orfe;Aland;42:34;50;15;0;0;false;cricket
+15;Kupfersee;c_barbel;Barbe;38:58;50;2;0;0;false;boils_cb_bg20
+15;Kupfersee;kw_tench;Kvolsdorfsky-Schleie;44:54;50;1;0;0;false;corn
+15;Kupfersee;n_carp;Lederkarpfen;56:50;50;1;0;0;false;corn
+15;Kupfersee;carp;Schuppenkarpfen;56:50;50;6;0;0;false;boils_cb_bg20
+15;Kupfersee;o_ogon;Orenji Ogon;48:46;50;0;0;0;false;
+15;Kupfersee;bream;Brachse;42:33;50;0;0;0;false;
+15;Kupfersee;c.carp;Karausche;52:40;50;0;0;0;false;
+15;Kupfersee;crucian;Giebel;42:34;50;2;0;0;false;corn
+15;Kupfersee;m_carp;Spiegelkarpfen;50:28;50;6;0;0;false;boils_cb_bg20
+15;Kupfersee;karasekarp;F1 Karpfen;34:31;50;0;0;0;false;
+16;Untere Tunguska;os_grayling;Ostsibirische Äsche;106:101;50;0;0;0;false;
+16;Untere Tunguska;zs_sturgeon;Sibirischer Stör;64:112;50;0;0;0;false;
+16;Untere Tunguska;a_char;Seesaibling;108:104;50;0;0;0;false;
+16;Untere Tunguska;zs_grayling;Arktische Äsche;108:104;50;0;0;0;false;
+16;Untere Tunguska;taimen;Taimen;108:104;50;0;0;0;false;
+16;Untere Tunguska;tugun;Tugun;73:160;50;0;0;0;false;
+16;Untere Tunguska;chir;Große Bodenrenke;114:113;50;0;0;0;false;
+16;Untere Tunguska;syb_vendace;Kleine Sibirische Maräne;76:154;50;0;0;0;false;
+16;Untere Tunguska;syb_roach;Tunguska Rotauge;84:96;15;3;1;0;true;maggot
+16;Untere Tunguska;nelma;Nelma;114:113;50;4;0;0;false;shad_2571
+16;Untere Tunguska;valyok;Prosopium;114:113;50;0;0;0;false;
+16;Untere Tunguska;a_omul;Arktische Maräne;76:154;50;0;0;0;false;
+16;Untere Tunguska;muksun;Muksun;76:154;50;0;0;0;false;
+16;Untere Tunguska;gorbusha;Buckellachs;103:100;50;0;0;0;false;
+16;Untere Tunguska;lenok_o;Lenok;103:100;50;0;0;0;false;
+16;Untere Tunguska;a_catfish;Amurwels;64:112;50;0;0;0;false;
+16;Untere Tunguska;syb_sterlet;Sibirischer Sterlet;64:112;50;0;0;0;false;
+16;Untere Tunguska;b_omul;Baikal-Maräne;108:104;50;0;0;0;false;
+16;Untere Tunguska;syb_elets;Sibirischer Hasel;80:108;50;0;0;0;false;
+16;Untere Tunguska;sig_p;Kleine Bodenrenke;158:136;50;0;0;0;false;
+16;Untere Tunguska;peled;Peledmaräne;76:154;50;0;0;0;false;
+16;Untere Tunguska;riv_brown_trout;Bachforelle;105:100;50;2;0;0;false;spinnerbaits_2228
+16;Untere Tunguska;dr_char;Dryagin-Saibling;158:136;50;0;0;0;false;
+17;Jama;os_grayling;Ostsibirische Äsche;118:162;42;1;1;0;true;mayfly
+17;Jama;chukuchan;Langnasen-Saugdöbel;138:150;27;12;1;0;true;maggot
+17;Jama;neiva;Neiva;162:178;50;0;0;0;false;
+17;Jama;a_char;Seesaibling;136:182;20;2;1;0;true;softplastic_m_1953
+17;Jama;lenok_t;Brachymystax;124:174;50;0;0;0;false;
+17;Jama;mikija;Kamtschatka-Regenbogenforelle;118:162;50;0;0;0;false;
+17;Jama;chavycha;Königslachs;136:182;50;0;0;0;false;
+17;Jama;keta;Keta-Lachs;118:162;50;2;0;0;false;shad_2571
+17;Jama;trib_h;Ugui;132:156;50;0;0;0;false;
+17;Jama;kunja;Japanischer Saibling;142:138;50;0;0;0;false;
+17;Jama;nerka;Rotlachs;124:174;50;0;0;0;false;
+17;Jama;malma;Dolly-Varden-Forelle;124:174;50;0;0;0;false;
+17;Jama;golets_lev;Chereshnev Saibling;152:168;50;0;0;0;false;
+17;Jama;chan_m;Mongolische Rotfeder;138:150;50;0;0;0;false;
+17;Jama;kijuch;Silberlachs;124:174;50;0;0;0;false;
+17;Jama;onkor_mg;Masu-Lachs (Sesshaft);136:182;50;0;0;0;false;
+17;Jama;onkor_m;Masu-Lachs;136:182;50;0;0;0;false;
+18;Europäisches Nordmeer;sebastes_n;Kleiner Rotbarsch;55m-Bank (3710.5:-25.4);50;1;0;0;false;fb_lugworm
+18;Europäisches Nordmeer;menek;Lumb;120m-Tiefsee (3600:-1200);50;4;0;0;false;fb_lugworm
+18;Europäisches Nordmeer;pinagor;Seehase;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;turbot;Steinbutt;55m-Bank (3710.5:-25.4);50;2;0;0;false;okt_21094_3
+18;Europäisches Nordmeer;p_zubatka;Gestreifter Seewolf;55m-Bank (3710.5:-25.4);42;5;1;0;true;okt_21094_3
+18;Europäisches Nordmeer;makrel;Makrele;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;atl_herring;Atlantischer Hering;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;atl_cod;Atlantischer Kabeljau;120m-Tiefsee (3600:-1200);35;2;1;0;true;fb_lugworm
+18;Europäisches Nordmeer;d_zubatka;Gefleckter Seewolf;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;sebastes_m;Rotbarsch;55m-Bank (3710.5:-25.4);50;1;0;0;false;okt_21094_3
+18;Europäisches Nordmeer;halibut_w;Heilbutt;55m-Bank (3710.5:-25.4);14;4;1;0;true;fish_pieces
+18;Europäisches Nordmeer;ambl_h;Arktischer Rochen;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;merluza;Europäischer Seehecht;55m-Bank (3710.5:-25.4);50;2;0;0;false;okt_21094_3
+18;Europäisches Nordmeer;c_squid;Gemeiner Kalmar;55m-Bank (3710.5:-25.4);50;1;0;0;false;okt_21094_3
+18;Europäisches Nordmeer;sardina_p;Europäische Sardine;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;red_fish;Tiefenrotbarsch;55m-Bank (3710.5:-25.4);16;1;1;0;true;fb_lugworm
+18;Europäisches Nordmeer;merlang;Wittling;55m-Bank (3710.5:-25.4);50;4;0;0;false;okt_21094_3
+18;Europäisches Nordmeer;katran;Dornhai;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;m_scorpius;Seeskorpion;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;s_saurus;Makrelenhecht;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;zoarces_v;Aalmutter;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;coalfish;Köhler;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;m_zubatka;Blauer Seewolf;55m-Bank (3710.5:-25.4);17;2;1;0;true;fish_pieces
+18;Europäisches Nordmeer;molva;Gewöhnlicher Leng;55m-Bank (3710.5:-25.4);50;1;0;0;false;fb_lugworm
+18;Europäisches Nordmeer;poutassou;Blauer Wittling;55m-Bank (3710.5:-25.4);50;1;0;0;false;okt_21094_3
+18;Europäisches Nordmeer;ambl_r;Sternrochen;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;lh_kambala;Kliesche;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;hippoglos_p;Doggerscharbe;55m-Bank (3710.5:-25.4);50;10;0;0;false;fish_pieces
+18;Europäisches Nordmeer;pollachius;Steinköhler;55m-Bank (3710.5:-25.4);50;2;0;0;false;okt_21094_3
+18;Europäisches Nordmeer;halibut_b;Schwarzer Heilbutt;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;m_molva;Blauleng;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;sea_kambala;Scholle;55m-Bank (3710.5:-25.4);50;2;0;0;false;fish_pieces
+18;Europäisches Nordmeer;piksha;Schellfisch;55m-Bank (3710.5:-25.4);50;0;0;0;false;
+18;Europäisches Nordmeer;centroloph_n;Schwarzfisch;55m-Bank (3710.5:-25.4);50;0;0;0;false;

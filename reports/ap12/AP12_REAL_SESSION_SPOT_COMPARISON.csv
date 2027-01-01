@@ -1,0 +1,6 @@
+Gewaesser;Spot_Finder_Fisch;Spot_Finder_Stand_HUD;Spot_Finder_Ziel_HUD;Spot_Finder_Clip_m;Spot_Finder_Radius_m;Spot_Finder_Pref_Tiefe_m;Wassermaske_Tiefe_m;Spieler_Stand_HUD;Spieler_Wurf_HUD;Distanz_zum_Spotzentrum_m;Tatsaechliche_Montagetiefe_m;Tatsaechlich_Gefangen_Anzahl;Bewertung
+Moskitosee;Güster (s.bream);61:88 (305,440);62:86 (310.9,429.9);12 m;12.0;2.0;1.0-2.0 (gx=38,gz=53);62:86 - 63:87 (312.1,432.5);62:86 - 63:87 (312.2,432.3);2.37 m;0.99 - 1.00 m;15;"Im Spot-Radius; Zielfisch häufig gefangen"
+Moskitosee;Rotauge (c.roach);63:87 (315,435);63:86 (314.1,429.1);6 m;12.0;2.0;1.0-2.0 (gx=39,gz=53);62:86 - 63:87 (312.1,432.5);62:86 - 63:87 (312.2,432.3);3.58 m;0.99 - 1.00 m;19;"Im Spot-Radius; häufigste Fangart (19x)"
+Moskitosee;Rotauge (c.roach);63:86 (315,430);62:85 (309.6,425.5);7 m;12.0;2.0;2.0 (gx=38,gz=53);62:86 - 63:87;62:86 - 63:87;6.93 m;0.99 - 1.00 m;19;"Im Spot-Radius; volle Übereinstimmung"
+Moskitosee;Flussbarsch (perch);61:88 (305,440);63:86 (316.0,428.0);16 m;12.0;2.0;1.0 (gx=39,gz=53);62:86 - 63:87;62:86 - 63:87;5.66 m;0.99 - 1.00 m;0;Im Spot-Radius, aber gewählte Köder (Perlgraupe/Käse/Borkenkäfer) nicht barschtypisch
+Moskitosee;Frosch (frog);63:87 (315,435);63:84 (312.7,420.2);15 m;12.0;1.0;2.0 (gx=39,gz=52);62:86 - 63:87;62:86 - 63:87;11.82 m;0.99 - 1.00 m;0;"Knapp im 12m-Radius; nicht gefangen"

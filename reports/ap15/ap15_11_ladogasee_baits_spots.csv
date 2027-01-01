@@ -1,0 +1,37 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Wurm (worm_01);Pose;744;678;91.1;3.8;5.0;63;6398.91 S.
+Koeder;Fischstücke (fish_pieces);Grund;775;657;84.8;4.9;3.4;49;31436.78 S.
+Koeder;Blutwurm (bloodworm);Pose;724;652;90.1;3.9;6.1;63;6532.80 S.
+Koeder;spoon_2400 (spoon_2400);Spinning;716;636;88.8;4.1;5.9;52;18006.04 S.
+Koeder;muckworm (muckworm);Grund;533;495;92.9;3.2;3.9;57;5923.57 S.
+Koeder;Eintagsfliege (mayfly);Pose;462;436;94.4;3.0;2.6;44;7723.84 S.
+Koeder;shad_2556 (shad_2556);Spinning;321;276;86.0;6.2;6.9;22;8475.99 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;321;264;82.2;7.8;6.5;20;7613.80 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;291;263;90.4;4.5;4.1;21;7261.66 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;289;262;90.7;4.5;4.2;27;8322.85 S.
+Koeder;Blutegel (black_leech);Grund;266;252;94.7;3.4;1.9;18;2311.28 S.
+Koeder;shad_2571 (shad_2571);Spinning;289;250;86.5;2.8;4.8;21;11174.02 S.
+Koeder;Köcherfliegenlarve (caddisfly);Pose;246;233;94.7;3.7;1.6;19;1931.57 S.
+Koeder;Fliegen (fly);Pose;212;198;93.4;3.3;3.3;18;2325.78 S.
+Koeder;Made (maggot);Pose;211;194;91.9;5.2;2.8;17;1991.63 S.
+Spot;240:268;Ripus-Maräne;305;276;0.0;0.0;0.0;28;Beifang 276
+Spot;248:276;Baikal-Maräne;305;275;0.0;0.0;0.0;15;Beifang 275
+Spot;254:282;Ripus-Maräne;305;273;0.0;0.0;0.0;29;Beifang 273
+Spot;260:288;Wolchow-Renke;305;270;0.0;0.0;0.0;32;Beifang 270
+Spot;266:295;Vuoksi-Renke;305;265;0.0;0.0;0.0;20;Beifang 265
+Spot;272:301;Baikal-Maräne;304;275;0.0;0.0;0.0;24;Beifang 275
+Spot;28:70;Zährte;304;271;0.0;0.0;0.0;22;Beifang 271
+Spot;32:64;Flussbarsch;304;272;26.8;0.0;0.0;26;Beifang 199
+Spot;38:58;Flussbarsch;304;272;24.6;0.0;0.0;28;Beifang 205
+Spot;44:52;Brachse;304;270;2.2;0.0;0.0;26;Beifang 264
+Spot;52:48;Brachse;305;272;1.8;0.0;0.0;22;Beifang 267
+Spot;64:54;Atlantischer Lachs;305;274;0.0;0.0;0.0;21;Beifang 274
+Spot;68:36;Quappe;305;269;7.4;0.0;0.0;15;Beifang 249
+Spot;72:46;Atlantischer Lachs;305;274;0.0;0.0;0.0;31;Beifang 274
+Spot;78:30;Quappe;305;277;8.7;0.0;0.0;18;Beifang 253
+Spot;84:38;Atlantischer Lachs;305;280;1.1;0.0;0.0;31;Beifang 277
+Spot;88:28;Quappe;305;284;9.2;0.0;0.0;27;Beifang 258
+Spot;92:44;Atlantischer Lachs;305;272;0.4;0.0;0.0;27;Beifang 271
+Spot;96:24;Quappe;305;274;6.6;0.0;0.0;22;Beifang 256
+Spot;Loch_14m_Ladoga_55_55;char_l;305;269;0.0;0.0;0.0;21;Beifang 269
+Spot;Grundrauschen_45_55;;305;282;0.0;0.0;0.0;26;Beifang 0

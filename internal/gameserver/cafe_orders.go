@@ -231,6 +231,10 @@ func hCafeSubmit(ctx *Ctx) ([]byte, bool) {
 		ctx.Log.Warn("咖啡厅交鱼失败", "err", err)
 		return encodeMarketSellOfferResult(ctx, 0, 1)
 	}
+	ctx.Log.Info("20/5 cafe submit", "userid", ctx.Sess.Userid, "scene", scene,
+		"order_guid", shortGUID(ctx.Tree.ArgItem(1).GuidHex()),
+		"submitted_count", len(guids), "removed_count", len(res.RemovedGUIDs),
+		"reward_cents", res.RewardCents, "reward_pct", rewardPct, "replayed", res.Replayed)
 	if !res.Replayed {
 		st := srv.stateFor(ctx.Sess.Userid)
 		st.mu.Lock()

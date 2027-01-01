@@ -420,3 +420,18 @@ func TestSharedIPUIDAcrossProcesses(t *testing.T) {
 		t.Fatalf("应有 41 个独立身份，实际 %d %v", distinct, err)
 	}
 }
+
+func TestAP13DeletedGatewayAccountCannotFallbackToConfigAccount(t *testing.T) {
+	srv, db := startJoinTestGateway(t)
+	ctx := t.Context()
+	if _, err := db.CreateAccount(ctx, store.AccountInput{
+		Username: "active_user", PasswordSHA1: sha1Hex("pw1"), CreatedBy: "admin",
+	}, 1000001); err != nil {
+		t.Fatal(err)
+	}
+	// Even if a deleted/unknown username matches a legacy LoginAccount, multi-account mode must reject it.
+	form := url.Values{"login": {"deleted_user"}, "password": {sha1Hex("test-password")}}
+	if uid, _ := postLoginXML(t, srv.Addr(), "/login.php", nil, form); uid != 0 {
+		t.Fatalf("expected rejected login (uid=0) for deleted/unknown user when gw_account is active, got uid=%d", uid)
+	}
+}

@@ -1,0 +1,58 @@
+﻿FishKey;Fisch_DE;Pref_Tiefe;Wasserschicht;Paint_Spots;Gewicht
+sardina_p;Europäische Sardine;137.0 m;Tiefwasser / Tiefsee (>=120 m);7;44
+hippoglos_p;Doggerscharbe;76.5 m;Mittelwasser / Grund;0;43
+pollachius;Steinköhler;99.0 m;Mittelwasser / Grund;12;42
+mytilus_ed;Gemeine Miesmuschel;76.5 m;Mittelwasser / Grund;0;41
+merlang;Wittling;76.5 m;Mittelwasser / Grund;0;40
+ostrea_ed;Auster;76.5 m;Mittelwasser / Grund;0;40
+sea_kambala;Scholle;204.0 m;Tiefwasser / Tiefsee (>=120 m);9;39
+atl_herring;Atlantischer Hering;8.0 m;Oberfläche / Flachwasser (<=15 m);9;38
+merluza;Europäischer Seehecht;204.0 m;Tiefwasser / Tiefsee (>=120 m);0;38
+coalfish;Köhler;106.0 m;Mittelwasser / Grund;8;37
+sebastes_m;Rotbarsch;92.0 m;Mittelwasser / Grund;5;37
+m_scorpius;Seeskorpion;76.5 m;Mittelwasser / Grund;0;36
+pinagor;Seehase;8.0 m;Oberfläche / Flachwasser (<=15 m);6;36
+atl_cod;Atlantischer Kabeljau;76.5 m;Mittelwasser / Grund;0;35
+makrel;Makrele;76.5 m;Mittelwasser / Grund;10;35
+turbot;Steinbutt;170.0 m;Tiefwasser / Tiefsee (>=120 m);8;35
+m_zubatka;Blauer Seewolf;76.5 m;Mittelwasser / Grund;0;34
+molva;Gewöhnlicher Leng;204.0 m;Tiefwasser / Tiefsee (>=120 m);3;34
+p_zubatka;Gestreifter Seewolf;76.5 m;Mittelwasser / Grund;0;34
+katran;Dornhai;76.5 m;Mittelwasser / Grund;8;33
+red_fish;Tiefenrotbarsch;76.5 m;Mittelwasser / Grund;10;33
+s_saurus;Makrelenhecht;76.5 m;Mittelwasser / Grund;14;33
+chlamys_isl;Isländische Kammmuschel;76.5 m;Mittelwasser / Grund;0;32
+lh_kambala;Kliesche;76.5 m;Mittelwasser / Grund;0;32
+piksha;Schellfisch;76.5 m;Mittelwasser / Grund;0;32
+halibut_w;Heilbutt;204.0 m;Tiefwasser / Tiefsee (>=120 m);0;31
+m_molva;Blauleng;85.0 m;Mittelwasser / Grund;5;31
+sebastes_n;Kleiner Rotbarsch;204.0 m;Tiefwasser / Tiefsee (>=120 m);4;31
+c_squid;Gemeiner Kalmar;76.5 m;Mittelwasser / Grund;0;30
+poutassou;Blauer Wittling;8.0 m;Oberfläche / Flachwasser (<=15 m);9;30
+zoarces_v;Aalmutter;204.0 m;Tiefwasser / Tiefsee (>=120 m);6;30
+ambl_r;Sternrochen;76.5 m;Mittelwasser / Grund;0;29
+menek;Lumb;76.5 m;Mittelwasser / Grund;0;29
+alfonsino;Alfonsino;8.0 m;Oberfläche / Flachwasser (<=15 m);4;11
+conger;Conger;10.5 m;Oberfläche / Flachwasser (<=15 m);10;11
+lamna_n;Heringshai;57.0 m;Mittelwasser / Grund;12;11
+lycodes_s;Langohr-Aalmutter;204.0 m;Tiefwasser / Tiefsee (>=120 m);0;11
+polyprion;Wrackbarsch;152.5 m;Tiefwasser / Tiefsee (>=120 m);8;11
+ambl_h;Arktischer Rochen;76.5 m;Mittelwasser / Grund;0;10
+d_zubatka;Gefleckter Seewolf;8.0 m;Oberfläche / Flachwasser (<=15 m);9;10
+lophius_p;Seeteufel;76.5 m;Mittelwasser / Grund;0;10
+macrourus_b;Grenadierfisch;76.5 m;Mittelwasser / Grund;0;10
+rk_crab;Königskrabbe;76.5 m;Mittelwasser / Grund;0;10
+centroloph_n;Schwarzfisch;76.5 m;Mittelwasser / Grund;0;9
+ed_crab;Taschenkrebs;76.5 m;Mittelwasser / Grund;0;9
+halibut_b;Schwarzer Heilbutt;10.0 m;Oberfläche / Flachwasser (<=15 m);5;9
+lycodes_e;Esmarks Aalmutter;204.0 m;Tiefwasser / Tiefsee (>=120 m);0;9
+meagre;Adlerfisch;68.0 m;Mittelwasser / Grund;8;9
+c_anguineus;Kragenhai;43.0 m;Mittelwasser / Grund;12;7
+thynnus_t;Blauflossen-Thunfisch;10.0 m;Oberfläche / Flachwasser (<=15 m);5;7
+lampris_g;Gotteslachs;76.5 m;Mittelwasser / Grund;0;6
+somniosus_m;Grönlandhai;7.0 m;Oberfläche / Flachwasser (<=15 m);4;6
+cetorhinus_m;Riesenhai;76.5 m;Mittelwasser / Grund;0;5
+x_gladius;Schwertfisch;10.0 m;Oberfläche / Flachwasser (<=15 m);4;5
+b_scabbardfish;Schwarzer Degenfisch;76.5 m;Mittelwasser / Grund;0;4
+chimaera;Seekatze;76.5 m;Mittelwasser / Grund;0;4
+himant_g;Fußballfisch;76.5 m;Mittelwasser / Grund;0;4

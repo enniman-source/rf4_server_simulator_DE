@@ -104,7 +104,7 @@ func hDynamicHanditemThrow(ctx *Ctx) ([]byte, bool) {
 			if st != nil {
 				st.mu.Lock()
 				gbLoc, gbSpot := st.Loc, st.Spot
-				gbX, gbZ, gbHas, gbSrc := groundbaitThrowCell(srv, st, throwLandingIfOn(srv, land, dist != clientDist))
+				gbX, gbZ, gbHas, gbSrc := groundbaitThrowCell(srv, st, throwLandingIfOn(srv, land, true))
 				st.mu.Unlock()
 				// 落点来源进日志：窝到底记在浮标格、玩家脚下格还是算出来的格，
 				// 现场一眼能分清楚，调参不用再猜。
@@ -227,6 +227,10 @@ func handitemThrowLanding(st *FishState, dist float64, fallbackYawDeg float64) t
 		out.Direction = "fallback"
 	}
 	out.X, out.Z = px+dist*dx, pz+dist*dz
+	if st.HasCastPos && st.CastM > 0 && math.Abs(dist-st.CastM) <= 4.5 {
+		out.X, out.Z = st.CastPosX, st.CastPosZ
+		out.Direction = "clip_aligned"
+	}
 	out.Y = 0
 	out.YawDeg = math.Atan2(dx, dz) * 180 / math.Pi
 	out.PitchDeg = 0

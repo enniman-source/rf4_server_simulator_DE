@@ -54,6 +54,30 @@ func (s *Server) hookSolidP() float64 {
 	return 1 - clampUnit(rate)
 }
 
+// hookSolidPForRig staffelt die Basis-Fehlbissrate nach Grundmontage-Typ (AP15):
+// Einfache Grund (12): 10 %, Paternoster (13): 8 %, Schlaufe (15): 6 %, Method (16): 5 %,
+// Haarmontage/Pose/Spinning: regulärer Basiswert (4 %).
+func (s *Server) hookSolidPForRig(rigType int64) float64 {
+	base := s.hookSolidP()
+	var rigRate float64
+	switch rigType {
+	case 12:
+		rigRate = 0.10
+	case 13:
+		rigRate = 0.08
+	case 15:
+		rigRate = 0.06
+	case 16:
+		rigRate = 0.05
+	default:
+		return base
+	}
+	if 1-rigRate < base {
+		return 1 - rigRate
+	}
+	return base
+}
+
 func (s *Server) gradeRatioEnabled() bool {
 	return s != nil && s.tunableF("grade_ratio_enabled", 1) == 1
 }
@@ -74,10 +98,10 @@ func (s *Server) huntStateEnabled() bool {
 // effectiveHookSpawnMatchStrength 返回真正参与发鱼的钩型软匹配强度。
 // 档位比例开启后由配置比例独占档位权重，钩型不得再改写派鱼结果。
 func (s *Server) effectiveHookSpawnMatchStrength() float64 {
-	if s == nil {
+	if s == nil || s.gradeRatioEnabled() {
 		return 0
 	}
-	return s.tunableF(tunableHookSpawnMatchStrength, 1.0)
+	return s.tunableF(tunableHookSpawnMatchStrength, 0)
 }
 // gradeRatioGradeWeights 把可用档位及其配置权重展开为四档数组，供海图声呐等只读预览复用。
 func (s *Server) gradeRatioGradeWeights(lines cachedGradeLines, modeMult, scale, capG float64) ([4]float64, bool) {
@@ -1003,6 +1027,7 @@ func (s *Server) sampleHuntWeight(ctx context.Context, key string, modeMult, sca
 	}
 	s.applyLureHuntSelectivity(ctx, key, c, &w1, &w2, &w3, &w4)
 	s.applyRigSkillAndSpecHuntModifiers(key, c, &w1, &w2, &w3, &w4, force)
+	s.applyAP16HuntSynergyModifiers(ctx, key, c, &w1, &w2, &w3, &w4)
 	s.applySpotZoneHuntModifiers(ctx, key, c, &w1, &w2, &w3, &w4, &force)
 	lines := s.cachedSettleStatics(ctx, c, key)
 	if capG > 0 {

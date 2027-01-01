@@ -139,6 +139,9 @@ func (s *Server) useAlcoholDrink(ctx *Ctx) ([]byte, bool) {
 
 	// 只有进食受饱食度限制。饮品和药品按实际恢复效果判断，酒类独立计算酒兴。
 	if isConsumable {
+		if restoreKind == "food" {
+			cond.FoodHungerRestore = foodHungerRestoreAmount(def.ItemID, cond.FoodHungerRestore)
+		}
 		cur, err := store.EnsurePlayerConditionTx(cctx, tx, uid)
 		if err != nil {
 			return failed(err)
@@ -171,6 +174,14 @@ func (s *Server) useAlcoholDrink(ctx *Ctx) ([]byte, bool) {
 		// 消耗品恢复：与扣物同事务，失败整体回滚。
 		if err := applyConsumableRestoreTx(cctx, tx, uid, restoreKind, cond, time.Now()); err != nil {
 			return failed(err)
+		}
+		if restoreKind == "food" && isWarmSoupItem(def.ItemID) {
+			if cur, cerr := store.EnsurePlayerConditionTx(cctx, tx, uid); cerr == nil && cur != nil {
+				cur.Comfort = clampFloat(cur.Comfort+0.08, 0, 1)
+				cur.LuckPenalty = clampFloat(cur.LuckPenalty-0.04, 0, 1)
+				cur.UpdatedTS = float64(time.Now().Unix())
+				_ = store.UpsertPlayerConditionTx(cctx, tx, *cur)
+			}
 		}
 	}
 

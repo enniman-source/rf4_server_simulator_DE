@@ -36,12 +36,16 @@ func TestBottomRigBiteDecisivenessBoosts105WithoutTouchingFloatOrFight(t *testin
 
 	for _, sp := range []string{"ruffe_n", "c.roach", "gudgeon", "crucian", "wa_bream"} {
 		floatShare, floatFight := share105(sp, 1)
-		bottomShare, bottomFight := share105(sp, 12)
+		bottomSimpleShare, bottomFight := share105(sp, 12)
+		bottomLoopShare, _ := share105(sp, 15)
 		if floatShare >= 0.25 {
 			t.Fatalf("%s float rig 105 share unexpectedly high: %.3f", sp, floatShare)
 		}
-		if math.Abs(bottomShare-0.68) > 0.01 {
-			t.Fatalf("%s bottom rig 105 share = %.3f, want ~0.68", sp, bottomShare)
+		if math.Abs(bottomSimpleShare-0.45) > 0.01 {
+			t.Fatalf("%s simple bottom rig 105 share = %.3f, want ~0.45", sp, bottomSimpleShare)
+		}
+		if math.Abs(bottomLoopShare-0.78) > 0.01 {
+			t.Fatalf("%s loop bottom rig 105 share = %.3f, want ~0.78", sp, bottomLoopShare)
 		}
 		if math.Abs(floatFight-bottomFight) > 1e-4 {
 			t.Fatalf("%s fight row weights changed between float (%.4f) and bottom (%.4f)", sp, floatFight, bottomFight)

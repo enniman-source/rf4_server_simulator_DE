@@ -1,0 +1,96 @@
+﻿Spieler;UID;Datum;Level;Geschenke;Skillpunkte_Delta
+Lukas_Pose;11000;2026-01-01;2;box_baits_01, muckworm, porridge_pearl_barley;2
+Lukas_Pose;11000;2026-01-01;3;box_float_start, ef_land_net_3m, bloodworm, binoculars_01, camp_lamp, shovel_ny25;2
+Lukas_Pose;11000;2026-01-01;4;box_float_start, ef_land_net_3m, bloodworm, binoculars_01, camp_lamp, shovel_ny25;2
+Lukas_Pose;11000;2026-01-01;5;christmas_cup, christmas_dish, premium_7d;2
+Lukas_Pose;11000;2026-01-01;6;box_float_start_plus, maggot, mayfly;2
+Lukas_Pose;11000;2026-01-01;7;fishing_pliers, pom_mono_box, f_chair_ny25;2
+Lukas_Pose;11000;2026-01-01;8;waggler_boxny5, hook_box_ny25, dough_sweet;2
+Lukas_Pose;11000;2026-01-01;9;camp_lamp_ny25, porridge_corn, maggot;2
+Lukas_Pose;11000;2026-01-02;10;premium_7d, float_set_ny25, dough_honey;2
+Lukas_Pose;11000;2026-01-03;11;scolytinae, mayfly, bloodworm;2
+Lukas_Pose;11000;2026-01-04;12;premium_7d, hotbev_set_ny25, tool_scoop;2
+Lukas_Pose;11000;2026-01-05;13;var_hny25_box, box_baitfrog_20, lim_ny25_pack_6;2
+Lukas_Pose;11000;2026-01-05;14;box_float_pro, box_bait_dreissena_20, porridge_pearl_barley;2
+Lukas_Pose;11000;2026-01-10;15;dough_sweet, dough_honey, scolytinae;2
+Lukas_Pose;11000;2026-01-15;16;christmas_cup, christmas_dish, mayfly;2
+Lukas_Pose;11000;2026-01-18;17;;2
+Lukas_Pose;11000;2026-01-24;18;bloodworm, mayfly;2
+Lukas_Pose;11000;2026-02-05;19;;1
+Lukas_Pose;11000;2026-02-21;20;premium_7d, bloodworm;6
+Lukas_Pose;11000;2026-03-19;21;;2
+Lukas_Pose;11000;2026-04-18;22;bloodworm, scolytinae;2
+Lukas_Pose;11000;2026-06-01;23;;2
+Lukas_Pose;11000;2026-07-27;24;bloodworm, porridge_corn;2
+Lukas_Pose;11000;2026-09-24;25;;7
+Lukas_Pose;11000;2026-11-28;26;premium_7d, bloodworm;2
+Markus_Grund;11100;2026-01-01;2;box_baits_01, muckworm, bloodworm;2
+Markus_Grund;11100;2026-01-01;3;box_feeder_start, ef_land_net_3m, porridge_pearl_barley, camp_lamp, shovel_ny25, fishing_pliers;2
+Markus_Grund;11100;2026-01-01;4;box_feeder_start, ef_land_net_3m, porridge_pearl_barley, camp_lamp, shovel_ny25, fishing_pliers;2
+Markus_Grund;11100;2026-01-01;5;premium_7d, dough_sweet, dough_honey;2
+Markus_Grund;11100;2026-01-01;6;porridge_corn, maggot, mayfly;2
+Markus_Grund;11100;2026-01-01;7;pom_mono_box, f_chair_ny25, dough_sweet;2
+Markus_Grund;11100;2026-01-01;8;box_feeder_pro, hook_box_ny25, scolytinae;2
+Markus_Grund;11100;2026-01-02;9;camp_lamp_ny25, porridge_corn, bloodworm;2
+Markus_Grund;11100;2026-01-02;10;premium_7d, christmas_cup, christmas_dish;2
+Markus_Grund;11100;2026-01-02;11;dough_sweet, dough_honey, muckworm;2
+Markus_Grund;11100;2026-01-02;12;premium_7d, hotbev_set_ny25, tool_scoop;2
+Markus_Grund;11100;2026-01-04;13;box_baitfrog_20, box_bait_dreissena_20, lim_ny25_pack_6;2
+Markus_Grund;11100;2026-01-04;14;var_hny25_box, binoculars_01, scolytinae;2
+Markus_Grund;11100;2026-01-09;15;porridge_corn, porridge_pearl_barley, maggot;2
+Markus_Grund;11100;2026-01-11;16;dough_honey, bloodworm, muckworm;2
+Markus_Grund;11100;2026-01-17;17;;2
+Markus_Grund;11100;2026-01-23;18;porridge_corn, mayfly;2
+Markus_Grund;11100;2026-02-01;19;;1
+Markus_Grund;11100;2026-02-09;20;premium_7d, porridge_corn;6
+Markus_Grund;11100;2026-03-02;21;;2
+Markus_Grund;11100;2026-04-05;22;porridge_corn, scolytinae;2
+Markus_Grund;11100;2026-05-18;23;;2
+Markus_Grund;11100;2026-07-13;24;dough_honey, porridge_corn;2
+Markus_Grund;11100;2026-08-23;25;;7
+Markus_Grund;11100;2026-10-22;26;premium_7d, porridge_corn;2
+Markus_Grund;11100;2026-12-26;27;;2
+Jonas_Spin;11200;2026-04-17;2;box_baits_01, muckworm, bloodworm, box_spin_start, ef_land_net_3m, maggot, camp_lamp, shovel_ny25, fishing_pliers;2
+Jonas_Spin;11200;2026-04-17;3;box_baits_01, muckworm, bloodworm, box_spin_start, ef_land_net_3m, maggot, camp_lamp, shovel_ny25, fishing_pliers;2
+Jonas_Spin;11200;2026-04-17;4;box_baits_01, muckworm, bloodworm, box_spin_start, ef_land_net_3m, maggot, camp_lamp, shovel_ny25, fishing_pliers;2
+Jonas_Spin;11200;2026-04-17;5;box_spin_l_start, premium_7d, spinner_box_ny25;2
+Jonas_Spin;11200;2026-04-17;6;pom_mono_box, scolytinae, mayfly;2
+Jonas_Spin;11200;2026-04-17;7;f_chair_ny25, camp_lamp_ny25, scolytinae;2
+Jonas_Spin;11200;2026-04-17;8;scolytinae, hook_box_ny25, binoculars_01;2
+Jonas_Spin;11200;2026-04-17;9;scolytinae, hotbev_set_ny25, lim_ny25_pack_6;2
+Jonas_Spin;11200;2026-04-23;10;box_spin_pro, premium_7d, var_hny25_box;2
+Jonas_Spin;11200;2026-04-23;11;christmas_cup, christmas_dish, scolytinae;2
+Jonas_Spin;11200;2026-04-27;12;premium_7d, lure_box_ny25, tool_scoop;2
+Jonas_Spin;11200;2026-05-02;13;box_baitfrog_20, box_bait_dreissena_20, scolytinae;2
+Jonas_Spin;11200;2026-05-07;14;scolytinae, christmas_cup, mayfly;2
+Jonas_Spin;11200;2026-05-09;15;christmas_cup, christmas_dish, scolytinae;2
+Jonas_Spin;11200;2026-05-22;16;mayfly, scolytinae, muckworm;2
+Jonas_Spin;11200;2026-05-28;17;;2
+Jonas_Spin;11200;2026-06-08;18;scolytinae, mayfly;2
+Jonas_Spin;11200;2026-06-21;19;;1
+Jonas_Spin;11200;2026-07-10;20;premium_7d, scolytinae;6
+Jonas_Spin;11200;2026-08-21;21;;2
+Jonas_Spin;11200;2026-10-18;22;mayfly, scolytinae;2
+Tim_Allround;11300;2026-01-01;2;box_baits_01, muckworm, bloodworm;2
+Tim_Allround;11300;2026-01-01;3;box_float_start, ef_land_net_3m, maggot;2
+Tim_Allround;11300;2026-01-01;4;camp_lamp, shovel_ny25, fishing_pliers;2
+Tim_Allround;11300;2026-01-01;5;premium_7d, porridge_pearl_barley, dough_sweet;2
+Tim_Allround;11300;2026-01-01;6;box_feeder_start, dough_honey, mayfly;2
+Tim_Allround;11300;2026-01-01;7;pom_mono_box, f_chair_ny25, dough_sweet;2
+Tim_Allround;11300;2026-01-01;8;box_spin_start, box_feeder_pro, hook_box_ny25;2
+Tim_Allround;11300;2026-01-02;9;camp_lamp_ny25, waggler_boxny5, porridge_corn;2
+Tim_Allround;11300;2026-01-02;10;premium_7d, spinner_box_ny25, muckworm;2
+Tim_Allround;11300;2026-01-03;11;box_spin_pro, scolytinae, christmas_cup;2
+Tim_Allround;11300;2026-01-09;12;premium_7d, hotbev_set_ny25, tool_scoop;2
+Tim_Allround;11300;2026-01-09;13;box_float_start_plus, box_baitfrog_20, lim_ny25_pack_6;2
+Tim_Allround;11300;2026-01-12;14;box_float_pro, var_hny25_box, box_bait_dreissena_20;2
+Tim_Allround;11300;2026-01-16;15;lure_box_ny25, float_set_ny25, dough_sweet;2
+Tim_Allround;11300;2026-01-22;16;muckworm, binoculars_01, mayfly;2
+Tim_Allround;11300;2026-02-01;17;;2
+Tim_Allround;11300;2026-02-07;18;muckworm, mayfly;2
+Tim_Allround;11300;2026-02-21;19;;1
+Tim_Allround;11300;2026-02-28;20;premium_7d, muckworm;6
+Tim_Allround;11300;2026-04-09;21;;2
+Tim_Allround;11300;2026-05-21;22;muckworm, scolytinae;2
+Tim_Allround;11300;2026-08-01;23;;2
+Tim_Allround;11300;2026-10-17;24;muckworm, porridge_corn;2

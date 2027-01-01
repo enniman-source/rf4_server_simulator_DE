@@ -1,0 +1,11 @@
+﻿Methode;RigTyp;Koeder_ID;LureAction;Gewaesser;Faenge_40_Rolls;Fischarten
+Spinner (rig_Lure);5;spinnerbaits_2240;straight;level_010_belaya;40;map[a_grayling:12 asp:6 e.chub:7 n.pike:2 perch:5 riv_brown_trout:2 s.orfe:4 w_catfish:2]
+Blinker (rig_Lure);5;spoon_lures_2058;straight;level_003_viiveri_lake;40;map[gc_smelt:1 n.pike:10 perch:7 s.orfe:3 salvel_l:19]
+Wobbler (rig_Lure);5;crank_s_1911;twitch;level_005_volhov;40;map[a_salmon:15 asp:1 n.pike:2 perch:19 s.orfe:3]
+Topwater (rig_Lure);5;topwater_1093;walk_dog;level_001_lake;40;map[n.pike:40]
+Gummifisch / Jig (rig_SimpleJig);6;softplastic_2418;jig_step;level_005_volhov;40;map[e.pikeperch:28 perch:11 w_catfish:1]
+Texas-Rig (rig_Texas);7;softplastic_2418;jig_step;level_003_viiveri_lake;40;map[burbot:8 gc_smelt:2 n.pike:7 perch:23]
+Drop-Shot (rig_DropShot);8;softplastic_2418;twitch;level_003_viiveri_lake;40;map[burbot:10 gc_smelt:1 n.pike:2 perch:27]
+Carolina-Rig (rig_Carolina);9;softplastic_2418;jig_step;level_005_volhov;40;map[burbot:1 e.pikeperch:33 perch:6]
+Three-Way-Rig (rig_ThreeWay);10;softplastic_2418;steady;level_005_volhov;40;map[e.pikeperch:29 perch:11]
+Wacky-Rig (rig_Wacky);11;softplastic_2418;twitch;level_001_lake;40;map[perch:40]

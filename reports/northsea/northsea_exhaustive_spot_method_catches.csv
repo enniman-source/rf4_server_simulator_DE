@@ -1,0 +1,226 @@
+﻿Bank;Tiefe;Methode;Montage;Köder_ID;Köder_Name;Versuche;Fänge;Artenvielfalt;Gefangene_Arten
+5 m Bank;5 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;4;chlamys_isl:1 | katran:2 | molva:1 | sebastes_n:1
+5 m Bank;5 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;4;ambl_r:1 | lh_kambala:1 | merlang:1 | polyprion:2
+5 m Bank;5 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;ambl_r:1 | halibut_b:1 | pollachius:1 | sebastes_m:2
+5 m Bank;5 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;coalfish:1 | m_scorpius:1 | merluza:1 | pollachius:1 | sea_kambala:1
+5 m Bank;5 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;lh_kambala:2 | menek:1 | merlang:1 | pollachius:1
+5 m Bank;5 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;d_zubatka:2 | halibut_w:1 | polyprion:1 | sea_kambala:1
+5 m Bank;5 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;4;c_squid:2 | katran:1 | m_zubatka:1 | ostrea_ed:1
+5 m Bank;5 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;centroloph_n:1 | makrel:1 | s_saurus:3
+5 m Bank;5 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;4;ambl_r:2 | merluza:1 | p_zubatka:1 | piksha:1
+9 m Bank;9 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_r:1 | katran:1 | p_zubatka:1 | piksha:1 | red_fish:1
+9 m Bank;9 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;c_anguineus:1 | d_zubatka:1 | lh_kambala:1 | pollachius:1 | red_fish:1
+9 m Bank;9 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;m_zubatka:1 | piksha:1 | sebastes_m:1 | sebastes_n:1 | zoarces_v:1
+9 m Bank;9 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;ambl_h:1 | chlamys_isl:1 | lophius_p:1 | mytilus_ed:1 | ostrea_ed:1
+9 m Bank;9 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;himant_g:2 | hippoglos_p:1 | lophius_p:1 | merlang:1
+9 m Bank;9 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;conger:1 | halibut_w:1 | m_zubatka:2 | polyprion:1
+9 m Bank;9 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;4;halibut_b:1 | halibut_w:2 | katran:1 | merlang:1
+9 m Bank;9 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;atl_herring:1 | makrel:3 | s_saurus:1
+9 m Bank;9 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;4;hippoglos_p:2 | m_zubatka:1 | merlang:1 | pollachius:1
+12 m Bank;12 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;4;m_scorpius:1 | sebastes_m:1 | sebastes_n:2 | turbot:1
+12 m Bank;12 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;chlamys_isl:1 | conger:1 | piksha:1 | pollachius:1 | sea_kambala:1
+12 m Bank;12 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;ambl_r:1 | coalfish:1 | m_scorpius:1 | meagre:1 | menek:1
+12 m Bank;12 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;halibut_w:1 | katran:1 | merluza:1 | sebastes_m:1 | turbot:1
+12 m Bank;12 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;ambl_h:1 | hippoglos_p:1 | menek:2 | sebastes_m:1
+12 m Bank;12 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;5;coalfish:1 | halibut_w:1 | hippoglos_p:1 | polyprion:1 | sea_kambala:1
+12 m Bank;12 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;4;d_zubatka:1 | hippoglos_p:2 | lh_kambala:1 | merluza:1
+12 m Bank;12 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;d_zubatka:1 | himant_g:1 | makrel:2 | s_saurus:1
+12 m Bank;12 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;chlamys_isl:1 | katran:1 | macrourus_b:1 | makrel:1 | zoarces_v:1
+30 m Bank;30 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_h:1 | ambl_r:1 | katran:1 | merluza:1 | p_zubatka:1
+30 m Bank;30 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;ambl_r:1 | hippoglos_p:1 | lh_kambala:1 | m_zubatka:1 | zoarces_v:1
+30 m Bank;30 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;atl_cod:1 | hippoglos_p:1 | lamna_n:1 | merluza:1 | pollachius:1
+30 m Bank;30 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;4;atl_cod:1 | conger:2 | hippoglos_p:1 | p_zubatka:1
+30 m Bank;30 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;3;ambl_r:3 | lh_kambala:1 | macrourus_b:1
+30 m Bank;30 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;alfonsino:1 | coalfish:1 | polyprion:1 | sea_kambala:2
+30 m Bank;30 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;ambl_r:1 | atl_cod:1 | chlamys_isl:1 | halibut_w:1 | turbot:1
+30 m Bank;30 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;centroloph_n:1 | makrel:1 | s_saurus:3
+30 m Bank;30 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_r:1 | atl_cod:1 | katran:1 | lh_kambala:1 | turbot:1
+34 m Bank;34 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;lh_kambala:1 | molva:1 | red_fish:1 | sebastes_m:1 | turbot:1
+34 m Bank;34 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;conger:1 | m_scorpius:1 | mytilus_ed:1 | ostrea_ed:1 | turbot:1
+34 m Bank;34 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;lamna_n:1 | merlang:1 | piksha:1 | pinagor:1 | sea_kambala:1
+34 m Bank;34 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;3;chlamys_isl:1 | piksha:1 | turbot:3
+34 m Bank;34 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;menek:1 | merlang:1 | pollachius:1 | red_fish:1 | sea_kambala:1
+34 m Bank;34 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;5;alfonsino:1 | conger:1 | halibut_w:1 | hippoglos_p:1 | sea_kambala:1
+34 m Bank;34 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;alfonsino:1 | coalfish:1 | m_zubatka:1 | thynnus_t:1 | turbot:1
+34 m Bank;34 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;atl_herring:1 | lampris_g:1 | s_saurus:2 | zoarces_v:1
+34 m Bank;34 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;katran:1 | lh_kambala:1 | merlang:1 | sebastes_n:1 | x_gladius:1
+38 m Bank;38 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;atl_cod:1 | conger:1 | merluza:1 | red_fish:1 | sebastes_m:1
+38 m Bank;38 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;chlamys_isl:1 | lamna_n:1 | lophius_p:1 | merluza:1 | sea_kambala:1
+38 m Bank;38 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;atl_cod:2 | piksha:1 | pollachius:1 | red_fish:1
+38 m Bank;38 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;4;p_zubatka:1 | piksha:1 | red_fish:2 | zoarces_v:1
+38 m Bank;38 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;macrourus_b:1 | molva:1 | piksha:1 | sea_kambala:1 | turbot:1
+38 m Bank;38 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;coalfish:1 | conger:1 | halibut_w:2 | sea_kambala:1
+38 m Bank;38 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;b_scabbardfish:1 | coalfish:1 | lophius_p:1 | merlang:1 | pinagor:1
+38 m Bank;38 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;centroloph_n:1 | makrel:2 | s_saurus:2
+38 m Bank;38 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;4;c_squid:1 | meagre:1 | turbot:2 | zoarces_v:1
+41 m Bank;41 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;merlang:1 | merluza:1 | polyprion:1 | rk_crab:1 | sebastes_m:1
+41 m Bank;41 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;4;hippoglos_p:1 | piksha:2 | pinagor:1 | sea_kambala:1
+41 m Bank;41 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;ambl_r:1 | lh_kambala:1 | molva:1 | p_zubatka:1 | pinagor:1
+41 m Bank;41 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;4;atl_cod:1 | halibut_w:1 | hippoglos_p:2 | polyprion:1
+41 m Bank;41 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;ambl_r:1 | d_zubatka:1 | hippoglos_p:1 | red_fish:2
+41 m Bank;41 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;alfonsino:2 | coalfish:1 | halibut_w:1 | sea_kambala:1
+41 m Bank;41 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;chlamys_isl:1 | coalfish:1 | d_zubatka:1 | katran:1 | merlang:1
+41 m Bank;41 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;halibut_w:1 | lampris_g:1 | makrel:1 | s_saurus:2
+41 m Bank;41 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;alfonsino:1 | hippoglos_p:1 | p_zubatka:1 | piksha:1 | zoarces_v:1
+45 m Bank;45 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;coalfish:1 | katran:1 | merlang:1 | piksha:1 | red_fish:1
+45 m Bank;45 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;halibut_w:1 | lamna_n:1 | lh_kambala:1 | menek:1 | pinagor:1
+45 m Bank;45 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;conger:1 | d_zubatka:1 | halibut_w:1 | hippoglos_p:1 | molva:1
+45 m Bank;45 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;chlamys_isl:1 | lamna_n:1 | merlang:1 | pollachius:1 | sebastes_m:1
+45 m Bank;45 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;atl_cod:2 | lh_kambala:1 | red_fish:1 | zoarces_v:1
+45 m Bank;45 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;hippoglos_p:3 | polyprion:1 | sea_kambala:1
+45 m Bank;45 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;4;c_squid:1 | hippoglos_p:1 | m_zubatka:1 | molva:2
+45 m Bank;45 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;2;makrel:2 | s_saurus:3
+45 m Bank;45 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;chlamys_isl:1 | coalfish:1 | menek:1 | sebastes_m:1 | zoarces_v:1
+55 m Bank;55 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;coalfish:1 | piksha:1 | pollachius:1 | sebastes_m:1 | zoarces_v:1
+55 m Bank;55 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;menek:1 | mytilus_ed:1 | ostrea_ed:1 | piksha:1 | sebastes_m:1
+55 m Bank;55 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;halibut_b:2 | halibut_w:1 | merluza:1 | sebastes_n:1
+55 m Bank;55 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;halibut_w:1 | mytilus_ed:1 | ostrea_ed:1 | sebastes_n:1 | zoarces_v:1
+55 m Bank;55 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;atl_cod:1 | lh_kambala:1 | m_zubatka:1 | merlang:1 | piksha:1
+55 m Bank;55 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;5;alfonsino:1 | conger:1 | halibut_b:1 | hippoglos_p:1 | meagre:1
+55 m Bank;55 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;centroloph_n:1 | halibut_w:1 | merlang:1 | molva:1 | sebastes_m:1
+55 m Bank;55 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;atl_herring:2 | himant_g:1 | makrel:1 | s_saurus:1
+55 m Bank;55 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;lh_kambala:1 | pollachius:1 | sebastes_m:1 | sebastes_n:1 | turbot:1
+60 m Bank;60 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;halibut_b:1 | halibut_w:1 | hippoglos_p:1 | menek:1 | turbot:1
+60 m Bank;60 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;4;coalfish:2 | hippoglos_p:1 | m_zubatka:1 | merluza:1
+60 m Bank;60 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;coalfish:1 | merlang:1 | p_zubatka:2 | sea_kambala:1
+60 m Bank;60 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;ed_crab:1 | lh_kambala:1 | menek:1 | molva:1 | sebastes_n:1
+60 m Bank;60 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;m_zubatka:1 | p_zubatka:1 | pollachius:1 | sea_kambala:1 | sebastes_m:1
+60 m Bank;60 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;d_zubatka:1 | halibut_w:2 | sea_kambala:2
+60 m Bank;60 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;4;menek:2 | merluza:1 | pollachius:1 | sebastes_m:1
+60 m Bank;60 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;atl_herring:2 | centroloph_n:1 | lampris_g:1 | turbot:1
+60 m Bank;60 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;d_zubatka:1 | halibut_w:1 | molva:1 | p_zubatka:1 | turbot:1
+66 m Bank;66 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;halibut_w:1 | m_zubatka:1 | menek:1 | pollachius:1 | thynnus_t:1
+66 m Bank;66 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;m_zubatka:1 | meagre:1 | merlang:1 | piksha:1 | sebastes_n:1
+66 m Bank;66 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;3;conger:1 | piksha:2 | pollachius:2
+66 m Bank;66 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;halibut_w:1 | menek:1 | red_fish:1 | sebastes_n:1 | somniosus_m:1
+66 m Bank;66 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;atl_cod:1 | halibut_w:1 | m_scorpius:1 | p_zubatka:1 | pollachius:1
+66 m Bank;66 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;5;coalfish:1 | conger:1 | d_zubatka:1 | halibut_w:1 | m_zubatka:1
+66 m Bank;66 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;alfonsino:1 | ambl_r:1 | chlamys_isl:1 | lophius_p:1 | m_molva:1
+66 m Bank;66 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;5;centroloph_n:1 | himant_g:1 | lampris_g:1 | makrel:1 | s_saurus:1
+66 m Bank;66 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;4;coalfish:1 | m_scorpius:2 | meagre:1 | turbot:1
+72 m Bank;72 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_r:1 | m_molva:1 | merluza:1 | piksha:1 | sebastes_n:1
+72 m Bank;72 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;4;hippoglos_p:1 | katran:2 | piksha:1 | polyprion:1
+72 m Bank;72 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;m_scorpius:1 | m_zubatka:1 | red_fish:1 | zoarces_v:2
+72 m Bank;72 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;atl_cod:1 | lh_kambala:1 | p_zubatka:1 | piksha:1 | zoarces_v:1
+72 m Bank;72 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;lh_kambala:1 | m_molva:1 | molva:1 | piksha:1 | red_fish:1
+72 m Bank;72 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;coalfish:3 | halibut_w:1 | m_zubatka:1
+72 m Bank;72 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;c_anguineus:1 | c_squid:1 | merlang:1 | molva:1 | p_zubatka:1
+72 m Bank;72 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;lampris_g:2 | makrel:2 | s_saurus:1
+72 m Bank;72 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;chlamys_isl:1 | hippoglos_p:1 | merlang:1 | piksha:1 | pollachius:1
+75 m Bank;75 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;b_scabbardfish:1 | halibut_b:1 | red_fish:1 | sebastes_m:1 | sebastes_n:1
+75 m Bank;75 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;4;halibut_w:1 | m_scorpius:2 | m_zubatka:1 | pollachius:1
+75 m Bank;75 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;hippoglos_p:1 | katran:1 | lh_kambala:1 | m_scorpius:1 | piksha:1
+75 m Bank;75 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;atl_cod:1 | piksha:1 | sebastes_n:1 | thynnus_t:1 | turbot:1
+75 m Bank;75 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;ambl_r:1 | m_molva:1 | merluza:1 | sebastes_n:1 | turbot:1
+75 m Bank;75 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;halibut_w:1 | hippoglos_p:1 | m_zubatka:1 | meagre:2
+75 m Bank;75 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;4;ambl_r:1 | merluza:2 | p_zubatka:1 | turbot:1
+75 m Bank;75 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;2;makrel:3 | s_saurus:2
+75 m Bank;75 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_h:1 | coalfish:1 | katran:1 | m_molva:1 | poutassou:1
+80 m Bank;80 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;cetorhinus_m:1 | hippoglos_p:1 | m_scorpius:1 | molva:1 | piksha:1
+80 m Bank;80 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;4;katran:2 | lh_kambala:1 | molva:1 | piksha:1
+80 m Bank;80 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;lh_kambala:2 | merlang:1 | sebastes_n:1 | thynnus_t:1
+80 m Bank;80 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;ambl_r:1 | lophius_p:1 | molva:1 | pollachius:1 | sebastes_m:1
+80 m Bank;80 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;coalfish:1 | hippoglos_p:1 | merlang:1 | piksha:1 | pinagor:1
+80 m Bank;80 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;conger:2 | d_zubatka:1 | m_zubatka:1 | sea_kambala:1
+80 m Bank;80 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;halibut_w:1 | ostrea_ed:1 | p_zubatka:1 | sebastes_m:1 | sebastes_n:1
+80 m Bank;80 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;lampris_g:1 | makrel:3 | s_saurus:1
+80 m Bank;80 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_r:1 | coalfish:1 | lamna_n:1 | m_molva:1 | merluza:1
+90 m Bank;90 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_r:1 | atl_cod:1 | hippoglos_p:1 | sea_kambala:1 | sebastes_m:1
+90 m Bank;90 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;4;alfonsino:1 | halibut_w:1 | molva:2 | zoarces_v:1
+90 m Bank;90 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;lh_kambala:1 | m_zubatka:1 | merluza:2 | pollachius:1
+90 m Bank;90 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;lh_kambala:1 | m_zubatka:1 | p_zubatka:1 | sebastes_m:1 | zoarces_v:1
+90 m Bank;90 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;coalfish:1 | m_scorpius:1 | merlang:1 | piksha:1 | zoarces_v:1
+90 m Bank;90 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;hippoglos_p:3 | m_zubatka:1 | sea_kambala:1
+90 m Bank;90 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;atl_cod:1 | hippoglos_p:1 | ostrea_ed:1 | sea_kambala:1 | turbot:1
+90 m Bank;90 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;centroloph_n:1 | makrel:2 | s_saurus:2
+90 m Bank;90 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;4;merlang:1 | piksha:2 | turbot:1 | zoarces_v:1
+100 m Bank;100 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;centroloph_n:1 | coalfish:1 | menek:1 | pollachius:1 | sea_kambala:1
+100 m Bank;100 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;ambl_r:1 | hippoglos_p:1 | lh_kambala:1 | lophius_p:1 | turbot:1
+100 m Bank;100 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;3;hippoglos_p:2 | molva:2 | sebastes_n:1
+100 m Bank;100 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;alfonsino:1 | ambl_r:1 | halibut_b:1 | pinagor:1 | red_fish:1
+100 m Bank;100 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;ambl_r:1 | hippoglos_p:1 | m_molva:1 | merlang:2
+100 m Bank;100 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;d_zubatka:1 | m_zubatka:2 | sea_kambala:2
+100 m Bank;100 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;c_anguineus:1 | halibut_b:1 | m_molva:1 | m_zubatka:1 | macrourus_b:1
+100 m Bank;100 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;2;makrel:3 | s_saurus:2
+100 m Bank;100 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;atl_cod:1 | chlamys_isl:1 | halibut_w:1 | piksha:1 | red_fish:1
+119 m Bank;119 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;4;coalfish:1 | m_zubatka:1 | p_zubatka:1 | pollachius:2
+119 m Bank;119 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;hippoglos_p:1 | lh_kambala:1 | lophius_p:1 | m_zubatka:1 | merlang:1
+119 m Bank;119 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;ambl_h:1 | conger:1 | hippoglos_p:2 | lh_kambala:1
+119 m Bank;119 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;coalfish:1 | piksha:1 | pollachius:1 | turbot:1 | zoarces_v:1
+119 m Bank;119 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;menek:1 | merlang:2 | piksha:1 | pollachius:1
+119 m Bank;119 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;coalfish:3 | m_zubatka:1 | sea_kambala:1
+119 m Bank;119 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;4;coalfish:1 | molva:1 | ostrea_ed:2 | red_fish:1
+119 m Bank;119 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;centroloph_n:1 | lampris_g:1 | makrel:3
+119 m Bank;119 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;katran:1 | m_zubatka:1 | p_zubatka:1 | pollachius:1 | sebastes_n:1
+120 m Bank;120 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;conger:1 | halibut_w:1 | merlang:1 | pollachius:1 | zoarces_v:1
+120 m Bank;120 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;alfonsino:1 | chlamys_isl:1 | halibut_w:1 | molva:1 | pollachius:1
+120 m Bank;120 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;merlang:1 | p_zubatka:1 | piksha:1 | pollachius:2
+120 m Bank;120 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;3;alfonsino:2 | ed_crab:2 | p_zubatka:1
+120 m Bank;120 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;hippoglos_p:1 | m_molva:1 | p_zubatka:1 | pollachius:1 | zoarces_v:1
+120 m Bank;120 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;coalfish:1 | halibut_w:1 | hippoglos_p:1 | m_zubatka:2
+120 m Bank;120 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;chlamys_isl:1 | coalfish:1 | halibut_w:1 | ostrea_ed:1 | sebastes_m:1
+120 m Bank;120 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;atl_herring:1 | centroloph_n:1 | makrel:1 | s_saurus:2
+120 m Bank;120 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_r:1 | hippoglos_p:1 | merlang:1 | mytilus_ed:1 | pollachius:1
+126 m Bank;126 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;alfonsino:1 | m_zubatka:1 | merluza:1 | piksha:1 | turbot:1
+126 m Bank;126 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;c_anguineus:1 | halibut_w:1 | menek:1 | molva:1 | red_fish:1
+126 m Bank;126 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;halibut_w:1 | lh_kambala:2 | poutassou:1 | sebastes_n:1
+126 m Bank;126 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;ambl_r:1 | atl_cod:1 | hippoglos_p:1 | merlang:1 | red_fish:1
+126 m Bank;126 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;alfonsino:1 | ambl_r:1 | menek:1 | merlang:1 | pollachius:1
+126 m Bank;126 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;alfonsino:1 | hippoglos_p:3 | m_zubatka:1
+126 m Bank;126 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;atl_cod:1 | halibut_w:1 | lh_kambala:1 | m_molva:1 | ostrea_ed:1
+126 m Bank;126 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;atl_herring:1 | himant_g:1 | makrel:2 | s_saurus:1
+126 m Bank;126 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;lh_kambala:1 | m_molva:1 | meagre:1 | piksha:1 | polyprion:1
+160 m Bank;160 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;lamna_n:1 | m_molva:1 | pollachius:1 | poutassou:1 | turbot:1
+160 m Bank;160 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;3;lamna_n:1 | lh_kambala:3 | p_zubatka:1
+160 m Bank;160 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;ambl_h:1 | m_scorpius:1 | merlang:1 | pollachius:1 | turbot:1
+160 m Bank;160 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;halibut_w:1 | hippoglos_p:1 | p_zubatka:1 | pollachius:1 | sea_kambala:1
+160 m Bank;160 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;merlang:1 | p_zubatka:1 | pollachius:1 | red_fish:1 | sebastes_m:1
+160 m Bank;160 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;hippoglos_p:1 | meagre:1 | sea_kambala:3
+160 m Bank;160 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;ambl_r:1 | chlamys_isl:1 | lophius_p:1 | ostrea_ed:1 | red_fish:1
+160 m Bank;160 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;lophius_p:1 | makrel:2 | s_saurus:2
+160 m Bank;160 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;hippoglos_p:1 | lh_kambala:1 | m_molva:1 | merlang:1 | sebastes_m:1
+170 m Bank;170 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;3;menek:3 | merlang:1 | piksha:1
+170 m Bank;170 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;4;ambl_r:1 | chlamys_isl:1 | conger:1 | red_fish:2
+170 m Bank;170 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;atl_cod:1 | lh_kambala:1 | merluza:1 | p_zubatka:1 | sea_kambala:1
+170 m Bank;170 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;alfonsino:1 | m_molva:1 | ostrea_ed:1 | piksha:1 | poutassou:1
+170 m Bank;170 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;alfonsino:1 | hippoglos_p:1 | m_zubatka:1 | p_zubatka:1 | piksha:1
+170 m Bank;170 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;5;alfonsino:1 | d_zubatka:1 | halibut_w:1 | hippoglos_p:1 | sea_kambala:1
+170 m Bank;170 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;3;d_zubatka:1 | m_molva:2 | menek:2
+170 m Bank;170 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;centroloph_n:1 | lampris_g:1 | makrel:1 | s_saurus:2
+170 m Bank;170 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;halibut_w:1 | m_scorpius:1 | rk_crab:1 | sea_kambala:1 | turbot:1
+180 m Bank;180 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;halibut_w:1 | hippoglos_p:1 | piksha:1 | turbot:1 | x_gladius:1
+180 m Bank;180 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;atl_cod:1 | chlamys_isl:1 | conger:1 | hippoglos_p:1 | m_molva:1
+180 m Bank;180 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;lh_kambala:1 | m_scorpius:1 | polyprion:1 | sebastes_n:1 | somniosus_m:1
+180 m Bank;180 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;alfonsino:1 | coalfish:1 | m_scorpius:1 | molva:1 | turbot:1
+180 m Bank;180 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;hippoglos_p:1 | m_scorpius:1 | m_zubatka:2 | pinagor:1
+180 m Bank;180 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;hippoglos_p:3 | m_zubatka:1 | sea_kambala:1
+180 m Bank;180 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;chlamys_isl:1 | lamna_n:1 | m_zubatka:1 | macrourus_b:1 | menek:1
+180 m Bank;180 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;atl_herring:1 | centroloph_n:1 | lampris_g:1 | makrel:2
+180 m Bank;180 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_r:1 | lamna_n:1 | menek:1 | sea_kambala:1 | turbot:1
+190 m Bank;190 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;m_zubatka:1 | menek:1 | piksha:1 | red_fish:1 | sea_kambala:1
+190 m Bank;190 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;lamna_n:1 | lh_kambala:1 | merlang:1 | p_zubatka:1 | piksha:1
+190 m Bank;190 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;atl_cod:1 | m_scorpius:1 | menek:1 | merlang:1 | piksha:1
+190 m Bank;190 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;4;lamna_n:1 | lh_kambala:1 | m_scorpius:1 | p_zubatka:2
+190 m Bank;190 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;5;coalfish:1 | halibut_w:1 | m_molva:1 | m_scorpius:1 | merlang:1
+190 m Bank;190 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;coalfish:1 | halibut_w:1 | hippoglos_p:2 | polyprion:1
+190 m Bank;190 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;ed_crab:1 | m_molva:1 | pinagor:1 | pollachius:1 | polyprion:1
+190 m Bank;190 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;4;atl_herring:1 | centroloph_n:1 | makrel:1 | s_saurus:2
+190 m Bank;190 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;katran:1 | menek:1 | p_zubatka:1 | piksha:1 | sebastes_m:1
+200 m Bank;200 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;5;lampris_g:1 | m_molva:1 | merluza:1 | p_zubatka:1 | piksha:1
+200 m Bank;200 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;chlamys_isl:1 | coalfish:1 | m_scorpius:1 | meagre:1 | sebastes_n:1
+200 m Bank;200 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;5;ambl_r:1 | coalfish:1 | halibut_w:1 | katran:1 | sebastes_n:1
+200 m Bank;200 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;chlamys_isl:1 | halibut_b:1 | halibut_w:1 | sea_kambala:1 | zoarces_v:1
+200 m Bank;200 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;macrourus_b:2 | molva:1 | pollachius:1 | rk_crab:1
+200 m Bank;200 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;3;hippoglos_p:1 | m_zubatka:3 | polyprion:1
+200 m Bank;200 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;4;atl_cod:1 | lh_kambala:2 | m_zubatka:1 | red_fish:1
+200 m Bank;200 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;3;centroloph_n:1 | makrel:3 | s_saurus:1
+200 m Bank;200 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;4;katran:1 | m_zubatka:1 | pollachius:1 | sea_kambala:2
+215 m Bank;215 m;Pilken;Einfache Pilker-Montage (50);pilkerlures_2691;pilkerlures_2691;5;5;4;atl_cod:2 | chlamys_isl:1 | halibut_w:1 | merlang:1
+215 m Bank;215 m;Pilken;Pilker mit Beifänger (51);pilkerlures_21176;pilkerlures_21176;5;5;5;alfonsino:1 | atl_cod:1 | meagre:1 | ostrea_ed:1 | sebastes_n:1
+215 m Bank;215 m;Pilken / Blinker;Meeresblinker / Kraken-Pilker (50);pilkerlures_21165;pilkerlures_21165;5;5;4;halibut_w:1 | hippoglos_p:1 | pollachius:2 | sea_kambala:1
+215 m Bank;215 m;Gummifisch;Schwere Gummifisch-Montage (52);softplastic_g_1285;softplastic_g_1285;5;5;5;alfonsino:1 | ambl_r:1 | chlamys_isl:1 | coalfish:1 | piksha:1
+215 m Bank;215 m;Rasselblei;Rasselblei-Montage (53);fb_lugworm;fb_lugworm;5;5;4;ambl_r:2 | m_molva:1 | m_scorpius:1 | pollachius:1
+215 m Bank;215 m;Toter Köderfisch;Toter Köderfisch / Fetzen (54);fish_pieces;Fischstücke;5;5;4;conger:1 | halibut_w:2 | hippoglos_p:1 | m_zubatka:1
+215 m Bank;215 m;Marine-Doppel-Rig;Hochwertige Doppel-Montage (55);monojig_2453;monojig_2453;5;5;5;c_anguineus:1 | chlamys_isl:1 | m_molva:1 | m_zubatka:1 | merluza:1
+215 m Bank;215 m;Paternoster;Marine-Paternoster 3-Haken (57);okt_21094_3;okt_21094_3;5;5;2;makrel:3 | s_saurus:2
+215 m Bank;215 m;Trolling;Boot-Trolling (30);pilkerlures_2691;pilkerlures_2691;5;5;5;ambl_r:1 | c_squid:1 | makrel:1 | sebastes_n:1 | thynnus_t:1

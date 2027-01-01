@@ -1,0 +1,29 @@
+art_id;name_de;ehrenfischer_pflicht;in_loc_fish;gelandet_karriere;gelandet_l30;trophies_gesamt;supertrophies;audit_1000_landed;audit_1000_trophy_pct;status;top_koeder;top_spot
+palia_lud;Ludoga-Saibling;true;true;23;23;8;0;5;0.00;Machbar (L30 Trophy);spoon_2400 (19);78:30 (22)
+a_salmon;Atlantischer Lachs;false;true;11;10;3;0;0;0.00;Machbar (L30 Trophy);spoon_2400 (7);38:58 (4)
+l_salmon;Ladoga Lachs;true;true;9;12;4;0;0;0.00;Machbar (L30 Trophy);shad_2556 (7);266:295 (4)
+palia_kr;Klotzsaibling;true;true;0;3;0;0;3;0.00;Selten / 0 Trophies;spoon_2400 (2);266:295 (2)
+sig_valaam;Valaam-Buckelmaräne;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+sig_vouksa;Vuoksi-Renke;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+burbot;Quappe;false;true;156;236;40;1;97;11.34;Machbar (L30 Trophy);Fischstücke (298);52:48 (30)
+salvel_l;Bachsaibling;true;true;46;74;11;2;4;0.00;Machbar (L30 Trophy);Fischstücke (70);44:52 (48)
+osetr_balt;Baltischer Stör;false;true;8;17;0;0;10;10.00;Selten / 0 Trophies;shad_2571 (17);78:30 (4)
+sig_black;Schwarzes Felchen;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+sig_o_l;Ladogasee Felchen;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+l_sturgeon;Ladoga-Stör;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+sv_sig;Svir Felchen;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+e.pikeperch;Zander;true;true;86;147;21;0;54;5.56;Machbar (L30 Trophy);Fischstücke (69);68:36 (25)
+sig_ludoga;Ludoga-Renke;true;true;11;16;2;0;3;33.33;Machbar (L30 Trophy);spoon_2400 (13);78:30 (6)
+gc_smelt;Seeforelle;true;true;54;57;10;1;4;25.00;Machbar (L30 Trophy);shad_2556 (30);Grundrauschen_45_55 (24)
+ripus;Ripus-Maräne;true;true;1;1;0;0;0;0.00;Selten / 0 Trophies;Made (1);96:24 (1)
+bream;Brachse;false;true;69;89;10;0;32;6.25;Machbar (L30 Trophy);Blutegel (52);96:24 (16)
+perch;Flussbarsch;false;true;525;511;103;5;109;12.84;Machbar (L30 Trophy);spoon_2400 (159);72:46 (84)
+sig;Wolchow-Renke;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+b_omul;Baikal-Maräne;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+e_smelt;Stint;true;true;11;10;0;0;0;0.00;Selten / 0 Trophies;Wurm (6);64:54 (13)
+v_bream;Zährte;true;true;7;10;1;1;1;0.00;Machbar (Karriere Trophy);muckworm (7);64:54 (3)
+n.pike;Hecht;true;false;148;209;28;0;35;8.57;Machbar (L30 Trophy);shad_2571 (107);64:54 (39)
+b_bream;Zope;true;false;6;11;2;0;2;0.00;Machbar (L30 Trophy);Wurm (6);64:54 (6)
+c.roach;Rotauge;true;false;151;108;25;1;35;11.43;Machbar (L30 Trophy);Wurm (83);28:70 (21)
+vendace;Zwergmaräne;true;false;10;14;2;0;3;0.00;Machbar (L30 Trophy);Eintagsfliege (7);52:48 (11)
+stickleback_threesp;Dreistachliger Stichling;true;false;49;41;8;0;0;0.00;Machbar (L30 Trophy);Blutwurm (37);88:28 (12)

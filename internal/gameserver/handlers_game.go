@@ -1628,15 +1628,22 @@ func hFishingPull(ctx *Ctx) ([]byte, bool) {
 	// Push14_15 注释），开启 marine_hook_confirm 会把刚上钩的海钓鱼直接放走，
 	// 保持默认关闭。
 	srv := ctx.Sess.Srv
-	// 搏鱼抬杆/小刺扣精力：14/9 无官服拒绝样本，只扣不拒（搏鱼中拒绝会破坏
-	// 鱼战状态一致性）。
-	pushCtx, cancelPush := ctx.Sess.newPushContext()
-	srv.spendEnergy(pushCtx, ctx.Sess.Userid, srv.conditionParams().PullEnergyCost)
-	cancelPush()
 	st := srv.fishingStateForRequest(ctx)
 	st.mu.Lock()
 	wasHooked := st.Hooked
 	pending, gear, rigType := st.Pending, st.GearGuid, st.RigType
+	pullCost := srv.conditionParams().PullEnergyCost
+	if wasHooked && pending != nil && pending.WeightG > 0 {
+		kg := float64(pending.WeightG) / 1000.0
+		switch {
+		case kg >= 20:
+			pullCost = math.Max(pullCost, 0.12)
+		case kg >= 5:
+			pullCost = math.Max(pullCost, 0.05)
+		case kg >= 1:
+			pullCost = math.Max(pullCost, 0.02)
+		}
+	}
 	// 架上抬竿不一定有 17/7。记录动作之前的状态，便于和同竿 14/14、14/11 对时。
 	fish, confirmed := "", false
 	if pending != nil {
@@ -1668,6 +1675,10 @@ func hFishingPull(ctx *Ctx) ([]byte, bool) {
 		hookedFish, announce = st.takeHookedChatFishLocked()
 	}
 	st.mu.Unlock()
+	// 搏鱼抬杆/小刺扣精力：在释放 st.mu 后执行，避免内部 conditionParamsForUID -> stateFor 重入死锁。
+	pushCtx, cancelPush := ctx.Sess.newPushContext()
+	srv.spendEnergy(pushCtx, ctx.Sess.Userid, pullCost)
+	cancelPush()
 	// pace 开启时动作复合档位升高 → 立即按新档重排咬钩（只升不降，内部自持
 	// 锁与守卫复核；海钓铁板的垂直抖法同样走这里）。
 	if isLure {

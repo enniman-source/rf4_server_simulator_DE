@@ -7,7 +7,7 @@ import (
 )
 
 func TestStrictBaitRulesCoverage(t *testing.T) {
-	if len(fishBaitRulesStrict) != 254 {
+	if len(fishBaitRulesStrict) != 257 {
 		t.Fatalf("strict rules=%d", len(fishBaitRulesStrict))
 	}
 	for name, r := range fishBaitRulesStrict {

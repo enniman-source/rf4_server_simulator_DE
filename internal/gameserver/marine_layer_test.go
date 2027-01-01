@@ -286,19 +286,19 @@ func TestMarineLayerBiteFactor(t *testing.T) {
 	}
 }
 
-// 海钓水层影响开启时，整杆开口率按实时水层缩放后再除以钩位/饵数。
+// 海钓水层影响开启时，整杆开口率按实时水层缩放（不再按钩位数除以 baitCount）。
 func TestMarineLayerBiteProbability(t *testing.T) {
 	s := newMarineLayerTestServer()
 	st := &FishState{RigType: 50, MarineLayerSeen: true, MarineLayer: 0.93}
-	if got := s.marineLayerBiteProbability(1, st, 4); !marineLayerNear(got, 0.93/4) {
-		t.Fatalf("贴底 4 饵应为 0.93/4：got %g", got)
+	if got := s.marineLayerBiteProbability(1, st, 4); !marineLayerNear(got, 0.93) {
+		t.Fatalf("贴底 4 饵应为 0.93：got %g", got)
 	}
 	if got := s.marineLayerBiteProbability(1, st, 0); !marineLayerNear(got, 0.93) {
-		t.Fatalf("饵数为 0 按 1 饵处理：got %g", got)
+		t.Fatalf("饵数为 0 仍应为 0.93：got %g", got)
 	}
 	st.MarineLayer = 0.5
-	if got := s.marineLayerBiteProbability(0.8, st, 2); !marineLayerNear(got, 0.8*0.5/2) {
-		t.Fatalf("基础概率也应按水层与饵数缩放：got %g", got)
+	if got := s.marineLayerBiteProbability(0.8, st, 2); !marineLayerNear(got, 0.8*0.5) {
+		t.Fatalf("基础概率应按水层缩放：got %g", got)
 	}
 	if got := s.marineLayerBiteProbability(1, &FishState{RigType: 5}, 4); got != 1 {
 		t.Fatalf("非海钓钓法应原样返回：got %g", got)

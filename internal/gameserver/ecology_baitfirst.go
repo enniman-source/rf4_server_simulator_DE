@@ -302,6 +302,7 @@ func (s *Server) baitFirstHookCandidates(ctx context.Context, c fishRollContext,
 	s.applyFishHotspot(ctx, statLoc, keys, wts, c)
 	applyFishSpotBias(keys, wts, c.runtime.spotPref, c.runtime.spotData)
 	s.applyGroundbaitWeight(ctx, &c, keys, wts)
+	s.applyAP16BaitAndGoldModifiers(c, keys, wts)
 	if distributionEnabled &&
 		(c.query == nil || !c.query.regional) {
 		applyFishDistribution(statLoc, keys, wts, c)

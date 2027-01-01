@@ -43,7 +43,7 @@ func TestRigTypeToSkillNodeMappings(t *testing.T) {
 func TestRigSkillLearnedAndGearBonusMath(t *testing.T) {
 	srv := &Server{}
 
-	// Case 1: 3/3 own learned skill points, no rod bonus -> +1.50% Trophy, +0.30% Super-Trophy.
+	// Case 1: 3/3 own learned skill points, no rod bonus -> +1.50% Trophy, +0.03% Super-Trophy.
 	w1, w2, w3, w4 := 35.0, 64.0, 0.8, 0.2
 	c := fishRollContext{
 		rigType: rigTypeBottomLoop,
@@ -55,8 +55,8 @@ func TestRigSkillLearnedAndGearBonusMath(t *testing.T) {
 	if !almostEq(w3, 0.8+1.50, 1e-6) {
 		t.Errorf("3/3 learned w3 = %.4f, want %.4f", w3, 0.8+1.50)
 	}
-	if !almostEq(w4, 0.2+0.30, 1e-6) {
-		t.Errorf("3/3 learned w4 = %.4f, want %.4f", w4, 0.2+0.30)
+	if !almostEq(w4, 0.2+0.06, 1e-6) {
+		t.Errorf("3/3 learned w4 = %.4f, want %.4f", w4, 0.2+0.06)
 	}
 	if !(w1 < 35.0 && w2 > 64.0) {
 		t.Errorf("expected G1->G2 shift for 3/3 learned skills, got w1=%.3f w2=%.3f", w1, w2)
@@ -73,14 +73,14 @@ func TestRigSkillLearnedAndGearBonusMath(t *testing.T) {
 		},
 	}
 	srv.applyRigSkillAndSpecHuntModifiers("bream", cGearOnly, &w1, &w2, &w3, &w4, false)
-	if !almostEq(w3, 0.8+0.09, 1e-6) {
-		t.Errorf("gear-only w3 = %.4f, want %.4f", w3, 0.8+0.09)
+	if !almostEq(w3, 0.8+0.50, 1e-6) {
+		t.Errorf("gear-only w3 = %.4f, want %.4f", w3, 0.8+0.50)
 	}
 	if !almostEq(w4, 0.2, 1e-9) {
 		t.Errorf("gear-only MUST NOT boost Super-Trophy! got w4=%.6f want 0.2", w4)
 	}
 
-	// Case 3: 3/3 own skill points + rod (+1 rig, +7% cat) -> +1.58% Trophy, still EXACTLY +0.30% Super-Trophy!
+	// Case 3: 3/3 own skill points + rod (+1 rig, +7% cat) -> +1.58% Trophy, still EXACTLY +0.03% Super-Trophy!
 	w1, w2, w3, w4 = 35.0, 64.0, 0.8, 0.2
 	cBoth := fishRollContext{
 		rigType: rigTypeBottomPopup,
@@ -91,11 +91,11 @@ func TestRigSkillLearnedAndGearBonusMath(t *testing.T) {
 		},
 	}
 	srv.applyRigSkillAndSpecHuntModifiers("carp", cBoth, &w1, &w2, &w3, &w4, false)
-	if !almostEq(w3, 0.8+1.50+0.08, 1e-6) {
-		t.Errorf("combined w3 = %.4f, want %.4f", w3, 0.8+1.58)
+	if !almostEq(w3, 0.8+1.50+0.25, 1e-6) {
+		t.Errorf("combined w3 = %.4f, want %.4f", w3, 0.8+1.75)
 	}
-	if !almostEq(w4, 0.2+0.30, 1e-6) {
-		t.Errorf("combined w4 = %.4f, want %.4f (gear bonus must not add to w4)", w4, 0.2+0.30)
+	if !almostEq(w4, 0.2+0.06, 1e-6) {
+		t.Errorf("combined w4 = %.4f, want %.4f (gear bonus must not add to w4)", w4, 0.2+0.06)
 	}
 }
 

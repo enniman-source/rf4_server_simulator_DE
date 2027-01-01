@@ -1,0 +1,246 @@
+﻿Spot_ID;Bank;Typ;Tiefe;GuideSpot;Arten_Anzahl;Methoden
+20:20;Koordinaten-Spot 20:20;Koordinaten / Tiefenbereich;20–20 m / Grid;false;6;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+24:26;Koordinaten-Spot 24:26;Koordinaten / Tiefenbereich;24–26 m / Grid;false;6;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+28:32;Koordinaten-Spot 28:32;Koordinaten / Tiefenbereich;28–32 m / Grid;false;6;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+30;30 m Bank;Echolot/Guide-Bank;30 m;true;3;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+30m-Bank;30m-Bank;Bank (Text);30 m;false;7;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+31m-Bank;31m-Bank;Bank (Text);31 m;false;7;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+34;34 m Bank;Echolot/Guide-Bank;34 m;true;16;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+34:38;Koordinaten-Spot 34:38;Koordinaten / Tiefenbereich;34–38 m / Grid;false;6;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+34m-Bank;34m-Bank;Bank (Text);34 m;false;7;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+40:44;Koordinaten-Spot 40:44;Koordinaten / Tiefenbereich;40–44 m / Grid;false;6;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+41;41 m Bank;Echolot/Guide-Bank;41 m;true;4;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+41:543;Koordinaten-Spot 41:543;Koordinaten / Tiefenbereich;41–543 m / Grid;false;3;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+41m-Bank;41m-Bank;Bank (Text);41 m;false;7;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+42:543;Koordinaten-Spot 42:543;Koordinaten / Tiefenbereich;42–543 m / Grid;false;2;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+48:52;Koordinaten-Spot 48:52;Koordinaten / Tiefenbereich;48–52 m / Grid;false;6;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+54:58;Koordinaten-Spot 54:58;Koordinaten / Tiefenbereich;54–58 m / Grid;false;6;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+55;55 m Bank;Echolot/Guide-Bank;55 m;true;1;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+55 noname;55 m (noname);Bank (noname);55 m;false;10;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+62:66;Koordinaten-Spot 62:66;Koordinaten / Tiefenbereich;62–66 m / Grid;false;6;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+75;75 m Bank;Echolot/Guide-Bank;75 m;true;5;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+80;80 m Bank;Echolot/Guide-Bank;80 m;true;10;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+119;119 m Bank;Echolot/Guide-Bank;119 m;true;1;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+120;120 m Bank;Echolot/Guide-Bank;120 m;true;4;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+133;133 m Bank;Echolot/Guide-Bank;133 m;false;7;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+144;144 m Bank;Echolot/Guide-Bank;144 m;false;1;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+170;170 m Bank;Echolot/Guide-Bank;170 m;true;11;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+439:473;Koordinaten-Spot 439:473;Koordinaten / Tiefenbereich;439–473 m / Grid;false;2;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+462:316;Koordinaten-Spot 462:316;Koordinaten / Tiefenbereich;462–316 m / Grid;false;1;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+542:546;Koordinaten-Spot 542:546;Koordinaten / Tiefenbereich;542–546 m / Grid;false;1;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+554:112;Koordinaten-Spot 554:112;Koordinaten / Tiefenbereich;554–112 m / Grid;false;1;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+668:475;Koordinaten-Spot 668:475;Koordinaten / Tiefenbereich;668–475 m / Grid;false;1;Boot / Marine-Grund / Pilken / Trolling (bei Boot)
+170:170;fish_paint (Europäische Sardine);Karten-Koordinate (fish_paint);137.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Europäische Sardine);Karten-Koordinate (fish_paint);137.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Europäische Sardine);Karten-Koordinate (fish_paint);137.0 m (Pref);false;1;Marine / Trolling
+2325:1680;fish_paint (Europäische Sardine);Karten-Koordinate (fish_paint);137.0 m (Pref);false;1;Marine / Trolling
+1795:2320;fish_paint (Europäische Sardine);Karten-Koordinate (fish_paint);137.0 m (Pref);false;1;Marine / Trolling
+225:225;fish_paint (Europäische Sardine);Karten-Koordinate (fish_paint);137.0 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Europäische Sardine);Karten-Koordinate (fish_paint);137.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+275:275;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+275:275;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+400:175;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+280:2760;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+1475:1015;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+1535:855;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+215:215;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Steinköhler);Karten-Koordinate (fish_paint);99.0 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Scholle);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Scholle);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Scholle);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+280:2755;fish_paint (Scholle);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Scholle);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Scholle);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+850:2750;fish_paint (Scholle);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+180:2655;fish_paint (Scholle);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Scholle);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+375:375;fish_paint (Atlantischer Hering);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Atlantischer Hering);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+2450:2100;fish_paint (Atlantischer Hering);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+2330:1690;fish_paint (Atlantischer Hering);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+3650:2085;fish_paint (Atlantischer Hering);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+565:565;fish_paint (Atlantischer Hering);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+375:375;fish_paint (Atlantischer Hering);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+400:400;fish_paint (Atlantischer Hering);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Atlantischer Hering);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Köhler);Karten-Koordinate (fish_paint);106.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Köhler);Karten-Koordinate (fish_paint);106.0 m (Pref);false;1;Marine / Trolling
+2425:1620;fish_paint (Köhler);Karten-Koordinate (fish_paint);106.0 m (Pref);false;1;Marine / Trolling
+2225:1760;fish_paint (Köhler);Karten-Koordinate (fish_paint);106.0 m (Pref);false;1;Marine / Trolling
+1530:845;fish_paint (Köhler);Karten-Koordinate (fish_paint);106.0 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Köhler);Karten-Koordinate (fish_paint);106.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Köhler);Karten-Koordinate (fish_paint);106.0 m (Pref);false;1;Marine / Trolling
+1770:2285;fish_paint (Köhler);Karten-Koordinate (fish_paint);106.0 m (Pref);false;1;Marine / Trolling
+1075:1075;fish_paint (Rotbarsch);Karten-Koordinate (fish_paint);92.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Rotbarsch);Karten-Koordinate (fish_paint);92.0 m (Pref);false;1;Marine / Trolling
+720:720;fish_paint (Rotbarsch);Karten-Koordinate (fish_paint);92.0 m (Pref);false;1;Marine / Trolling
+1975:1175;fish_paint (Rotbarsch);Karten-Koordinate (fish_paint);92.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Rotbarsch);Karten-Koordinate (fish_paint);92.0 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Seehase);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+1540:940;fish_paint (Seehase);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+285:2780;fish_paint (Seehase);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Seehase);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+275:275;fish_paint (Seehase);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+450:450;fish_paint (Seehase);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+275:275;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+2330:1665;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+1490:825;fish_paint (Makrele);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+165:2570;fish_paint (Steinbutt);Karten-Koordinate (fish_paint);170.0 m (Pref);false;1;Marine / Trolling
+205:2715;fish_paint (Steinbutt);Karten-Koordinate (fish_paint);170.0 m (Pref);false;1;Marine / Trolling
+210:2710;fish_paint (Steinbutt);Karten-Koordinate (fish_paint);170.0 m (Pref);false;1;Marine / Trolling
+205:2715;fish_paint (Steinbutt);Karten-Koordinate (fish_paint);170.0 m (Pref);false;1;Marine / Trolling
+345:2730;fish_paint (Steinbutt);Karten-Koordinate (fish_paint);170.0 m (Pref);false;1;Marine / Trolling
+285:2340;fish_paint (Steinbutt);Karten-Koordinate (fish_paint);170.0 m (Pref);false;1;Marine / Trolling
+1375:1235;fish_paint (Steinbutt);Karten-Koordinate (fish_paint);170.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Steinbutt);Karten-Koordinate (fish_paint);170.0 m (Pref);false;1;Marine / Trolling
+3315:2345;fish_paint (Gewöhnlicher Leng);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+2115:1020;fish_paint (Gewöhnlicher Leng);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Gewöhnlicher Leng);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+4095:1140;fish_paint (Dornhai);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Dornhai);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Dornhai);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:2590;fish_paint (Dornhai);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Dornhai);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Dornhai);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+285:2785;fish_paint (Dornhai);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Dornhai);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+650:650;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+1985:1055;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+1075:1075;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+565:565;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+850:600;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+900:900;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Tiefenrotbarsch);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+2190:1565;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+200:2715;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+5:5;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+2400:1660;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+2300:1700;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+225:225;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+170:2570;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Makrelenhecht);Karten-Koordinate (fish_paint);76.5 m (Pref);false;1;Marine / Trolling
+4415:3735;fish_paint (Blauleng);Karten-Koordinate (fish_paint);85.0 m (Pref);false;1;Marine / Trolling
+665:665;fish_paint (Blauleng);Karten-Koordinate (fish_paint);85.0 m (Pref);false;1;Marine / Trolling
+2135:1090;fish_paint (Blauleng);Karten-Koordinate (fish_paint);85.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Blauleng);Karten-Koordinate (fish_paint);85.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Blauleng);Karten-Koordinate (fish_paint);85.0 m (Pref);false;1;Marine / Trolling
+950:950;fish_paint (Kleiner Rotbarsch);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+4330:3740;fish_paint (Kleiner Rotbarsch);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+1075:1075;fish_paint (Kleiner Rotbarsch);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+3985:2655;fish_paint (Kleiner Rotbarsch);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+400:400;fish_paint (Blauer Wittling);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+3430:1490;fish_paint (Blauer Wittling);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Blauer Wittling);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+665:2335;fish_paint (Blauer Wittling);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+150:150;fish_paint (Blauer Wittling);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+2580:2830;fish_paint (Blauer Wittling);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+2185:1895;fish_paint (Blauer Wittling);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+400:400;fish_paint (Blauer Wittling);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+590:2430;fish_paint (Blauer Wittling);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Aalmutter);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Aalmutter);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+175:1755;fish_paint (Aalmutter);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+840:2930;fish_paint (Aalmutter);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+840:2815;fish_paint (Aalmutter);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+2315:1630;fish_paint (Aalmutter);Karten-Koordinate (fish_paint);204.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Alfonsino);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+720:720;fish_paint (Alfonsino);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+850:850;fish_paint (Alfonsino);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+4025:2655;fish_paint (Alfonsino);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+3530:1375;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+400:400;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+2395:1605;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+3335:2335;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+275:275;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+1520:865;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+2670:2755;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Conger);Karten-Koordinate (fish_paint);10.5 m (Pref);false;1;Marine / Trolling
+275:275;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+3205:915;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+285:2765;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+3690:1925;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+275:275;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+375:375;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+3650:1945;fish_paint (Heringshai);Karten-Koordinate (fish_paint);57.0 m (Pref);false;1;Marine / Trolling
+250:250;fish_paint (Wrackbarsch);Karten-Koordinate (fish_paint);152.5 m (Pref);false;1;Marine / Trolling
+665:665;fish_paint (Wrackbarsch);Karten-Koordinate (fish_paint);152.5 m (Pref);false;1;Marine / Trolling
+4260:1990;fish_paint (Wrackbarsch);Karten-Koordinate (fish_paint);152.5 m (Pref);false;1;Marine / Trolling
+3685:1945;fish_paint (Wrackbarsch);Karten-Koordinate (fish_paint);152.5 m (Pref);false;1;Marine / Trolling
+275:275;fish_paint (Wrackbarsch);Karten-Koordinate (fish_paint);152.5 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Wrackbarsch);Karten-Koordinate (fish_paint);152.5 m (Pref);false;1;Marine / Trolling
+2190:1105;fish_paint (Wrackbarsch);Karten-Koordinate (fish_paint);152.5 m (Pref);false;1;Marine / Trolling
+2660:2820;fish_paint (Wrackbarsch);Karten-Koordinate (fish_paint);152.5 m (Pref);false;1;Marine / Trolling
+850:850;fish_paint (Gefleckter Seewolf);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+850:850;fish_paint (Gefleckter Seewolf);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+2070:1125;fish_paint (Gefleckter Seewolf);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Gefleckter Seewolf);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+4310:3715;fish_paint (Gefleckter Seewolf);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+720:720;fish_paint (Gefleckter Seewolf);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Gefleckter Seewolf);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+1075:1075;fish_paint (Gefleckter Seewolf);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+950:950;fish_paint (Gefleckter Seewolf);Karten-Koordinate (fish_paint);8.0 m (Pref);false;1;Marine / Trolling
+850:850;fish_paint (Schwarzer Heilbutt);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+4300:1750;fish_paint (Schwarzer Heilbutt);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+3325:2380;fish_paint (Schwarzer Heilbutt);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+1000:1000;fish_paint (Schwarzer Heilbutt);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+1075:1075;fish_paint (Schwarzer Heilbutt);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+3300:2370;fish_paint (Adlerfisch);Karten-Koordinate (fish_paint);68.0 m (Pref);false;1;Marine / Trolling
+3660:1790;fish_paint (Adlerfisch);Karten-Koordinate (fish_paint);68.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Adlerfisch);Karten-Koordinate (fish_paint);68.0 m (Pref);false;1;Marine / Trolling
+400:400;fish_paint (Adlerfisch);Karten-Koordinate (fish_paint);68.0 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Adlerfisch);Karten-Koordinate (fish_paint);68.0 m (Pref);false;1;Marine / Trolling
+275:275;fish_paint (Adlerfisch);Karten-Koordinate (fish_paint);68.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Adlerfisch);Karten-Koordinate (fish_paint);68.0 m (Pref);false;1;Marine / Trolling
+900:900;fish_paint (Adlerfisch);Karten-Koordinate (fish_paint);68.0 m (Pref);false;1;Marine / Trolling
+2115:1070;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+850:850;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+950:950;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+950:950;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+900:900;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+4010:2675;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+720:720;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+665:665;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+595:595;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+2625:1075;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+2055:1165;fish_paint (Kragenhai);Karten-Koordinate (fish_paint);43.0 m (Pref);false;1;Marine / Trolling
+400:400;fish_paint (Blauflossen-Thunfisch);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+205:205;fish_paint (Blauflossen-Thunfisch);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+3430:1460;fish_paint (Blauflossen-Thunfisch);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+400:400;fish_paint (Blauflossen-Thunfisch);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+400:400;fish_paint (Blauflossen-Thunfisch);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+375:375;fish_paint (Grönlandhai);Karten-Koordinate (fish_paint);7.0 m (Pref);false;1;Marine / Trolling
+3400:1015;fish_paint (Grönlandhai);Karten-Koordinate (fish_paint);7.0 m (Pref);false;1;Marine / Trolling
+4315:2415;fish_paint (Grönlandhai);Karten-Koordinate (fish_paint);7.0 m (Pref);false;1;Marine / Trolling
+375:375;fish_paint (Grönlandhai);Karten-Koordinate (fish_paint);7.0 m (Pref);false;1;Marine / Trolling
+400:400;fish_paint (Schwertfisch);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Schwertfisch);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+170:170;fish_paint (Schwertfisch);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling
+600:600;fish_paint (Schwertfisch);Karten-Koordinate (fish_paint);10.0 m (Pref);false;1;Marine / Trolling

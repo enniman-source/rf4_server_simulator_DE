@@ -134,7 +134,7 @@ func activityMultiplier(species string, hour int64) float64 {
 
 	// 4. Dämmerungsaktiv (Friedfisch & Karpfen)
 	case "carp", "common_carp", "m_carp", "l_carp", "n_carp", "r_carp", "g_carp",
-		"b_carp", "crucian", "c.carp", "c.roach", "s.orfe", "c_barbel", "taran", "vyrezub":
+		"b_carp", "crucian", "c.carp", "s.orfe", "c_barbel", "taran", "vyrezub":
 		if dawnDusk {
 			return 1.45
 		}

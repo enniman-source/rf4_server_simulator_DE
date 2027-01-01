@@ -27,7 +27,8 @@ type fishRollContext struct {
 	lureBait    bool
 	forRig      bool
 	depthCM     int64
-	zigLeaderCM float64 // mounted leader length (cm) for Fixed Zig-Rig bottom-up suspension
+	zigLeaderCM float64       // mounted leader length (cm) for Fixed Zig-Rig bottom-up suspension
+	leader      leaderRigSpec // mounted leader, hook weight, and terminal weight for presentation/buoyancy
 	lureLayer   float64
 	lureAction  string
 	lureMask    uint32

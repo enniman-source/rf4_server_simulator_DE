@@ -11,8 +11,8 @@ import (
 //
 // Skill point bonus rules (for the actively fished rigType):
 //   - Player's own invested skill points (learned, 0..3):
-//       * Trophy (w3):       +0.50 percentage points per point (3/3 -> +1.50%)
-//       * Super-Trophy (w4): +0.10 percentage points per point (3/3 -> +0.30%)
+//       * Trophy (w3):       +0.50 percentage points per point (3/3 -> +1.50 pp)
+//       * Super-Trophy (w4): +0.01 percentage points per point (3/3 -> +0.03 pp)
 //       * Size shift G1->G2: -2.5% per point (3/3 -> -7.5%)
 //   - Rod/Reel equipment bonuses (GearNodes + GearMastery):
 //       * Trophy (w3):       +0.01 percentage points per +1 rig bonus on rod/reel
@@ -35,10 +35,11 @@ const (
 	rigTypeBottomMethodPopUp = int64(32)
 	rigTypeBottomFixedZigRig = int64(34)
 
-	rigSkillTrophyPerLearnedPt      = 0.50 // +0.50% Trophy weight per own invested skill point
-	rigSkillSuperTrophyPerLearnedPt = 0.10 // +0.10% Super-Trophy weight per own invested skill point
+	rigSkillTrophyPerLearnedPt      = 0.50 // +0.50 pp Trophy weight per own invested skill point
+	rigSkillSuperTrophyPerLearnedPt = 0.02 // +0.02 pp Super-Trophy weight per own invested skill point
 	rigSkillSizeShiftPerLearnedPt   = 0.025
-	rigGearTrophyPerBonusUnit       = 0.01 // +0.01% Trophy weight per +1 rod/reel bonus point or +1% cat mastery bonus
+	rigGearTrophyPerBonusUnit       = 0.25 // +0.25 pp Trophy weight per +1 rod/reel bonus point
+	rigGearSizeShiftPerBonusUnit    = 0.015 // -1.5% G1->G2 per +1 rod/reel bonus point
 )
 
 // rigTypeToSkillNode maps each RF4 rigType enum to its exact client skill_def node_id.
@@ -179,26 +180,68 @@ func (s *Server) applyRigSkillAndSpecHuntModifiers(key string, c fishRollContext
 		return
 	}
 
+	// 0. AP16-8: Category mastery progression (10..115%, active even in Daily mode).
+	effMastery := clampFloat(c.skill.EffMasteryPct, 0, 120)
+	ownMastery := clampFloat(c.skill.OwnMasteryPct, 0, 100)
+	if effMastery > 0 {
+		if *w1 > 0 {
+			shift := *w1 * (0.0008 * effMastery)
+			*w1 -= shift
+			*w2 += shift
+		}
+		*w3 *= 1.0 + 0.0025*effMastery
+	}
+	if ownMastery > 0 {
+		*w4 *= 1.0 + 0.0015*ownMastery
+	}
+
 	// 1. Player's own invested skill points in the active rig (0..3).
+	// Compute exact percentage-point additions relative to total weight (w1+w2+w3+w4)
+	// so +0.50 pp Trophy and +0.02 pp Super-Trophy hold regardless of base weight.
 	ownPts := c.skill.RigSkillLearned
 	if ownPts > 3 {
 		ownPts = 3
 	}
 	if ownPts > 0 {
 		fp := float64(ownPts)
+		total := *w1 + *w2 + *w3 + *w4
 		if *w1 > 0 {
 			shift := *w1 * (rigSkillSizeShiftPerLearnedPt * fp)
 			*w1 -= shift
 			*w2 += shift
 		}
-		*w3 += rigSkillTrophyPerLearnedPt * fp
-		*w4 += rigSkillSuperTrophyPerLearnedPt * fp
+		trophyAdd := rigSkillTrophyPerLearnedPt * fp
+		superAdd := rigSkillSuperTrophyPerLearnedPt * fp
+		if total > 0 {
+			trophyAdd = total * (rigSkillTrophyPerLearnedPt / 100.0 * fp)
+			superAdd = total * (rigSkillSuperTrophyPerLearnedPt / 100.0 * fp)
+			deduct := math.Min(*w1, trophyAdd+superAdd)
+			*w1 -= deduct
+		}
+		*w3 += trophyAdd
+		*w4 += superAdd
 	}
 
-	// 2. Rod/Reel bonuses: +0.01% Trophy per +1 rig bonus / +1% category mastery; NEVER Super-Trophy!
-	gearUnits := float64(max(int64(0), c.skill.RigGearNodeBonus)) + math.Max(0, c.skill.CatGearMasteryBonus)
-	if gearUnits > 0 {
-		*w3 += rigGearTrophyPerBonusUnit * gearUnits
+	// 2. Rod/Reel rig bonuses (+1..+3 -> total 4..6): +0.25 pp Trophy & -1.5% G1->G2 per +1 bonus; NEVER Super-Trophy!
+	gearRigPts := c.skill.RigGearNodeBonus
+	if gearRigPts > 3 {
+		gearRigPts = 3
+	}
+	if gearRigPts > 0 {
+		fg := float64(gearRigPts)
+		total := *w1 + *w2 + *w3 + *w4
+		if *w1 > 0 {
+			shift := *w1 * (rigGearSizeShiftPerBonusUnit * fg)
+			*w1 -= shift
+			*w2 += shift
+		}
+		trophyAdd := rigGearTrophyPerBonusUnit * fg
+		if total > 0 {
+			trophyAdd = total * (rigGearTrophyPerBonusUnit / 100.0 * fg)
+			deduct := math.Min(*w1, trophyAdd)
+			*w1 -= deduct
+		}
+		*w3 += trophyAdd
 	}
 
 	// 3. Specialized carp rigs give a small big-fish presentation shift for carp/amur species.
@@ -300,34 +343,34 @@ func zigRigWaterLayer(c fishRollContext) float64 {
 			baitFromSurfaceM = 0.15
 		}
 		layer := clampFloat(baitFromSurfaceM/waterM, 0.08, 0.88)
-		return normalizeWaterLayer(layer)
+		return effectiveZigLayer(c, normalizeWaterLayer(layer))
 	}
 	if c.depthCM > 0 && waterM > 0.5 {
 		layer := clampFloat(float64(c.depthCM)/100.0/waterM, 0.15, 0.62)
-		return normalizeWaterLayer(layer)
+		return effectiveZigLayer(c, normalizeWaterLayer(layer))
 	}
 	// Default suspended mid-water / upper-column presentation (38% down from surface).
-	return 0.38
+	return effectiveZigLayer(c, 0.38)
 }
 
 // rigSpecializationEnvWeight applies realistic species/substrate/current preferences
 // for specialized bottom & carp rigs so each rig feels distinct like original RF4.
 func rigSpecializationEnvWeight(key string, c fishRollContext) float64 {
+	base := 1.0
 	switch c.rigType {
 	case rigTypeBottomFixedZigRig:
 		if carpRigTargetSpecies[key] {
-			return 1.30
+			base = 1.30
+		} else if zigRigBottomRejectSpecies[key] {
+			base = 0.08
+		} else {
+			base = 0.90
 		}
-		if zigRigBottomRejectSpecies[key] {
-			return 0.08
-		}
-		return 0.90
 
 	case rigTypeBottomMaggot:
 		if maggotRigTargetSpecies[key] {
-			return 1.22
+			base = 1.22
 		}
-		return 1.0
 
 	case rigTypeBottomChod, rigTypeBottomHingedStiff:
 		w := 1.0
@@ -340,27 +383,24 @@ func rigSpecializationEnvWeight(key string, c fishRollContext) float64 {
 		if carpRigTargetSpecies[key] {
 			w *= 1.10
 		}
-		return w
+		base = w
 
 	case rigTypeBottomPopup, rigTypeBottomSnowman, rigTypeBottomHair, rigTypeFloatCarpHair, rigTypeFloatCarpPopUp:
 		if carpRigTargetSpecies[key] || key == "c_barbel" || key == "sh_barbel" || key == "alb_barbel" {
-			return 1.12
+			base = 1.12
 		}
-		return 1.0
 
 	case rigTypeBottomLoop, rigTypeBottomPaternoster:
 		if c.spotEnv.Known && c.spotEnv.Current >= 0.25 {
-			return 1.08
+			base = 1.08
 		}
-		return 1.0
 
 	case rigTypeBottomInline:
 		if inlineFinesseSpecies[key] {
-			return 1.07
+			base = 1.07
 		}
-		return 1.0
 	}
-	return 1.0
+	return base * leaderRigPresentationFactor(key, c)
 }
 
 // rigPaceMultiplier gives realistic bite-frequency differences for Method & Maggot rigs.

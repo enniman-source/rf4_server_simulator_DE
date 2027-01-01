@@ -1,0 +1,45 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Blutwurm (bloodworm);Pose;675;623;92.3;3.1;4.6;51;6049.80 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;559;504;90.2;3.6;5.4;37;13144.24 S.
+Koeder;spoon_2400 (spoon_2400);Spinning;555;501;90.3;4.0;4.3;43;15493.32 S.
+Koeder;muckworm (muckworm);Grund;479;436;91.0;1.9;7.1;40;4119.19 S.
+Koeder;Fischstücke (fish_pieces);Grund;478;427;89.3;4.0;3.3;42;13155.51 S.
+Koeder;Wurm (worm_01);Pose;478;415;86.8;6.3;6.5;38;4836.62 S.
+Koeder;Maiskörner (corn);Pose;409;383;93.6;3.9;2.4;37;8873.20 S.
+Koeder;Käsewürfel (cheese_cube);Pose;409;382;93.4;3.9;2.7;30;4363.31 S.
+Koeder;shad_2571 (shad_2571);Spinning;289;274;94.8;1.4;3.8;27;14370.05 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;289;257;88.9;3.1;4.5;27;8621.21 S.
+Koeder;shad_2556 (shad_2556);Spinning;267;245;91.8;3.0;5.2;28;9242.42 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;268;235;87.7;2.6;6.3;16;5898.24 S.
+Koeder;Blutegel (black_leech);Grund;213;195;91.5;6.1;2.3;16;1868.72 S.
+Koeder;Fliegen (fly);Pose;217;194;89.4;3.7;6.9;20;4375.83 S.
+Koeder;Köcherfliegenlarve (caddisfly);Pose;211;189;89.6;4.7;5.7;19;2254.87 S.
+Koeder;Made (maggot);Pose;212;189;89.2;3.3;7.5;13;1814.62 S.
+Koeder;Cricket (cricket);Pose;196;185;94.4;2.0;3.6;16;4966.53 S.
+Koeder;Eintagsfliege (mayfly);Pose;196;180;91.8;6.6;1.5;18;3412.07 S.
+Spot;104:116;Brachse;249;232;3.9;0.0;0.0;18;Beifang 223
+Spot;112:124;Rapfen;248;227;2.2;0.0;0.0;25;Beifang 222
+Spot;118:132;Rapfen;247;225;3.6;0.0;0.0;17;Beifang 217
+Spot;124:140;Zander;246;225;4.9;0.0;0.0;21;Beifang 214
+Spot;132:148;Brachse;245;225;3.6;0.0;0.0;22;Beifang 217
+Spot;140:156;Rapfen;244;221;5.0;0.0;0.0;22;Beifang 210
+Spot;148:162;Nase;243;222;0.0;0.0;0.0;19;Beifang 222
+Spot;156:168;Russischer Stör;242;219;0.0;0.0;0.0;30;Beifang 219
+Spot;159:79;Tyulka-Sardine;241;214;0.0;0.0;0.0;20;Beifang 214
+Spot;162:174;Zander;240;219;5.9;0.0;0.0;24;Beifang 206
+Spot;168:178;Brachse;241;218;2.8;0.0;0.0;18;Beifang 212
+Spot;20:160;Flussmuschel;242;226;2.7;0.0;0.0;14;Beifang 220
+Spot;28:138;Zander;243;221;9.5;0.0;0.0;21;Beifang 200
+Spot;28:139;Zander;244;228;16.7;0.0;0.0;18;Beifang 190
+Spot;40:144;Rotauge;245;220;8.2;0.0;0.0;24;Beifang 202
+Spot;41:132;Ukrainisches Bachneunauge;246;225;0.0;0.0;0.0;14;Beifang 225
+Spot;41:145;Taran;247;219;2.3;0.0;0.0;19;Beifang 214
+Spot;76:98;Rotauge;248;222;2.3;0.0;0.0;17;Beifang 217
+Spot;82:102;Rotauge;249;221;3.6;0.0;0.0;18;Beifang 213
+Spot;86:106;Rotauge;250;227;3.1;0.0;0.0;25;Beifang 220
+Spot;88:112;Karausche;250;222;6.3;0.0;0.0;13;Beifang 208
+Spot;92:118;Schleie;250;231;3.0;0.0;0.0;14;Beifang 224
+Spot;95:141;Donauhering;250;224;2.2;0.0;0.0;21;Beifang 219
+Spot;98:110;Karausche;250;229;5.2;0.0;0.0;21;Beifang 217
+Spot;Loch_7.5m_Fluss_120_110;Beluga-Stör;250;228;0.0;0.0;0.0;23;Beifang 228
+Spot;Grundrauschen_100_100;;250;224;0.0;0.0;0.0;20;Beifang 0

@@ -1,0 +1,553 @@
+charakter;premium;tag;level;gewaesser;typ;item_id;item_name;preis_s
+Pose_NoPrem;false;1;1;Moskitosee;Startausruestung;tele_10012_tl13;tele_10012_tl13;0.00
+Pose_NoPrem;false;1;1;Moskitosee;Startausruestung;braid_15006;braid_15006;0.00
+Pose_NoPrem;false;10;13;Alter Festungssee;Shop-Gear;bolo_10021_LB500;bolo_10021_LB500;477.00
+Pose_NoPrem;false;10;13;Alter Festungssee;Shop-Gear;bclp_5031;bclp_5031;769.80
+Pose_NoPrem;false;10;13;Alter Festungssee;Shop-Gear;braid_15012;braid_15012;6.50
+Pose_NoPrem;false;133;22;Donez;Shop-Gear;match_10028_M140XH;match_10028_M140XH;1630.08
+Pose_NoPrem;false;133;22;Donez;Shop-Gear;bclp_5033;bclp_5033;1998.60
+Pose_NoPrem;false;133;22;Donez;Shop-Gear;braid_15018;braid_15018;6.50
+Pose_NoPrem;false;897;34;Europäisches Nordmeer;Shop-Gear;pilkr_10208_os88;pilkr_10208_os88;3498.90
+Pose_NoPrem;false;897;34;Europäisches Nordmeer;Shop-Gear;conv_5409;conv_5409;53588.60
+Pose_NoPrem;false;897;34;Europäisches Nordmeer;Shop-Gear;braid_40471;braid_40471;1398.70
+Pose_NoPrem;false;897;34;Europäisches Nordmeer;Shop-Gear;boatr_10215_040;boatr_10215_040;8296.90
+Pose_NoPrem;false;897;34;Europäisches Nordmeer;Shop-Gear;spin_5690;spin_5690;51498.50
+Pose_NoPrem;false;897;34;Europäisches Nordmeer;Shop-Gear;braid_40486;braid_40486;1598.70
+Pose_NoPrem;false;901;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_NoPrem;false;906;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_NoPrem;false;911;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_NoPrem;false;916;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_NoPrem;false;921;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_NoPrem;false;926;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_NoPrem;false;931;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_NoPrem;false;936;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_Prem;true;1;1;Moskitosee;Startausruestung;tele_10012_tl13;tele_10012_tl13;0.00
+Pose_Prem;true;1;1;Moskitosee;Startausruestung;braid_15006;braid_15006;0.00
+Pose_Prem;true;8;14;Belaja;Shop-Gear;bolo_10021_LB500;bolo_10021_LB500;429.30
+Pose_Prem;true;8;14;Belaja;Shop-Gear;bclp_5031;bclp_5031;692.82
+Pose_Prem;true;8;14;Belaja;Shop-Gear;braid_15012;braid_15012;5.85
+Pose_Prem;true;86;22;Donez;Shop-Gear;match_10028_M140XH;match_10028_M140XH;1467.07
+Pose_Prem;true;86;22;Donez;Shop-Gear;bclp_5033;bclp_5033;1798.74
+Pose_Prem;true;86;22;Donez;Shop-Gear;braid_15018;braid_15018;5.85
+Pose_Prem;true;591;34;Europäisches Nordmeer;Shop-Gear;pilkr_10208_os88;pilkr_10208_os88;3149.01
+Pose_Prem;true;591;34;Europäisches Nordmeer;Shop-Gear;conv_5409;conv_5409;48229.74
+Pose_Prem;true;591;34;Europäisches Nordmeer;Shop-Gear;braid_40471;braid_40471;1258.83
+Pose_Prem;true;591;34;Europäisches Nordmeer;Shop-Gear;boatr_10215_040;boatr_10215_040;7467.21
+Pose_Prem;true;591;34;Europäisches Nordmeer;Shop-Gear;spin_5690;spin_5690;46348.65
+Pose_Prem;true;591;34;Europäisches Nordmeer;Shop-Gear;braid_40486;braid_40486;1438.83
+Pose_Prem;true;591;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_Prem;true;596;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_Prem;true;601;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_Prem;true;606;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_Prem;true;611;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_Prem;true;616;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_Prem;true;621;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Pose_Prem;true;626;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_NoPrem;false;1;1;Moskitosee;Startausruestung;feeder_10048_FD390;feeder_10048_FD390;0.00
+Grund_NoPrem;false;1;1;Moskitosee;Startausruestung;bclp_5031;bclp_5031;0.00
+Grund_NoPrem;false;1;1;Moskitosee;Startausruestung;braid_15007;braid_15007;0.00
+Grund_NoPrem;false;25;16;Kuori;Shop-Gear;feeder_10050_FD360M;feeder_10050_FD360M;835.00
+Grund_NoPrem;false;25;16;Kuori;Shop-Gear;bclp_5033;bclp_5033;1998.60
+Grund_NoPrem;false;25;16;Kuori;Shop-Gear;braid_15018;braid_15018;6.50
+Grund_NoPrem;false;120;22;Donez;Shop-Gear;carp_10086_CF128XH;carp_10086_CF128XH;8193.01
+Grund_NoPrem;false;120;22;Donez;Shop-Gear;bclp_5067;bclp_5067;2098.60
+Grund_NoPrem;false;120;22;Donez;Shop-Gear;braid_15024;braid_15024;8.00
+Grund_NoPrem;false;915;34;Europäisches Nordmeer;Shop-Gear;pilkr_10208_os88;pilkr_10208_os88;3498.90
+Grund_NoPrem;false;915;34;Europäisches Nordmeer;Shop-Gear;conv_5409;conv_5409;53588.60
+Grund_NoPrem;false;915;34;Europäisches Nordmeer;Shop-Gear;braid_40471;braid_40471;1398.70
+Grund_NoPrem;false;915;34;Europäisches Nordmeer;Shop-Gear;boatr_10215_040;boatr_10215_040;8296.90
+Grund_NoPrem;false;915;34;Europäisches Nordmeer;Shop-Gear;spin_5690;spin_5690;51498.50
+Grund_NoPrem;false;915;34;Europäisches Nordmeer;Shop-Gear;braid_40486;braid_40486;1598.70
+Grund_NoPrem;false;916;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_NoPrem;false;921;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_NoPrem;false;926;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_NoPrem;false;931;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_NoPrem;false;936;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_NoPrem;false;941;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_NoPrem;false;946;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_NoPrem;false;951;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_Prem;true;1;1;Moskitosee;Startausruestung;feeder_10048_FD390;feeder_10048_FD390;0.00
+Grund_Prem;true;1;1;Moskitosee;Startausruestung;bclp_5031;bclp_5031;0.00
+Grund_Prem;true;1;1;Moskitosee;Startausruestung;braid_15007;braid_15007;0.00
+Grund_Prem;true;15;16;Kuori;Shop-Gear;feeder_10050_FD360M;feeder_10050_FD360M;751.50
+Grund_Prem;true;15;16;Kuori;Shop-Gear;bclp_5033;bclp_5033;1798.74
+Grund_Prem;true;15;16;Kuori;Shop-Gear;braid_15018;braid_15018;5.85
+Grund_Prem;true;70;22;Donez;Shop-Gear;carp_10086_CF128XH;carp_10086_CF128XH;7373.71
+Grund_Prem;true;70;22;Donez;Shop-Gear;bclp_5067;bclp_5067;1888.74
+Grund_Prem;true;70;22;Donez;Shop-Gear;braid_15024;braid_15024;7.20
+Grund_Prem;true;632;34;Europäisches Nordmeer;Shop-Gear;pilkr_10208_os88;pilkr_10208_os88;3149.01
+Grund_Prem;true;632;34;Europäisches Nordmeer;Shop-Gear;conv_5409;conv_5409;48229.74
+Grund_Prem;true;632;34;Europäisches Nordmeer;Shop-Gear;braid_40471;braid_40471;1258.83
+Grund_Prem;true;632;34;Europäisches Nordmeer;Shop-Gear;boatr_10215_040;boatr_10215_040;7467.21
+Grund_Prem;true;632;34;Europäisches Nordmeer;Shop-Gear;spin_5690;spin_5690;46348.65
+Grund_Prem;true;632;34;Europäisches Nordmeer;Shop-Gear;braid_40486;braid_40486;1438.83
+Grund_Prem;true;636;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_Prem;true;641;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_Prem;true;646;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_Prem;true;651;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_Prem;true;656;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_Prem;true;661;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_Prem;true;666;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Grund_Prem;true;671;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_NoPrem;false;1;1;Moskitosee;Startausruestung;spin_10001_S60L;spin_10001_S60L;0.00
+Spin_NoPrem;false;1;1;Moskitosee;Startausruestung;bclp_5031;bclp_5031;0.00
+Spin_NoPrem;false;1;1;Moskitosee;Startausruestung;braid_15008;braid_15008;0.00
+Spin_NoPrem;false;11;15;Belaja;Shop-Gear;spin_10001_S60MH;spin_10001_S60MH;19.50
+Spin_NoPrem;false;11;15;Belaja;Shop-Gear;bclp_5033;bclp_5033;1998.60
+Spin_NoPrem;false;11;15;Belaja;Shop-Gear;braid_15018;braid_15018;6.50
+Spin_NoPrem;false;16;17;Kuori;Bootsticket;ticket_boat_vii_120;ticket_boat_vii_120;25.00
+Spin_NoPrem;false;21;17;Kuori;Bootsticket;ticket_boat_vii_120;ticket_boat_vii_120;25.00
+Spin_NoPrem;false;41;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_NoPrem;false;46;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_NoPrem;false;51;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_NoPrem;false;56;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_NoPrem;false;61;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_NoPrem;false;66;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_NoPrem;false;71;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_NoPrem;false;76;22;Donez;Shop-Gear;spin_10036_S98H;spin_10036_S98H;2248.30
+Spin_NoPrem;false;76;22;Donez;Shop-Gear;bclp_5327;bclp_5327;1798.80
+Spin_NoPrem;false;76;22;Donez;Shop-Gear;braid_15020;braid_15020;8.00
+Spin_NoPrem;false;76;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;81;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;86;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;91;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;96;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;101;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;106;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;111;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;116;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;121;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;126;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;131;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;136;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_NoPrem;false;141;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;146;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;151;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;156;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;161;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;166;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;171;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;176;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;181;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;186;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;191;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;196;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;201;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;206;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;211;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;216;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;221;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;226;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_NoPrem;false;241;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Spin_NoPrem;false;256;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Spin_NoPrem;false;271;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Spin_NoPrem;false;281;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;286;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;291;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;296;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;301;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;306;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;311;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;316;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;321;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;326;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;331;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;336;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;341;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;346;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;351;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;356;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_NoPrem;false;361;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;366;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;371;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;376;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;381;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;386;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;391;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;396;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;401;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;406;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_NoPrem;false;466;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;471;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;476;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;481;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;486;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;491;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;496;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;501;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;506;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;511;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;516;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;521;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;526;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;531;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;536;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;541;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;546;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;551;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;556;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;561;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;566;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;571;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;576;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;581;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;586;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;591;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;596;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;601;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;606;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;611;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;616;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;621;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;626;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;631;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;636;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_NoPrem;false;921;34;Europäisches Nordmeer;Shop-Gear;pilkr_10208_os88;pilkr_10208_os88;3498.90
+Spin_NoPrem;false;921;34;Europäisches Nordmeer;Shop-Gear;conv_5409;conv_5409;53588.60
+Spin_NoPrem;false;921;34;Europäisches Nordmeer;Shop-Gear;braid_40471;braid_40471;1398.70
+Spin_NoPrem;false;921;34;Europäisches Nordmeer;Shop-Gear;boatr_10215_040;boatr_10215_040;8296.90
+Spin_NoPrem;false;921;34;Europäisches Nordmeer;Shop-Gear;spin_5690;spin_5690;51498.50
+Spin_NoPrem;false;921;34;Europäisches Nordmeer;Shop-Gear;braid_40486;braid_40486;1598.70
+Spin_NoPrem;false;921;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_NoPrem;false;926;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_NoPrem;false;931;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_NoPrem;false;936;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_NoPrem;false;941;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_NoPrem;false;946;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_NoPrem;false;951;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_NoPrem;false;956;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_Prem;true;1;1;Moskitosee;Startausruestung;spin_10001_S60L;spin_10001_S60L;0.00
+Spin_Prem;true;1;1;Moskitosee;Startausruestung;bclp_5031;bclp_5031;0.00
+Spin_Prem;true;1;1;Moskitosee;Startausruestung;braid_15008;braid_15008;0.00
+Spin_Prem;true;7;14;Alter Festungssee;Shop-Gear;spin_10001_S60MH;spin_10001_S60MH;17.55
+Spin_Prem;true;7;14;Alter Festungssee;Shop-Gear;bclp_5033;bclp_5033;1798.74
+Spin_Prem;true;7;14;Alter Festungssee;Shop-Gear;braid_15018;braid_15018;5.85
+Spin_Prem;true;11;16;Kuori;Bootsticket;ticket_boat_vii_120;ticket_boat_vii_120;25.00
+Spin_Prem;true;26;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_Prem;true;31;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_Prem;true;36;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_Prem;true;41;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_Prem;true;46;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_Prem;true;51;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Spin_Prem;true;52;22;Donez;Shop-Gear;spin_10036_S98H;spin_10036_S98H;2023.47
+Spin_Prem;true;52;22;Donez;Shop-Gear;bclp_5327;bclp_5327;1618.92
+Spin_Prem;true;52;22;Donez;Shop-Gear;braid_15020;braid_15020;7.20
+Spin_Prem;true;56;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_Prem;true;61;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_Prem;true;66;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_Prem;true;71;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_Prem;true;76;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_Prem;true;81;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_Prem;true;86;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_Prem;true;91;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_Prem;true;96;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Spin_Prem;true;101;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;106;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;111;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;116;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;121;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;126;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;131;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;136;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;141;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;146;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;151;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;156;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Spin_Prem;true;166;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Spin_Prem;true;181;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Spin_Prem;true;191;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_Prem;true;196;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_Prem;true;201;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_Prem;true;206;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_Prem;true;211;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_Prem;true;216;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_Prem;true;221;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_Prem;true;226;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_Prem;true;231;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Spin_Prem;true;236;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_Prem;true;241;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_Prem;true;246;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_Prem;true;251;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_Prem;true;256;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_Prem;true;261;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_Prem;true;266;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Spin_Prem;true;306;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;311;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;316;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;321;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;326;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;331;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;336;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;341;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;346;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;351;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;356;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;361;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;366;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;371;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;376;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;381;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;386;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;391;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;396;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;401;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;406;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;411;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;416;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Spin_Prem;true;605;34;Europäisches Nordmeer;Shop-Gear;pilkr_10208_os88;pilkr_10208_os88;3149.01
+Spin_Prem;true;605;34;Europäisches Nordmeer;Shop-Gear;conv_5409;conv_5409;48229.74
+Spin_Prem;true;605;34;Europäisches Nordmeer;Shop-Gear;braid_40471;braid_40471;1258.83
+Spin_Prem;true;605;34;Europäisches Nordmeer;Shop-Gear;boatr_10215_040;boatr_10215_040;7467.21
+Spin_Prem;true;605;34;Europäisches Nordmeer;Shop-Gear;spin_5690;spin_5690;46348.65
+Spin_Prem;true;605;34;Europäisches Nordmeer;Shop-Gear;braid_40486;braid_40486;1438.83
+Spin_Prem;true;606;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_Prem;true;611;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_Prem;true;616;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_Prem;true;621;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_Prem;true;626;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_Prem;true;631;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_Prem;true;636;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Spin_Prem;true;641;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_NoPrem;false;1;1;Moskitosee;Startausruestung;tele_10012_tl13;tele_10012_tl13;0.00
+Allround_NoPrem;false;1;1;Moskitosee;Startausruestung;braid_15006;braid_15006;0.00
+Allround_NoPrem;false;1;1;Moskitosee;Startausruestung;feeder_10048_FD390;feeder_10048_FD390;0.00
+Allround_NoPrem;false;1;1;Moskitosee;Startausruestung;bclp_5031;bclp_5031;0.00
+Allround_NoPrem;false;1;1;Moskitosee;Startausruestung;braid_15007;braid_15007;0.00
+Allround_NoPrem;false;1;1;Moskitosee;Startausruestung;spin_10001_S60L;spin_10001_S60L;0.00
+Allround_NoPrem;false;1;1;Moskitosee;Startausruestung;braid_15008;braid_15008;0.00
+Allround_NoPrem;false;5;12;Belaja;Shop-Gear;bolo_10021_LB500;bolo_10021_LB500;477.00
+Allround_NoPrem;false;5;12;Belaja;Shop-Gear;braid_15012;braid_15012;6.50
+Allround_NoPrem;false;12;15;Belaja;Shop-Gear;spin_10001_S60MH;spin_10001_S60MH;19.50
+Allround_NoPrem;false;12;15;Belaja;Shop-Gear;bclp_5033;bclp_5033;1998.60
+Allround_NoPrem;false;12;15;Belaja;Shop-Gear;braid_15018;braid_15018;6.50
+Allround_NoPrem;false;21;16;Kuori;Shop-Gear;feeder_10050_FD360M;feeder_10050_FD360M;835.00
+Allround_NoPrem;false;21;16;Kuori;Bootsticket;ticket_boat_vii_120;ticket_boat_vii_120;25.00
+Allround_NoPrem;false;26;17;Kuori;Bootsticket;ticket_boat_vii_120;ticket_boat_vii_120;25.00
+Allround_NoPrem;false;51;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;56;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;61;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;66;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;71;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;76;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;81;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;86;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;91;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;96;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;101;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_NoPrem;false;103;22;Donez;Shop-Gear;match_10028_M140XH;match_10028_M140XH;1630.08
+Allround_NoPrem;false;103;22;Donez;Shop-Gear;carp_10086_CF128XH;carp_10086_CF128XH;8193.01
+Allround_NoPrem;false;103;22;Donez;Shop-Gear;bclp_5067;bclp_5067;2098.60
+Allround_NoPrem;false;103;22;Donez;Shop-Gear;braid_15024;braid_15024;8.00
+Allround_NoPrem;false;105;22;Donez;Shop-Gear;spin_10036_S98H;spin_10036_S98H;2248.30
+Allround_NoPrem;false;105;22;Donez;Shop-Gear;bclp_5327;bclp_5327;1798.80
+Allround_NoPrem;false;105;22;Donez;Shop-Gear;braid_15020;braid_15020;8.00
+Allround_NoPrem;false;106;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;111;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;116;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;121;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;126;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;131;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;136;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;141;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;146;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;151;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;156;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;161;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;166;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;171;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_NoPrem;false;176;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;181;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;186;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;191;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;196;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;201;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;206;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;211;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;216;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;221;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;226;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;231;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;236;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;241;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;246;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;251;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;256;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;261;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;266;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_NoPrem;false;271;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Allround_NoPrem;false;286;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Allround_NoPrem;false;301;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Allround_NoPrem;false;316;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Allround_NoPrem;false;326;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;331;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;336;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;341;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;346;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;351;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;356;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;361;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;366;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;371;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;376;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_NoPrem;false;381;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;386;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;391;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;396;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;401;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;406;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;411;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;416;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;421;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;426;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;431;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_NoPrem;false;496;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;501;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;506;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;511;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;516;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;521;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;526;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;531;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;536;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;541;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;546;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;551;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;556;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;561;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;566;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;571;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;576;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;581;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;586;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;591;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;596;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;601;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;606;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;611;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;616;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;621;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;626;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;631;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;636;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;641;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;646;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;651;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;656;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;661;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_NoPrem;false;903;34;Europäisches Nordmeer;Shop-Gear;pilkr_10208_os88;pilkr_10208_os88;3498.90
+Allround_NoPrem;false;903;34;Europäisches Nordmeer;Shop-Gear;conv_5409;conv_5409;53588.60
+Allround_NoPrem;false;903;34;Europäisches Nordmeer;Shop-Gear;braid_40471;braid_40471;1398.70
+Allround_NoPrem;false;903;34;Europäisches Nordmeer;Shop-Gear;boatr_10215_040;boatr_10215_040;8296.90
+Allround_NoPrem;false;903;34;Europäisches Nordmeer;Shop-Gear;spin_5690;spin_5690;51498.50
+Allround_NoPrem;false;903;34;Europäisches Nordmeer;Shop-Gear;braid_40486;braid_40486;1598.70
+Allround_NoPrem;false;906;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_NoPrem;false;911;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_NoPrem;false;916;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_NoPrem;false;921;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_NoPrem;false;926;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_NoPrem;false;931;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_NoPrem;false;936;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_NoPrem;false;941;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_Prem;true;1;1;Moskitosee;Startausruestung;tele_10012_tl13;tele_10012_tl13;0.00
+Allround_Prem;true;1;1;Moskitosee;Startausruestung;braid_15006;braid_15006;0.00
+Allround_Prem;true;1;1;Moskitosee;Startausruestung;feeder_10048_FD390;feeder_10048_FD390;0.00
+Allround_Prem;true;1;1;Moskitosee;Startausruestung;bclp_5031;bclp_5031;0.00
+Allround_Prem;true;1;1;Moskitosee;Startausruestung;braid_15007;braid_15007;0.00
+Allround_Prem;true;1;1;Moskitosee;Startausruestung;spin_10001_S60L;spin_10001_S60L;0.00
+Allround_Prem;true;1;1;Moskitosee;Startausruestung;braid_15008;braid_15008;0.00
+Allround_Prem;true;4;12;Alter Festungssee;Shop-Gear;bolo_10021_LB500;bolo_10021_LB500;429.30
+Allround_Prem;true;4;12;Alter Festungssee;Shop-Gear;braid_15012;braid_15012;5.85
+Allround_Prem;true;16;16;Kuori;Bootsticket;ticket_boat_vii_120;ticket_boat_vii_120;25.00
+Allround_Prem;true;21;17;Kuori;Bootsticket;ticket_boat_vii_120;ticket_boat_vii_120;25.00
+Allround_Prem;true;22;17;Kuori;Shop-Gear;spin_10001_S60MH;spin_10001_S60MH;17.55
+Allround_Prem;true;22;17;Kuori;Shop-Gear;bclp_5033;bclp_5033;1798.74
+Allround_Prem;true;22;17;Kuori;Shop-Gear;braid_15018;braid_15018;5.85
+Allround_Prem;true;24;18;Bärensee;Shop-Gear;feeder_10050_FD360M;feeder_10050_FD360M;751.50
+Allround_Prem;true;41;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_Prem;true;46;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_Prem;true;51;20;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_Prem;true;56;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_Prem;true;61;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_Prem;true;66;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_Prem;true;71;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_Prem;true;76;21;Wolchow;Bootsticket;ticket_boat_volh_120;ticket_boat_volh_120;25.00
+Allround_Prem;true;77;22;Donez;Shop-Gear;match_10028_M140XH;match_10028_M140XH;1467.07
+Allround_Prem;true;77;22;Donez;Shop-Gear;carp_10086_CF128XH;carp_10086_CF128XH;7373.71
+Allround_Prem;true;77;22;Donez;Shop-Gear;bclp_5067;bclp_5067;1888.74
+Allround_Prem;true;77;22;Donez;Shop-Gear;braid_15024;braid_15024;7.20
+Allround_Prem;true;81;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_Prem;true;85;22;Donez;Shop-Gear;spin_10036_S98H;spin_10036_S98H;2023.47
+Allround_Prem;true;85;22;Donez;Shop-Gear;bclp_5327;bclp_5327;1618.92
+Allround_Prem;true;85;22;Donez;Shop-Gear;braid_15020;braid_15020;7.20
+Allround_Prem;true;86;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_Prem;true;91;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_Prem;true;96;22;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_Prem;true;101;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_Prem;true;106;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_Prem;true;111;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_Prem;true;116;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_Prem;true;121;23;Donez;Bootsticket;ticket_boat_donetc_120;ticket_boat_donetc_120;25.00
+Allround_Prem;true;126;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;131;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;136;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;141;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;146;24;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;151;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;156;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;161;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;166;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;171;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;176;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;181;25;Sura;Bootsticket;ticket_boat_sura_120;ticket_boat_sura_120;35.00
+Allround_Prem;true;196;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Allround_Prem;true;211;26;Ladogasee;Bootsticket;ticket_boat_ladoga_120;ticket_boat_ladoga_120;35.00
+Allround_Prem;true;226;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_Prem;true;231;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_Prem;true;236;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_Prem;true;241;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_Prem;true;246;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_Prem;true;251;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_Prem;true;256;27;Ladoga-Archipel;Bootsticket;ticket_boat_ladoga_2_120;ticket_boat_ladoga_2_120;45.00
+Allround_Prem;true;261;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_Prem;true;266;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_Prem;true;271;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_Prem;true;276;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_Prem;true;281;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_Prem;true;286;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_Prem;true;291;28;Achtuba;Bootsticket;ticket_boat_ahtuba_120;ticket_boat_ahtuba_120;45.00
+Allround_Prem;true;336;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;341;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;346;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;351;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;356;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;361;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;366;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;371;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;376;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;381;30;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;386;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;391;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;396;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;401;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;406;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;411;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;416;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;421;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;426;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;431;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;436;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;441;31;Untere Tunguska;Bootsticket;ticket_boat_tunguska_120;ticket_boat_tunguska_120;50.00
+Allround_Prem;true;592;34;Europäisches Nordmeer;Shop-Gear;pilkr_10208_os88;pilkr_10208_os88;3149.01
+Allround_Prem;true;592;34;Europäisches Nordmeer;Shop-Gear;conv_5409;conv_5409;48229.74
+Allround_Prem;true;592;34;Europäisches Nordmeer;Shop-Gear;braid_40471;braid_40471;1258.83
+Allround_Prem;true;592;34;Europäisches Nordmeer;Shop-Gear;boatr_10215_040;boatr_10215_040;7467.21
+Allround_Prem;true;592;34;Europäisches Nordmeer;Shop-Gear;spin_5690;spin_5690;46348.65
+Allround_Prem;true;592;34;Europäisches Nordmeer;Shop-Gear;braid_40486;braid_40486;1438.83
+Allround_Prem;true;596;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_Prem;true;601;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_Prem;true;606;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_Prem;true;611;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_Prem;true;616;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_Prem;true;621;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_Prem;true;626;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00
+Allround_Prem;true;631;34;Europäisches Nordmeer;Bootsticket;ticket_boat_norw_sea_a_120;ticket_boat_norw_sea_a_120;60.00

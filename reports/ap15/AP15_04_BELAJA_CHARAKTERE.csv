@@ -1,0 +1,17 @@
+charakter;spezialisierung;level;premium;versuche;fehlbisse;ausschlitzer;schnurbrueche;gelandet;zielfisch_treffer;beifang;trophies;supertrophies;fischmarkt_s;cafe_s;shop_ausruestung_s;koeder_s;reparatur_s;reingewinn_s;xp
+CareerL12_Pose_NoPrem;Posenangler;12;false;400;0;29;0;371;5;366;45;2;4173.02;77.50;1284.30;100.00;89.04;2777.18;40844
+CareerL12_Pose_Prem;Posenangler;12;true;400;0;26;0;374;9;365;45;1;7660.40;34.42;1155.87;92.00;80.78;6366.17;68227
+CareerL12_Grund_NoPrem;Grundangler;12;false;400;0;22;4;374;3;371;43;5;3439.08;76.35;1703.30;100.00;89.76;1622.37;37379
+CareerL12_Grund_Prem;Grundangler;12;true;400;0;25;8;367;1;366;28;3;3333.80;87.81;1532.97;92.00;79.27;1717.37;44333
+CareerL12_Spin_NoPrem;Spinnangler;12;false;400;0;26;29;345;10;335;26;2;6190.16;41.83;814.30;0.00;82.80;5334.89;116147
+CareerL12_Spin_Prem;Spinnangler;12;true;400;0;25;35;340;9;331;14;0;6312.55;48.10;732.87;0.00;73.44;5554.34;140417
+CareerL12_Allround_NoPrem;Allrounder;12;false;400;0;21;11;368;8;360;39;1;5012.39;90.70;2262.30;66.25;88.32;2686.22;60471
+CareerL12_Allround_Prem;Allrounder;12;true;400;0;21;20;359;3;356;28;3;6022.60;132.05;2036.07;60.95;77.54;3980.09;88623
+L30_Pose_NoPrem;Posenangler;30;false;400;0;13;0;387;10;377;46;5;5841.08;95.62;2151.30;100.00;123.84;3561.56;45431
+L30_Pose_Prem;Posenangler;30;true;400;0;7;0;393;10;383;32;3;6969.70;164.67;1936.17;92.00;113.18;4993.02;63089
+L30_Grund_NoPrem;Grundangler;30;false;400;0;15;5;380;0;380;38;0;3120.43;76.35;2840.10;100.00;121.60;135.08;47029
+L30_Grund_Prem;Grundangler;30;true;400;0;6;2;392;3;389;39;0;3497.65;25.05;2556.09;92.00;112.89;761.72;56940
+L30_Spin_NoPrem;Spinnangler;30;false;400;0;13;20;367;5;362;25;2;9335.66;41.83;4055.10;0.00;117.44;5204.95;140950
+L30_Spin_Prem;Spinnangler;30;true;400;0;22;18;360;11;349;18;2;9930.96;48.10;3649.59;0.00;103.68;6225.79;252232
+L30_Allround_NoPrem;Allrounder;30;false;400;0;14;7;379;9;370;25;2;5185.16;95.62;9046.50;50.00;121.28;-3937.00;87268
+L30_Allround_Prem;Allrounder;30;true;400;0;13;13;374;9;365;28;1;7345.56;104.61;8141.85;46.00;107.71;-845.39;136714

@@ -1,0 +1,17 @@
+charakter;spezialisierung;level;premium;versuche;fehlbisse;ausschlitzer;schnurbrueche;gelandet;zielfisch_treffer;beifang;trophies;supertrophies;fischmarkt_s;cafe_s;shop_ausruestung_s;koeder_s;reparatur_s;reingewinn_s;xp
+L1_Pose_NoPrem;Posenangler;1;false;400;0;26;3;371;9;362;43;0;3320.94;132.54;50.00;100.00;66.78;3236.70;33206
+L1_Pose_Prem;Posenangler;1;true;400;0;19;2;379;6;373;37;2;5011.68;131.40;45.00;92.00;61.39;4944.69;58625
+L1_Grund_NoPrem;Grundangler;1;false;400;40;23;1;336;8;328;32;2;2402.20;77.78;1703.30;100.00;60.48;616.20;32171
+L1_Grund_Prem;Grundangler;1;true;400;40;26;4;330;7;323;32;0;3087.73;89.45;1532.97;92.00;53.46;1498.75;49981
+L1_Spin_NoPrem;Spinnangler;1;false;400;0;34;28;338;18;320;20;4;6762.76;51.46;814.30;0.00;60.84;5939.08;70765
+L1_Spin_Prem;Spinnangler;1;true;400;0;31;31;338;15;323;35;1;11228.90;103.81;732.87;0.00;54.75;10545.09;126088
+L1_Allround_NoPrem;Allrounder;1;false;400;13;35;9;343;11;332;26;3;4291.42;143.05;1797.80;66.25;61.74;2508.68;51717
+L1_Allround_Prem;Allrounder;1;true;400;12;39;14;335;9;326;33;2;5055.26;189.20;1618.02;60.95;54.27;3511.22;69128
+L30_Pose_NoPrem;Posenangler;30;false;400;0;19;0;381;6;375;39;1;4237.11;115.79;5051.40;100.00;121.92;-920.42;54452
+L30_Pose_Prem;Posenangler;30;true;400;0;5;0;395;10;385;31;0;4872.62;146.33;4546.26;92.00;113.76;266.93;77925
+L30_Grund_NoPrem;Grundangler;30;false;400;73;7;0;320;9;311;35;2;3390.39;115.79;5941.70;100.00;102.40;-2637.92;51460
+L30_Grund_Prem;Grundangler;30;true;400;72;10;1;317;9;308;34;5;4151.76;146.33;5347.53;92.00;91.29;-1232.73;70677
+L30_Spin_NoPrem;Spinnangler;30;false;400;0;19;12;369;16;353;26;0;9150.61;38.81;4055.10;0.00;118.08;5016.24;125860
+L30_Spin_Prem;Spinnangler;30;true;400;0;19;11;370;19;351;40;1;13832.03;0.00;3649.59;0.00;106.56;10075.88;197910
+L30_Allround_NoPrem;Allrounder;30;false;400;19;19;4;358;10;348;36;2;7013.36;127.24;13043.10;54.75;114.56;-6071.81;79407
+L30_Allround_Prem;Allrounder;30;true;400;20;14;7;359;12;347;31;1;7246.10;190.96;11738.79;50.60;103.39;-4455.72;123547

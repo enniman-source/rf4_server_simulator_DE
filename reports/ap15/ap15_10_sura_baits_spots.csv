@@ -1,0 +1,40 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Fischstücke (fish_pieces);Grund;674;617;91.5;4.0;3.1;58;13690.51 S.
+Koeder;spoon_2400 (spoon_2400);Spinning;612;543;88.7;4.6;6.4;45;16263.91 S.
+Koeder;Wurm (worm_01);Pose;532;485;91.2;3.6;5.1;41;7681.31 S.
+Koeder;muckworm (muckworm);Grund;479;441;92.1;3.8;4.2;42;4893.70 S.
+Koeder;Blutegel (black_leech);Grund;479;435;90.8;5.6;3.5;48;5395.95 S.
+Koeder;Blutwurm (bloodworm);Pose;462;423;91.6;4.5;3.9;49;5539.80 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;428;384;89.7;2.8;6.1;29;6790.69 S.
+Koeder;Käsewürfel (cheese_cube);Pose;410;376;91.7;5.4;2.9;31;4869.58 S.
+Koeder;shad_2556 (shad_2556);Spinning;321;292;91.0;2.8;6.2;36;10439.92 S.
+Koeder;shad_2571 (shad_2571);Spinning;289;268;92.7;3.1;4.2;31;15746.66 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;289;266;92.0;3.8;3.5;15;4266.43 S.
+Koeder;softplastic_g_1285 (softplastic_g_1285);Spinning;288;262;91.0;3.1;3.5;31;7629.43 S.
+Koeder;Made (maggot);Pose;266;246;92.5;2.3;5.3;24;2638.92 S.
+Koeder;Köcherfliegenlarve (caddisfly);Pose;267;240;89.9;3.4;6.7;25;2901.17 S.
+Koeder;Erbsenbrei (porridge_pea);Grund;213;201;94.4;2.8;2.8;19;2407.60 S.
+Koeder;Maiskörner (corn);Pose;195;182;93.3;2.6;4.1;18;4061.56 S.
+Koeder;Eintagsfliege (mayfly);Pose;196;179;91.3;6.1;2.6;18;3302.73 S.
+Spot;26:94;Rapfen;292;263;6.8;0.0;0.0;30;Beifang 245
+Spot;29:99;Rapfen;292;266;5.3;0.0;0.0;21;Beifang 252
+Spot;32:96;Rapfen;292;270;3.3;0.0;0.0;26;Beifang 261
+Spot;42:62;Rotfeder;292;268;0.0;0.0;0.0;31;Beifang 268
+Spot;46:68;Rotfeder;291;265;1.1;0.0;0.0;20;Beifang 262
+Spot;48:54;Zander;290;266;0.0;0.0;0.0;44;Beifang 266
+Spot;54:80;Zander;289;268;3.7;0.0;0.0;20;Beifang 258
+Spot;58:42;Quappe;288;268;1.5;0.0;0.0;28;Beifang 264
+Spot;62:74;Zander;288;256;3.9;0.0;0.0;31;Beifang 246
+Spot;65:52;Zander;288;261;3.1;0.0;0.0;19;Beifang 253
+Spot;68:48;Zander;289;264;5.3;0.0;0.0;17;Beifang 250
+Spot;72:44;Zander;290;263;4.2;0.0;0.0;23;Beifang 252
+Spot;78:86;Rotfeder;291;275;0.0;0.0;0.0;24;Beifang 275
+Spot;79:34;Marmorkarpfen;292;273;0.4;0.0;0.0;23;Beifang 272
+Spot;81:32;Marmorkarpfen;292;264;0.0;0.0;0.0;30;Beifang 264
+Spot;81:89;Silberkarpfen;292;262;0.0;0.0;0.0;28;Beifang 262
+Spot;82:91;Rotfeder;292;266;0.0;0.0;0.0;22;Beifang 266
+Spot;84:88;Marmorkarpfen;292;262;0.0;0.0;0.0;26;Beifang 262
+Spot;85:36;Marmorkarpfen;292;259;0.0;0.0;0.0;28;Beifang 259
+Spot;Loch_7.5m_Sura_80_50;Scherg;292;263;0.0;0.0;0.0;19;Beifang 263
+Spot;Loch_8m_Sura_95_35;Wels;292;275;0.7;0.0;0.0;23;Beifang 273
+Spot;Grundrauschen_70_50;;292;263;0.0;0.0;0.0;27;Beifang 0

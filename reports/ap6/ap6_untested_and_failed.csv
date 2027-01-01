@@ -1,0 +1,6 @@
+﻿Gewässer;Loc;FishKey;Fisch_DE;Spot;Köder_oder_Rig;Ursache_oder_Status
+Untere Tunguska;下通古斯卡河;-;441:824;plt_cb_cwf14;Haarmontage / Method-Feeder;0 Fänge im Einzelversuch (Filter/Wetter/Tageszeit/Regel)
+Untere Tunguska;下通古斯卡河;-;441:824;boils_op_cm_sl14;Haarmontage / Method-Feeder;0 Fänge im Einzelversuch (Filter/Wetter/Tageszeit/Regel)
+Windenbach;惟有诺克河;burbot;Quappe;82:104 / aktiv;Blinker (spoon);Gesperrt laut Köderregel (Quappe frisst keine Blinker)
+Donez;北顿涅茨河;e_bream;Zope / Güster-Art;aktiv;Kunstköder (lure);Gesperrt laut Köderregel (不吃拟饵)
+Alle Gewässer;-;*;Alle übrigen nicht gesampelten Rig-Köder-Paare;-;z.B. Chod/Hinged Stiff/Sbirolino/Texas/Wacky Einzelnachweis;"Nicht einzeln in der 360er-Stichprobe simuliert; über Regelmatrix ap6_rigs_baits_matrix.csv abgedeckt"

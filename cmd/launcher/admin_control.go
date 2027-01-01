@@ -1,4 +1,4 @@
-﻿package main
+package main
 
 import (
 "context"
@@ -43,6 +43,7 @@ Nickname  string  `json:"nickname"`
 Level     int64   `json:"level"`
 Silver    float64 `json:"silver"`
 Status    string  `json:"status"`
+HasLogin  bool    `json:"has_login"`
 CreatedAt string  `json:"created_at"`
 }
 
@@ -73,9 +74,11 @@ PremDays   *int64   `json:"prem_days"`
 }
 
 type ItemSearchResult struct {
-ItemID string `json:"item_id"`
-NameDE string `json:"name_de"`
-Kind   string `json:"kind"`
+ItemID      string `json:"item_id"`
+NameDE      string `json:"name_de"`
+Kind        string `json:"kind"`
+CategoryTag string `json:"category_tag,omitempty"`
+EventTag    string `json:"event_tag,omitempty"`
 }
 
 var skillGainKeys = []string{
@@ -475,12 +478,12 @@ return err
 }
 
 func (m *Manager) SearchItems(query string, limit int) ([]ItemSearchResult, error) {
-q := strings.ToLower(strings.TrimSpace(query))
-if len(q) < 2 {
+queries := expandSearchQueries(query)
+if len(queries) == 0 || len(queries[0]) < 2 {
 return []ItemSearchResult{}, nil
 }
-if limit <= 0 || limit > 40 {
-limit = 25
+if limit <= 0 || limit > 250 {
+limit = 200
 }
 if !fileExists(m.dbPath) {
 return []ItemSearchResult{}, nil
@@ -494,43 +497,45 @@ defer db.Close()
 deNames := i18n.ItemNames("de")
 enNames := i18n.ItemNames("en")
 
-rows, err := db.Query(`SELECT item_id, COALESCE(kind, '') FROM item_def ORDER BY item_id ASC`)
+rows, err := db.Query(`SELECT item_id, COALESCE(category, 0), COALESCE(kind, ''), COALESCE(brand, ''), COALESCE(attrs_json, '{}') FROM item_def ORDER BY item_id ASC`)
 if err != nil {
 return nil, err
 }
 defer rows.Close()
 
-matches := []ItemSearchResult{}
+type scoredMatch struct {
+res   ItemSearchResult
+score int
+}
+matches := []scoredMatch{}
 for rows.Next() {
-var id, kind string
-if err := rows.Scan(&id, &kind); err != nil {
+var id, kind, brand, attrs string
+var cat int
+if err := rows.Scan(&id, &cat, &kind, &brand, &attrs); err != nil {
 continue
 }
-name := rewardItemLabelDE(id)
-if name == id {
-if n := strings.TrimSpace(deNames[id]); n != "" && !containsCJK(n) {
-name = n
-} else if n := strings.TrimSpace(enNames[id]); n != "" && !containsCJK(n) {
-name = n
-}
-}
-hay := strings.ToLower(id + " " + name + " " + enNames[id] + " " + kind)
-if strings.Contains(hay, q) {
-matches = append(matches, ItemSearchResult{ItemID: id, NameDE: name, Kind: kind})
+name, catTag, evTag, hay := resolveLauncherItemMeta(id, cat, kind, brand, attrs, deNames, enNames)
+if matchesAnySearchQuery(hay, queries) {
+matches = append(matches, scoredMatch{
+res:   ItemSearchResult{ItemID: id, NameDE: name, Kind: kind, CategoryTag: catTag, EventTag: evTag},
+score: itemSearchPriority(name, id, cat, queries),
+})
 }
 }
 sort.Slice(matches, func(i, j int) bool {
-pi := strings.HasPrefix(strings.ToLower(matches[i].NameDE), q) || strings.HasPrefix(strings.ToLower(matches[i].ItemID), q)
-pj := strings.HasPrefix(strings.ToLower(matches[j].NameDE), q) || strings.HasPrefix(strings.ToLower(matches[j].ItemID), q)
-if pi != pj {
-return pi
+if matches[i].score != matches[j].score {
+return matches[i].score > matches[j].score
 }
-return matches[i].NameDE < matches[j].NameDE
+return matches[i].res.NameDE < matches[j].res.NameDE
 })
 if len(matches) > limit {
 matches = matches[:limit]
 }
-return matches, nil
+out := make([]ItemSearchResult, len(matches))
+for i := range matches {
+out[i] = matches[i].res
+}
+return out, nil
 }
 
 func (m *Manager) GrantItem(uid int64, itemID string, qty int64) error {
@@ -604,11 +609,17 @@ return nil, err
 defer db.Close()
 
 rows, err := db.Query(`
-SELECT a.userid, a.username, COALESCE(p.name, a.username), COALESCE(p.level, 1),
-       COALESCE(p.silver, 0), COALESCE(a.status, 'active'), COALESCE(a.created_ts, 0)
+SELECT a.userid, a.username, COALESCE(NULLIF(TRIM(p.name), ''), a.username), COALESCE(p.level, 1),
+       COALESCE(p.silver, 0), COALESCE(a.status, 'active'), 1 AS has_login, COALESCE(a.created_ts, 0)
 FROM gw_account a
 LEFT JOIN profile p ON p.uid = a.userid
-ORDER BY a.userid ASC
+UNION ALL
+SELECT p.uid, COALESCE(NULLIF(TRIM(p.name), ''), printf('uid_%d', p.uid)),
+       COALESCE(NULLIF(TRIM(p.name), ''), printf('uid_%d', p.uid)),
+       COALESCE(p.level, 1), COALESCE(p.silver, 0), 'profile_only', 0 AS has_login, COALESCE(p.created_ts, 0)
+FROM profile p
+WHERE NOT EXISTS (SELECT 1 FROM gw_account a WHERE a.userid = p.uid)
+ORDER BY 1 ASC
 `)
 if err != nil {
 return nil, err
@@ -619,10 +630,12 @@ out := []CharacterAccount{}
 for rows.Next() {
 var c CharacterAccount
 var silverCents int64
+var hasLoginInt int64
 var createdTS float64
-if err := rows.Scan(&c.UID, &c.Username, &c.Nickname, &c.Level, &silverCents, &c.Status, &createdTS); err != nil {
+if err := rows.Scan(&c.UID, &c.Username, &c.Nickname, &c.Level, &silverCents, &c.Status, &hasLoginInt, &createdTS); err != nil {
 continue
 }
+c.HasLogin = hasLoginInt != 0
 c.Silver = round2(float64(silverCents) / 100.0)
 if createdTS > 0 {
 c.CreatedAt = time.Unix(int64(createdTS), 0).Format("02.01.2006")

@@ -1,0 +1,56 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Fischstücke (fish_pieces);Grund;728;679;93.3;3.4;3.3;52;36626.71 S.
+Koeder;spoon_2400 (spoon_2400);Spinning;555;510;91.9;2.9;5.0;58;19086.43 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;557;506;90.8;4.3;4.8;50;19753.74 S.
+Koeder;Blutegel (black_leech);Grund;532;490;92.1;4.5;3.4;42;4237.68 S.
+Koeder;muckworm (muckworm);Grund;533;485;91.0;4.7;4.3;47;3664.22 S.
+Koeder;Blutwurm (bloodworm);Pose;477;442;92.7;3.8;3.6;39;2974.76 S.
+Koeder;Wurm (worm_01);Pose;483;439;90.9;3.5;5.6;40;3928.35 S.
+Koeder;Köcherfliegenlarve (caddisfly);Pose;407;382;93.9;3.2;2.9;45;3511.84 S.
+Koeder;Eintagsfliege (mayfly);Pose;409;380;92.9;2.7;4.2;33;10064.20 S.
+Koeder;Fliegen (fly);Pose;408;375;91.9;3.2;4.9;35;7142.66 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;291;264;90.7;5.8;3.4;26;7735.61 S.
+Koeder;shad_2571 (shad_2571);Spinning;289;262;90.7;3.1;6.2;27;17753.71 S.
+Koeder;shad_2556 (shad_2556);Spinning;268;249;92.9;2.6;4.1;20;9416.63 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;267;230;86.1;6.0;7.5;19;5607.14 S.
+Koeder;Cricket (cricket);Pose;196;187;95.4;2.0;2.6;13;4569.41 S.
+Spot;103:100;Buckellachs;160;147;1.4;0.0;0.0;10;Beifang 145
+Spot;105:100;Bachforelle;160;151;0.7;0.0;0.0;8;Beifang 150
+Spot;106:101;Buckellachs;160;144;0.0;0.0;0.0;15;Beifang 144
+Spot;107:102;Bachforelle;160;150;3.3;0.0;0.0;23;Beifang 145
+Spot;108:104;Buckellachs;160;149;1.3;0.0;0.0;20;Beifang 147
+Spot;112:109;Buckellachs;160;148;4.7;0.0;0.0;18;Beifang 141
+Spot;112:110;Bachforelle;160;147;1.4;0.0;0.0;10;Beifang 145
+Spot;114:113;Buckellachs;160;148;2.7;0.0;0.0;12;Beifang 144
+Spot;116:118;Bachforelle;160;151;0.0;0.0;0.0;11;Beifang 151
+Spot;119:122;Bachforelle;160;151;0.7;0.0;0.0;10;Beifang 150
+Spot;124:126;Buckellachs;160;149;4.0;0.0;0.0;21;Beifang 143
+Spot;141:147;Bachforelle;160;147;1.4;0.0;0.0;13;Beifang 145
+Spot;146:144;Buckellachs;160;139;2.2;0.0;0.0;14;Beifang 136
+Spot;153:142;Arktische Äsche;160;144;0.7;0.0;0.0;10;Beifang 143
+Spot;154:142;Arktische Äsche;160;145;2.1;0.0;0.0;14;Beifang 142
+Spot;158:136;Seesaibling;160;145;0.0;0.0;0.0;13;Beifang 145
+Spot;161:133;Bachforelle;160;147;3.4;0.0;0.0;19;Beifang 142
+Spot;162:134;Ostsibirische Äsche;160;150;0.7;0.0;0.0;16;Beifang 149
+Spot;183:173;Buckellachs;160;142;0.7;0.0;0.0;13;Beifang 141
+Spot;64:112;Quappe;160;146;20.5;0.0;0.0;6;Beifang 116
+Spot;66:109;Sibirischer Sterlet;160;151;0.0;0.0;0.0;17;Beifang 151
+Spot;67:108;Sibirischer Stör;160;146;0.0;0.0;0.0;14;Beifang 146
+Spot;69:104;Quappe;160;145;24.1;0.0;0.0;16;Beifang 110
+Spot;70:95;Hecht;160;151;7.3;0.0;0.0;14;Beifang 140
+Spot;72:98;Quappe;160;146;9.6;0.0;0.0;13;Beifang 132
+Spot;73:160;Tugun;160;152;0.0;0.0;0.0;7;Beifang 152
+Spot;76:154;Tugun;160;139;0.0;0.0;0.0;18;Beifang 139
+Spot;78:104;Arktische Maräne;160;151;0.0;0.0;0.0;15;Beifang 151
+Spot;80:108;Arktische Maräne;160;148;0.0;0.0;0.0;13;Beifang 148
+Spot;82:100;Peledmaräne;160;148;0.0;0.0;0.0;12;Beifang 148
+Spot;84:96;See-Elritze;160;146;4.8;0.0;0.0;17;Beifang 139
+Spot;86:97;Sibirischer Hasel;160;148;6.8;0.0;0.0;11;Beifang 138
+Spot;88:99;Sibirischer Hasel;160;150;2.0;0.0;0.0;18;Beifang 147
+Spot;90:94;Tunguska Rotauge;160;143;1.4;0.0;0.0;15;Beifang 141
+Spot;92:168;Seesaibling;160;141;0.0;0.0;0.0;17;Beifang 141
+Spot;94:91;Ostbrasse;160;146;0.7;0.0;0.0;9;Beifang 145
+Spot;95:173;Dryagin-Saibling;160;148;0.0;0.0;0.0;11;Beifang 148
+Spot;98:98;See-Elritze;160;150;0.0;0.0;0.0;9;Beifang 150
+Spot;Loch_17m_Tunguska_100_100;Taimen;160;147;0.0;0.0;0.0;15;Beifang 147
+Spot;Grundrauschen_90_90;;160;144;0.0;0.0;0.0;9;Beifang 0

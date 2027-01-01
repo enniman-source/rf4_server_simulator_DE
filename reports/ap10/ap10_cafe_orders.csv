@@ -1,0 +1,100 @@
+﻿Spieler;UID;Datum;Level;Gewaesser;Zielfisch;Belohnung_Silber;Status
+Lukas_Pose;11000;2026-01-01;9;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-01-15;16;Moskitosee;c_bleak;22.70;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-01-29;18;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-02-12;19;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-02-26;20;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-03-12;20;Wolchow;c_bleak;21.93;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-03-26;21;Kuori;perch;14.49;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-04-09;21;Alter Festungssee;ruffe;35.56;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-04-23;22;Kuori;perch;19.32;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-05-07;22;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-06-04;23;Windenbach;crucian;5.20;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-06-18;23;Wolchow;s.bream;13.89;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-07-02;23;Alter Festungssee;c.carp;70.83;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-07-16;23;Donez;c_bleak;13.42;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-07-30;24;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-08-13;24;Kuori;a_grayling;61.79;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-08-27;24;Sura;s.bream;13.34;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-09-10;24;Alter Festungssee;c.carp;45.94;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-09-24;25;Wolchow;dreissena;34.19;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-10-08;25;Elk Lake;warm;76.94;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-10-22;25;Kuori;golyan;10.78;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-11-05;25;Sura;s.bream;52.47;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-11-19;25;Alter Festungssee;c.roach;9.80;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-12-03;26;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-12-17;26;Alter Festungssee;c.roach;11.53;Verfuegbar & geprueft
+Lukas_Pose;11000;2026-12-31;26;Kuori;golyan;9.03;Verfuegbar & geprueft
+Markus_Grund;11100;2026-01-01;8;Windenbach;bream;79.23;Verfuegbar & geprueft
+Markus_Grund;11100;2026-01-15;16;Belaja;crucian;34.74;Verfuegbar & geprueft
+Markus_Grund;11100;2026-01-29;18;Windenbach;freshwater_mussel;6.23;Verfuegbar & geprueft
+Markus_Grund;11100;2026-02-12;20;Belaja;freshwater_mussel;11.07;Verfuegbar & geprueft
+Markus_Grund;11100;2026-02-26;20;Windenbach;c_bleak;78.23;Verfuegbar & geprueft
+Markus_Grund;11100;2026-03-12;21;Moskitosee;ruffe;71.61;Verfuegbar & geprueft
+Markus_Grund;11100;2026-04-09;22;Elk Lake;warm;76.94;Verfuegbar & geprueft
+Markus_Grund;11100;2026-05-07;22;Windenbach;bream;89.28;Verfuegbar & geprueft
+Markus_Grund;11100;2026-05-21;23;Wolchow;dace;48.59;Verfuegbar & geprueft
+Markus_Grund;11100;2026-06-04;23;Alter Festungssee;c.roach;10.28;Verfuegbar & geprueft
+Markus_Grund;11100;2026-06-18;23;Donez;c.roach;7.26;Verfuegbar & geprueft
+Markus_Grund;11100;2026-07-02;23;Belaja;wa_bream;48.23;Verfuegbar & geprueft
+Markus_Grund;11100;2026-07-16;24;Donez;c_bleak;13.42;Verfuegbar & geprueft
+Markus_Grund;11100;2026-07-30;24;Windenbach;freshwater_mussel;6.23;Verfuegbar & geprueft
+Markus_Grund;11100;2026-08-27;25;Moskitosee;s.orfe;40.36;Verfuegbar & geprueft
+Markus_Grund;11100;2026-09-10;25;Belaja;crucian;19.93;Verfuegbar & geprueft
+Markus_Grund;11100;2026-09-24;25;Donez;tiulka;48.54;Verfuegbar & geprueft
+Markus_Grund;11100;2026-10-08;25;Windenbach;c.carp;1.47;Verfuegbar & geprueft
+Markus_Grund;11100;2026-11-05;26;Ladogasee;golyan;20.88;Verfuegbar & geprueft
+Markus_Grund;11100;2026-11-19;26;Moskitosee;c_bleak;20.39;Verfuegbar & geprueft
+Markus_Grund;11100;2026-12-03;26;Windenbach;dreissena;17.30;Verfuegbar & geprueft
+Markus_Grund;11100;2026-12-17;26;Belaja;burbot;91.47;Verfuegbar & geprueft
+Markus_Grund;11100;2026-12-31;27;Windenbach;c.carp;1.47;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-01-01;1;Moskitosee;s.orfe;30.40;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-01-15;1;Windenbach;dace;26.49;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-01-29;1;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-02-12;1;Moskitosee;crucian;25.80;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-02-26;1;Windenbach;c_bleak;78.23;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-03-12;1;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-03-26;1;Moskitosee;c.carp;8.24;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-04-09;1;Windenbach;c.carp;1.47;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-04-23;11;Elk Lake;warm;76.94;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-05-07;14;Belaja;burbot;91.47;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-05-21;15;Alter Festungssee;c.carp;64.13;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-06-04;17;Elk Lake;warm;76.94;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-06-18;18;Alter Festungssee;a.sleeper;5.31;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-07-02;19;Alter Festungssee;c.carp;70.83;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-07-16;20;Wolchow;c_bleak;20.54;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-07-30;20;Kuori;c.carp;37.36;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-08-13;20;Alter Festungssee;crucian;5.10;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-08-27;21;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-09-10;21;Wolchow;dace;61.39;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-09-24;21;Kuori;c.carp;37.36;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-10-08;21;Alter Festungssee;crucian;5.49;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-10-22;22;Moskitosee;ruffe;80.36;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-11-05;22;Kuori;perch;89.48;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-11-19;22;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-12-17;22;Windenbach;perch;71.31;Verfuegbar & geprueft
+Jonas_Spin;11200;2026-12-31;22;Wolchow;c_bleak;24.55;Verfuegbar & geprueft
+Tim_Allround;11300;2026-01-01;8;Elk Lake;white_crappie;9.37;Verfuegbar & geprueft
+Tim_Allround;11300;2026-01-15;14;Alter Festungssee;a.sleeper;4.23;Verfuegbar & geprueft
+Tim_Allround;11300;2026-01-29;16;Windenbach;freshwater_mussel;6.23;Verfuegbar & geprueft
+Tim_Allround;11300;2026-02-12;18;Belaja;freshwater_mussel;11.07;Verfuegbar & geprueft
+Tim_Allround;11300;2026-02-26;19;Belaja;freshwater_mussel;11.07;Verfuegbar & geprueft
+Tim_Allround;11300;2026-03-12;20;Windenbach;dreissena;17.91;Verfuegbar & geprueft
+Tim_Allround;11300;2026-03-26;20;Moskitosee;c.carp;8.24;Verfuegbar & geprueft
+Tim_Allround;11300;2026-04-23;21;Belaja;burbot;91.47;Verfuegbar & geprueft
+Tim_Allround;11300;2026-05-07;21;Windenbach;bream;89.28;Verfuegbar & geprueft
+Tim_Allround;11300;2026-05-21;22;Moskitosee;s.orfe;38.94;Verfuegbar & geprueft
+Tim_Allround;11300;2026-06-04;22;Kuori;s.bream;12.53;Verfuegbar & geprueft
+Tim_Allround;11300;2026-06-18;22;Elk Lake;warm;76.94;Verfuegbar & geprueft
+Tim_Allround;11300;2026-07-16;22;Windenbach;perch;68.57;Verfuegbar & geprueft
+Tim_Allround;11300;2026-07-30;22;Wolchow;c_bleak;23.59;Verfuegbar & geprueft
+Tim_Allround;11300;2026-08-13;23;Alter Festungssee;crucian;5.10;Verfuegbar & geprueft
+Tim_Allround;11300;2026-08-27;23;Donez;c_bleak;14.29;Verfuegbar & geprueft
+Tim_Allround;11300;2026-09-10;23;Belaja;crucian;19.93;Verfuegbar & geprueft
+Tim_Allround;11300;2026-09-24;23;Moskitosee;c_bleak;19.86;Verfuegbar & geprueft
+Tim_Allround;11300;2026-10-08;23;Kuori;perch;89.48;Verfuegbar & geprueft
+Tim_Allround;11300;2026-10-22;24;Donez;c.carp;14.21;Verfuegbar & geprueft
+Tim_Allround;11300;2026-11-05;24;Windenbach;dace;26.86;Verfuegbar & geprueft
+Tim_Allround;11300;2026-12-03;24;Moskitosee;crucian;22.24;Verfuegbar & geprueft
+Tim_Allround;11300;2026-12-17;24;Belaja;burbot;91.47;Verfuegbar & geprueft
+Tim_Allround;11300;2026-12-31;24;Donez;c_bleak;15.15;Verfuegbar & geprueft

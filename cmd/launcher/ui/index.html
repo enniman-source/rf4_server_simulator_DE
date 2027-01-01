@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8" />
@@ -18,6 +18,7 @@
     --muted: #a6bbc2;
     --dim: #7f98a1;
     --gold: #d9b980;
+    --accent: #d9b980;
     --gold-dark: #2f2617;
     --teal: #7db9c2;
     --ok-bg: rgba(34, 197, 94, 0.18);
@@ -48,8 +49,12 @@
 
   .app {
     display: grid;
-    grid-template-columns: 248px 1fr;
+    grid-template-columns: 268px 1fr;
     height: 100vh;
+  }
+  @media (max-width: 900px) {
+    html, body { overflow: auto; }
+    .app { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
   }
 
   /* Sidebar */
@@ -167,11 +172,12 @@
     border: 1px solid var(--border-strong);
     background: var(--panel-2);
     color: var(--text);
-    padding: 8px 14px;
-    border-radius: 10px;
-    font-size: 13px; font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px; font-weight: 700;
     cursor: pointer;
-    display: inline-flex; align-items: center; gap: 7px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    line-height: 1.2;
     transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease;
   }
   .btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
@@ -183,6 +189,7 @@
   .btn-play { background: var(--gold-grad); border-color: rgba(229, 201, 148, 0.65); color: var(--gold-dark); box-shadow: 0 4px 14px rgba(217, 185, 128, 0.25); }
   .btn-admin { background: linear-gradient(145deg, #336d7d 0%, #44899b 100%); border-color: rgba(125, 185, 194, 0.45); color: #fff; }
   .btn-soft { background: rgba(255,255,255,0.07); }
+  .btn-save-primary { background: linear-gradient(145deg, #16a34a 0%, #22c55e 100%); border-color: rgba(134, 239, 172, 0.65); color: #fff; box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35); }
 
   .content { flex: 1; overflow-y: auto; padding: 20px 24px 40px; }
   .content::-webkit-scrollbar { width: 9px; }
@@ -703,41 +710,41 @@
   background: rgba(243, 198, 105, 0.12);
   border: 1px solid rgba(243, 198, 105, 0.28);
 }
-select.launcher-select,
-#questCharSelect {
+select.launcher-select {
   appearance: none;
   -webkit-appearance: none;
   background-color: #16222a;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 14px;
+  background-position: right 11px center;
+  background-size: 13px;
   color: #eef3f7;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 10px;
-  padding: 8px 36px 8px 13px;
-  min-width: 245px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 6px 30px 6px 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
   line-height: 1.25;
   cursor: pointer;
   outline: none;
+  text-overflow: ellipsis;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
-select.launcher-select:hover,
-#questCharSelect:hover {
+select.launcher-select:hover {
   background-color: #1c2b35;
   border-color: rgba(243, 198, 105, 0.45);
 }
-select.launcher-select:focus,
-#questCharSelect:focus {
+select.launcher-select:focus {
   border-color: #f3c669;
   box-shadow: 0 0 0 3px rgba(243, 198, 105, 0.16);
 }
-select.launcher-select option,
-#questCharSelect option {
+select.launcher-select option {
   background-color: #131d24;
   color: #eef3f7;
 }
@@ -785,12 +792,15 @@ select.launcher-select option,
 <div class="app">
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-icon">🎣</div>
-      <div>
-        <h1>RF4 Lokal</h1>
-        <small id="dbVersionBadge">Community Edition</small>
+    <div class="brand" style="flex-direction:column;align-items:stretch;gap:6px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="brand-icon">🎣</div>
+        <div style="min-width:0;flex:1;">
+          <div id="brandActiveCharMeta" style="font-size:13px;font-weight:800;color:var(--gold);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Charakter wählen</div>
+          <small id="dbVersionBadge" style="display:block;color:var(--muted);">UID — · Lvl —</small>
+        </div>
       </div>
+      <select class="launcher-select" id="globalCharSelect" aria-label="Aktiver Charakter" title="Aktiven Charakter für den gesamten Launcher wählen" style="width:100%;padding:5px 7px;font-size:12px;"></select>
     </div>
 
     <nav class="nav">
@@ -826,8 +836,8 @@ select.launcher-select option,
         <span id="overallText">Server gestoppt</span>
       </div>
       <div id="hostsChip" class="hosts-chip official">🌐 Prüfe hosts...</div>
-      <div id="topPointsChip" class="points-chip" onclick="switchTab('shop')" title="Angelpunkte-Konto, Spot-Finder-Pass & Belohnungen">🪙 <span id="topPointsVal">0</span> Pkt.</div>
-      <div id="topQuestChip" class="event-chip" onclick="switchTab('quests')" title="Wochen-Questreihe & 30-Tage-Login-Bonus">🎯 Quests &amp; Bonus</div>
+      <div id="topPointsChip" class="points-chip" role="button" tabindex="0" onclick="switchTab('shop')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('shop');}" title="Angelpunkte-Konto, Spot-Finder-Pass & Belohnungen">🪙 <span id="topPointsVal">0</span> Pkt.</div>
+      <div id="topQuestChip" class="event-chip" role="button" tabindex="0" onclick="switchTab('quests')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('quests');}" title="Wochen-Questreihe & 30-Tage-Login-Bonus">🎯 Quests &amp; Bonus</div>
 
       <div class="topbar-actions">
         <button class="btn btn-start" id="btnStart">▶ Server starten</button>
@@ -932,11 +942,19 @@ select.launcher-select option,
           <input type="text" class="search-input" style="min-width:260px;" id="spotSearch" placeholder="🔍 Nach Fischart oder Köder filtern (z.B. Bachforelle, Steinschill, Amur)..." />
           <div style="display:flex;gap:6px;flex-wrap:wrap;" id="methodFilters">
             <button class="water-chip active" data-method="all">Alle Methoden</button>
-            <button class="water-chip" data-method="spin">Spinn / UL</button>
-            <button class="water-chip" data-method="carp">Karpfen / Boilie</button>
-            <button class="water-chip" data-method="predator">Grund / Raubfisch</button>
+            <button class="water-chip" data-method="whip">Stippe (4–8m, ≤12m)</button>
             <button class="water-chip" data-method="float">Pose / Match</button>
-            <button class="water-chip" data-method="coarse">Grund / Pose</button>
+            <button class="water-chip" data-method="bottom">Grundangeln</button>
+            <button class="water-chip" data-method="spin">Spinn / UL</button>
+            <button class="water-chip" data-method="trolling">Boot / Schleppen</button>
+            <button class="water-chip" data-method="jig">Jig-Montage</button>
+            <button class="water-chip" data-method="texas">Texas Rig</button>
+            <button class="water-chip" data-method="deep_hole">Tiefes Loch</button>
+            <button class="water-chip" data-method="carp">Karpfen / Boilie</button>
+            <button class="water-chip" data-method="hair">Haar / Pop-Up</button>
+            <button class="water-chip" data-method="zig">Zig-Rig</button>
+            <button class="water-chip" data-method="maggot">Maggot-Rig</button>
+            <button class="water-chip" data-method="method">Method / Schlaufe</button>
             <button class="water-chip" data-method="marine">Meeresangeln</button>
           </div>
         </div>
@@ -1119,13 +1137,20 @@ select.launcher-select option,
             </div>
             <button class="btn btn-play" id="btnClaimLogin">🎁 Tagesbonus abholen</button>
           </div>
-          <div class="panel-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-  <div><strong>Charakter f?r Quests &amp; Login-Bonus:</strong> <span id="questActiveCharHint" class="muted">Wird geladen?</span></div>
-  <select class="launcher-select" id="questCharSelect" onchange="state.selectedUid=Number(this.value)||0;loadQuests();"></select>
-</div>
 <div class="login-cal-grid" id="loginCalGrid">
             <div class="login-day">Lade Kalender...</div>
           </div>
+        </div>
+
+        <!-- Einfache Tagesquests (2 Aufgaben, 100% Punkte) -->
+        <div class="section-head" style="margin-top:4px;">
+          <div>
+            <h3>☀️ Tagesquests <span class="section-sub" id="dailyQuestDayLbl"></span></h3>
+            <div class="section-sub">Leichte Alltagsaufgaben auf den Startgewässern — geben direkt Angelpunkte für den Shop.</div>
+          </div>
+        </div>
+        <div class="quest-grid" id="dailyQuestsGrid" style="margin-bottom:16px;">
+          <div class="panel-card">Lade Tagesquests...</div>
         </div>
 
         <!-- 3-stufige Wochen-Questreihe -->
@@ -1303,34 +1328,11 @@ select.launcher-select option,
 
           <!-- Spieler-Profil -->
           <div class="panel-card">
-            <h4>👤 Spieler-Profil &amp; Charakter</h4>
-            <div class="form-field" style="margin-bottom:8px;">
-              <label>Spieler auswählen</label>
-              <select id="selPlayer" class="search-input"></select>
-            </div>
-            <div class="cond-bars">
-              <div class="cond-box"><small>Energie</small><strong id="pEnergy">—</strong></div>
-              <div class="cond-box"><small>Gesundheit</small><strong id="pHealth">—</strong></div>
-              <div class="cond-box"><small>Komfort</small><strong id="pComfort">—</strong></div>
-            </div>
-            <div class="form-grid">
-              <div class="form-field"><label>Name</label><input type="text" class="search-input" id="pName" /></div>
-              <div class="form-field"><label>Level (1–60)</label><input type="number" class="search-input" id="pLevel" min="1" max="60" /></div>
-              <div class="form-field"><label>Silber</label><input type="number" class="search-input" id="pSilver" min="0" step="0.01" /></div>
-              <div class="form-field"><label>Gold</label><input type="number" class="search-input" id="pGold" min="0" step="0.01" /></div>
-              <div class="form-field" style="grid-column:1 / -1;">
-                <label>Premium-Status</label>
-                <select class="search-input" id="pMembership">
-                  <option value="0">Kein Premium</option>
-                  <option value="1">30 Tage Premium setzen</option>
-                  <option value="2">Dauerhaft Premium</option>
-                </select>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
-              <button class="btn btn-play" id="btnSavePlayer">💾 Profil speichern</button>
-              <button class="btn btn-start" id="btnRestoreCond">❤️ Zustand 100 %</button>
+            <h4>🎛️ Happy Hour &amp; Charakter-Hinweis</h4>
+            <div class="section-sub" style="margin-bottom:12px;">Profil, Währungen, Level, Zustand und Skills werden zentral im Bereich <strong>Charakter</strong> für den oben links gewählten Charakter bearbeitet.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-soft" id="btnResetHH">⚡ Happy Hour zurücksetzen</button>
+              <button class="btn btn-soft" onclick="switchTab('char')">👤 Zur Charakter-Verwaltung</button>
             </div>
           </div>
         </div>
@@ -1365,16 +1367,16 @@ select.launcher-select option,
       </section>
 
       <!-- TAB 6: SYSTEM & LOGS -->
-            <section class="tab-panel" id="tab-char">
+      <section class="tab-panel" id="tab-char">
         <div class="section-head">
           <div>
             <h3>👤 Charakter-Verwaltung</h3>
-            <div class="section-sub">Währungen, Level, Premium-Laufzeit, Items und Fähigkeiten (0–100 %) direkt bearbeiten.</div>
+            <div class="section-sub">Währungen, Level, Premium-Laufzeit und Fähigkeiten (0–100 %) für den oben links aktiven Charakter bearbeiten.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <select id="charTabPlayer" class="search-input"></select>
-            <button class="btn btn-soft" id="btnCharAll100">⚡ Alle auf 100 %</button>
-            <button class="btn btn-play" id="btnCharSaveSkills">💾 Skills speichern</button>
+            <button class="btn btn-soft" id="btnCharAll100">⚡ Alle Skills auf 100 %</button>
+            <button class="btn btn-soft" id="btnCharRestoreCond">❤️ Zustand 100 %</button>
+            <button class="btn btn-save-primary" id="btnCharSaveAll">💾 Speichern</button>
           </div>
         </div>
         <div class="panel-card" style="margin-bottom:14px;">
@@ -1384,10 +1386,6 @@ select.launcher-select option,
             <div class="form-field"><label>Level (1–60)</label><input type="number" class="search-input" id="charLevel" min="1" max="60" /></div>
             <div class="form-field"><label>Premium-Tage (0 = aus)</label><input type="number" class="search-input" id="charPremDays" min="0" /></div>
             <div class="form-field"><label>Offene Skillpunkte (Bonus)</label><input type="number" class="search-input" id="charSkillBonus" min="0" step="1" /><div class="section-sub" id="charSkillNodeInfo" style="margin-top:4px;">1:1-Anzeige im Spiel (Offset 140 wird im Backend verrechnet · skill_node: 430 Pkt.)</div></div>
-          </div>
-          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-play" id="btnCharSaveProfile">💾 Profil speichern</button>
-            <button class="btn btn-start" id="btnCharRestoreCond">❤️ Zustand 100 %</button>
           </div>
         </div>
         <div class="panel-card">
@@ -1460,7 +1458,7 @@ select.launcher-select option,
 <div class="toast" id="toast"></div>
 
 <!-- Modal: Charaktere & Neuer Level-1-Charakter -->
-<div id="charModalBackdrop" style="display:none;position:fixed;inset:0;background:rgba(6,12,16,.76);backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center;padding:18px;">
+<div id="charModalBackdrop" role="dialog" aria-modal="true" aria-label="Neuer Level-1-Charakter" style="display:none;position:fixed;inset:0;background:rgba(6,12,16,.76);backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center;padding:18px;">
   <div style="background:#17252c;border:1px solid rgba(255,255,255,.14);border-radius:16px;max-width:560px;width:100%;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.55);max-height:90vh;overflow-y:auto;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
       <div>
@@ -1582,9 +1580,17 @@ function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+function spotSelectionId(s) {
+  if (!s || s.locked) return '';
+  return [s.loc || '', s.fish_key || '', s.method_code || '', s.stand_hud || '', s.target_x ?? '', s.target_z ?? ''].join('|');
+}
+
 function renderSpotCard(s) {
   const timeBadge = s.active_time ? `<span class="bait-chip" style="border-color:rgba(217,185,128,.45);color:#f3d79e;">🌙 ${esc(s.active_time)}</span>` : '';
   const freeBadge = s.is_free_tip ? `<span class="free-tip-badge">✨ Gratis-Tipp</span>` : '';
+  const suitBadges = (!s.locked && s.suitable_labels && s.suitable_labels.length)
+    ? s.suitable_labels.filter(l => l !== s.method_code).slice(0, 4).map(l => `<span class="bait-chip" style="border-color:rgba(125,185,194,.35);color:#bfe6ec;">${esc(l)}</span>`).join('')
+    : '';
   if (s.locked) {
     const cost = s.unlock_cost || 30;
     return `
@@ -1614,9 +1620,10 @@ function renderSpotCard(s) {
     : '';
   const dirText = s.direction ? `🧭 ${s.direction}` : `Ziel ${s.target_hud}`;
   const copyText = `${s.water_de} | ${s.fish_de} | Stand ${s.stand_hud} · Richtung ${s.direction || s.target_hud} | ${s.clip_label} | ${s.depth_label}${s.active_time ? ' | Zeit: ' + s.active_time : ''} | Methode: ${s.method} | Köder: ${(s.top_baits||[]).join(', ')}`;
-  const isSel = state.selectedSpotKey && state.selectedSpotKey === s.fish_key && s.loc === state.selectedLoc;
+  const spotId = spotSelectionId(s);
+  const isSel = state.selectedSpotKey && state.selectedSpotKey === spotId && s.loc === state.selectedLoc;
   return `
-    <article class="spot-card${isSel ? ' selected-map' : ''}" data-method="${esc(s.method_code)}" data-fish="${esc(s.fish_key)}" data-loc="${esc(s.loc)}">
+    <article class="spot-card${isSel ? ' selected-map' : ''}" data-method="${esc(s.method_code)}" data-fish="${esc(s.fish_key)}" data-spot-id="${esc(spotId)}" data-loc="${esc(s.loc)}">
       <div class="spot-top">
         <div>
           <div class="spot-water">${esc(s.water_de)} · Lvl ${s.water_level} · ${esc(s.tier_label)}${freeBadge}</div>
@@ -1629,7 +1636,7 @@ function renderSpotCard(s) {
         <div class="coord-cell"><label>Clip / Weite</label><strong>${esc(s.clip_label)}</strong></div>
         <div class="coord-cell"><label>Tiefe</label><strong>${esc(s.depth_label)}</strong></div>
       </div>
-      <div class="bait-list">${timeBadge}${baits}</div>
+      <div class="bait-list">${timeBadge}${suitBadges}${baits}</div>
       ${co}
       <div class="spot-foot">
         <span class="countdown">⏱ ${esc(s.remaining_txt)}</span>
@@ -1641,9 +1648,15 @@ function renderSpotCard(s) {
 }
 
 async function unlockSpotFinderPass(btn) {
+  const uid = requireActiveUID('Spot-Finder-Freischaltung');
+  if (!uid) return;
   if (btn) btn.disabled = true;
   try {
-    const res = await api('/api/spots/unlock_pass', { method: 'POST' });
+    const res = await api('/api/spots/unlock_pass', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ uid })
+    });
     if (res.points) applyPointsUI(res.points);
     toast(res.message || '🔓 Spot-Finder für alle 18 Gewässer freigeschaltet!');
     await loadWaterSpots(state.selectedLoc);
@@ -1817,48 +1830,85 @@ async function refreshStatus() {
 
 // --- WOCHEN-QUESTREIHE & 30-TAGE-LOGIN-BONUS ---
 
+function getActiveUID() {
+  return Number(state.selectedUid) || 0;
+}
+function requireActiveUID(actionLabel) {
+  const uid = getActiveUID();
+  if (uid <= 0) {
+    toast((actionLabel || 'Aktion') + ' blockiert: Bitte zuerst einen gültigen Charakter auswählen.', true);
+    return 0;
+  }
+  return uid;
+}
 function getQuestUID() {
-  const sel = document.getElementById('questCharSelect');
-  if (sel && sel.value) return parseInt(sel.value, 10) || 0;
-  return Number(state.selectedUid || state.uid || 0) || 0;
+  return getActiveUID();
 }
-async function syncQuestCharSelect(accounts, activeUid) {
-  const sel = document.getElementById('questCharSelect');
-  if (!sel) return;
-  let list = Array.isArray(accounts) && accounts.length ? accounts : (state.accounts || []);
-  if (!list.length) {
-    try {
-      const accRes = await api('/api/accounts');
-      list = accRes.accounts || [];
-      state.accounts = list;
-    } catch (_) {}
-  }
-  if (list.length) {
-    sel.innerHTML = list.map(a => {
-      const uid = a.uid ?? a.UID;
-      const name = a.nickname || a.username || a.name || a.Name || ('UID ' + uid);
-      const lvl = a.level ?? a.Level ?? '';
-      return `<option value="${uid}">${esc(name)} (UID ${uid}${lvl ? ', Lvl ' + lvl : ''})</option>`;
-    }).join('');
-  }
-  const target = activeUid || getQuestUID();
-  if (target) sel.value = String(target);
-  const hint = document.getElementById('questActiveCharHint');
-  const opt = sel.options[sel.selectedIndex];
-  if (hint && opt) hint.textContent = opt.textContent;
-}
+async function syncQuestCharSelect() {}
 
 async function loadQuests() {
   try {
-    const qUid = getQuestUID(); const data = await api('/api/quests' + (qUid ? ('?uid=' + encodeURIComponent(qUid)) : ''));
+    const qUid = getQuestUID();
+    const [data, dailyData] = await Promise.all([
+      api('/api/quests' + (qUid ? ('?uid=' + encodeURIComponent(qUid)) : '')),
+      api('/api/quests/daily' + (qUid ? ('?uid=' + encodeURIComponent(qUid)) : '')).catch(() => null),
+    ]);
     if (data.points) applyPointsUI(data.points);
     renderLoginBonus(data.login_bonus);
+    renderDailyQuests(dailyData ? dailyData.daily : null);
     renderWeeklyQuests(data.quests);
     updateQuestBadges(data.quests, data.login_bonus); await syncQuestCharSelect(data.accounts || state.accounts, data.quests?.uid || data.login_bonus?.uid || qUid);
   } catch (e) {
     const g = document.getElementById('questStagesGrid');
     if (g) g.innerHTML = `<div class="panel-card">Fehler beim Laden: ${esc(e.message)}</div>`;
   }
+}
+
+function renderDailyQuests(dq) {
+  const grid = document.getElementById('dailyQuestsGrid');
+  const lbl = document.getElementById('dailyQuestDayLbl');
+  if (!grid || !dq || !dq.quests) return;
+  if (lbl) lbl.textContent = `· ${dq.day_key || ''} (Lvl ${dq.player_level || 1})`;
+  grid.innerHTML = dq.quests.map(q => {
+    const objs = (q.objectives || []).map(o => {
+      const cur = o.current || 0;
+      const pct = o.target > 0 ? Math.min(100, Math.round((cur / o.target) * 100)) : 0;
+      return `<div style="margin-top:6px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;"><span>${esc(o.label_de)}</span><strong>${cur} / ${o.target}</strong></div>
+        <div class="quest-bar"><div class="quest-bar-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+    const btnHtml = q.claimed
+      ? `<span class="badge ok">✅ Abgeholt (${esc(q.claimed_detail || '+' + q.reward_points + ' Pkt.')})</span>`
+      : q.completed
+        ? `<button class="btn btn-play claim-daily-btn" data-daily-idx="${q.index}">🪙 +${q.reward_points} Punkte abholen</button>`
+        : `<span class="badge warn">⏳ +${q.reward_points} Pkt. bei Abschluss</span>`;
+    return `<article class="panel-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span class="badge">${esc(q.tier === 'leicht' ? 'Leicht' : 'Mittel')}</span>
+        <strong style="color:var(--gold);">🪙 +${q.reward_points} Pkt.</strong>
+      </div>
+      <h4 style="margin:6px 0 2px;">${esc(q.title)}</h4>
+      <div class="section-sub">${esc(q.subtitle)}</div>
+      ${objs}
+      <div style="margin-top:10px;">${btnHtml}</div>
+    </article>`;
+  }).join('');
+  grid.querySelectorAll('.claim-daily-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      try {
+        const res = await api('/api/quests/daily/claim', {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ uid: getQuestUID(), index: parseInt(btn.dataset.dailyIdx, 10) })
+        });
+        if (res.points) applyPointsUI(res.points);
+        if (res.daily) renderDailyQuests(res.daily);
+        toast(res.message || 'Tagesquest-Punkte gutgeschrieben!');
+      } catch (err) { toast(err.message, true); btn.disabled = false; }
+    });
+  });
 }
 
 function updateQuestBadges(q, lb) {
@@ -2109,87 +2159,38 @@ async function loadPlayers() {
   try {
     const data = await api('/api/players');
     state.players = data.players || [];
-    const sel = document.getElementById('selPlayer');
-    const prevUID = sel.value;
-    sel.innerHTML = state.players.map(p =>
-      `<option value="${p.uid}">${esc(p.name)} (UID ${p.uid} · Lvl ${p.level} · ${esc(p.last_water_de)})</option>`
-    ).join('');
-    if (prevUID && state.players.some(p => String(p.uid) === prevUID)) {
-      sel.value = prevUID;
-    }
-    fillSelectedPlayer();
   } catch (e) {}
 }
 
 function getSelectedPlayer() {
-  const uid = parseInt(document.getElementById('selPlayer').value, 10);
-  return state.players.find(p => p.uid === uid) || state.players[0];
+  const uid = getActiveUID();
+  if (!uid) return null;
+  return (state.players || []).find(p => Number(p.uid) === uid) || null;
 }
-
-function fillSelectedPlayer() {
-  const p = getSelectedPlayer();
-  if (!p) return;
-  document.getElementById('pEnergy').textContent = p.energy_pct + ' %';
-  document.getElementById('pHealth').textContent = p.health_pct + ' %';
-  document.getElementById('pComfort').textContent = p.comfort_pct + ' %';
-  document.getElementById('pName').value = p.name;
-  document.getElementById('pLevel').value = p.level;
-  document.getElementById('pSilver').value = p.silver.toFixed(2);
-  document.getElementById('pGold').value = p.gold.toFixed(2);
-  document.getElementById('pMembership').value = String(p.membership);
-}
-document.getElementById('selPlayer').addEventListener('change', fillSelectedPlayer);
-
-document.getElementById('btnSavePlayer').addEventListener('click', async () => {
-  const p = getSelectedPlayer();
-  if (!p) return;
-  try {
-    const res = await api('/api/players/update', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        uid: p.uid,
-        name: document.getElementById('pName').value.trim(),
-        level: parseInt(document.getElementById('pLevel').value, 10),
-        silver: parseFloat(document.getElementById('pSilver').value),
-        gold: parseFloat(document.getElementById('pGold').value),
-        membership: parseInt(document.getElementById('pMembership').value, 10),
-        prem_days: 30
-      })
-    });
-    state.players = res.players || state.players;
-    fillSelectedPlayer();
-    toast('Spielerprofil gespeichert & live aktualisiert!');
-  } catch (e) { toast(e.message, true); }
-});
-
-document.getElementById('btnRestoreCond').addEventListener('click', async () => {
-  const p = getSelectedPlayer();
-  if (!p) return;
-  try {
-    const res = await api('/api/players/restore_condition', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ uid: p.uid })
-    });
-    state.players = res.players || state.players;
-    fillSelectedPlayer();
-    toast('Energie, Gesundheit & Komfort auf 100 % aufgefüllt!');
-  } catch (e) { toast(e.message, true); }
-});
 
 document.getElementById('btnResetHH').addEventListener('click', async () => {
-  const p = getSelectedPlayer();
-  if (!p) return;
+  const uid = requireActiveUID('Happy-Hour-Reset');
+  if (!uid) return;
   try {
     await api('/api/players/happy_hour_reset', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ uid: p.uid })
+      body: JSON.stringify({ uid })
     });
     toast('Happy Hour für heute zurückgesetzt!');
   } catch (e) { toast(e.message, true); }
 });
+
+function renderItemSearchBadges(it) {
+  let out = '';
+  if (it.category_tag) {
+    out += `<span class="nav-pill soft" style="margin-left:6px;font-size:10.5px;">${esc(it.category_tag)}</span>`;
+  }
+  if (it.event_tag) {
+    out += `<span class="nav-pill" style="margin-left:5px;font-size:10.5px;background:rgba(34,197,94,0.18);border-color:rgba(134,239,172,0.45);color:#86efac;">✓ ${esc(it.event_tag)}</span>`;
+  }
+  return out;
+}
 
 async function searchItems() {
   const q = document.getElementById('itemSearchInput').value.trim();
@@ -2208,7 +2209,7 @@ async function searchItems() {
     }
     box.innerHTML = list.map(it => `
       <div class="item-row">
-        <div><strong>${esc(it.name_de)}</strong> <span style="color:var(--dim);">(${esc(it.item_id)})</span></div>
+        <div><strong>${esc(it.name_de)}</strong>${renderItemSearchBadges(it)} <span style="color:var(--dim);font-size:11.5px;">(${esc(it.item_id)})</span></div>
         <button class="btn btn-play" style="padding:4px 10px;font-size:12px;" data-grant-id="${esc(it.item_id)}" data-grant-name="${esc(it.name_de)}">📦 Senden</button>
       </div>
     `).join('');
@@ -2219,16 +2220,16 @@ async function searchItems() {
 }
 
 async function grantItemToSelected(itemID, itemName) {
-  const p = getSelectedPlayer();
-  if (!p) { toast('Kein Spielerprofil gefunden.', true); return; }
+  const uid = requireActiveUID('Item-Versand');
+  if (!uid) return;
   const qty = parseInt(document.getElementById('itemGrantQty').value, 10) || 1;
   try {
     await api('/api/players/grant', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({ uid: p.uid, item_id: itemID, qty })
+      body: JSON.stringify({ uid, item_id: itemID, qty })
     });
-    toast(`Gesendet: ${itemName} ×${qty} an ${p.name}!`);
+    toast(`Gesendet: ${itemName} ×${qty} an UID ${uid}!`);
   } catch (e) { toast(e.message, true); }
 }
 
@@ -2239,7 +2240,8 @@ document.getElementById('btnRefreshControl').addEventListener('click', () => { l
 // --- SPOTS, CATCHES, LOGS ---
 async function loadFeatured() {
   try {
-    const data = await api('/api/spots/featured?shuffle=' + state.shuffle);
+    const qUid = getQuestUID();
+    const data = await api('/api/spots/featured?shuffle=' + state.shuffle + (qUid ? '&uid=' + encodeURIComponent(qUid) : ''));
     document.getElementById('featuredTime').textContent = '· Stand ' + (data.updated_at || '');
     const grid = document.getElementById('featuredGrid');
     if (!data.spots || !data.spots.length) {
@@ -2272,9 +2274,10 @@ async function loadWaterSpots(loc) {
   const grid = document.getElementById('waterSpotsGrid');
   grid.innerHTML = '<div class="panel-card">Berechne aktive Spots...</div>';
   try {
-    const data = await api('/api/spots/water?loc=' + encodeURIComponent(loc));
+    const qUid = getQuestUID();
+    const data = await api('/api/spots/water?loc=' + encodeURIComponent(loc) + (qUid ? '&uid=' + encodeURIComponent(qUid) : ''));
     state.waterData = data;
-    state.selectedSpotKey = (data.spots && data.spots.length && !data.spots[0].locked) ? data.spots[0].fish_key : null;
+    state.selectedSpotKey = (data.spots && data.spots.length && !data.spots[0].locked) ? spotSelectionId(data.spots[0]) : null;
     loadWaterMap(loc);
     document.getElementById('waterTagline').textContent =
       `${data.water.name_de} (ab Level ${data.water.level}) · ${data.water.tagline} · ${data.spot_count} aktive Ziel-Spots`;
@@ -2302,36 +2305,41 @@ async function loadWaterSpots(loc) {
   }
 }
 
+function spotMatchesFilter(s, methodFilter, query) {
+  if (methodFilter !== 'all') {
+    if (!Array.isArray(s.suitable_methods) || s.suitable_methods.length === 0) return false;
+    if (!s.suitable_methods.includes(methodFilter)) return false;
+  }
+  if (!query) return true;
+  const hay = [s.fish_de, s.method, s.tier_label, ...(s.suitable_labels||[]), ...(s.top_baits||[]), ...(s.co_active_fish||[])].join(' ').toLowerCase();
+  return hay.includes(query);
+}
+
 function renderFilteredWaterSpots() {
   const grid = document.getElementById('waterSpotsGrid');
   if (!state.waterData || !state.waterData.spots) return;
   const q = document.getElementById('spotSearch').value.trim().toLowerCase();
-  const list = state.waterData.spots.filter(s => {
-    if (state.methodFilter !== 'all' && s.method_code !== state.methodFilter) return false;
-    if (!q) return true;
-    const hay = [s.fish_de, s.method, s.tier_label, ...(s.top_baits||[]), ...(s.co_active_fish||[])].join(' ').toLowerCase();
-    return hay.includes(q);
-  });
+  const list = state.waterData.spots.filter(s => spotMatchesFilter(s, state.methodFilter, q));
   if (!list.length) {
     grid.innerHTML = '<div class="panel-card">Keine Spots für diesen Filter gefunden.</div>';
     drawSpotMap();
     return;
   }
-  if (!state.selectedSpotKey || !list.some(s => s.fish_key === state.selectedSpotKey)) {
-    state.selectedSpotKey = list[0].locked ? null : list[0].fish_key;
+  if (!state.selectedSpotKey || !list.some(s => spotSelectionId(s) === state.selectedSpotKey)) {
+    state.selectedSpotKey = list[0].locked ? null : spotSelectionId(list[0]);
   }
   grid.innerHTML = list.map(renderSpotCard).join('');
-  grid.querySelectorAll('.spot-card[data-fish]').forEach(card => {
+  grid.querySelectorAll('.spot-card[data-spot-id]').forEach(card => {
     card.addEventListener('click', ev => {
       if (ev.target.closest('button')) return;
-      state.selectedSpotKey = card.dataset.fish;
-      grid.querySelectorAll('.spot-card').forEach(el => el.classList.toggle('selected-map', el.dataset.fish === state.selectedSpotKey));
+      state.selectedSpotKey = card.dataset.spotId;
+      grid.querySelectorAll('.spot-card').forEach(el => el.classList.toggle('selected-map', el.dataset.spotId === state.selectedSpotKey));
       drawSpotMap();
     });
     card.addEventListener('mouseenter', () => {
-      if (state.selectedSpotKey !== card.dataset.fish) {
-        state.selectedSpotKey = card.dataset.fish;
-        grid.querySelectorAll('.spot-card').forEach(el => el.classList.toggle('selected-map', el.dataset.fish === state.selectedSpotKey));
+      if (state.selectedSpotKey !== card.dataset.spotId) {
+        state.selectedSpotKey = card.dataset.spotId;
+        grid.querySelectorAll('.spot-card').forEach(el => el.classList.toggle('selected-map', el.dataset.spotId === state.selectedSpotKey));
         drawSpotMap();
       }
     });
@@ -2418,7 +2426,7 @@ function setSpotMapZoom(nextZoom, pivotPxX, pivotPxY) {
 
 function focusSelectedSpotOnMap() {
   const spots = getFilteredSpotsForMap();
-  const sel = spots.find(s => s.fish_key === state.selectedSpotKey);
+  const sel = spots.find(s => spotSelectionId(s) === state.selectedSpotKey);
   const tr = state.mapLastTransform;
   if (!sel || !tr) {
     setSpotMapZoom(2.4);
@@ -2493,10 +2501,11 @@ document.getElementById('btnMapFocusSpot').addEventListener('click', focusSelect
       if (d < bestD) { bestD = d; best = s; }
     }
     if (best) {
-      state.selectedSpotKey = best.fish_key;
+      const bestId = spotSelectionId(best);
+      state.selectedSpotKey = bestId;
       const grid = document.getElementById('waterSpotsGrid');
       grid.querySelectorAll('.spot-card').forEach(el => {
-        const hit = el.dataset.fish === best.fish_key;
+        const hit = el.dataset.spotId === bestId;
         el.classList.toggle('selected-map', hit);
         if (hit) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
@@ -2508,13 +2517,7 @@ document.getElementById('btnMapFocusSpot').addEventListener('click', focusSelect
 function getFilteredSpotsForMap() {
   if (!state.waterData || !state.waterData.spots) return [];
   const q = document.getElementById('spotSearch').value.trim().toLowerCase();
-  return state.waterData.spots.filter(s => {
-    if (s.locked) return false;
-    if (state.methodFilter !== 'all' && s.method_code !== state.methodFilter) return false;
-    if (!q) return true;
-    const hay = [s.fish_de, s.method, s.tier_label, ...(s.top_baits||[]), ...(s.co_active_fish||[])].join(' ').toLowerCase();
-    return hay.includes(q);
-  });
+  return state.waterData.spots.filter(s => !s.locked && spotMatchesFilter(s, state.methodFilter, q));
 }
 
 function drawSpotMap() {
@@ -2638,7 +2641,7 @@ function drawSpotMap() {
   // Draw all active spot targets
   let sel = null;
   for (const s of spots) {
-    if (s.fish_key === state.selectedSpotKey) sel = s;
+    if (spotSelectionId(s) === state.selectedSpotKey) sel = s;
     const tx = toX(s.target_x), ty = toY(s.target_z);
     if (tx < -10 || tx > W + 10 || ty < -10 || ty > H + 10) continue;
     ctx.beginPath();
@@ -2687,6 +2690,11 @@ function drawSpotMap() {
       ctx.strokeStyle = '#082f22';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(sx, sy, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else {
+      ctx.fillStyle = '#38bdf8';
+      ctx.strokeStyle = '#082f49';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(tx, ty, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
     ctx.restore();
 
@@ -2717,7 +2725,8 @@ document.querySelectorAll('#methodFilters .water-chip').forEach(btn => {
 
 async function loadCatches() {
   try {
-    const data = await api('/api/catches?limit=30');
+    const qUid = getQuestUID();
+    const data = await api('/api/catches?limit=30' + (qUid ? '&uid=' + encodeURIComponent(qUid) : ''));
     state.catchData = data;
     document.getElementById('kpiTotal').textContent = data.total_catches ?? 0;
     document.getElementById('kpiToday').textContent = 'Heute: ' + (data.today_catches ?? 0);
@@ -2906,7 +2915,8 @@ function applyPointsUI(pts) {
 
 async function loadPoints() {
   try {
-    const pts = await api('/api/points');
+    const qUid = getQuestUID();
+    const pts = await api('/api/points' + (qUid ? '?uid=' + encodeURIComponent(qUid) : ''));
     applyPointsUI(pts);
     if (pts.newly_earned > 0) {
       toast(`🪙 +${pts.newly_earned} neue Angelpunkte aus deinen Fängen gutgeschrieben!`);
@@ -2916,7 +2926,8 @@ async function loadPoints() {
 
 async function loadShop() {
   try {
-    const data = await api('/api/shop/bundles');
+    const qUid = getQuestUID();
+    const data = await api('/api/shop/bundles' + (qUid ? '?uid=' + encodeURIComponent(qUid) : ''));
     if (data.points) applyPointsUI(data.points);
     const grid = document.getElementById('shopBundlesGrid');
     const bundles = data.bundles || [];
@@ -2932,12 +2943,14 @@ async function loadShop() {
     `).join('');
     grid.querySelectorAll('.redeem-bundle-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
+        const uid = requireActiveUID('Shop-Einlösung');
+        if (!uid) return;
         btn.disabled = true;
         try {
           const res = await api('/api/shop/redeem_bundle', {
             method: 'POST',
             headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({ bundle_id: btn.dataset.bundle })
+            body: JSON.stringify({ uid, bundle_id: btn.dataset.bundle })
           });
           if (res.points) applyPointsUI(res.points);
           toast(res.message || 'Belohnung eingelöst!');
@@ -2986,19 +2999,21 @@ async function searchShopItems() {
     const qty = Math.max(1, Math.min(20, parseInt(document.getElementById('shopItemQty').value, 10) || 1));
     box.innerHTML = list.map(it => `
       <div class="item-row">
-        <div><strong>${esc(it.name_de)}</strong> <span style="color:var(--dim);">(${esc(it.item_id)})</span></div>
+        <div><strong>${esc(it.name_de)}</strong>${renderItemSearchBadges(it)} <span style="color:var(--dim);font-size:11.5px;">(${esc(it.item_id)})</span></div>
         <button class="btn btn-play" style="padding:4px 10px;font-size:12px;" data-shop-id="${esc(it.item_id)}" data-shop-cost="${it.cost_points}">🪙 ${it.cost_points * qty} Pkt.</button>
       </div>
     `).join('');
     box.querySelectorAll('button[data-shop-id]').forEach(btn => {
       btn.addEventListener('click', async () => {
+        const uid = requireActiveUID('Wunsch-Item-Kauf');
+        if (!uid) return;
         btn.disabled = true;
         try {
           const curQty = Math.max(1, Math.min(20, parseInt(document.getElementById('shopItemQty').value, 10) || 1));
           const res = await api('/api/shop/redeem_item', {
             method: 'POST',
             headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({ item_id: btn.dataset.shopId, qty: curQty })
+            body: JSON.stringify({ uid, item_id: btn.dataset.shopId, qty: curQty })
           });
           if (res.points) applyPointsUI(res.points);
           toast(res.message || 'Item eingelöst!');
@@ -3244,10 +3259,38 @@ function renderCharListHTML(accounts) {
   `).join('') + '</div>';
 }
 
+function updateBrandActiveCharUI() {
+  const meta = document.getElementById('brandActiveCharMeta');
+  const sub = document.getElementById('dbVersionBadge');
+  const uid = getActiveUID();
+  const acc = (state.accounts || []).find(a => Number(a.uid) === uid);
+  if (!acc) {
+    if (meta) meta.textContent = 'Kein Charakter aktiv';
+    if (sub) sub.textContent = 'UID — · Lvl —';
+    return;
+  }
+  const name = acc.nickname || acc.username || ('UID ' + acc.uid);
+  const loginTag = acc.has_login === false ? ' · Nur Profil' : '';
+  if (meta) meta.textContent = `${name} (Lvl ${acc.level})`;
+  if (sub) sub.textContent = `UID ${acc.uid}${loginTag}`;
+}
+
 async function loadCharacters() {
   try {
     const data = await api('/api/accounts');
     const list = data.accounts || [];
+    state.accounts = list;
+    const gSel = document.getElementById('globalCharSelect');
+    if (gSel) {
+      const exists = list.some(a => Number(a.uid) === Number(state.selectedUid));
+      if (!exists) state.selectedUid = list.length ? (Number(list[0].uid) || 0) : 0;
+      gSel.innerHTML = list.map(a => {
+        const loginTag = a.has_login === false ? ' [Nur Profil]' : '';
+        return `<option value="${a.uid}">${esc(a.nickname || a.username)} (Lvl ${a.level}, UID ${a.uid})${loginTag}</option>`;
+      }).join('');
+      if (state.selectedUid) gSel.value = String(state.selectedUid);
+    }
+    updateBrandActiveCharUI();
     const html = renderCharListHTML(list);
     const mEl = document.getElementById('modalCharList');
     const sEl = document.getElementById('settingsCharList');
@@ -3274,7 +3317,7 @@ function closeCharModal() {
   if (bd) bd.style.display = 'none';
 }
 async function deleteCharacter(uid, label) {
-  if (!confirm(`Charakter "${label}" (UID ${uid}) wirklich KOMPLETT aus der Datenbank löschen?\n\nDas kann nicht rückgängig gemacht werden!`)) {
+  if (!confirm(`Charakter "${label}" (UID ${uid}) wirklich KOMPLETT aus der Datenbank löschen?\n\nGelöscht werden Profil, Inventar, Fänge, Punkte, Quests sowie das Gateway-Login (gw_account & Tokens).\nHinweis: Ein bereits laufender RF4-Client nutzt sein Session-Token bis zum Neustart weiter; ohne Account greift im Lokalmodus bei Bedarf der IP-Fallback.\n\nDas kann nicht rückgängig gemacht werden!`)) {
     return;
   }
   try {
@@ -3283,8 +3326,9 @@ async function deleteCharacter(uid, label) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ uid: Number(uid) })
     });
+    if (Number(state.selectedUid) === Number(uid)) state.selectedUid = 0;
     toast(data.message || 'Charakter gelöscht!');
-    await loadCharacters();
+    await Promise.all([loadCharacters(), loadQuests(), loadPoints(), loadCatches()]);
   } catch (e) {
     toast('Fehler beim Löschen: ' + e.message, true);
   }
@@ -3300,6 +3344,9 @@ document.getElementById('btnCancelCharModal').addEventListener('click', closeCha
 document.getElementById('charModalBackdrop').addEventListener('click', e => {
   if (e.target.id === 'charModalBackdrop') closeCharModal();
 });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeCharModal();
+});
 
 document.getElementById('createCharForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -3307,12 +3354,13 @@ document.getElementById('createCharForm').addEventListener('submit', async e => 
   const username = document.getElementById('newCharUser').value.trim();
   const password = document.getElementById('newCharPass').value;
   const nickname = document.getElementById('newCharNick').value.trim();
+  const angler_type = document.getElementById('newCharAnglerType')?.value || '';
   btn.disabled = true;
   try {
     const res = await api('/api/accounts/create', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ username, password, nickname })
+      body: JSON.stringify({ username, password, nickname, angler_type })
     });
     document.getElementById('newCharUser').value = '';
     document.getElementById('newCharPass').value = '';
@@ -3326,6 +3374,7 @@ document.getElementById('createCharForm').addEventListener('submit', async e => 
     } else {
       await loadCharacters();
     }
+    await Promise.all([loadQuests(), loadPoints()]);
     toast(res.message || 'Neuer Level-1-Charakter erstellt!');
   } catch (err) {
     toast(err.message, true);
@@ -3384,34 +3433,35 @@ window.addEventListener('pagehide', () => {
   setInterval(loadQuests, 18000);
 })();
 async function loadCharTab() {
-  const data = await api('/api/players');
-  state.players = data.players || [];
-  const sel = document.getElementById('charTabPlayer');
-  if (!sel) return;
-  const prev = sel.value;
-  sel.innerHTML = state.players.map(p => `<option value="${p.uid}">${esc(p.name)} (UID ${p.uid} · Lvl ${p.level})</option>`).join('');
-  if (prev && state.players.some(p => String(p.uid) === prev)) sel.value = prev;
-  const p = state.players.find(x => String(x.uid) === sel.value) || state.players[0];
-  if (!p) return;
-  document.getElementById('charSilver').value = Number(p.silver || 0).toFixed(2);
-  document.getElementById('charGold').value = Number(p.gold || 0).toFixed(2);
-  document.getElementById('charLevel').value = p.level || 1;
-  document.getElementById('charPremDays').value = p.membership === 2 ? 9999 : (p.membership === 1 ? 30 : 0);
-  const sData = await api('/api/players/skills?uid=' + p.uid);
-  const sb = document.getElementById('charSkillBonus'); if (sb) sb.value = Number(sData.skill_bonus || 0);
-  const grid = document.getElementById('charSkillsGrid');
-  grid.innerHTML = (sData.skills || []).map(s => `
-    <div class="form-field">
-      <label>${esc(s.label)}: <span id="skVal_${s.skill_id}">${Number(s.points || 0).toFixed(1)}</span>%</label>
-      <input type="range" min="0" max="100" step="0.5" value="${Number(s.points || 0)}" data-skill-id="${s.skill_id}" class="char-skill-slider" style="width:100%;accent-color:var(--gold);" />
-    </div>
-  `).join('');
-  grid.querySelectorAll('.char-skill-slider').forEach(sl => {
-    sl.addEventListener('input', () => {
-      const lbl = document.getElementById('skVal_' + sl.dataset.skillId);
-      if (lbl) lbl.textContent = Number(sl.value).toFixed(1);
+  try {
+    const uid = getActiveUID();
+    if (!uid) return;
+    const data = await api('/api/players');
+    state.players = data.players || [];
+    const p = state.players.find(x => Number(x.uid) === uid);
+    if (!p) return;
+    document.getElementById('charSilver').value = Number(p.silver || 0).toFixed(2);
+    document.getElementById('charGold').value = Number(p.gold || 0).toFixed(2);
+    document.getElementById('charLevel').value = p.level || 1;
+    document.getElementById('charPremDays').value = p.membership === 2 ? 9999 : (p.membership === 1 ? 30 : 0);
+    const sData = await api('/api/players/skills?uid=' + p.uid);
+    const sb = document.getElementById('charSkillBonus'); if (sb) sb.value = Number(sData.skill_bonus || 0);
+    const grid = document.getElementById('charSkillsGrid');
+    grid.innerHTML = (sData.skills || []).map(s => `
+      <div class="form-field">
+        <label>${esc(s.label)}: <span id="skVal_${s.skill_id}">${Number(s.points || 0).toFixed(1)}</span>%</label>
+        <input type="range" min="0" max="100" step="0.5" value="${Number(s.points || 0)}" data-skill-id="${s.skill_id}" class="char-skill-slider" style="width:100%;accent-color:var(--gold);" />
+      </div>
+    `).join('');
+    grid.querySelectorAll('.char-skill-slider').forEach(sl => {
+      sl.addEventListener('input', () => {
+        const lbl = document.getElementById('skVal_' + sl.dataset.skillId);
+        if (lbl) lbl.textContent = Number(sl.value).toFixed(1);
+      });
     });
-  });
+  } catch (err) {
+    toast('Fehler beim Laden der Charakterdaten: ' + err.message, true);
+  }
 }
 document.addEventListener('click', async e => {
   if (e.target.id === 'btnCharAll100') {
@@ -3421,41 +3471,73 @@ document.addEventListener('click', async e => {
       if (lbl) lbl.textContent = '100.0';
     });
   }
-  if (e.target.id === 'btnCharSaveSkills') {
-    const uid = Number(document.getElementById('charTabPlayer')?.value || 0);
-    const skills = Array.from(document.querySelectorAll('.char-skill-slider')).map(sl => ({
-      skill_id: Number(sl.dataset.skillId),
-      points: Number(sl.value)
-    }));
-    await api('/api/players/skills/save', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ uid, skills, skill_bonus: Number(document.getElementById("charSkillBonus")?.value || 0) }) });
-    toast('Skills gespeichert!');
-  }
-  if (e.target.id === 'btnCharSaveProfile') {
-    const uid = Number(document.getElementById('charTabPlayer')?.value || 0);
-    const premDays = Number(document.getElementById('charPremDays')?.value || 0);
-    const membership = premDays >= 9999 ? 2 : (premDays > 0 ? 1 : 0);
-    await api('/api/players/update', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({
-        uid,
-        level: Number(document.getElementById('charLevel').value),
-        silver: Number(document.getElementById('charSilver').value),
-        gold: Number(document.getElementById('charGold').value),
-        membership,
-        prem_days: membership === 1 ? premDays : 0
-      })
-    });
-    toast('Profil gespeichert!');
-    loadCharTab();
+  if (e.target.id === 'btnCharSaveAll') {
+    const uid = requireActiveUID('Speichern');
+    if (!uid) return;
+    const btn = e.target;
+    btn.disabled = true;
+    try {
+      const premDays = Number(document.getElementById('charPremDays')?.value || 0);
+      const membership = premDays >= 9999 ? 2 : (premDays > 0 ? 1 : 0);
+      await api('/api/players/update', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          uid,
+          level: Number(document.getElementById('charLevel').value),
+          silver: Number(document.getElementById('charSilver').value),
+          gold: Number(document.getElementById('charGold').value),
+          membership,
+          prem_days: membership === 1 ? premDays : 0
+        })
+      });
+      const skills = Array.from(document.querySelectorAll('.char-skill-slider')).map(sl => ({
+        skill_id: Number(sl.dataset.skillId),
+        points: Number(sl.value)
+      }));
+      await api('/api/players/skills/save', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ uid, skills, skill_bonus: Number(document.getElementById('charSkillBonus')?.value || 0) })
+      });
+      toast('Profil & Skills gespeichert!');
+      await Promise.all([loadCharacters(), loadCharTab(), loadPoints()]);
+    } catch (err) {
+      toast('Fehler beim Speichern: ' + err.message, true);
+    }
+    btn.disabled = false;
   }
   if (e.target.id === 'btnCharRestoreCond') {
-    const uid = Number(document.getElementById('charTabPlayer')?.value || 0);
-    await api('/api/players/restore_condition', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ uid }) });
-    toast('Zustand auf 100 % gesetzt!');
+    const uid = requireActiveUID('Zustand wiederherstellen');
+    if (!uid) return;
+    const btn = e.target;
+    btn.disabled = true;
+    try {
+      await api('/api/players/restore_condition', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ uid }) });
+      toast('Zustand auf 100 % gesetzt!');
+    } catch (err) {
+      toast('Fehler beim Wiederherstellen: ' + err.message, true);
+    }
+    btn.disabled = false;
   }
 });
-document.addEventListener('change', e => { if (e.target.id === 'charTabPlayer') loadCharTab(); });
+function selectCharacterUID(rawUid) {
+  const nextUid = Number(rawUid) || 0;
+  state.selectedUid = nextUid;
+  updateBrandActiveCharUI();
+  loadQuests();
+  loadPoints();
+  loadFeatured();
+  loadCatches();
+  if (state.selectedLoc) loadWaterSpots(state.selectedLoc);
+  if (state.tab === 'shop') loadShop();
+  if (state.tab === 'char') loadCharTab();
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'globalCharSelect') {
+    selectCharacterUID(e.target.value);
+  }
+});
 </script>
 </body>
 </html>

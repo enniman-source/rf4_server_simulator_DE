@@ -1,0 +1,45 @@
+art_id;name_de;ehrenfischer_pflicht;in_loc_fish;gelandet_karriere;gelandet_l30;trophies_gesamt;supertrophies;audit_1000_landed;audit_1000_trophy_pct;status;top_koeder;top_spot
+shemaya;Seelaube;true;true;21;15;4;0;0;0.00;Machbar (L30 Trophy);Eintagsfliege (15);42:98 (10)
+p_sturgeon;Persischer Stör;true;true;0;3;0;0;0;0.00;Selten / 0 Trophies;Fischstücke (3);Grundrauschen_100_100 (1)
+b_herring;Braschnikow-Hering;true;true;1;0;0;0;0;0.00;Selten / 0 Trophies;Wurm (1);64:128 (1)
+c_herring;Kaspi-Maifisch;true;true;5;8;0;0;0;0.00;Selten / 0 Trophies;Eintagsfliege (8);51:138 (5)
+wfish;Weißlachs;true;true;18;29;2;0;0;0.00;Machbar (Karriere Trophy);shad_2571 (18);88:112 (10)
+buffalo;Großmäuliger Büffelfisch;true;true;14;28;7;1;1;0.00;Machbar (L30 Trophy);Maiskörner (33);60:133 (4)
+k_herring;Kaspischer Schwarzrücken-Hering;true;true;28;28;2;0;16;0.00;Machbar (L30 Trophy);spoon_2400 (21);141:97 (11)
+bl_buffalo;Schwarzer Büffelfisch;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+w_catfish;Wels;true;true;6;8;0;0;0;0.00;Selten / 0 Trophies;spoon_2400 (4);132:115 (4)
+common_carp;Wildkarpfen;true;true;34;112;21;2;49;4.08;Machbar (L30 Trophy);boils_cb_bg20 (63);36:106 (13)
+bh_carp;Marmorkarpfen;true;true;0;1;0;0;0;0.00;Selten / 0 Trophies;Käsewürfel (1);144:101 (1)
+k_salmon;Kaspische Forelle;true;true;1;2;0;0;0;0.00;Selten / 0 Trophies;shad_2571 (2);42:98 (1)
+kutum;Kutum;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+beluga;Beluga-Stör;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+st_sturgeon;Scherg;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+sterlet;Sterlet;true;true;1;5;0;0;5;20.00;Selten / 0 Trophies;Blutegel (4);100:57 (3)
+e_bream;Ostbrasse;true;true;11;0;0;0;0;0.00;Selten / 0 Trophies;Wurm (8);67:108 (2)
+sh_barbel;Aral-Barbe;true;true;10;13;1;0;16;18.75;Machbar (L30 Trophy);Fischstücke (20);100:57 (10)
+stickleback_ss;Südlicher Neunstachliger Stichling;true;true;73;0;6;0;12;25.00;Machbar (Karriere Trophy);Wurm (40);122:27 (5)
+osetr_ship;Glatt-Stör;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+s_carp;Silberkarpfen;true;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+asp;Rapfen;true;true;161;235;41;2;55;20.00;Machbar (L30 Trophy);shad_2571 (166);90:74 (17)
+g_carp;Weißer Amur;true;true;23;89;6;0;13;0.00;Machbar (L30 Trophy);Maiskörner (53);141:98 (8)
+c_lamprey;Kaspineunauge;false;true;0;0;0;0;0;0.00;Blockiert (0%);-;-
+r_sturgeon;Russischer Stör;true;true;0;1;1;0;0;0.00;Machbar (L30 Trophy);Fischstücke (1);Loch_15m_Achtuba_80_80 (1)
+burbot;Quappe;true;true;3;1;1;0;0;0.00;Machbar (Karriere Trophy);softplastic_m_1333 (2);74:92 (2)
+e.chub;Döbel;false;true;124;207;26;1;9;11.11;Machbar (L30 Trophy);Cricket (89);78:88 (12)
+e.pikeperch;Zander;true;true;16;24;2;0;0;0.00;Machbar (L30 Trophy);shad_2571 (12);42:98 (12)
+freshwater_mussel;Flussmuschel;false;true;50;22;6;0;2;0.00;Machbar (L30 Trophy);muckworm (36);60:133 (4)
+sabrefish;Sichling;true;true;4;3;0;0;5;20.00;Selten / 0 Trophies;Eintagsfliege (3);64:128 (3)
+c.roach;Rotauge;false;true;98;91;23;6;21;9.52;Machbar (L30 Trophy);muckworm (50);64:128 (12)
+crucian;Giebel;false;true;117;89;18;0;26;11.54;Machbar (L30 Trophy);Maiskörner (122);51:85 (14)
+n.pike;Hecht;true;true;43;56;9;1;0;0.00;Machbar (L30 Trophy);shad_2571 (23);64:128 (22)
+rudd;Rotfeder;true;true;38;30;3;0;6;0.00;Machbar (L30 Trophy);Eintagsfliege (16);42:98 (8)
+s.orfe;Aland;true;true;254;302;57;7;166;6.63;Machbar (L30 Trophy);spinnerbaits_2228 (173);42:98 (22)
+vjun;Schlammpeitzger;true;true;135;68;21;0;5;0.00;Machbar (L30 Trophy);Blutegel (129);78:88 (10)
+w_catfish_a;Albino-Wels;false;true;2;36;0;0;1;0.00;Selten / 0 Trophies;Fischstücke (38);36:106 (4)
+c_bleak;Laube;true;false;13;1;2;0;7;14.29;Machbar (Karriere Trophy);Fliegen (6);126:122 (3)
+c_nase;Nase;true;false;0;0;0;0;0;0.00;Blockiert (0%);-;-
+vobla;Wobla;true;false;76;24;14;2;2;0.00;Machbar (L30 Trophy);Blutegel (53);101:57 (6)
+wa_bream;Zobel;true;false;11;4;3;0;0;0.00;Machbar (L30 Trophy);Wurm (5);64:128 (6)
+b_bream;Zope;true;false;4;1;1;0;57;14.04;Machbar (Karriere Trophy);muckworm (3);100:57 (3)
+ruffe;Kaulbarsch;true;false;107;70;20;1;1;0.00;Machbar (L30 Trophy);Blutegel (94);104:59 (10)
+dace;Hasel;true;false;37;40;6;2;19;5.26;Machbar (L30 Trophy);Fliegen (23);126:122 (6)

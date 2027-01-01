@@ -1,0 +1,90 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Maiskörner (corn);Pose;619;567;91.6;3.9;4.5;33;6268.00 S.
+Koeder;spoon_2400 (spoon_2400);Spinning;556;498;89.6;4.1;5.0;46;16327.09 S.
+Koeder;muckworm (muckworm);Grund;479;446;93.1;4.0;2.9;45;4729.10 S.
+Koeder;Wurm (worm_01);Pose;478;426;89.1;3.6;7.3;50;4934.76 S.
+Koeder;Fischstücke (fish_pieces);Grund;478;425;88.9;4.6;4.6;31;7215.25 S.
+Koeder;Käsewürfel (cheese_cube);Pose;409;379;92.7;3.9;3.4;42;6516.99 S.
+Koeder;Blutwurm (bloodworm);Pose;409;376;91.9;4.6;3.4;57;6484.10 S.
+Koeder;softplastic_g_1285 (softplastic_g_1285);Spinning;291;266;91.4;3.1;4.5;26;8576.98 S.
+Koeder;shad_2571 (shad_2571);Spinning;289;262;90.7;4.5;4.8;23;13578.28 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;289;262;90.7;4.2;4.2;25;6767.75 S.
+Koeder;shad_2556 (shad_2556);Spinning;268;242;90.3;3.4;6.3;25;8637.95 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;267;235;88.0;3.0;7.1;32;10266.52 S.
+Koeder;Erbsenbrei (porridge_pea);Grund;266;235;88.3;6.0;5.6;21;1327.29 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;267;225;84.3;7.9;6.4;14;6618.35 S.
+Koeder;Fliegen (fly);Pose;217;203;93.5;1.8;4.6;24;3725.65 S.
+Koeder;Blutegel (black_leech);Grund;214;201;93.9;3.3;2.8;20;1807.56 S.
+Koeder;Made (maggot);Pose;212;191;90.1;2.4;7.5;15;2652.19 S.
+Koeder;Köcherfliegenlarve (caddisfly);Pose;196;184;93.9;2.6;3.6;18;2595.79 S.
+Koeder;Eintagsfliege (mayfly);Pose;196;180;91.8;5.6;2.6;21;3820.13 S.
+Spot;100:95;Atlantischer Lachs;85;78;0.0;0.0;0.0;10;Beifang 78
+Spot;102:114;Atlantischer Lachs;84;78;0.0;0.0;0.0;7;Beifang 78
+Spot;106:118;Atlantischer Lachs;83;73;0.0;0.0;0.0;3;Beifang 73
+Spot;108:96;Atlantischer Lachs;82;75;0.0;0.0;0.0;11;Beifang 75
+Spot;109:90;Flusskrebs;81;72;4.2;0.0;0.0;6;Beifang 69
+Spot;111:126;Flusskrebs;80;78;3.8;0.0;0.0;5;Beifang 75
+Spot;112:102;Rotauge;80;69;2.9;0.0;0.0;10;Beifang 67
+Spot;115:108;Rapfen;80;72;1.4;0.0;0.0;8;Beifang 71
+Spot;119:112;Zope;80;77;0.0;0.0;0.0;7;Beifang 77
+Spot;121:122;Karausche;80;74;2.7;0.0;0.0;6;Beifang 72
+Spot;124:88;Zope;81;74;0.0;0.0;0.0;8;Beifang 74
+Spot;127:43;Karausche;82;72;5.6;0.0;0.0;11;Beifang 68
+Spot;127:90;Karausche;83;67;6.0;0.0;0.0;9;Beifang 63
+Spot;128:90;Aal;84;79;0.0;0.0;0.0;8;Beifang 79
+Spot;128:91;Aal;85;75;0.0;0.0;0.0;6;Beifang 75
+Spot;129:94;Zope;86;75;0.0;0.0;0.0;6;Beifang 75
+Spot;131:97;Gründling;87;82;2.4;0.0;0.0;7;Beifang 80
+Spot;134:99;Gründling;88;82;4.9;0.0;0.0;5;Beifang 78
+Spot;164:228;Flussbarsch;89;81;13.6;0.0;0.0;7;Beifang 70
+Spot;164:260;Quappe;90;84;3.6;0.0;0.0;7;Beifang 81
+Spot;228:732;Nase;91;77;0.0;0.0;0.0;11;Beifang 77
+Spot;308:516;Flussbarsch;92;83;9.6;0.0;0.0;15;Beifang 75
+Spot;308:580;Nase;93;82;0.0;0.0;0.0;6;Beifang 82
+Spot;332:484;Quappe;94;89;2.2;0.0;0.0;5;Beifang 87
+Spot;332:492;Flussbarsch;95;88;12.5;0.0;0.0;11;Beifang 77
+Spot;355:476;Flussbarsch;96;83;16.9;0.0;0.0;7;Beifang 69
+Spot;356:484;Zwergmaräne;96;88;0.0;0.0;0.0;6;Beifang 88
+Spot;362:487;Brachse;96;87;2.3;0.0;0.0;9;Beifang 85
+Spot;372:312;Brachse;96;88;3.4;0.0;0.0;11;Beifang 85
+Spot;380:316;Brachse;96;80;3.8;0.0;0.0;5;Beifang 77
+Spot;404:690;Flussbarsch;96;88;10.2;0.0;0.0;8;Beifang 79
+Spot;452:500;Nase;96;82;0.0;0.0;0.0;6;Beifang 82
+Spot;460:512;Brachse;96;81;1.2;0.0;0.0;3;Beifang 80
+Spot;466:507;Brachse;96;84;3.6;0.0;0.0;5;Beifang 81
+Spot;484:492;Nase;96;89;0.0;0.0;0.0;9;Beifang 89
+Spot;484:660;Brachse;96;94;4.3;0.0;0.0;11;Beifang 90
+Spot;492:660;Quappe;96;91;5.5;0.0;0.0;4;Beifang 86
+Spot;494:535;Zwergmaräne;96;81;1.2;0.0;0.0;8;Beifang 80
+Spot;496:521;Flussbarsch;96;85;22.4;0.0;0.0;7;Beifang 66
+Spot;500:612;Quappe;96;87;1.1;0.0;0.0;7;Beifang 86
+Spot;512:487;Quappe;96;87;2.3;0.0;0.0;7;Beifang 85
+Spot;524:476;Brachse;96;88;0.0;0.0;0.0;9;Beifang 88
+Spot;530:468;Brachse;96;82;3.7;0.0;0.0;4;Beifang 79
+Spot;532:588;Flussbarsch;96;91;16.5;0.0;0.0;12;Beifang 76
+Spot;545:468;Brachse;96;83;1.2;0.0;0.0;8;Beifang 82
+Spot;548:476;Zwergmaräne;96;90;2.2;0.0;0.0;6;Beifang 88
+Spot;556:499;Quappe;96;87;0.0;0.0;0.0;7;Beifang 87
+Spot;564:100;Zwergmaräne;96;91;0.0;0.0;0.0;13;Beifang 91
+Spot;564:695;Flussbarsch;96;87;11.5;0.0;0.0;5;Beifang 77
+Spot;572:620;Quappe;96;87;2.3;0.0;0.0;8;Beifang 85
+Spot;577:523;Quappe;96;92;3.3;0.0;0.0;8;Beifang 89
+Spot;588:100;Quappe;96;88;2.3;0.0;0.0;10;Beifang 86
+Spot;612:932;Nase;96;87;0.0;0.0;0.0;15;Beifang 87
+Spot;644:461;Flussbarsch;96;87;16.1;0.0;0.0;6;Beifang 73
+Spot;652:460;Quappe;96;83;7.2;0.0;0.0;7;Beifang 77
+Spot;659:476;Nase;96;90;0.0;0.0;0.0;8;Beifang 90
+Spot;665:462;Zwergmaräne;96;92;1.1;0.0;0.0;15;Beifang 91
+Spot;724:124;Brachse;96;83;0.0;0.0;0.0;9;Beifang 83
+Spot;748:684;Brachse;96;88;1.1;0.0;0.0;9;Beifang 87
+Spot;795:520;Nase;96;87;1.1;0.0;0.0;5;Beifang 86
+Spot;820:572;Brachse;95;91;2.2;0.0;0.0;10;Beifang 89
+Spot;88:102;Flusskrebs;94;88;6.8;0.0;0.0;8;Beifang 82
+Spot;92:98;Flusskrebs;93;79;2.5;0.0;0.0;14;Beifang 77
+Spot;94:118;Fluss-Wandermuschel;92;83;0.0;0.0;0.0;7;Beifang 83
+Spot;95:100;Zander;91;78;2.6;0.0;0.0;8;Beifang 76
+Spot;95:110;Aland;90;85;14.1;0.0;0.0;9;Beifang 73
+Spot;97:123;Hecht;89;82;0.0;0.0;0.0;13;Beifang 82
+Spot;98:106;Rapfen;88;83;1.2;0.0;0.0;9;Beifang 82
+Spot;Loch_10m_Staudamm_110_110;Wels;87;79;1.3;0.0;0.0;11;Beifang 78
+Spot;Grundrauschen_90_90;;86;81;0.0;0.0;0.0;7;Beifang 0

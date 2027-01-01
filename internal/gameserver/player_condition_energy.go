@@ -21,8 +21,8 @@ import (
 // 刻度与 308.f0 相同（整条 = 1.0）；置 0 即关闭挖饵体力消耗。
 const tunableBaitDigEnergyCost = "bait_dig_energy_cost"
 
-// defBaitDigEnergyCost 是标定值，不是官服常量：约"连挖 5~6 次见底"。
-const defBaitDigEnergyCost = 0.15
+// defBaitDigEnergyCost: 40% per shovel/scoop action (max 2x in a row from 85%, 3rd blocked).
+const defBaitDigEnergyCost = 0.40
 
 // errEnergyNotEnough 体力不足以支撑本次动作。
 //

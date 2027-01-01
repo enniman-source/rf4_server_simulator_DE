@@ -674,6 +674,19 @@ func (s *Server) biteDelayWithSettings(st *FishState, weather fishingWeather, no
 		return lureBiteDelay(d, bonus.BiteSpeed, capS, cfg.scale)
 	}
 	d := officialPushDelay() * weatherDelay
+	if st != nil && st.HasCastPos {
+		// AP16-5: Leader presentation also subtly paces bite waiting on float/bottom rigs.
+		pushCtx, cancelPush := newDBContext()
+		leader := s.mountedLeaderSpec(pushCtx, s.storedRigComponents(pushCtx, st.GearGuid))
+		cancelPush()
+		if leader.known {
+			if leader.material == 2 && (leader.diameterMM == 0 || leader.diameterMM <= 0.25) {
+				d *= 0.95
+			} else if (leader.material == 3 || leader.material == 4 || leader.diameterMM >= 0.35) && !marineRigType(st.RigType) {
+				d *= 1.10
+			}
+		}
+	}
 	return standardBiteDelay(d, bonus.BiteSpeed, cfg.maxDelay, cfg.scale)
 }
 
@@ -1500,9 +1513,10 @@ func (s *Server) rollFishForRig(ctx context.Context, uid int64, gearGUID, loc, b
 		var f5 *proto.Value
 		c.rigType, f5 = s.rigTypeAndObject(ctx, rod)
 		comps = rigCompsOf(f5)
-		if c.rigType == rigTypeBottomFixedZigRig && comps != nil {
-			if lenCM := s.mountedLeaderLengthCM(ctx, comps); lenCM > 0 {
-				c.zigLeaderCM = lenCM
+		if comps != nil {
+			c.leader = s.mountedLeaderSpec(ctx, comps)
+			if c.rigType == rigTypeBottomFixedZigRig && c.leader.lengthCM > 0 {
+				c.zigLeaderCM = c.leader.lengthCM
 			}
 		}
 	}
@@ -1778,6 +1792,16 @@ func (s *Server) rollFishFromDBWithRules(loc, bait string, gearCapKg float64, bo
 	if !r.applyBaitRules() {
 		return nil
 	}
+	if r.c.loc == "level_012_north_sea" || r.statLoc == "挪威海" {
+		r.keys, r.wts = northSeaRigAndDepthFilter(r.c, r.keys, r.wts)
+		if len(r.keys) == 0 {
+			r.markEmpty("挪威海钓组/水深过滤")
+			if r.c.gateBlocked != nil {
+				*r.c.gateBlocked = true
+			}
+			return nil
+		}
+	}
 	if !r.applyEnvironment(cctx) {
 		return nil
 	}
@@ -1939,6 +1963,77 @@ func (r *dbFishRoll) applyGates(cctx context.Context) bool {
 	return true
 }
 
+func northSeaRigAndDepthFilter(c fishRollContext, keys []string, wts []float64) ([]string, []float64) {
+	// 淡水路亚（rig_type = 5: 亮片/旋转亮片/米诺等）在挪威海禁钓
+	if c.rigType == 5 && c.query == nil {
+		return nil, nil
+	}
+	if !c.hasPos || c.forcedSpecies != "" {
+		return keys, wts
+	}
+	var waterM float64
+	isBank := false
+	if c.runtime != nil && c.runtime.guideKnown && c.runtime.guideSpot > 0 {
+		waterM = float64(c.runtime.guideSpot)
+		isBank = true
+	} else if c.runtime != nil && c.runtime.zoneKnown && c.runtime.zone > 0 {
+		waterM = float64(c.runtime.zone)
+	} else if c.spot > 0 {
+		waterM = float64(c.spot)
+	}
+	var fishDepthM float64
+	if c.depthCM > 0 {
+		fishDepthM = float64(c.depthCM) / 100.0
+	} else if c.marineLayerKnown && waterM > 0 {
+		fishDepthM = normalizeWaterLayer(c.marineLayer) * waterM
+	} else if c.lureLayer > 0 && waterM > 0 {
+		fishDepthM = normalizeWaterLayer(c.lureLayer) * waterM
+	}
+	if waterM <= 0 || fishDepthM <= 0 {
+		return keys, wts
+	}
+
+	openWaterShallow := (c.lureAction == "trolling" || (!isBank && waterM >= 100)) && fishDepthM <= 40
+	outKeys := make([]string, 0, len(keys))
+	outWts := make([]float64, 0, len(wts))
+	for i, key := range keys {
+		w := wts[i]
+		if w <= 0 {
+			continue
+		}
+		if openWaterShallow {
+			switch key {
+			case "makrel", "atl_herring", "sardina_p", "s_saurus", "poutassou", "c_squid":
+				w *= 2.5
+			case "coalfish", "pollachius", "lampris_g", "katran":
+				// 保留中上层掠食鱼
+			default:
+				continue
+			}
+		} else {
+			switch key {
+			case "cetorhinus_m", "somniosus_m":
+				if waterM < 120 || fishDepthM < 80 {
+					continue
+				}
+			case "thynnus_t", "x_gladius":
+				if waterM < 75 || fishDepthM < 45 {
+					continue
+				}
+			case "conger", "polyprion", "c_anguineus", "m_molva", "halibut_b", "centroloph_n",
+				"d_zubatka", "ambl_h", "himant_g", "b_scabbardfish", "macrourus_b", "chimaera",
+				"lycodes_e", "lycodes_s":
+				if waterM < 120 || fishDepthM < 80 {
+					continue
+				}
+			}
+		}
+		outKeys = append(outKeys, key)
+		outWts = append(outWts, w)
+	}
+	return outKeys, outWts
+}
+
 func (r *dbFishRoll) applyBaitRules() bool {
 	keys, wts := r.keys, r.wts
 	interests := map[string]float64{}
@@ -1981,6 +2076,7 @@ func (r *dbFishRoll) applyEnvironment(cctx context.Context) bool {
 	// 窝料吸引：把落点格子里那锅料的食性亲和乘到候选权重上。
 	// 关掉 groundbait_enabled 时这里一行都不执行。
 	r.s.applyGroundbaitWeight(cctx, &r.c, keys, wts)
+	r.s.applyAP16BaitAndGoldModifiers(r.c, keys, wts)
 	if !slices.ContainsFunc(wts, func(w float64) bool { return w > 0 }) {
 		r.markEmpty("生态/窝料权重归零")
 		return false
@@ -2117,9 +2213,23 @@ func (r *dbFishRoll) sampleFish(cctx context.Context, bonus fishingSkillBonus) *
 		if r.tiers[key] > 0 {
 			s.log.Info("roll_from_db bait tier hit", "species", key, "weight_g", w, "tier", r.tiers[key])
 		}
+		guideLabel := c.runtime.guideSpotLabel()
+		if !c.runtime.guideKnown && r.statLoc != "挪威海" && c.hasPos {
+			if p, ok := s.fishPaintFor(cctx, r.statLoc)[key]; ok && p.ZoneEnabled && len(p.EffectiveHotspots()) > 0 {
+				ev := evaluateSpotZoneForCast(r.statLoc, key, p, c.x, c.z, c.now, s.waterMaskIndexFor(cctx, r.statLoc), c.onBoat && (c.lureBait || rigTypeLureFamily[c.rigType]))
+				switch ev.zone {
+				case spotZoneCore:
+					guideLabel = fmt.Sprintf("core:%.1fm", ev.distM)
+				case spotZoneEdge:
+					guideLabel = fmt.Sprintf("edge:%.1fm", ev.distM)
+				case spotZoneCold:
+					guideLabel = "cold"
+				}
+			}
+		}
 		s.log.Info("bite landing", "species", key, "x", math.Round(c.x), "z", math.Round(c.z),
 			"grid", fishArea(r.statLoc, c), "zone", zoneHitNote(s.fishZonesFor(cctx, r.statLoc), c),
-			"chart_zone", c.runtime.chartZoneLabel(), "guide_spot", c.runtime.guideSpotLabel())
+			"chart_zone", c.runtime.chartZoneLabel(), "guide_spot", guideLabel)
 		if hunt != nil {
 			s.log.Info("fish hunt stage", "uid", c.uid, "loc", hunt.Loc, "spot", hunt.Spot,
 				"stage", s.fishHuntStageName(huntReady.Mode, huntReady.Stage), "A", roundTo(huntReady.A, 3),
@@ -2259,7 +2369,7 @@ func (s *Server) sampleWeightDB(ctx context.Context, key string, modeMult, scale
 	// 抽样与最终判档必须共用 settleStatics 同一真源，避免鱼档占比失真。
 	if s.tunableF("grade_ratio_enabled", 1) == 1 {
 		ratioLines := s.ratioLinesForRoll(ctx, key, c)
-		if w, ok := s.sampleWeightByGradeRatio(ratioLines, modeMult, scale, capG); ok {
+		if w, ok := s.sampleWeightByGradeRatioWithContext(key, ratioLines, modeMult, scale, capG, c); ok {
 			return w
 		}
 	}
@@ -2377,6 +2487,10 @@ func lureLengthFloorFactor(sizeCM float64) float64 {
 }
 
 func (s *Server) gradeRatioModel(l cachedGradeLines, modeMult, scale, capG float64) (fishGradeRatioModel, bool) {
+	return s.gradeRatioModelWithContext("", l, modeMult, scale, capG, fishRollContext{})
+}
+
+func (s *Server) gradeRatioModelWithContext(key string, l cachedGradeLines, modeMult, scale, capG float64, c fishRollContext) (fishGradeRatioModel, bool) {
 	if s.tunableF("grade_ratio_enabled", 1) != 1 {
 		return fishGradeRatioModel{}, false
 	}
@@ -2457,6 +2571,13 @@ func (s *Server) gradeRatioModel(l cachedGradeLines, modeMult, scale, capG float
 		3: s.tunableF("grade_pct_trophy", 9),
 		4: s.tunableF("grade_pct_super", 0.5),
 	}
+	// Apply rig-specific skill point bonuses (Trophy +0.50 pp/pt, Super-Trophy +0.01 pp/pt,
+	// G1->G2 size shift -2.5%/pt) and gear bonuses in grade_ratio_enabled=1 mode as well!
+	if c.skill.RigSkillLearned > 0 || c.skill.RigGearNodeBonus > 0 || c.skill.CatGearMasteryBonus > 0 {
+		w1, w2, w3, w4 := w[1], w[2], w[3], w[4]
+		s.applyRigSkillAndSpecHuntModifiers(key, c, &w1, &w2, &w3, &w4, false)
+		w[1], w[2], w[3], w[4] = w1, w2, w3, w4
+	}
 	// 合并两档普通鱼，避免把占位档的概率分给奖杯和蓝冠。
 	if noQualifiedBand {
 		w[1] += w[2]
@@ -2490,7 +2611,11 @@ func (s *Server) gradeRatioModel(l cachedGradeLines, modeMult, scale, capG float
 }
 
 func (s *Server) sampleWeightByGradeRatio(l cachedGradeLines, modeMult, scale, capG float64) (int64, bool) {
-	model, handled := s.gradeRatioModel(l, modeMult, scale, capG)
+	return s.sampleWeightByGradeRatioWithContext("", l, modeMult, scale, capG, fishRollContext{})
+}
+
+func (s *Server) sampleWeightByGradeRatioWithContext(key string, l cachedGradeLines, modeMult, scale, capG float64, c fishRollContext) (int64, bool) {
+	model, handled := s.gradeRatioModelWithContext(key, l, modeMult, scale, capG, c)
 	if !handled || model.total <= 0 {
 		return 0, handled
 	}
@@ -3510,6 +3635,40 @@ func fight27StaticsForMode(species string, w float64, grade int64, marine, group
 // Boosting priority-0 105 rows up to targetShare (default 0.55, matching official bottom
 // captures like merlang/piksha ~57–60%) keeps 1–2 short warning nibbles followed by a firm
 // pull while leaving float rigs, lure rigs, fight rows (300+), and pull forces untouched.
+// isFloatSelfHookException returns true for bottom-dwelling/baitfish/salmonid species
+// or carp hair/pop-up float rigs (30, 31) that naturally self-hook on float rigs.
+func isFloatSelfHookException(species string, rigType int64) bool {
+	if rigType == 30 || rigType == 31 {
+		return true
+	}
+	switch species {
+	case "gudgeon", "syb_gudgeon", "eel", "burbot", "a.sleeper", "c_bleak",
+		"crucian", "c.carp", "riv_brown_trout", "riv_rb_trout",
+		"a_grayling", "zs_grayling", "os_grayling", "lenok_o", "lenok_t":
+		return true
+	default:
+		return false
+	}
+}
+
+// defaultBottomBiteCommitShare scales self-hooking decisiveness across bottom rig types.
+func defaultBottomBiteCommitShare(rigType int64) float64 {
+	switch rigType {
+	case 12: // Simple Bottom
+		return 0.45
+	case 13, 14: // Paternoster / Inline
+		return 0.60
+	case 15: // Loop (Schlaufenmontage)
+		return 0.78
+	case 16, 32: // Method / Method Pop-Up
+		return 0.84
+	case 24, 25, 26, 27, 28, 29, 34: // Hair / Carp rigs
+		return 0.82
+	default:
+		return 0.65
+	}
+}
+
 func applyBottomRigBiteDecisiveness(rows [][19]float64, targetShare float64) [][19]float64 {
 	if len(rows) == 0 || targetShare <= 0 {
 		return rows
@@ -3577,7 +3736,8 @@ func (s *Server) buildFish27(f *RolledFish, hookGUID, gearGuid string, rigType i
 	f12v, f13v, f14v, f15v := 0.0, st.f13, st.f14, st.f15
 	f16v, f17v, f18v := st.f16, st.f17, st.f18
 	f19v, f20v := st.f19, st.f20
-	if !floatRigTypes[rigType] || s.tunableF("float_f19_force_one", 1) != 0 {
+	if !floatRigTypes[rigType] || s.tunableF("float_f19_force_one", 0) != 0 ||
+		isFloatSelfHookException(f.Species, rigType) {
 		f19v = 1
 	}
 	profile := s.fishFightProfileFor(f)
@@ -3586,7 +3746,8 @@ func (s *Server) buildFish27(f *RolledFish, hookGUID, gearGuid string, rigType i
 	pull := s.fishFightPullFor(f)
 	_, fightRows := s.fightRowsForFish(f, profile)
 	if bottomRigTypes[rigType] {
-		if share := s.tunableF("bottom_bite_commit_share", 0.68); share > 0 {
+		share := s.tunableF("bottom_bite_commit_share", defaultBottomBiteCommitShare(rigType))
+		if share > 0 {
 			fightRows = applyBottomRigBiteDecisiveness(fightRows, share)
 		}
 	}

@@ -2181,6 +2181,7 @@ func castReady158(ctx *Ctx, gear string, depthCM int64, rigType int64) []byte {
 		payloadTestRatio = profile.PayloadWeightG / profile.RodTestMaxG
 	}
 	ctx.Log.Info("cast distance calc", "rod", shortGUID(gear), "reel", shortGUID(profile.ReelGUID),
+		"rod_type", profile.RodType,
 		"distance_m", math.Round(profile.DistanceM*100)/100,
 		"base_m", math.Round(profile.BaseM*100)/100,
 		"action", profile.CastAction, "power", profile.CastPower,

@@ -1,0 +1,47 @@
+typ;id_oder_spot;methode_oder_zielfisch;versuche;gelandet;quote_pct;fehlbisse_pct;ausschlitzer_pct;trophies;top_details
+Koeder;Wurm (worm_01);Pose;749;680;90.8;4.5;3.5;70;8967.72 S.
+Koeder;Fischstücke (fish_pieces);Grund;728;677;93.0;4.0;2.1;58;38580.85 S.
+Koeder;spinnerbaits_2228 (spinnerbaits_2228);Spinning;557;515;92.5;4.3;3.2;48;16140.07 S.
+Koeder;spoon_2400 (spoon_2400);Spinning;555;501;90.3;3.8;5.9;48;15435.35 S.
+Koeder;muckworm (muckworm);Grund;533;492;92.3;3.9;3.8;49;6560.13 S.
+Koeder;Blutwurm (bloodworm);Pose;477;435;91.2;5.0;3.8;33;4955.47 S.
+Koeder;Köcherfliegenlarve (caddisfly);Pose;407;370;90.9;3.4;5.7;32;5109.57 S.
+Koeder;Fliegen (fly);Pose;408;370;90.7;4.9;4.4;38;6696.43 S.
+Koeder;Eintagsfliege (mayfly);Pose;409;369;90.2;5.9;3.7;30;12790.15 S.
+Koeder;shad_2571 (shad_2571);Spinning;289;268;92.7;3.5;3.8;28;12785.50 S.
+Koeder;softplastic_m_1953 (softplastic_m_1953);Spinning;291;268;92.1;2.7;5.2;38;8442.89 S.
+Koeder;Blutegel (black_leech);Grund;266;252;94.7;4.5;0.8;22;3560.44 S.
+Koeder;shad_2556 (shad_2556);Spinning;268;240;89.6;4.5;6.0;23;3667.64 S.
+Koeder;softplastic_m_1333 (softplastic_m_1333);Spinning;267;239;89.5;3.7;6.7;25;5641.34 S.
+Koeder;Cricket (cricket);Pose;196;185;94.4;4.1;1.5;14;9188.81 S.
+Spot;118:162;Buckellachs;208;190;1.1;0.0;0.0;16;Beifang 188
+Spot;124:174;Silberlachs;208;188;0.0;0.0;0.0;19;Beifang 188
+Spot;132:156;Regenbogenstint;208;187;0.0;0.0;0.0;18;Beifang 187
+Spot;136:182;Seesaibling;208;186;0.5;0.0;0.0;24;Beifang 185
+Spot;138:150;Seesaibling;208;191;0.5;0.0;0.0;11;Beifang 190
+Spot;142:138;Neunstachliger Stichling;208;185;0.0;0.0;0.0;24;Beifang 185
+Spot;146:141;Keta-Lachs;208;190;1.6;0.0;0.0;12;Beifang 187
+Spot;148:144;Neunstachliger Stichling;207;187;0.0;0.0;0.0;13;Beifang 187
+Spot;152:168;Silberlachs;206;190;1.1;0.0;0.0;13;Beifang 188
+Spot;156:152;Keta-Lachs;205;188;2.1;0.0;0.0;21;Beifang 184
+Spot;160:146;Regenbogenstint;205;188;0.0;0.0;0.0;17;Beifang 188
+Spot;162:178;Buckellachs;205;184;0.5;0.0;0.0;16;Beifang 183
+Spot;164:168;Keta-Lachs;205;190;1.6;0.0;0.0;17;Beifang 187
+Spot;170:202;Buckellachs;205;190;0.0;0.0;0.0;18;Beifang 190
+Spot;174:188;Seesaibling;205;188;2.7;0.0;0.0;24;Beifang 183
+Spot;175:206;Silberlachs;205;184;0.0;0.0;0.0;15;Beifang 184
+Spot;176:154;Mongolische Rotfeder;205;187;0.5;0.0;0.0;17;Beifang 186
+Spot;182:198;Buckellachs;205;188;1.6;0.0;0.0;18;Beifang 185
+Spot;184:162;Regenbogenstint;205;188;0.5;0.0;0.0;14;Beifang 187
+Spot;188:200;Brachymystax;205;194;0.5;0.0;0.0;15;Beifang 193
+Spot;190:182;Quappe;205;192;16.7;0.0;0.0;22;Beifang 160
+Spot;194:196;Japanischer Saibling;205;189;6.9;0.0;0.0;19;Beifang 176
+Spot;198:176;Quappe;205;192;11.5;0.0;0.0;17;Beifang 170
+Spot;202:190;Japanischer Saibling;206;189;1.6;0.0;0.0;23;Beifang 186
+Spot;206:193;Japanischer Saibling;207;195;0.5;0.0;0.0;17;Beifang 194
+Spot;210:188;Quappe;208;190;15.3;0.0;0.0;23;Beifang 161
+Spot;214:182;Quappe;208;198;15.7;0.0;0.0;17;Beifang 167
+Spot;222:174;Quappe;208;185;15.1;0.0;0.0;21;Beifang 157
+Spot;228:166;Quappe;208;188;11.7;0.0;0.0;26;Beifang 166
+Spot;Loch_6m_Jama_120_120;Keta-Lachs;208;194;0.5;0.0;0.0;15;Beifang 193
+Spot;Grundrauschen_100_100;;208;186;0.0;0.0;0.0;14;Beifang 0
